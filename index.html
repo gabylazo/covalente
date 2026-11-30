@@ -352,6 +352,19 @@ footer.oscuro{background:var(--verde-2)}
   .p-pedir{width:100%}
 }
 .iva{margin-top:20px; font-size:14px; color:var(--gris); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
+/* Navidad en Covalente (1-24/12): una sola línea, sin cifras ni descuento; los precios son los nuestros.
+   Se oculta sola el 25/12 a las 00:00, hora de Madrid (BF en el código). Sin JavaScript, o si no se puede leer la fecha, no sale. El 25/12 se quita del HTML (servicios.md) */
+.bf[hidden]{display:none !important}
+.bf-banda{margin:0;padding:12px 16px;background:#0A2C25;color:#F3ECDD;font-size:16px;line-height:1.45;text-align:center;border-bottom:1px solid rgba(201,163,92,.35)}
+.bf-banda b{color:#D9B672;font-weight:600}
+.bf-banda a{color:#F3ECDD;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;white-space:nowrap;margin-left:.35em}
+.bf-banda a:focus-visible{outline:2px solid #F3ECDD;outline-offset:3px}
+@media (max-width:760px){.bf-banda .bf-mas{display:none}.bf-banda b::after{content:"."}}
+body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
+@media (min-width:1000px){body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(150px + 46px)}}
+
+.bf-linea{max-width:800px; margin:-16px 0 36px; font-size:17px; line-height:1.45; color:var(--negro); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
+.bf-linea b{color:var(--verde)}
 @media (prefers-reduced-motion:reduce){ .x-marca, .paquete, .barra i, .p-incluye summary svg{transition:none} .p-incluye[open] ul{animation:none} .presupuesto.cambia .p-total b{animation:none} }
 
 /* ——— Cómo trabajamos: la molécula del logo es el camino. Cada átomo, un paso; la flecha sube hasta «brilla».
@@ -593,7 +606,9 @@ footer.oscuro{background:var(--verde-2)}
 </script>
 <a class="salto" href="#trabajos">Saltar a los trabajos</a>
 
+<!-- 1/12: la franja de arriba de Navidad en Covalente, hasta el 24/12 a las 23:59:59 (la misma comprobación que la línea de Precios). Sin cifras, sin descuento ni oferta (LCD). -->
 <header class="oscuro">
+  <p class="bf bf-banda" hidden><b>Navidad en Covalente</b><span class="bf-mas">: marca y web a medida, por mucho menos de lo que cobran otros estudios.</span> <a href="#precios">Ver los precios</a></p>
   <div class="caja cabecera">
     <a class="marca" href="./" aria-label="Covalente, inicio"><img src="img/covalente-horizontal-oscuro.svg" alt="" width="851" height="134"></a>
     <nav aria-label="Secciones">
@@ -669,6 +684,7 @@ footer.oscuro{background:var(--verde-2)}
       <h2 id="t-precios">Precios</h2>
       <p>Tres paquetes con precio cerrado. Elige el tuyo.</p>
     </div>
+    <p class="bf bf-linea" hidden><b>Navidad en Covalente:</b> marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
     <div class="paquetes">
       <article class="paquete" data-k="kit" data-nombre="Kit de marca" data-precio="49">
         <div class="p-cab"><h3>Kit de marca</h3></div>
@@ -851,6 +867,9 @@ footer.oscuro{background:var(--verde-2)}
 <script>
 // Los botones de WhatsApp llevan el mensaje ya escrito (sin JavaScript, cada paquete abre el suyo)
 const WA = 'https://wa.me/34621357503?text=';
+// Navidad en Covalente, la línea de Precios: hasta el 24/12 a las 23:59:59, hora de Madrid (UTC+1). Si algo falla, no se enseña. El 25/12, fuera del HTML
+const BF = (() => { try { const fin = Date.parse('2026-12-25T00:00:00+01:00'), ahora = Date.now(); return Number.isFinite(fin) && Number.isFinite(ahora) && ahora < fin; } catch (e) { return false; } })();
+if (BF) document.querySelectorAll('.bf').forEach(e => { e.hidden = false; });
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = WA + encodeURIComponent(a.dataset.wa); });
 
 // De dónde llega la visita (?o=ig, tt, pin, g, cartel, tarjeta, taller o web): se añade al mensaje de WhatsApp y pasa a los casos. No se guarda nada
