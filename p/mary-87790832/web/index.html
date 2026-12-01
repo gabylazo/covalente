@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es" data-marca="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tintorería Mary, limpieza en seco en la calle de Moratín</title>
+<meta name="description" content="Tintorería Mary, en la calle de Moratín, 13, en el barrio de las Letras de Madrid: limpieza en seco, camisas, quitamanchas, cortinas y alfombras. Te avisamos por WhatsApp cuando tu prenda está lista.">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="img/icono-a.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/vecina-2400.jpg" imagesrcset="img/vecina-1200.jpg 1200w, img/vecina-2400.jpg 2400w" imagesizes="100vw">
+<!-- Tintorería Mary, propuesta 3 (Covalente, Diseño, 30/11/2026). Web de muestra: la monta fuente/montar.py (index.html, marca A; marca-b.html, marca B); no se edita a mano.
+     Letras: Nyght Serif (Maksym Kobuzan, SIL OFL) y Fragment Mono (Wei Huang, SIL OFL), en fuentes/. GSAP 3.13 y ScrollTrigger, en vendor/ con su licencia.
+     Valores, decididos antes del código: espacios 8/16/24/40/64/104/168; curvas cubic-bezier(.16,1,.3,1); gestos 120 ms, cambios 320-600 ms.
+     Una sola técnica de scroll: la foto que se destapa (la fachada, y por el escaparate se ve el mostrador, que acaba llenando la pantalla).
+     Con «reducir movimiento» o ?quieta=1, todo quieto. ?grabar=1: recorrido de 29,5 s en tiempo real (o con window.__tiempo del grabador). -->
+<style>
+@font-face{font-family:"Nyght";src:url("fuentes/NyghtSerif-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Nyght";src:url("fuentes/NyghtSerif-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Nyght";src:url("fuentes/NyghtSerif-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Nyght";font-style:italic;src:url("fuentes/NyghtSerif-RegularItalic.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Nyght";font-style:italic;src:url("fuentes/NyghtSerif-LightItalic.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Fragment";src:url("fuentes/FragmentMono-Regular.woff2") format("woff2");font-display:swap}
+:root{--e1:8px;--e2:16px;--e3:24px;--e4:40px;--e5:64px;--e6:104px;--e7:168px;
+  --entra:cubic-bezier(.16,1,.3,1);
+  --papel:#F7F6F2;--papel2:#EDEBE5;--papel3:#E4E0D7;--tinta:#1E2124;--gris:#5B6066;--tinto:#6E1F2B;--tinto-a:#82293A;--tinto-b:#5A1823;
+  --abierto:#1E6B45;--cerrado:#A3241C;--noche:#141617;--claro:#D5D8DB;
+  --serif:"Nyght",Georgia,serif;--mono:"Fragment",ui-monospace,monospace;--lado:clamp(16px,5vw,64px);--ancho:1280px;--cab:72px}
+[data-marca="b"]{--tinta:#1F2E44;--gris:#55606E;--tinto:#1F2E44;--tinto-a:#2D4161;--tinto-b:#152036;--papel3:#DCE2E8;--noche:#121A27}
+*{box-sizing:border-box}
+html{background:var(--papel);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--cab) + 8px)}
+body{margin:0;padding-top:var(--cab);background:var(--papel);color:var(--tinta);font:400 19px/1.55 var(--serif);font-kerning:normal;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%;height:auto}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.06;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.j,.calle .rotulo p:not(.fuente),.of .linea > p,.falta,.pie p,.donde-datos p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.solo-lector{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ancho{width:min(var(--ancho),100% - 2*var(--lado));margin-inline:auto}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- la acción principal: en relieve, sin borde, con su nombre dentro ---------- */
+.ir{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;border:0;border-radius:3px;cursor:pointer;text-decoration:none;
+  font:400 18px/1.1 var(--serif);color:#FBF8F3;background:linear-gradient(var(--tinto-a),var(--tinto-b));
+  box-shadow:0 1px 0 rgb(255 255 255/.16) inset,0 2px 0 rgb(0 0 0/.35),0 12px 22px -12px rgb(40 10 16/.7);transition:transform 120ms var(--entra),box-shadow 120ms var(--entra)}
+.ir:active{transform:translateY(1px);box-shadow:0 1px 0 rgb(255 255 255/.1) inset,0 1px 0 rgb(0 0 0/.35),0 6px 12px -8px rgb(40 10 16/.6)}
+.ir .ico{width:20px;height:20px}
+/* la acción secundaria: un icono fino con su texto, sin caja */
+.fino{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none;font:400 17px/1.2 var(--serif)}
+.fino:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- la cabecera (30/11, tarde): del color del papel, menos texto, iconos finos con su palabra; sin el estado (ya está en la portada) ---------- */
+.cab{position:fixed;inset:0 0 auto;z-index:20;height:var(--cab);color:var(--tinta);background:var(--papel);box-shadow:0 1px 0 rgb(30 33 36/.08)}
+.cab-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--e3)}
+.cab .marca{display:inline-flex;align-items:center;min-height:44px}
+.cab .marca svg{display:block;height:26px;width:auto}
+[data-marca="b"] .cab .marca svg{height:34px}
+.cab nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+.cab nav a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:17px;line-height:1;text-decoration:none;white-space:nowrap}
+.cab nav a .ico{width:20px;height:20px;stroke-width:1.2;color:var(--tinto)}
+.cab nav a:hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.punto{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block;background:var(--abierto);box-shadow:0 0 0 3px rgb(30 107 69/.18)}
+.cerrado .punto{background:var(--cerrado);box-shadow:0 0 0 3px rgb(163 36 28/.16)}
+@media (max-width:1060px){.cab nav .no-tab{display:none!important}}
+@media (max-width:760px){:root{--cab:64px}.cab nav .no-movil{display:none!important}.cab .marca svg{height:22px}[data-marca="b"] .cab .marca svg{height:30px}
+  .cab nav{gap:var(--e2)}.cab nav a{flex-direction:column;gap:4px;font-size:16px;min-height:52px;justify-content:center}.cab nav a .ico{width:20px;height:20px}}
+/* ---------- la portada: una foto a sangre, el nombre, una frase y el horario vivo ---------- */
+.portada{position:relative;height:max(540px,calc(88svh - var(--cab)));overflow:hidden;color:var(--papel);background:var(--noche)}
+.portada .foto{position:absolute;inset:0;margin:0}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:64% 38%}
+.portada .velo{position:absolute;inset:0;background:
+  linear-gradient(rgb(14 15 16/.5),rgb(14 15 16/0) 24%),
+  linear-gradient(0deg,rgb(14 15 16/.78),rgb(14 15 16/.32) 42%,rgb(14 15 16/0) 66%),
+  linear-gradient(90deg,rgb(14 15 16/.5),rgb(14 15 16/0) 58%)}
+.portada .texto{position:absolute;inset:auto 0 0;padding-bottom:clamp(40px,7svh,80px);display:grid;gap:var(--e3);justify-items:start}
+.portada h1 svg{display:block;width:clamp(250px,34vw,520px);height:auto;filter:drop-shadow(0 2px 18px rgb(0 0 0/.25))}
+/* 30/11, tarde: un velo local y suave bajo el nombre (sin caja: un degradado que se apaga hacia fuera), para que TINTO, en tinto, dé 3:1 sobre la foto */
+.portada h1{position:relative}
+.portada h1 svg{position:relative;z-index:1}
+.portada .frase,.portada .abajo{position:relative;z-index:1}
+.portada h1::before{content:"";position:absolute;z-index:0;left:-12%;right:28%;top:-34%;bottom:38%;pointer-events:none;
+  background:radial-gradient(closest-side,rgb(14 15 16/var(--velo-m,.86)) 0 56%,rgb(14 15 16/calc(var(--velo-m,.86)*.55)) 80%,rgb(14 15 16/0))}
+/* en el móvil, en lugar de la nube (Dirección, 30/11, tarde): el bloque del nombre baja hasta que detrás de TINTO queda la funda oscura,
+   y el degradado de abajo, a lo ancho, sube hasta ahí y se apaga antes de la cara de la vecina */
+@media (max-width:760px){.portada h1::before{display:none}
+  .portada .texto{padding-bottom:24px;gap:16px}.portada .abajo{gap:8px 24px}
+  .portada .ver-horario{display:none}
+  .portada .velo{background:linear-gradient(rgb(14 15 16/.45),rgb(14 15 16/0) 18%),
+    linear-gradient(0deg,rgb(14 15 16/.92),rgb(14 15 16/.93) 34%,rgb(14 15 16/.93) 44%,rgb(14 15 16/.5) 52%,rgb(14 15 16/.12) 58%,rgb(14 15 16/0) 62%)}}
+.portada .frase{font:300 italic clamp(28px,3.4vw,46px)/1.15 var(--serif)}
+.vivo{display:inline-grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 14px;padding:14px 20px 14px 18px;border-radius:3px;background:var(--papel);color:var(--tinta);box-shadow:0 18px 30px -20px rgb(0 0 0/.6)}
+.vivo .punto{grid-row:span 2}
+.vivo b{font-weight:500;font-size:20px;line-height:1.1;color:var(--abierto)}
+.vivo.cerrado b{color:var(--cerrado)}
+.vivo span{font-size:17px;line-height:1.2;color:var(--gris)}
+.portada .ver-horario{color:var(--papel)}
+.portada .abajo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4)}
+html.entra .portada .foto img{transform:scale(1.045)}
+html.entra .portada .texto > *{opacity:0;transform:translateY(10px)}
+html.entra.va .portada .foto img{transform:none;transition:transform 1800ms var(--entra)}
+html.entra.va .portada .texto > *{opacity:1;transform:none;transition:opacity 700ms var(--entra),transform 900ms var(--entra)}
+html.entra.va .portada .texto > :nth-child(2){transition-delay:180ms}
+html.entra.va .portada .texto > :nth-child(3){transition-delay:360ms}
+
+/* ---------- la técnica: la foto que se destapa ---------- */
+/* sin JavaScript, con «reducir movimiento» o ?quieta=1: dos pantallas quietas, una debajo de otra */
+.calle{position:relative;background:var(--noche);color:var(--papel)}
+.calle .plano{position:relative;height:max(540px,92svh);overflow:hidden}
+.calle .plano img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.calle .p-fuera img{object-position:60% 50%}
+.calle .p-dentro img{object-position:50% 50%}
+.calle .rotulo{position:absolute;inset:auto 0 0;padding-bottom:clamp(48px,9svh,104px);display:grid;gap:var(--e2);z-index:3}
+.calle .rotulo h2{font-size:clamp(40px,5.6vw,84px);max-width:13ch}
+.calle .rotulo p{font:300 clamp(20px,1.9vw,26px)/1.35 var(--serif);max-width:34rem}
+.calle .rotulo .fuente{font:400 16px/1.3 var(--mono);color:var(--claro);letter-spacing:.01em}
+.calle .velo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgb(14 15 16/.8),rgb(14 15 16/.3) 45%,rgb(14 15 16/0) 70%),linear-gradient(90deg,rgb(14 15 16/.45),rgb(14 15 16/0) 60%)}
+/* con JavaScript y movimiento: la escena se queda fija mientras se baja */
+.calle.cine{height:340svh}
+.calle.cine .escena{position:sticky;top:var(--cab);height:calc(100svh - var(--cab));overflow:hidden}
+.calle.cine .plano{position:absolute;inset:0;height:auto}
+.calle.cine .p-fuera img{object-fit:fill;inset:auto;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.calle.cine .p-dentro{will-change:clip-path;clip-path:inset(50% 50% 50% 50%)}
+.calle.cine .p-dentro img{will-change:transform}
+.calle.cine .p-dentro .velo,.calle.cine .p-fuera .velo{opacity:1}
+.calle.cine .rotulo{will-change:opacity,transform}
+
+/* ---------- lo que hacemos ---------- */
+.hacemos{padding-block:var(--e6)}
+.cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--e3) var(--e5);align-items:end;margin-bottom:var(--e5)}
+.cabeza h2{font-size:clamp(44px,5.4vw,76px)}
+.cabeza p{color:var(--gris)}
+.oficios{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(300px,1fr)) auto;gap:var(--e3)}
+.of{position:relative;overflow:hidden;border-radius:2px;background:var(--noche);color:var(--papel);isolation:isolate;min-height:300px}
+.of.g{grid-column:1/8;grid-row:1/3;min-height:720px}
+.of.c1{grid-column:8/13;grid-row:1}
+.of.c2{grid-column:8/13;grid-row:2}
+.of.an{grid-column:1/13;grid-row:3;min-height:440px}
+.of .capa{position:absolute;inset:0;margin:0}
+.of .capa img{width:100%;height:100%;object-fit:cover;transition:transform 1400ms var(--entra)}
+.of .capa.b{opacity:0}
+.of .velo{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgb(14 15 16/.82),rgb(14 15 16/.38) 46%,rgb(14 15 16/0) 72%)}
+.of .velo.fuerte{opacity:0;background:rgb(14 15 16/.58)}
+.of .txt{position:absolute;inset:auto 0 0;z-index:2;padding:var(--e4) var(--e4) var(--e3);display:grid;gap:10px;justify-items:start}
+.of h3{font-size:clamp(30px,2.8vw,44px)}
+.of.g h3{font-size:clamp(36px,4vw,60px)}
+.of .linea{position:relative;display:grid;max-width:32rem}
+.of .linea > *{grid-area:1/1;font-size:19px;line-height:1.4;transition:opacity 0ms}
+.of .linea .l2{opacity:0}
+.of .linea .cita{font:300 italic clamp(21px,1.9vw,26px)/1.35 var(--serif)}
+.of .linea .cita small{display:block;margin-top:8px;font:400 16px/1.3 var(--mono);font-style:normal;color:var(--claro);text-align:left;hyphens:none;-webkit-hyphens:none}
+.of .mira{color:var(--papel);margin-top:2px}
+.of .mira .ico{transition:transform 320ms var(--entra)}
+.of.on .mira .ico{transform:rotate(180deg)}
+@media (hover:hover){.of:hover .capa.a img{transform:scale(1.03)}}
+@media (max-width:900px){.cabeza{grid-template-columns:minmax(0,1fr)}.oficios{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .of.g,.of.c1,.of.c2,.of.an{grid-column:auto;grid-row:auto;min-height:0;aspect-ratio:4/5}.of.an{aspect-ratio:4/5}.of .txt{padding:var(--e3)}}
+
+/* ==================== de la carta al pie (30/11, noche, rehecho por la Dirección) ====================
+   Encargo del 30/11, noche. Menos texto y menos altura: cada bloque cabe en una pantalla.
+   Escala única: título de sección 34-44 px; dato 19-20; texto 18; lo pequeño, 16. El motivo que lo une todo es el ticket de la tintorería
+   (el 4127 del aviso): la carta suma en un ticket de papel con su borde troquelado. La dirección y el horario salen una sola vez. */
+.t2{font-size:clamp(34px,3.2vw,44px);line-height:1.05}
+.bloque{padding-block:clamp(64px,8vw,120px)}
+
+/* ---------- la carta: cada prenda, una etiqueta de tintorería (papel con su agujero y su talón); se pulsa entera y suma en el ticket ---------- */
+.carta{background:var(--papel2)}
+.carta.bloque{padding-block:clamp(48px,5vw,80px)}
+.carta-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"cab cab" "hojas ticket";gap:var(--e3) clamp(32px,4vw,56px);align-items:start}
+.carta-cab{grid-area:cab;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e2) var(--e4);box-shadow:0 1px 0 rgb(30 33 36/.12)}
+.carta-cab .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--e3);padding-bottom:14px}
+.carta .muestra{font:300 italic 17px/1.3 var(--serif);color:var(--gris)}
+.capitulos{display:flex;gap:clamp(20px,3vw,40px)}
+.capitulos [role="tab"]{min-height:52px;padding:0 0 4px;border:0;background:none;cursor:pointer;font:400 19px/1 var(--serif);color:var(--gris);box-shadow:inset 0 -2px 0 transparent;transition:color 240ms var(--entra),box-shadow 240ms var(--entra)}
+.capitulos [role="tab"]:hover{color:var(--tinta)}
+.capitulos [role="tab"][aria-selected="true"]{color:var(--tinto);box-shadow:inset 0 -2px 0 var(--tinto)}
+.hojas{grid-area:hojas;min-width:0}
+.hoja[hidden]{display:none}
+.hoja{animation:aparece 420ms var(--entra)}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}}
+.platos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:14px}
+/* la etiqueta: el papel va en ::before, con el agujero recortado; la sombra, en el li, para que siga la forma del agujero */
+.platos li{position:relative;display:grid;align-content:center;gap:4px;min-height:92px;padding:14px 44px 14px 40px;
+  filter:drop-shadow(0 1px 0 rgb(30 33 36/.10)) drop-shadow(0 6px 8px rgb(30 33 36/.08));transition:transform 200ms var(--entra),filter 200ms var(--entra)}
+.platos li::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 7px at 17px 50%,#0000 4.5px,rgb(30 33 36/.16) 4.6px 5.6px,#0000 5.8px),var(--papel);border-radius:3px;
+  -webkit-mask:radial-gradient(circle 4.5px at 17px 50%,#0000 92%,#000 100%);mask:radial-gradient(circle 4.5px at 17px 50%,#0000 92%,#000 100%)}
+.platos li::after{content:"";position:absolute;left:29px;top:10px;bottom:10px;border-left:1px dashed rgb(30 33 36/.22);pointer-events:none}
+.platos li:not(.sin):hover{transform:translateY(-2px);filter:drop-shadow(0 1px 0 rgb(30 33 36/.10)) drop-shadow(0 10px 12px rgb(30 33 36/.12))}
+.platos .n{font-size:19px;line-height:1.2;min-width:0;transition:color 240ms var(--entra)}
+.platos li.lleva .n{color:var(--tinto)}
+.platos data{font-size:17px;line-height:1.2;color:var(--gris);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.platos data small{font:300 italic 15px/1 var(--serif);margin-right:5px}
+/* toda la etiqueta es el botón de sumar; el de quitar y la cantidad salen solo cuando ya llevas una */
+.cant{position:static}
+.cant .mas{position:absolute;inset:0;z-index:1;width:auto;height:auto;padding:0;border:0;border-radius:3px;background:none;cursor:pointer;color:var(--tinto)}
+.cant .mas svg{position:absolute;top:12px;right:12px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.cant .mas:focus-visible{outline:2px solid var(--tinto);outline-offset:2px}
+.cant .mas:active{transform:scale(.985)}
+.cant output{position:absolute;top:9px;right:10px;z-index:2;pointer-events:none;min-width:26px;height:26px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--tinto);font:500 15px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;color:var(--tinto)}
+.cant .menos{position:absolute;right:2px;bottom:2px;z-index:2;width:44px;height:40px;padding:0;border:0;border-radius:3px;background:none;cursor:pointer;color:var(--gris);display:grid;place-items:center}
+.cant .menos:hover{color:var(--tinta);background:rgb(30 33 36/.05)}
+.cant .menos svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.platos li:not(.lleva) .menos,.platos li:not(.lleva) output{display:none}
+.platos li.lleva .mas svg{display:none}
+.platos li.sin{padding-right:18px;grid-column:span 2}
+.platos li.sin .n i{display:block;font:300 italic 16px/1.35 var(--serif);color:var(--gris);margin-top:2px}
+.platos li.sin data{font:400 16px/1.2 var(--serif);color:var(--tinto);margin-top:6px}
+/* el ticket: papel con el borde de arriba troquelado; la sombra va en el envoltorio, porque la máscara se la comería */
+.cuenta{grid-area:ticket;position:sticky;top:calc(var(--cab) + 32px);filter:drop-shadow(0 1px 1px rgb(30 33 36/.10)) drop-shadow(0 18px 22px rgb(30 33 36/.16))}
+.ticket{background:var(--papel);padding:26px 22px 22px;display:grid;gap:14px;
+  -webkit-mask:radial-gradient(circle 6px at 50% 0,#0000 96%,#000 100%) 0 0/20px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 0,#0000 96%,#000 100%) 0 0/20px 100% repeat-x}
+.t-cab{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgb(30 33 36/.28)}
+.t-cab .sello{width:34px;height:34px;flex:none}
+.t-cab .sello svg{width:100%;height:100%;display:block}
+.t-cab b{display:block;font-weight:400;font-size:18px;line-height:1.2}
+.t-cab small{display:block;font:400 16px/1.3 var(--mono);color:var(--gris)}
+.cuenta .c-t{font-size:17px;line-height:1.4;color:var(--gris)}
+.c-lineas{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:400 16px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.c-lineas li{display:flex;justify-content:space-between;gap:12px}
+.c-lineas li span:first-child{min-width:0;overflow-wrap:anywhere}
+.c-lineas li span:last-child{white-space:nowrap}
+.c-pie{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed rgb(30 33 36/.28)}
+.c-pie .c-tl{font-size:17px;color:var(--gris)}
+.cuenta .c-total{font:400 clamp(34px,3vw,42px)/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;color:var(--tinta);white-space:nowrap}
+.cuenta .c-total small{font:300 italic 18px/1 var(--serif);color:var(--gris);margin-right:8px}
+.cuenta .vaciar{font-size:16px;min-height:44px;color:var(--gris);justify-self:start}
+.cuenta .vaciar .ico{width:18px;height:18px}
+.cuenta:not(.llena) .c-pie,.cuenta:not(.llena) .c-lineas,.cuenta:not(.llena) .vaciar{display:none}
+@media (max-width:900px){
+  .carta-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "hojas" "ticket";gap:var(--e3)}
+  .carta-cab{flex-direction:column;align-items:flex-start;gap:0}
+  .carta-cab .tit{padding-bottom:8px}
+  .capitulos{gap:var(--e3)}
+  .capitulos [role="tab"]{font-size:19px;min-height:52px}
+  /* en el móvil, el ticket se queda abajo, pegado, solo con el total, en cuanto sumas algo */
+  .cuenta{position:sticky;top:auto;bottom:0;z-index:4;margin-inline:calc(-1*var(--lado));filter:drop-shadow(0 -10px 14px rgb(30 33 36/.14))}
+  .cuenta:not(.llena){display:none}
+  .ticket{padding:18px var(--lado) 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--e2)}
+  .t-cab,.c-lineas{display:none!important}
+  .cuenta .c-t{grid-column:1;font-size:16px}
+  .c-pie{grid-column:2;grid-row:1/3;border:0;padding:0}.c-pie .c-tl{display:none}
+  .cuenta .c-total{font-size:32px}
+  .cuenta .vaciar{grid-column:1;min-height:40px}
+  .platos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .platos li{min-height:84px;padding:12px 40px 12px 36px}
+  .platos li::before{background:radial-gradient(circle 7px at 15px 50%,#0000 4px,rgb(30 33 36/.16) 4.1px 5.1px,#0000 5.3px),var(--papel);-webkit-mask:radial-gradient(circle 4px at 15px 50%,#0000 92%,#000 100%);mask:radial-gradient(circle 4px at 15px 50%,#0000 92%,#000 100%)}
+  .platos li::after{left:26px}
+  .platos .n{font-size:18px}.platos data{font-size:16px}
+  .platos li.sin{grid-column:1/-1}
+}
+
+/* ---------- el aviso: el móvil a la izquierda y los tres pasos en fila, como pestañas; cada uno, una línea ---------- */
+.aviso-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--e5) clamp(48px,8vw,128px);align-items:center}
+.movil-sitio{order:-1}
+.aviso h2{margin-bottom:var(--e4)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px}
+.paso{display:contents}
+.paso-cab{grid-row:1;display:flex;align-items:center;gap:12px;min-height:64px;padding:0 8px 10px 0;border:0;background:none;cursor:pointer;text-align:left;color:var(--gris);
+  box-shadow:inset 0 -1px 0 rgb(30 33 36/.16);transition:color 240ms var(--entra),box-shadow 240ms var(--entra)}
+.paso-cab .nu{flex:none;font:300 34px/1 var(--serif);font-variant-numeric:lining-nums;color:inherit}
+.paso-cab .pt{font:400 19px/1.2 var(--serif)}
+.paso-cab:hover{color:var(--tinta)}
+.paso.on .paso-cab{color:var(--tinto);box-shadow:inset 0 -2px 0 var(--tinto)}
+.paso.on .paso-cab .pt{color:var(--tinta)}
+.paso-cuerpo{grid-row:2;grid-column:1/-1;padding-top:var(--e4);min-width:0;min-height:248px}
+.paso:not(.on) .paso-cuerpo{display:none}
+.paso.on .paso-cuerpo{animation:aparece 420ms var(--entra)}
+.paso-cuerpo > p{color:var(--gris);font-size:18px;max-width:30rem;margin-bottom:var(--e2)}
+.campo{display:grid;gap:10px;max-width:32rem}
+.fila-tel{display:flex;gap:var(--e2);align-items:stretch;flex-wrap:wrap}
+.tel{flex:1 1 200px;min-width:0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--tinta);min-height:56px;padding-inline:4px}
+.tel .ico{width:22px;height:22px;color:var(--gris)}
+.tel span.pre{font:400 20px/1 var(--serif);color:var(--gris);font-variant-numeric:tabular-nums lining-nums}
+.tel input{flex:1;min-width:0;border:0;background:transparent;height:54px;font:400 22px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.04em;color:var(--tinta);padding:0}
+.tel input:focus{outline:none}
+.tel:focus-within{border-bottom-width:2px}
+.tel input::placeholder{color:#767B80}
+.demo{font-size:16px;color:var(--gris)}
+.err{min-height:1.4em;font-size:16px;color:var(--cerrado)}
+.dias{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:34rem;padding-bottom:22px;margin-bottom:20px;border-bottom:1px dashed rgb(30 33 36/.24)}
+/* las horas, planas y más ligeras que los días, para que no se confundan */
+.paso .horas-lib button{background:none;box-shadow:none;color:var(--tinta)}
+.paso .horas-lib button:hover{background:var(--papel2)}
+.dias button,.horas-lib button{border:0;cursor:pointer;border-radius:3px;background:var(--papel2);color:var(--tinta);
+  box-shadow:0 1px 0 rgb(255 255 255/.9) inset,0 1px 2px rgb(30 33 36/.16),0 6px 14px -10px rgb(30 33 36/.45);transition:transform 120ms var(--entra),background-color 240ms var(--entra),color 240ms var(--entra)}
+.dias button{display:grid;gap:2px;justify-items:center;padding:8px 4px;min-height:62px}
+.dias button span{font-size:16px;color:var(--gris)}
+.dias button b{font:400 22px/1 var(--serif)}
+.dias button[aria-pressed="true"],.horas-lib button[aria-pressed="true"]{background:linear-gradient(var(--tinto-a),var(--tinto-b));color:#FBF8F3;box-shadow:0 1px 0 rgb(255 255 255/.16) inset,0 2px 0 rgb(0 0 0/.3)}
+.dias button[aria-pressed="true"] span{color:#E9DDDF}
+.dias button:active,.horas-lib button:active{transform:translateY(1px)}
+.horas-lib{margin-top:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-width:34rem;max-height:108px;overflow:auto;padding:2px 2px 6px}
+.horas-lib button{min-height:44px;font:400 17px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.elegido{margin-top:12px;min-height:1.5em;font-size:17px}
+.paso .ir{margin-top:12px}
+
+/* el móvil, dibujado */
+.movil-sitio{position:relative}
+.movil{width:min(100%,360px);margin-inline:auto;aspect-ratio:9/18.6;border-radius:48px;padding:12px;background:linear-gradient(145deg,#2C2F33,#0E0F10);
+  box-shadow:0 0 0 1px #3A3D41 inset,0 40px 60px -30px rgb(20 22 24/.55),0 18px 24px -18px rgb(20 22 24/.5)}
+.pantalla{position:relative;height:100%;border-radius:37px;overflow:hidden;background:#ECE6DC;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.pantalla .isla{position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:16px;background:#0B0C0D;z-index:5}
+.barra{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font:600 16px/1 system-ui,-apple-system,sans-serif;color:#111}
+.barra svg{width:46px;height:14px}
+.chat-cab{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;background:#F7F4EE;box-shadow:0 1px 0 rgb(0 0 0/.06)}
+.chat-cab .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;background:var(--papel);display:grid;place-items:center}
+.chat-cab .av svg{width:78%;height:78%;display:block}
+.chat-cab b{display:block;font-size:16px;font-weight:600;color:#111}
+.chat-cab small{display:block;font-size:16px;color:#5F6368}
+.hilo{flex:1;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.dia-chip{align-self:center;font-size:16px;color:#4F5357;background:#F7F4EE;border-radius:8px;padding:4px 10px;margin-bottom:4px}
+.bur{max-width:92%;padding:8px 12px 7px;border-radius:12px;font-size:16px;line-height:1.32;color:#111;box-shadow:0 1px 1px rgb(0 0 0/.08)}
+.bur.ent{align-self:flex-start;background:#FFFFFF;border-top-left-radius:4px}
+.bur time{display:block;text-align:right;font-size:16px;color:#5F6368;margin-top:2px}
+/* 1/12: el aviso de «lista» lleva su botón, como los mensajes de las cuentas de empresa (con la API de WhatsApp) */
+.bur .cta{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px -12px -8px;padding:9px 12px;border-top:1px solid #E6E6E6;color:#0B6E99;font-weight:500}
+.bur .cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.redactar{display:flex;align-items:center;gap:10px;padding:10px 12px 22px;background:#F7F4EE}
+.redactar span{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:16px;color:#6B7075}
+.bloqueo{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,#3B3F45,#1D1F22);color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:72px;opacity:0;visibility:hidden}
+.bloqueo .h{font:200 76px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.02em}
+.bloqueo .f{font-size:17px;margin-top:6px;opacity:.9}
+.notif{position:absolute;left:12px;right:12px;top:230px;display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:12px;border-radius:18px;background:rgb(245 245 245/.86);color:#111;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.notif .av{grid-row:span 2;width:38px;height:38px;border-radius:9px;overflow:hidden;background:var(--papel);display:grid;place-items:center}
+.notif .av svg{width:80%;height:80%;display:block}
+.notif b{font-size:16px;font-weight:600;display:flex;justify-content:space-between}
+.notif b small{font-weight:400;color:#555;font-size:16px}
+.notif p{font-size:16px;line-height:1.3}
+.movil{width:min(100%,300px)}
+@media (max-width:900px){.aviso-in{grid-template-columns:minmax(0,1fr);gap:var(--e5)}.movil-sitio{order:0}.movil{width:min(100%,280px)}.dias{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paso-cab{flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:8px}.paso-cab .nu{font-size:28px}.paso-cab .pt{font-size:17px}.paso-cuerpo{min-height:0}}
+
+/* ---------- horario y cómo llegar, en una sola banda: la semana en columnas finas y un plano pequeño que crece ---------- */
+.donde{background:var(--papel2)}
+.donde-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--e5) clamp(48px,7vw,120px);align-items:start}
+.donde h2{margin-bottom:var(--e4)}
+.donde section{scroll-margin-top:calc(var(--cab) + 40px)}
+.semana-g{--alto:196px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:clamp(28px,3vw,40px);max-width:480px}
+.eje{position:relative;height:var(--alto)}
+.eje span{position:absolute;right:0;transform:translateY(-50%);font-size:16px;line-height:1;color:var(--gris);font-variant-numeric:tabular-nums lining-nums}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.col{display:grid;grid-template-rows:var(--alto) auto;gap:22px;justify-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--tinta);font:inherit}
+/* cada día, un hilo fino de arriba abajo; lo abierto, una barra estrecha encima */
+.col .pv{position:relative;width:14px;height:100%;background:linear-gradient(rgb(30 33 36/.16),rgb(30 33 36/.16)) center/1px 100% no-repeat}
+.col .pv i{position:absolute;left:0;right:0;border-radius:7px;background:#B8B1A3;transition:background-color 240ms var(--entra)}
+[data-marca="b"] .col .pv i{background:#A9B2BE}
+.col:hover .pv i,.col[aria-pressed="true"] .pv i{background:#8C8576}
+[data-marca="b"] .col:hover .pv i,[data-marca="b"] .col[aria-pressed="true"] .pv i{background:#7D8794}
+.col.hoy .pv i,.col.hoy:hover .pv i{background:var(--tinto)}
+.col .pv .aguja-h{position:absolute;left:-9px;right:-9px;height:2px;margin-top:-1px;border-radius:1px;background:var(--tinta)}
+.col .dl{font-size:17px;line-height:1.2;min-height:28px;display:grid;align-content:start;justify-items:center;color:var(--gris)}
+.col.hoy .dl{color:var(--tinto);font-weight:500}
+.col[aria-pressed="true"] .dl{color:var(--tinta)}
+.col.hoy[aria-pressed="true"] .dl{color:var(--tinto)}
+.dia-horas{margin-top:var(--e3);font-size:18px;line-height:1.45;min-height:2.9em;max-width:26rem}
+.dia-horas b{font-weight:500}
+.llegar-fila{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--e4);align-items:start}
+.mapa-mini{position:relative;display:block;width:100%;aspect-ratio:16/11;padding:0;border:0;border-radius:3px;overflow:hidden;background:#DCD7CC;cursor:zoom-in;
+  box-shadow:0 1px 2px rgb(30 33 36/.12),0 18px 30px -22px rgb(30 33 36/.55);transition:transform 320ms var(--entra),box-shadow 320ms var(--entra)}
+.mapa-mini:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(30 33 36/.12),0 26px 36px -24px rgb(30 33 36/.6)}
+.mapa-mini svg.plano{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapa-mini .crece{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:2px;background:rgb(247 246 242/.94);color:var(--tinta);font-size:16px;line-height:1}
+.mapa-mini .crece .ico{width:18px;height:18px}
+.dir address{font-style:normal;display:grid;gap:2px}
+.dir address b{font-weight:400;font-size:22px;line-height:1.2}
+.dir address span{font-size:17px;color:var(--gris)}
+.dir .metro{display:flex;align-items:center;gap:14px;margin-top:var(--e3);font-size:18px;color:var(--gris)}
+.dir .metro i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--tinto);color:var(--tinto);font:400 19px/1 var(--serif);font-style:normal}
+.ir-mapa{display:inline-flex;align-items:center;gap:14px;margin-top:var(--e2);min-height:60px;text-decoration:none;color:var(--tinta);font:400 20px/1.15 var(--serif)}
+.ir-mapa .ico{width:40px;height:40px;margin-inline:-2px;stroke-width:1.2;color:var(--tinto);transition:transform 320ms var(--entra)}
+.ir-mapa:hover .ico{transform:rotate(-8deg)}
+.ir-mapa:hover > span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ir-mapa small{display:block;font-size:16px;color:var(--gris);margin-top:4px}
+/* el plano, dibujado en montar.py */
+svg.plano text{paint-order:stroke;stroke:#DCD7CC;stroke-width:3.2px;stroke-linejoin:round}
+svg.plano .calle-n{font-family:var(--serif);font-style:italic;font-weight:300;fill:#5E5B55;stroke:#F4F1EA}
+svg.plano .metro-n,svg.plano .dest-n{font-family:var(--serif);font-weight:400;fill:var(--tinta)}
+svg.plano .dest-n{font-weight:500}
+svg.plano .sub-n{font-family:var(--serif);fill:#4F5257}
+svg.plano .m-ico{stroke:none}
+svg.plano .ruta{fill:none;stroke:var(--tinto);stroke-linecap:round;stroke-linejoin:round}
+svg.plano .ruta-fondo{fill:none;stroke:rgb(110 31 43/.16);stroke-linecap:round;stroke-linejoin:round}
+[data-marca="b"] svg.plano .ruta-fondo{stroke:rgb(31 46 68/.16)}
+/* el plano en grande, al tocar el pequeño */
+.mapa-grande{padding:0;border:0;border-radius:3px;background:#DCD7CC;width:min(1180px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);overflow:hidden;box-shadow:0 40px 80px -30px rgb(0 0 0/.6)}
+.mapa-grande::backdrop{background:rgb(20 22 23/.62)}
+.mapa-grande[open]{animation:crece 460ms var(--entra)}
+@keyframes crece{from{opacity:0;transform:scale(.94)}}
+.mapa-grande .mapa{position:relative;aspect-ratio:16/9;width:100%;max-height:calc(100svh - 32px)}
+.mapa-grande svg.plano{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapa-grande .mapa svg.plano-mov{display:none}
+.mapa-grande .cerrar{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:3px;cursor:pointer;background:var(--papel);color:var(--tinta);font:400 17px/1 var(--serif);
+  box-shadow:0 1px 0 rgb(255 255 255/.9) inset,0 2px 3px rgb(30 33 36/.16),0 12px 20px -14px rgb(30 33 36/.5)}
+.mapa-grande .cerrar .ico{width:18px;height:18px}
+.mapa-grande .ir-mapa{position:absolute;left:16px;bottom:16px;margin:0;padding:10px 24px 10px 12px;border-radius:3px;background:var(--papel);
+  box-shadow:0 1px 0 rgb(255 255 255/.9) inset,0 2px 3px rgb(30 33 36/.16),0 18px 30px -16px rgb(30 33 36/.5)}
+.mapa-grande .orient{position:absolute;left:16px;top:16px;font-size:16px;line-height:1.3;color:#4F5257;background:rgb(247 246 242/.9);padding:6px 10px;border-radius:2px}
+@media (max-width:1100px){.donde-in{grid-template-columns:minmax(0,1fr);gap:var(--e6)}}
+@media (max-width:760px){.llegar-fila{grid-template-columns:minmax(0,1fr)}.mapa-mini{aspect-ratio:16/10}
+  .mapa-grande .mapa{aspect-ratio:4/5}.mapa-grande .mapa svg.plano-ord{display:none}.mapa-grande .mapa svg.plano-mov{display:block}
+  .mapa-grande .ir-mapa{right:16px;justify-content:flex-start}}
+
+/* ---------- el pie: la marca en pequeño, sin fondo, y lo legal ---------- */
+.pie{background:var(--noche);color:var(--claro);padding-block:clamp(48px,5vw,72px) clamp(32px,3vw,48px)}
+.pie-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e3) var(--e4)}
+.pie .marca-pie svg{width:min(100%,190px);height:auto;display:block}
+.pie .legal{display:grid;gap:4px;text-align:right}
+.pie .legal p{font-size:16px;line-height:1.45}
+@media (max-width:760px){.pie .legal{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html.quieto *{transition:none!important;animation:none!important}
+html.grabar{scrollbar-width:none}html.grabar::-webkit-scrollbar{display:none}
+html.grabar *{transition:none!important}
+</style>
+</head>
+<body>
+<header class="cab" id="cab"><div class="cab-in ancho">
+  <a class="marca" href="#arriba" aria-label="Tintorería Mary, inicio"><svg viewBox="-13.1 -120.8 1094.9 165.2" aria-hidden="true" focusable="false"><path class="tinto" fill="#6E1F2B" d="M19.6 -0.5 28.1 -2.5V-70.1H25.8Q19.2 -70.1 14.9 -68.7Q10.6 -67.2 7.7 -64.2Q4.8 -61.1 2.2 -55.9L1.4 -54.2H0.9L6.9 -77.0H7.4L7.9 -71.2H58.8L59.2 -77.0H59.7L65.7 -54.2H65.2L64.4 -55.9Q61.8 -61.1 58.9 -64.2Q56.0 -67.2 51.8 -68.7Q47.5 -70.1 40.9 -70.1H38.6V-2.5L47.1 -0.5V0.0H19.6ZM77.5 -0.5 84.4 -2.5V-68.7L77.5 -70.7V-71.2H101.9V-70.7L95.0 -68.7V-2.5L101.9 -0.5V0.0H77.5ZM122.8 -67.1 122.9 -44.5Q123.0 -27.3 125.0 -18.4Q127.0 -9.4 130.8 -5.8Q134.5 -2.2 141.1 -0.8L142.5 -0.5V0.0H114.7V-0.5L121.6 -2.5V-67.7L114.7 -70.7V-71.2H133.1L178.6 -14.9V-35.7Q178.6 -48.8 176.9 -56.1Q175.1 -63.4 172.0 -66.5Q168.9 -69.5 163.9 -70.4L162.3 -70.7V-71.2H186.7V-70.7L179.8 -68.7V2.2H179.4ZM217.2 -0.5 225.7 -2.5V-70.1H223.4Q216.8 -70.1 212.5 -68.7Q208.2 -67.2 205.3 -64.2Q202.4 -61.1 199.8 -55.9L199.0 -54.2H198.5L204.5 -77.0H205.0L205.5 -71.2H256.4L256.8 -77.0H257.3L263.3 -54.2H262.8L262.0 -55.9Q259.4 -61.1 256.5 -64.2Q253.6 -67.2 249.4 -68.7Q245.1 -70.1 238.5 -70.1H236.2V-2.5L244.7 -0.5V0.0H217.2ZM274.8 -34.6Q274.8 -46.0 279.7 -54.7Q284.6 -63.3 293.5 -68.0Q302.3 -72.7 313.6 -72.7Q324.4 -72.7 332.9 -68.3Q341.3 -64.0 346.1 -55.9Q350.8 -47.7 350.8 -36.6Q350.8 -25.1 345.9 -16.5Q341.0 -7.9 332.2 -3.2Q323.4 1.5 312.1 1.5Q301.3 1.5 292.8 -2.8Q284.3 -7.1 279.6 -15.3Q274.8 -23.4 274.8 -34.6ZM314.6 0.1Q321.4 0.1 327.0 -3.5Q332.6 -7.1 335.9 -14.6Q339.2 -22.0 339.2 -33.1Q339.2 -45.2 335.4 -53.8Q331.5 -62.4 325.1 -66.8Q318.6 -71.3 310.9 -71.3Q304.1 -71.3 298.6 -67.8Q293.0 -64.2 289.7 -56.8Q286.4 -49.3 286.4 -38.2Q286.4 -26.1 290.2 -17.5Q294.0 -8.8 300.5 -4.4Q306.9 0.1 314.6 0.1Z"/><path fill="#1E2124" d="M409.2 -12.6 398.0 -36.1H382.5V-2.5L389.5 -0.5V0.0H365.0V-0.5L371.9 -2.5V-68.7L365.0 -70.7V-71.2H393.5Q406.6 -71.2 412.9 -67.0Q419.2 -62.8 419.2 -55.7Q419.2 -49.6 415.0 -45.7Q410.7 -41.8 403.9 -40.2V-40.1L421.0 -12.2Q424.1 -7.1 426.3 -5.4Q428.5 -3.7 431.1 -3.7Q433.0 -3.7 435.5 -4.6V-3.9L431.1 -2.2Q427.3 -0.7 425.2 -0.0Q423.1 0.6 421.0 0.6Q418.7 0.6 417.0 -0.6Q415.2 -1.8 413.5 -4.6Q411.8 -7.3 409.2 -12.6ZM393.2 -37.3Q400.0 -37.3 404.4 -41.8Q408.7 -46.3 408.7 -53.7Q408.7 -61.2 404.4 -65.7Q400.0 -70.1 393.1 -70.1H382.5V-37.3ZM444.0 -0.5 450.9 -2.5V-68.7L444.0 -70.7V-71.2H487.4L488.5 -77.0H489.0L491.8 -55.0H491.3L490.8 -56.7Q488.8 -61.9 486.4 -64.8Q483.9 -67.6 479.5 -68.9Q475.0 -70.1 467.3 -70.1H461.4V-38.5H468.4Q474.4 -38.6 477.4 -41.2Q480.4 -43.9 481.5 -49.6H482.0V-24.8H481.5Q480.4 -31.3 477.4 -34.3Q474.4 -37.3 468.4 -37.4H461.4V-1.1H467.6Q476.9 -1.2 482.6 -3.0Q488.2 -4.8 491.4 -8.4Q494.6 -11.9 496.8 -18.0L497.7 -20.5H498.2L494.4 0.0H444.0ZM554.3 -12.6 543.1 -36.1H527.6V-2.5L534.6 -0.5V0.0H510.1V-0.5L517.0 -2.5V-68.7L510.1 -70.7V-71.2H538.6Q551.7 -71.2 558.0 -67.0Q564.3 -62.8 564.3 -55.7Q564.3 -49.6 560.1 -45.7Q555.8 -41.8 549.0 -40.2V-40.1L566.1 -12.2Q569.2 -7.1 571.4 -5.4Q573.6 -3.7 576.2 -3.7Q578.1 -3.7 580.6 -4.6V-3.9L576.2 -2.2Q572.4 -0.7 570.3 -0.0Q568.2 0.6 566.1 0.6Q563.8 0.6 562.1 -0.6Q560.3 -1.8 558.6 -4.6Q556.9 -7.3 554.3 -12.6ZM538.3 -37.3Q545.1 -37.3 549.5 -41.8Q553.8 -46.3 553.8 -53.7Q553.8 -61.2 549.5 -65.7Q545.1 -70.1 538.2 -70.1H527.6V-37.3ZM589.1 -0.5 596.0 -2.5V-68.7L589.1 -70.7V-71.2H613.5V-70.7L606.6 -68.7V-2.5L613.5 -0.5V0.0H589.1ZM606.7 -92.7H615.5V-92.4Q609.3 -85.5 600.2 -77.4H599.7Q603.2 -83.7 606.7 -92.7ZM622.9 -0.5 627.9 -2.5 657.0 -73.0H657.2L688.3 -2.5L693.2 -0.5V0.0H669.6V-0.5L676.8 -2.5L665.3 -29.0H640.3Q635.3 -16.1 635.3 -9.9Q635.3 -5.7 637.5 -3.8Q639.6 -1.8 644.3 -0.8L646.0 -0.5V0.0H622.9ZM664.8 -30.2 652.4 -58.9 642.0 -33.3 640.8 -30.2Z"/><path fill="#1E2124" d="M722.7 -0.8 732.6 -3.8 771.2 -102.5 762.2 -106.0V-106.8H786.3L794.4 -19.6H794.6L851.9 -106.8H873.9V-106.0L862.5 -103.0L844.5 -3.8L852.5 -0.8V0.0H819.0V-0.8L830.2 -3.8L847.5 -96.9H847.4L782.6 3.9H782.1L772.5 -101.0H772.4L755.9 -58.2Q749.1 -40.9 746.0 -30.4Q743.0 -19.9 743.0 -13.9Q743.0 -8.1 745.7 -5.4Q748.5 -2.7 754.4 -1.2L756.3 -0.8V0.0H722.7ZM906.5 -42.4 920.0 -67.3Q915.3 -71.5 912.5 -73.4Q909.6 -75.3 906.3 -75.3Q899.7 -75.3 892.5 -67.3Q885.3 -59.4 880.4 -47.1Q875.6 -34.8 875.6 -22.9Q875.6 -16.1 877.7 -12.8Q879.9 -9.6 882.9 -9.6Q885.6 -9.6 888.6 -12.8Q891.6 -16.1 895.4 -22.6Q899.2 -29.1 906.5 -42.4ZM911.2 -78.0Q915.6 -78.0 919.4 -76.3Q923.2 -74.7 930.9 -70.5L935.9 -77.7H936.6L921.2 -23.6Q919.2 -16.6 919.2 -13.2Q919.2 -8.7 922.1 -8.7Q924.0 -8.7 926.3 -11.2Q928.7 -13.8 933.6 -20.7H935.0Q927.6 -10.2 922.1 -4.2Q916.7 1.8 911.9 1.8Q908.9 1.8 906.9 -0.8Q905.0 -3.4 905.0 -9.0Q905.0 -15.4 907.4 -23.4L916.8 -55.6H915.5L908.0 -41.7L903.2 -32.7Q896.2 -19.5 892.3 -12.8Q888.3 -6.1 884.3 -2.2Q880.4 1.8 876.0 1.8Q872.4 1.8 869.1 -0.8Q865.8 -3.3 863.7 -8.1Q861.6 -12.9 861.6 -19.3Q861.6 -32.2 869.8 -46.0Q878.0 -59.7 889.7 -68.8Q901.5 -78.0 911.2 -78.0ZM954.9 -64.3Q954.9 -68.4 952.2 -68.4Q950.0 -68.4 947.4 -65.5Q944.9 -62.7 939.8 -55.5H938.4Q946.2 -66.5 951.6 -72.2Q957.0 -78.0 962.1 -78.0Q965.1 -78.0 967.0 -75.6Q969.0 -73.2 969.0 -68.2Q969.0 -63.3 966.9 -56.4L955.5 -18.0H956.9L963.8 -33.4Q971.9 -51.3 977.0 -60.8Q982.1 -70.2 985.7 -74.1Q989.4 -78.0 993.0 -78.0Q995.6 -78.0 997.1 -76.0Q998.6 -74.1 998.6 -70.8Q998.6 -67.8 997.8 -65.8Q990.9 -65.8 986.0 -63.0Q981.0 -60.1 976.2 -53.1Q971.4 -46.0 965.4 -32.7L950.6 0.0H936.8L953.7 -57.4Q954.9 -61.5 954.9 -64.3ZM975.8 13.3Q978.0 18.9 982.3 22.6Q986.5 26.2 991.8 26.2Q1000.5 26.2 1006.4 16.6Q1012.4 7.0 1015.2 -7.6Q1018.0 -22.3 1018.0 -37.6Q1018.0 -51.0 1015.6 -59.7Q1013.1 -68.4 1008.9 -68.4Q1006.8 -68.4 1004.3 -65.8Q1001.9 -63.3 995.9 -55.5H994.5Q1003.6 -68.1 1008.7 -73.0Q1013.7 -78.0 1017.9 -78.0Q1024.5 -78.0 1028.0 -68.7Q1031.4 -59.4 1031.5 -44.5H1031.8Q1038.6 -61.9 1044.0 -70.0Q1049.4 -78.0 1055.5 -78.0Q1060.3 -78.0 1064.1 -73.5Q1067.8 -69.0 1067.8 -61.2Q1067.8 -46.6 1053.3 -24.5Q1038.8 -2.4 1018.4 14.0Q998.1 30.4 981.8 30.4Q976.0 30.4 972.8 28.2Q969.6 25.9 969.6 22.2Q969.6 19.5 971.3 17.2Q973.0 14.8 975.8 13.3ZM1023.8 7.3Q1040.2 -8.2 1048.4 -23.5Q1056.6 -38.7 1056.6 -54.4Q1056.6 -61.3 1054.4 -64.9Q1052.2 -68.4 1049.2 -68.4Q1046.8 -68.4 1044.8 -66.4Q1042.7 -64.3 1039.5 -58.2Q1036.3 -52.0 1031.5 -39.9Q1031.2 -27.4 1029.2 -14.9Q1027.0 -2.4 1023.5 7.3Z"/></svg></a>
+  <nav aria-label="Principal">
+    <a class="no-movil no-tab" href="#hacemos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.6l8.3 5.6c.8.5.4 1.7-.5 1.7H4.2c-.9 0-1.3-1.2-.5-1.7L12 9.7"/></svg><span>Servicios</span></a>
+    <a class="no-movil" href="#carta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.4V4.6a1.1 1.1 0 0 1 1.1-1.1h7.8l8.1 8.1a1.1 1.1 0 0 1 0 1.6l-7.2 7.2a1.1 1.1 0 0 1-1.6 0Z"/><circle cx="8.2" cy="8.2" r="1.4"/></svg><span>Precios</span></a>
+    <a class="no-movil no-tab" href="#aviso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg><span>Aviso</span></a>
+    <a href="#horario"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horario</span></a>
+    <a href="#llegar"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true" style="stroke-width:2.1"><path d="M20 3.5 36.5 20 20 36.5 3.5 20Z"/><path d="M15 25v-5.5a2.5 2.5 0 0 1 2.5-2.5H25"/><path d="M22 13.5 25.5 17 22 20.5"/></svg><span>Cómo llegar</span></a>
+  </nav>
+</div></header>
+<main id="arriba">
+<section class="portada" aria-labelledby="t-nombre">
+  <figure class="foto"><img src="img/vecina-2400.jpg" srcset="img/vecina-1200.jpg 1200w, img/vecina-2400.jpg 2400w" sizes="100vw" width="2400" height="1792" alt="Una vecina de pelo canoso sale de la tintorería con su abrigo en la funda al hombro y sonríe, en una calle del barrio." fetchpriority="high" decoding="async"></figure>
+  <div class="velo" aria-hidden="true"></div>
+  <div class="texto ancho">
+    <h1 id="t-nombre"><span class="solo-lector">Tintorería Mary</span><svg viewBox="-15.1 -108.7 724.3 368.3" aria-hidden="true" focusable="false"><path class="tinto" fill="#BC2F42" d="M19.6 -0.5 28.1 -2.5V-70.1H25.8Q19.2 -70.1 14.9 -68.7Q10.6 -67.2 7.7 -64.2Q4.8 -61.1 2.2 -55.9L1.4 -54.2H0.9L6.9 -77.0H7.4L7.9 -71.2H58.8L59.2 -77.0H59.7L65.7 -54.2H65.2L64.4 -55.9Q61.8 -61.1 58.9 -64.2Q56.0 -67.2 51.8 -68.7Q47.5 -70.1 40.9 -70.1H38.6V-2.5L47.1 -0.5V0.0H19.6ZM77.5 -0.5 84.4 -2.5V-68.7L77.5 -70.7V-71.2H101.9V-70.7L95.0 -68.7V-2.5L101.9 -0.5V0.0H77.5ZM122.8 -67.1 122.9 -44.5Q123.0 -27.3 125.0 -18.4Q127.0 -9.4 130.8 -5.8Q134.5 -2.2 141.1 -0.8L142.5 -0.5V0.0H114.7V-0.5L121.6 -2.5V-67.7L114.7 -70.7V-71.2H133.1L178.6 -14.9V-35.7Q178.6 -48.8 176.9 -56.1Q175.1 -63.4 172.0 -66.5Q168.9 -69.5 163.9 -70.4L162.3 -70.7V-71.2H186.7V-70.7L179.8 -68.7V2.2H179.4ZM217.2 -0.5 225.7 -2.5V-70.1H223.4Q216.8 -70.1 212.5 -68.7Q208.2 -67.2 205.3 -64.2Q202.4 -61.1 199.8 -55.9L199.0 -54.2H198.5L204.5 -77.0H205.0L205.5 -71.2H256.4L256.8 -77.0H257.3L263.3 -54.2H262.8L262.0 -55.9Q259.4 -61.1 256.5 -64.2Q253.6 -67.2 249.4 -68.7Q245.1 -70.1 238.5 -70.1H236.2V-2.5L244.7 -0.5V0.0H217.2ZM274.8 -34.6Q274.8 -46.0 279.7 -54.7Q284.6 -63.3 293.5 -68.0Q302.3 -72.7 313.6 -72.7Q324.4 -72.7 332.9 -68.3Q341.3 -64.0 346.1 -55.9Q350.8 -47.7 350.8 -36.6Q350.8 -25.1 345.9 -16.5Q341.0 -7.9 332.2 -3.2Q323.4 1.5 312.1 1.5Q301.3 1.5 292.8 -2.8Q284.3 -7.1 279.6 -15.3Q274.8 -23.4 274.8 -34.6ZM314.6 0.1Q321.4 0.1 327.0 -3.5Q332.6 -7.1 335.9 -14.6Q339.2 -22.0 339.2 -33.1Q339.2 -45.2 335.4 -53.8Q331.5 -62.4 325.1 -66.8Q318.6 -71.3 310.9 -71.3Q304.1 -71.3 298.6 -67.8Q293.0 -64.2 289.7 -56.8Q286.4 -49.3 286.4 -38.2Q286.4 -26.1 290.2 -17.5Q294.0 -8.8 300.5 -4.4Q306.9 0.1 314.6 0.1Z"/><path fill="#F7F6F2" d="M409.2 -12.6 398.0 -36.1H382.5V-2.5L389.5 -0.5V0.0H365.0V-0.5L371.9 -2.5V-68.7L365.0 -70.7V-71.2H393.5Q406.6 -71.2 412.9 -67.0Q419.2 -62.8 419.2 -55.7Q419.2 -49.6 415.0 -45.7Q410.7 -41.8 403.9 -40.2V-40.1L421.0 -12.2Q424.1 -7.1 426.3 -5.4Q428.5 -3.7 431.1 -3.7Q433.0 -3.7 435.5 -4.6V-3.9L431.1 -2.2Q427.3 -0.7 425.2 -0.0Q423.1 0.6 421.0 0.6Q418.7 0.6 417.0 -0.6Q415.2 -1.8 413.5 -4.6Q411.8 -7.3 409.2 -12.6ZM393.2 -37.3Q400.0 -37.3 404.4 -41.8Q408.7 -46.3 408.7 -53.7Q408.7 -61.2 404.4 -65.7Q400.0 -70.1 393.1 -70.1H382.5V-37.3ZM444.0 -0.5 450.9 -2.5V-68.7L444.0 -70.7V-71.2H487.4L488.5 -77.0H489.0L491.8 -55.0H491.3L490.8 -56.7Q488.8 -61.9 486.4 -64.8Q483.9 -67.6 479.5 -68.9Q475.0 -70.1 467.3 -70.1H461.4V-38.5H468.4Q474.4 -38.6 477.4 -41.2Q480.4 -43.9 481.5 -49.6H482.0V-24.8H481.5Q480.4 -31.3 477.4 -34.3Q474.4 -37.3 468.4 -37.4H461.4V-1.1H467.6Q476.9 -1.2 482.6 -3.0Q488.2 -4.8 491.4 -8.4Q494.6 -11.9 496.8 -18.0L497.7 -20.5H498.2L494.4 0.0H444.0ZM554.3 -12.6 543.1 -36.1H527.6V-2.5L534.6 -0.5V0.0H510.1V-0.5L517.0 -2.5V-68.7L510.1 -70.7V-71.2H538.6Q551.7 -71.2 558.0 -67.0Q564.3 -62.8 564.3 -55.7Q564.3 -49.6 560.1 -45.7Q555.8 -41.8 549.0 -40.2V-40.1L566.1 -12.2Q569.2 -7.1 571.4 -5.4Q573.6 -3.7 576.2 -3.7Q578.1 -3.7 580.6 -4.6V-3.9L576.2 -2.2Q572.4 -0.7 570.3 -0.0Q568.2 0.6 566.1 0.6Q563.8 0.6 562.1 -0.6Q560.3 -1.8 558.6 -4.6Q556.9 -7.3 554.3 -12.6ZM538.3 -37.3Q545.1 -37.3 549.5 -41.8Q553.8 -46.3 553.8 -53.7Q553.8 -61.2 549.5 -65.7Q545.1 -70.1 538.2 -70.1H527.6V-37.3ZM589.1 -0.5 596.0 -2.5V-68.7L589.1 -70.7V-71.2H613.5V-70.7L606.6 -68.7V-2.5L613.5 -0.5V0.0H589.1ZM606.7 -92.7H615.5V-92.4Q609.3 -85.5 600.2 -77.4H599.7Q603.2 -83.7 606.7 -92.7ZM622.9 -0.5 627.9 -2.5 657.0 -73.0H657.2L688.3 -2.5L693.2 -0.5V0.0H669.6V-0.5L676.8 -2.5L665.3 -29.0H640.3Q635.3 -16.1 635.3 -9.9Q635.3 -5.7 637.5 -3.8Q639.6 -1.8 644.3 -0.8L646.0 -0.5V0.0H622.9ZM664.8 -30.2 652.4 -58.9 642.0 -33.3 640.8 -30.2Z"/><path fill="#F7F6F2" d="M121.9 204.1 134.5 200.2 183.3 75.2 171.9 70.7V69.7H202.5L212.8 180.1H212.9L285.5 69.7H313.5V70.7L299.0 74.5L276.2 200.2L286.3 204.1V205.0H243.9V204.1L258.2 200.2L280.0 82.3H279.8L197.7 209.9H197.2L185.0 77.1H184.8L163.9 131.3Q155.4 153.1 151.5 166.4Q147.6 179.7 147.6 187.3Q147.6 194.7 151.1 198.2Q154.6 201.6 162.0 203.5L164.5 204.1V205.0H121.9ZM354.7 151.2 371.8 119.7Q365.9 114.4 362.3 112.0Q358.7 109.6 354.5 109.6Q346.1 109.6 337.0 119.7Q327.9 129.8 321.7 145.3Q315.5 160.9 315.5 175.9Q315.5 184.7 318.3 188.8Q321.1 192.8 324.9 192.8Q328.3 192.8 332.1 188.8Q335.9 184.7 340.7 176.4Q345.6 168.1 354.7 151.2ZM360.8 106.2Q366.3 106.2 371.1 108.3Q376.0 110.4 385.7 115.7L391.9 106.6H392.9L373.3 175.2Q370.8 183.9 370.8 188.3Q370.8 194.0 374.4 194.0Q376.9 194.0 379.9 190.8Q382.8 187.5 389.1 178.8H390.8Q381.5 192.1 374.5 199.7Q367.6 207.3 361.5 207.3Q357.7 207.3 355.3 204.0Q352.8 200.6 352.8 193.6Q352.8 185.4 355.8 175.4L367.8 134.5H366.1L356.6 152.2L350.5 163.6Q341.8 180.3 336.7 188.8Q331.7 197.2 326.7 202.2Q321.6 207.3 316.1 207.3Q311.6 207.3 307.4 204.1Q303.2 200.8 300.5 194.7Q297.9 188.7 297.9 180.5Q297.9 164.2 308.2 146.8Q318.6 129.4 333.5 117.8Q348.4 106.2 360.8 106.2ZM416.1 123.5Q416.1 118.4 412.6 118.4Q409.8 118.4 406.6 122.0Q403.3 125.6 396.9 134.7H395.2Q405.0 120.8 411.9 113.5Q418.7 106.2 425.2 106.2Q429.0 106.2 431.4 109.2Q433.9 112.3 433.9 118.5Q433.9 124.8 431.3 133.6L416.8 182.2H418.5L427.3 162.6Q437.5 140.0 444.0 128.0Q450.4 116.1 455.1 111.1Q459.8 106.2 464.3 106.2Q467.5 106.2 469.4 108.7Q471.3 111.1 471.3 115.3Q471.3 119.1 470.4 121.6Q461.7 121.6 455.4 125.2Q449.1 128.8 443.0 137.7Q437.0 146.7 429.4 163.6L410.5 205.0H393.1L414.5 132.2Q416.1 127.1 416.1 123.5ZM442.5 221.9Q445.3 228.9 450.7 233.6Q456.1 238.2 462.8 238.2Q473.8 238.2 481.3 226.1Q488.8 213.9 492.4 195.3Q496.0 176.7 496.0 157.3Q496.0 140.4 492.9 129.4Q489.8 118.4 484.5 118.4Q481.8 118.4 478.7 121.6Q475.5 124.8 467.9 134.7H466.2Q477.8 118.7 484.2 112.5Q490.5 106.2 495.9 106.2Q504.2 106.2 508.6 118.0Q513.0 129.8 513.1 148.6H513.5Q522.1 126.5 528.9 116.4Q535.8 106.2 543.5 106.2Q549.6 106.2 554.4 111.9Q559.1 117.6 559.1 127.5Q559.1 145.9 540.7 173.9Q522.3 202.0 496.5 222.8Q470.8 243.6 450.1 243.6Q442.8 243.6 438.8 240.7Q434.7 237.9 434.7 233.1Q434.7 229.7 436.9 226.8Q439.0 223.8 442.5 221.9ZM503.3 214.3Q524.2 194.6 534.5 175.3Q544.9 156.0 544.9 136.0Q544.9 127.3 542.1 122.8Q539.4 118.4 535.6 118.4Q532.5 118.4 529.9 120.9Q527.2 123.5 523.2 131.3Q519.2 139.1 513.1 154.5Q512.8 170.2 510.1 186.1Q507.4 202.0 502.9 214.3Z"/></svg></h1>
+    <p class="frase">Del <span class="lava">tinto</span>, nada.</p>
+    <div class="abajo">
+      <p class="vivo" data-vivo="placa"><i class="punto" aria-hidden="true"></i><b>Horario</b><span>De lunes a sábado</span></p>
+      <a class="fino ver-horario" href="#horario"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ver el horario de la semana</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="calle" id="calle" aria-label="La tienda, en la calle de Moratín">
+  <div class="escena">
+    <div class="plano p-fuera">
+      <img src="img/toldo-a-2400.jpg" srcset="img/toldo-a-1200.jpg 1200w, img/toldo-a-2400.jpg 2400w" sizes="100vw" width="2400" height="1792" alt="La fachada de la tintorería en la calle de Moratín: el toldo oscuro con el nombre, la puerta de madera y el escaparate." decoding="async">
+      <div class="velo" aria-hidden="true"></div>
+      <div class="rotulo ancho" id="r1"><h2>En el barrio de las Letras</h2><p>A un paso del paseo del Prado.</p></div>
+    </div>
+    <div class="plano p-dentro">
+      <img src="img/mostrador-1600.jpg" width="1600" height="1067" alt="Dentro, el mostrador de madera con camisas dobladas, un traje en su funda y el timbre." decoding="async">
+      <div class="velo" aria-hidden="true"></div>
+      <div class="rotulo ancho" id="r2"><h2>De las de toda la vida</h2><p>Así nos llaman nuestros clientes. Por el trato, por las manchas que salen y por las camisas, que aguantan dos días impolutas.</p><p class="fuente">De sus reseñas, de 2017 a 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hacemos ancho" id="hacemos" aria-labelledby="t-hacemos">
+  <div class="cabeza"><h2 id="t-hacemos">Lo que hacemos</h2><p class="j">Cuatro oficios y un mostrador. Toca cada uno para ver cómo sale la prenda, o lo que cuentan quienes la trajeron.</p></div>
+  <div class="oficios">
+    <article class="of g" aria-labelledby="o1">
+      <figure class="capa a"><img src="img/seco-1200.jpg" width="1200" height="1500" alt="Un abrigo de paño oscuro recién limpio, en su percha y dentro de su funda." loading="lazy"></figure>
+      <figure class="capa b"><img src="img/pareja-1600.jpg" width="1600" height="1194" alt="Una pareja se ríe por la calle; él lleva en alto un vestido largo de fiesta en su funda." loading="lazy" style="object-position:40% 50%"></figure>
+      <div class="velo" aria-hidden="true"></div><div class="velo fuerte" aria-hidden="true"></div>
+      <div class="txt"><h3 id="o1">Limpieza en seco</h3>
+        <div class="linea"><p class="l1">Trajes, abrigos, americanas y vestidos de fiesta.</p><p class="l2">Y el vestido de la boda, a tiempo para la boda.</p></div>
+        <button class="fino mira" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg><span>Ver cómo sale</span></button></div>
+    </article>
+    <article class="of c1" aria-labelledby="o2">
+      <figure class="capa a"><img src="img/camisas-1200.jpg" width="1200" height="1500" alt="Camisas blancas y azules recién planchadas, dobladas sobre el mostrador." loading="lazy" style="object-position:50% 60%"></figure>
+      <figure class="capa b"><img src="img/chico-1600.jpg" width="1600" height="1194" alt="En el mostrador, un chico mira sonriendo su camisa recién planchada, en la percha y en su funda." loading="lazy" style="object-position:72% 40%"></figure>
+      <div class="velo" aria-hidden="true"></div><div class="velo fuerte" aria-hidden="true"></div>
+      <div class="txt"><h3 id="o2">Camisas</h3>
+        <div class="linea"><p class="l1">Lavadas y planchadas, en su percha.</p><p class="l2 cita">Puedes usarlas dos días que siguen impolutas.<small>Reseña en lavalava, octubre de&nbsp;2026</small></p></div>
+        <button class="fino mira" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg><span>Ver cómo sale</span></button></div>
+    </article>
+    <article class="of c2" aria-labelledby="o3">
+      <figure class="capa a"><img src="img/manchas-1200.jpg" width="1200" height="1500" alt="Una blusa clara sobre la mesa de trabajo, con el cepillo, la espátula y el frasco del quitamanchas." loading="lazy" style="object-position:40% 62%"></figure>
+      <div class="velo" aria-hidden="true"></div><div class="velo fuerte" aria-hidden="true"></div>
+      <div class="txt"><h3 id="o3">Quitamanchas</h3>
+        <div class="linea"><p class="l1">Vino, grasa y tinta, en trajes, blusas y chaquetas.</p><p class="l2 cita">Llevé un traje con unas manchas imposibles y lo han conseguido salvar.<small>Reseña en esopiniones, junio de&nbsp;2022</small></p></div>
+        <button class="fino mira" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg><span>Lo que dicen</span></button></div>
+    </article>
+    <article class="of an" aria-labelledby="o4">
+      <figure class="capa a"><img src="img/cortinas-1200.jpg" width="1200" height="1500" alt="Cortinas de lino recién limpias, dobladas en pila sobre la mesa de trabajo." loading="lazy" style="object-position:50% 40%"></figure>
+      <div class="velo" aria-hidden="true"></div><div class="velo fuerte" aria-hidden="true"></div>
+      <div class="txt"><h3 id="o4">Cortinas y alfombras</h3>
+        <div class="linea"><p class="l1">Las de casa, también las largas y pesadas.</p><p class="l2 cita">Les llevé unas cortinas muy largas y pesadas y salieron como nuevas.<small>Reseña en lavalava, octubre de&nbsp;2026</small></p></div>
+        <button class="fino mira" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg><span>Lo que dicen</span></button></div>
+    </article>
+  </div>
+</section>
+
+<section class="carta bloque" id="carta" aria-labelledby="t-carta"><div class="carta-in ancho">
+  <header class="carta-cab"><div class="tit"><h2 class="t2" id="t-carta">La carta</h2><p class="muestra">Precios de muestra</p></div>
+    <div class="capitulos" role="tablist" aria-label="Capítulos de la carta">
+      <button role="tab" type="button" id="c-prendas" aria-controls="h-prendas" aria-selected="true">Prendas</button>
+      <button role="tab" type="button" id="c-casa" aria-controls="h-casa" aria-selected="false" tabindex="-1">Para casa</button>
+      <button role="tab" type="button" id="c-manchas" aria-controls="h-manchas" aria-selected="false" tabindex="-1">Manchas</button>
+    </div></header>
+  <div class="hojas">
+    <div class="hoja" role="tabpanel" id="h-prendas" aria-labelledby="c-prendas"><ul class="platos"><li data-p="4.5" data-pl="camisas" data-n="camisa"><span class="n">Camisa</span><data value="4.5">4,50 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar una camisa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar una camisa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="5" data-pl="blusas" data-n="blusa" data-desde="1"><span class="n">Blusa</span><data value="5"><small>desde</small>5 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar una blusa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar una blusa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="6" data-pl="jerséis" data-n="jersey"><span class="n">Jersey</span><data value="6">6 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un jersey"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un jersey"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="7" data-pl="pantalones" data-n="pantalón"><span class="n">Pantalón</span><data value="7">7 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un pantalón"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un pantalón"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="8" data-pl="americanas" data-n="americana"><span class="n">Americana</span><data value="8">8 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar una americana"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar una americana"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="10" data-pl="vestidos" data-n="vestido" data-desde="1"><span class="n">Vestido</span><data value="10"><small>desde</small>10 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un vestido"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un vestido"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="12" data-pl="abrigos" data-n="abrigo" data-desde="1"><span class="n">Abrigo</span><data value="12"><small>desde</small>12 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un abrigo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un abrigo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="15" data-pl="trajes" data-n="traje"><span class="n">Traje</span><data value="15">15 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un traje"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un traje"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="15" data-pl="gabardinas" data-n="gabardina"><span class="n">Gabardina</span><data value="15">15 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar una gabardina"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar una gabardina"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="15" data-pl="plumíferos" data-n="plumífero" data-desde="1"><span class="n">Plumífero</span><data value="15"><small>desde</small>15 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un plumífero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un plumífero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li></ul></div>
+    <div class="hoja" role="tabpanel" id="h-casa" aria-labelledby="c-casa" hidden><ul class="platos"><li data-p="4.5" data-pl="cortinas" data-n="cortinas" data-desde="1" data-u="m²"><span class="n">Cortinas</span><data value="4.5"><small>desde</small>4,50 € el m²</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un metro cuadrado de cortinas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un metro cuadrado de cortinas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="11" data-pl="alfombras" data-n="alfombras" data-u="m²"><span class="n">Alfombras</span><data value="11">11 € el m²</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un metro cuadrado de alfombras"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un metro cuadrado de alfombras"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="12" data-pl="mantas" data-n="manta" data-desde="1"><span class="n">Manta</span><data value="12"><small>desde</small>12 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar una manta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar una manta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="12" data-pl="edredones sintéticos" data-n="edredón sintético" data-desde="1"><span class="n">Edredón sintético</span><data value="12"><small>desde</small>12 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un edredón sintético"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un edredón sintético"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li><li data-p="20" data-pl="edredones de plumas" data-n="edredón de plumas" data-desde="1"><span class="n">Edredón de plumas</span><data value="20"><small>desde</small>20 €</data><span class="cant"><button class="menos" type="button" aria-label="Quitar un edredón de plumas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output aria-live="off">0</output><button class="mas" type="button" aria-label="Sumar un edredón de plumas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span></li></ul></div>
+    <div class="hoja" role="tabpanel" id="h-manchas" aria-labelledby="c-manchas" tabindex="0" hidden><ul class="platos"><li class="sin"><span class="n">Las de siempre<i>Con la limpieza de la prenda</i></span><data value="0">incluido</data></li><li class="sin"><span class="n">Las difíciles<i>Las miramos contigo antes</i></span><data value="0">en el mostrador</data></li></ul></div>
+  </div>
+  <div class="cuenta" id="cuenta"><div class="ticket">
+    <div class="t-cab"><span class="sello" aria-hidden="true"><svg viewBox="-47.3 -334.4 485.6 485.6" aria-hidden="true" focusable="false"><path fill="#6E1F2B" d="M58.8 -1.5 84.3 -7.5V-210.3H77.4Q57.6 -210.3 44.7 -205.9Q31.8 -201.6 23.1 -192.4Q14.4 -183.3 6.6 -167.7L4.2 -162.6H2.7L20.7 -231.0H22.2L23.7 -213.6H176.4L177.6 -231.0H179.1L197.1 -162.6H195.6L193.2 -167.7Q185.4 -183.3 176.7 -192.4Q168.0 -201.6 155.2 -205.9Q142.5 -210.3 122.7 -210.3H115.8V-7.5L141.3 -1.5V0.0H58.8Z"/><path fill="#1E2124" d="M85.9 38.5 105.7 32.5 182.8 -164.9 164.8 -172.1V-173.6H213.1L229.3 0.7H229.6L344.2 -173.6H388.3V-172.1L365.5 -166.1L329.5 32.5L345.4 38.5V40.0H278.5V38.5L301.0 32.5L335.5 -153.8H335.2L205.6 47.8H204.7L185.5 -161.9H185.2L152.2 -76.4Q138.7 -41.9 132.5 -20.9Q126.4 0.1 126.4 12.1Q126.4 23.8 131.9 29.2Q137.5 34.6 149.2 37.6L153.1 38.5V40.0H85.9Z"/></svg></span><div><b>Tintorería Mary</b><small>Tu ticket</small></div></div>
+    <p class="c-t" id="c-t">Toca lo que traes y aquí sale la cuenta.</p>
+    <ul class="c-lineas" id="c-lineas"></ul>
+    <div class="c-pie"><span class="c-tl">Total</span><p class="c-total" id="c-total" aria-live="polite"></p></div>
+    <button class="fino vaciar" type="button" id="vaciar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg><span>Vaciar el ticket</span></button>
+  </div></div>
+</div></section>
+
+<section class="aviso bloque" id="aviso" aria-labelledby="t-aviso"><div class="aviso-in ancho">
+  <div>
+    <h2 class="t2" id="t-aviso">Tu prenda, lista en tu WhatsApp</h2>
+    <ol class="pasos" id="pasos">
+      <li class="paso on"><button class="paso-cab" type="button" aria-expanded="true" aria-controls="p-0"><span class="nu" aria-hidden="true">1</span><span class="pt">Tu móvil</span></button>
+        <div class="paso-cuerpo" id="p-0">
+          <form class="campo" id="f-aviso" novalidate>
+            <label class="solo-lector" for="tel">Tu móvil</label>
+            <div class="fila-tel">
+              <div class="tel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg><span class="pre" aria-hidden="true">+34</span><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="600 123 456" maxlength="11" aria-describedby="demo-aviso err-tel"></div>
+              <button class="ir" type="submit">Probar el aviso</button>
+            </div>
+            <p class="err" id="err-tel" aria-live="polite"></p>
+          </form>
+          <p class="demo j" id="demo-aviso">Es una demostración: tu número no se guarda ni se envía.</p>
+        </div></li>
+      <li class="paso"><button class="paso-cab" type="button" aria-expanded="false" aria-controls="p-1"><span class="nu" aria-hidden="true">2</span><span class="pt">Recibida</span></button>
+        <div class="paso-cuerpo" id="p-1"><p class="j">Al dejar tu prenda, te llega un mensaje con tu ticket. Sale solo.</p>
+          <button class="fino" type="button" id="ver-recibida"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg><span>Ver el mensaje</span></button></div></li>
+      <li class="paso"><button class="paso-cab" type="button" aria-expanded="false" aria-controls="p-2"><span class="nu" aria-hidden="true">3</span><span class="pt">Lista</span></button>
+        <div class="paso-cuerpo" id="p-2"><p class="j">Cuando está lista, otro mensaje con el horario para recogerla. También sale solo.</p>
+          <button class="fino" type="button" id="ver-lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg><span>Ver el mensaje</span></button></div></li>
+    </ol>
+  </div>
+  <div class="movil-sitio">
+    <div class="movil" role="img" aria-label="Así se vería en el móvil: los dos mensajes de la tintorería, al recibir la prenda y cuando está lista.">
+      <div class="pantalla" aria-hidden="true">
+        <div class="isla"></div>
+        <div class="barra"><span class="m-hora">12:04</span><svg viewBox="0 0 46 14"><g fill="#111"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></g><rect x="24" y="1.5" width="19" height="11" rx="3" fill="none" stroke="#111" stroke-width="1.2"/><rect x="26" y="3.5" width="12" height="7" rx="1.5" fill="#111"/></svg></div>
+        <div class="chat-cab"><span class="av"><svg viewBox="-47.3 -334.4 485.6 485.6" aria-hidden="true" focusable="false"><path fill="#6E1F2B" d="M58.8 -1.5 84.3 -7.5V-210.3H77.4Q57.6 -210.3 44.7 -205.9Q31.8 -201.6 23.1 -192.4Q14.4 -183.3 6.6 -167.7L4.2 -162.6H2.7L20.7 -231.0H22.2L23.7 -213.6H176.4L177.6 -231.0H179.1L197.1 -162.6H195.6L193.2 -167.7Q185.4 -183.3 176.7 -192.4Q168.0 -201.6 155.2 -205.9Q142.5 -210.3 122.7 -210.3H115.8V-7.5L141.3 -1.5V0.0H58.8Z"/><path fill="#1E2124" d="M85.9 38.5 105.7 32.5 182.8 -164.9 164.8 -172.1V-173.6H213.1L229.3 0.7H229.6L344.2 -173.6H388.3V-172.1L365.5 -166.1L329.5 32.5L345.4 38.5V40.0H278.5V38.5L301.0 32.5L335.5 -153.8H335.2L205.6 47.8H204.7L185.5 -161.9H185.2L152.2 -76.4Q138.7 -41.9 132.5 -20.9Q126.4 0.1 126.4 12.1Q126.4 23.8 131.9 29.2Q137.5 34.6 149.2 37.6L153.1 38.5V40.0H85.9Z"/></svg></span><div><b>Tintorería Mary</b><small>Cuenta de empresa</small></div></div>
+        <div class="hilo" id="hilo">
+          <div class="bur ent">Hola. Hemos recibido tu abrigo de paño (ticket 4127). Te avisamos por aquí cuando esté listo.<time data-fija="1">10:42</time></div>
+          <div class="bur ent lista">Hola. Tu abrigo de paño ya está listo (ticket 4127). <span class="ventana">Puedes pasar de lunes a viernes de 10:00 a 14:00 y de 17:00 a 20:00</span>, o mira nuestro horario en la web. Trae tu ticket para identificarte.<time>12:04</time><span class="cta"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Ver el horario</span></div>
+        </div>
+        <div class="redactar"><span>Mensaje</span></div>
+        <div class="bloqueo" id="bloqueo"><span class="h m-hora">12:04</span><span class="f m-fecha">lunes, 30 de noviembre</span>
+          <div class="notif" id="notif"><span class="av"><svg viewBox="-47.3 -334.4 485.6 485.6" aria-hidden="true" focusable="false"><path fill="#6E1F2B" d="M58.8 -1.5 84.3 -7.5V-210.3H77.4Q57.6 -210.3 44.7 -205.9Q31.8 -201.6 23.1 -192.4Q14.4 -183.3 6.6 -167.7L4.2 -162.6H2.7L20.7 -231.0H22.2L23.7 -213.6H176.4L177.6 -231.0H179.1L197.1 -162.6H195.6L193.2 -167.7Q185.4 -183.3 176.7 -192.4Q168.0 -201.6 155.2 -205.9Q142.5 -210.3 122.7 -210.3H115.8V-7.5L141.3 -1.5V0.0H58.8Z"/><path fill="#1E2124" d="M85.9 38.5 105.7 32.5 182.8 -164.9 164.8 -172.1V-173.6H213.1L229.3 0.7H229.6L344.2 -173.6H388.3V-172.1L365.5 -166.1L329.5 32.5L345.4 38.5V40.0H278.5V38.5L301.0 32.5L335.5 -153.8H335.2L205.6 47.8H204.7L185.5 -161.9H185.2L152.2 -76.4Q138.7 -41.9 132.5 -20.9Q126.4 0.1 126.4 12.1Q126.4 23.8 131.9 29.2Q137.5 34.6 149.2 37.6L153.1 38.5V40.0H85.9Z"/></svg></span><b>Tintorería Mary <small>ahora</small></b><p>Hola. Tu abrigo de paño ya está listo (ticket 4127).</p></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="donde bloque"><div class="donde-in ancho">
+  <section id="horario" aria-labelledby="t-horario">
+    <h2 class="t2" id="t-horario">Horario</h2>
+    <div class="semana-g"><div class="eje" id="eje" aria-hidden="true"></div><div class="cols" id="cols" role="group" aria-label="La semana: toca un día para ver sus horas"><button class="col" type="button" data-d="1" aria-pressed="false" aria-label="Lunes"><span class="pv"></span><span class="dl" aria-hidden="true">L</span></button><button class="col" type="button" data-d="2" aria-pressed="false" aria-label="Martes"><span class="pv"></span><span class="dl" aria-hidden="true">M</span></button><button class="col" type="button" data-d="3" aria-pressed="false" aria-label="Miércoles"><span class="pv"></span><span class="dl" aria-hidden="true">X</span></button><button class="col" type="button" data-d="4" aria-pressed="false" aria-label="Jueves"><span class="pv"></span><span class="dl" aria-hidden="true">J</span></button><button class="col" type="button" data-d="5" aria-pressed="false" aria-label="Viernes"><span class="pv"></span><span class="dl" aria-hidden="true">V</span></button><button class="col" type="button" data-d="6" aria-pressed="false" aria-label="Sábado"><span class="pv"></span><span class="dl" aria-hidden="true">S</span></button><button class="col" type="button" data-d="0" aria-pressed="false" aria-label="Domingo"><span class="pv"></span><span class="dl" aria-hidden="true">D</span></button></div></div>
+    <p class="dia-horas" id="dia-horas" aria-live="polite"></p>
+  </section>
+  <section id="llegar" aria-labelledby="t-llegar">
+    <h2 class="t2" id="t-llegar">Cómo llegar</h2>
+    <div class="llegar-fila">
+      <button class="mapa-mini" type="button" id="mapa-mini" aria-haspopup="dialog" aria-label="Ver el plano en grande"><svg class="plano plano-min" viewBox="378 262 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-200" y="-200" width="2000" height="1400" fill="#DCD7CC"/><g fill="none" stroke="#C9C3B6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.2)"><path d="M-100 -41 L1400 1030" stroke-width="24"/><path d="M-100 296 L418 330" stroke-width="16"/><path d="M425 328 L470 205 L540 -100" stroke-width="16"/><path d="M414 336 L300 1000" stroke-width="16"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="16"/><path d="M552 214 L527 404" stroke-width="13"/><path d="M524 405 L900 427 L1460 460" stroke-width="18"/><path d="M842 284 L834 426 L822 616" stroke-width="13"/><path d="M1470 -100 L1520 1000" stroke-width="42"/></g><g fill="none" stroke="#F4F1EA" stroke-linecap="round" stroke-linejoin="round"><path d="M-100 -41 L1400 1030" stroke-width="22"/><path d="M-100 296 L418 330" stroke-width="14"/><path d="M425 328 L470 205 L540 -100" stroke-width="14"/><path d="M414 336 L300 1000" stroke-width="14"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="14"/><path d="M552 214 L527 404" stroke-width="11"/><path d="M524 405 L900 427 L1460 460" stroke-width="16"/><path d="M842 284 L834 426 L822 616" stroke-width="11"/><path d="M1470 -100 L1520 1000" stroke-width="40"/></g><circle cx="421" cy="331" r="24" fill="#F4F1EA"/><g aria-hidden="true"><text class="calle-n" x="600" y="459" transform="rotate(35.5 600 459)" font-size="16" text-anchor="middle" dominant-baseline="central">Atocha</text><text class="calle-n" x="592" y="394" transform="rotate(3.4 592 394)" font-size="16" text-anchor="middle" dominant-baseline="central">Moratín</text></g><path class="ruta-fondo" d="M421 331 L525 405 L652 413" stroke-width="12.600000000000001"/><path class="ruta" d="M421 331 L525 405 L652 413" stroke-width="4.83" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"/><circle class="andar" r="4.41" cx="652" cy="413" fill="#F7F6F2" stroke="var(--tinto)" stroke-width="2.7300000000000004" opacity="0"/><g transform="translate(421 331)"><circle r="9.975" fill="var(--tinta)"/><text class="m-ico" y="0.42000000000000004" font-size="11.55" text-anchor="middle" dominant-baseline="central" fill="#F7F6F2" style="font:500 11.55px var(--serif)">M</text></g><text class="metro-n" x="438" y="306" font-size="17" text-anchor="start">Antón Martín</text><g transform="translate(652 413)"><path d="M0 0c-6-8-11-13-11-20a11 11 0 0 1 22 0c0 7-5 12-11 20z" transform="scale(1.05)" fill="var(--tinto)"/><circle cy="-21.0" r="4.41" fill="#F7F6F2"/></g><text class="dest-n" x="690" y="372" font-size="17" text-anchor="end">Tintorería Mary</text></svg><span class="crece" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>Ampliar</span></button>
+      <div class="dir">
+        <address><b>Calle de Moratín, 13</b><span>28014 Madrid</span></address>
+        <p class="metro"><i aria-hidden="true">M</i><span>Metro Antón Martín, línea 1</span></p>
+        <a class="ir-mapa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro%20Ant%C3%B3n%20Mart%C3%ADn%2C%20Madrid&amp;destination=Calle%20de%20Morat%C3%ADn%2013%2C%2028014%20Madrid&amp;travelmode=walking" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 36.5 20 20 36.5 3.5 20Z"/><path d="M15 25v-5.5a2.5 2.5 0 0 1 2.5-2.5H25"/><path d="M22 13.5 25.5 17 22 20.5"/></svg><span>Cómo llegar<small>Google Maps, a pie</small></span></a>
+      </div>
+    </div>
+  </section>
+</div>
+<dialog class="mapa-grande" id="mapa-grande" aria-label="Plano orientativo, en grande">
+  <div class="mapa"><svg class="plano plano-ord" viewBox="270 150 760 428" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plano orientativo: del metro de Antón Martín se baja por la calle de Atocha y, en la esquina con Amor de Dios, se entra por la calle de Moratín hasta el número 13."><rect x="-200" y="-200" width="2000" height="1400" fill="#DCD7CC"/><g fill="none" stroke="#C9C3B6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.2)"><path d="M-100 -41 L1400 1030" stroke-width="18"/><path d="M-100 296 L418 330" stroke-width="12"/><path d="M425 328 L470 205 L540 -100" stroke-width="12"/><path d="M414 336 L300 1000" stroke-width="12"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="12"/><path d="M552 214 L527 404" stroke-width="10"/><path d="M524 405 L900 427 L1460 460" stroke-width="14"/><path d="M842 284 L834 426 L822 616" stroke-width="10"/><path d="M1470 -100 L1520 1000" stroke-width="32"/></g><g fill="none" stroke="#F4F1EA" stroke-linecap="round" stroke-linejoin="round"><path d="M-100 -41 L1400 1030" stroke-width="16"/><path d="M-100 296 L418 330" stroke-width="10"/><path d="M425 328 L470 205 L540 -100" stroke-width="10"/><path d="M414 336 L300 1000" stroke-width="10"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="10"/><path d="M552 214 L527 404" stroke-width="8"/><path d="M524 405 L900 427 L1460 460" stroke-width="12"/><path d="M842 284 L834 426 L822 616" stroke-width="8"/><path d="M1470 -100 L1520 1000" stroke-width="30"/></g><circle cx="421" cy="331" r="24" fill="#F4F1EA"/><g aria-hidden="true"><text class="calle-n" x="700" y="530" transform="rotate(35.5 700 530)" font-size="12" text-anchor="middle" dominant-baseline="central">Calle de Atocha</text><text class="calle-n" x="860" y="424.5" transform="rotate(3.4 860 424.5)" font-size="12" text-anchor="middle" dominant-baseline="central">Calle de Moratín</text><text class="calle-n" x="770" y="258" transform="rotate(10.2 770 258)" font-size="11.5" text-anchor="middle" dominant-baseline="central">Calle de las Huertas</text><text class="calle-n" x="452" y="252" transform="rotate(-70 452 252)" font-size="11.5" text-anchor="middle" dominant-baseline="central">Calle del León</text><text class="calle-n" x="543" y="300" transform="rotate(-86 543 300)" font-size="10" text-anchor="middle" dominant-baseline="central">Amor de Dios</text><text class="calle-n" x="838" y="352" transform="rotate(-87 838 352)" font-size="10" text-anchor="middle" dominant-baseline="central">Santa María</text><text class="calle-n" x="330" y="319" transform="rotate(3.8 330 319)" font-size="11.5" text-anchor="middle" dominant-baseline="central">Magdalena</text><text class="calle-n" x="391" y="470" transform="rotate(-80 391 470)" font-size="11.5" text-anchor="middle" dominant-baseline="central">Santa Isabel</text></g><path class="ruta-fondo" d="M421 331 L525 405 L652 413" stroke-width="12"/><path class="ruta" d="M421 331 L525 405 L652 413" stroke-width="4.6" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"/><circle class="andar" r="4.2" cx="652" cy="413" fill="#F7F6F2" stroke="var(--tinto)" stroke-width="2.6" opacity="0"/><g transform="translate(421 331)"><circle r="9.5" fill="var(--tinta)"/><text class="m-ico" y="0.4" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#F7F6F2" style="font:500 11px var(--serif)">M</text></g><text class="metro-n" x="404" y="366" font-size="13.5" text-anchor="end">Antón Martín</text><text class="sub-n" x="404" y="381.525" font-size="10.5" text-anchor="end">Metro, línea 1</text><g transform="translate(652 413)"><path d="M0 0c-6-8-11-13-11-20a11 11 0 0 1 22 0c0 7-5 12-11 20z" transform="scale(1)" fill="var(--tinto)"/><circle cy="-20" r="4.2" fill="#F7F6F2"/></g><text class="dest-n" x="666" y="446" font-size="13.5" text-anchor="start">Tintorería Mary</text></svg><svg class="plano plano-mov" viewBox="372 200 330 412" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plano orientativo: del metro de Antón Martín se baja por la calle de Atocha y, en la esquina con Amor de Dios, se entra por la calle de Moratín hasta el número 13."><rect x="-200" y="-200" width="2000" height="1400" fill="#DCD7CC"/><g fill="none" stroke="#C9C3B6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.2)"><path d="M-100 -41 L1400 1030" stroke-width="24"/><path d="M-100 296 L418 330" stroke-width="16"/><path d="M425 328 L470 205 L540 -100" stroke-width="16"/><path d="M414 336 L300 1000" stroke-width="16"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="16"/><path d="M552 214 L527 404" stroke-width="13"/><path d="M524 405 L900 427 L1460 460" stroke-width="18"/><path d="M842 284 L834 426 L822 616" stroke-width="13"/><path d="M1470 -100 L1520 1000" stroke-width="42"/></g><g fill="none" stroke="#F4F1EA" stroke-linecap="round" stroke-linejoin="round"><path d="M-100 -41 L1400 1030" stroke-width="22"/><path d="M-100 296 L418 330" stroke-width="14"/><path d="M425 328 L470 205 L540 -100" stroke-width="14"/><path d="M414 336 L300 1000" stroke-width="14"/><path d="M-100 170 L470 205 L1000 300 L1460 448" stroke-width="14"/><path d="M552 214 L527 404" stroke-width="11"/><path d="M524 405 L900 427 L1460 460" stroke-width="16"/><path d="M842 284 L834 426 L822 616" stroke-width="11"/><path d="M1470 -100 L1520 1000" stroke-width="40"/></g><circle cx="421" cy="331" r="30" fill="#F4F1EA"/><g aria-hidden="true"><text class="calle-n" x="604" y="462" transform="rotate(35.5 604 462)" font-size="15" text-anchor="middle" dominant-baseline="central">Calle de Atocha</text><text class="calle-n" x="606" y="394" transform="rotate(3.4 606 394)" font-size="15" text-anchor="middle" dominant-baseline="central">Moratín</text><text class="calle-n" x="630" y="236" transform="rotate(10.2 630 236)" font-size="15" text-anchor="middle" dominant-baseline="central">Huertas</text><text class="calle-n" x="452" y="255" transform="rotate(-70 452 255)" font-size="15" text-anchor="middle" dominant-baseline="central">León</text><text class="calle-n" x="393" y="470" transform="rotate(-80 393 470)" font-size="15" text-anchor="middle" dominant-baseline="central">Santa Isabel</text></g><path class="ruta-fondo" d="M421 331 L525 405 L652 413" stroke-width="15.600000000000001"/><path class="ruta" d="M421 331 L525 405 L652 413" stroke-width="5.9799999999999995" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"/><circle class="andar" r="5.460000000000001" cx="652" cy="413" fill="#F7F6F2" stroke="var(--tinto)" stroke-width="3.3800000000000003" opacity="0"/><g transform="translate(421 331)"><circle r="12.35" fill="var(--tinta)"/><text class="m-ico" y="0.52" font-size="14.3" text-anchor="middle" dominant-baseline="central" fill="#F7F6F2" style="font:500 14.3px var(--serif)">M</text></g><text class="metro-n" x="447" y="318" font-size="16.5" text-anchor="start">Antón Martín</text><text class="sub-n" x="447" y="336.975" font-size="14" text-anchor="start">Metro, línea 1</text><g transform="translate(652 413)"><path d="M0 0c-6-8-11-13-11-20a11 11 0 0 1 22 0c0 7-5 12-11 20z" transform="scale(1.3)" fill="var(--tinto)"/><circle cy="-26.0" r="5.460000000000001" fill="#F7F6F2"/></g><text class="dest-n" x="700" y="350" font-size="16.5" text-anchor="end">Tintorería Mary</text></svg><p class="orient">Plano orientativo</p>
+    <a class="ir-mapa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro%20Ant%C3%B3n%20Mart%C3%ADn%2C%20Madrid&amp;destination=Calle%20de%20Morat%C3%ADn%2013%2C%2028014%20Madrid&amp;travelmode=walking" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 36.5 20 20 36.5 3.5 20Z"/><path d="M15 25v-5.5a2.5 2.5 0 0 1 2.5-2.5H25"/><path d="M22 13.5 25.5 17 22 20.5"/></svg><span>Cómo llegar<small>Google Maps, a pie</small></span></a>
+    <button class="cerrar" type="button" id="cerrar-mapa" autofocus><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Cerrar</span></button></div>
+</dialog></div>
+</main>
+
+<footer class="pie"><div class="pie-in ancho">
+  <span class="marca-pie"><svg viewBox="-15.1 -108.7 724.3 368.3" role="img" aria-label="Tintorería Mary"><path class="tinto" fill="#BC2F42" d="M19.6 -0.5 28.1 -2.5V-70.1H25.8Q19.2 -70.1 14.9 -68.7Q10.6 -67.2 7.7 -64.2Q4.8 -61.1 2.2 -55.9L1.4 -54.2H0.9L6.9 -77.0H7.4L7.9 -71.2H58.8L59.2 -77.0H59.7L65.7 -54.2H65.2L64.4 -55.9Q61.8 -61.1 58.9 -64.2Q56.0 -67.2 51.8 -68.7Q47.5 -70.1 40.9 -70.1H38.6V-2.5L47.1 -0.5V0.0H19.6ZM77.5 -0.5 84.4 -2.5V-68.7L77.5 -70.7V-71.2H101.9V-70.7L95.0 -68.7V-2.5L101.9 -0.5V0.0H77.5ZM122.8 -67.1 122.9 -44.5Q123.0 -27.3 125.0 -18.4Q127.0 -9.4 130.8 -5.8Q134.5 -2.2 141.1 -0.8L142.5 -0.5V0.0H114.7V-0.5L121.6 -2.5V-67.7L114.7 -70.7V-71.2H133.1L178.6 -14.9V-35.7Q178.6 -48.8 176.9 -56.1Q175.1 -63.4 172.0 -66.5Q168.9 -69.5 163.9 -70.4L162.3 -70.7V-71.2H186.7V-70.7L179.8 -68.7V2.2H179.4ZM217.2 -0.5 225.7 -2.5V-70.1H223.4Q216.8 -70.1 212.5 -68.7Q208.2 -67.2 205.3 -64.2Q202.4 -61.1 199.8 -55.9L199.0 -54.2H198.5L204.5 -77.0H205.0L205.5 -71.2H256.4L256.8 -77.0H257.3L263.3 -54.2H262.8L262.0 -55.9Q259.4 -61.1 256.5 -64.2Q253.6 -67.2 249.4 -68.7Q245.1 -70.1 238.5 -70.1H236.2V-2.5L244.7 -0.5V0.0H217.2ZM274.8 -34.6Q274.8 -46.0 279.7 -54.7Q284.6 -63.3 293.5 -68.0Q302.3 -72.7 313.6 -72.7Q324.4 -72.7 332.9 -68.3Q341.3 -64.0 346.1 -55.9Q350.8 -47.7 350.8 -36.6Q350.8 -25.1 345.9 -16.5Q341.0 -7.9 332.2 -3.2Q323.4 1.5 312.1 1.5Q301.3 1.5 292.8 -2.8Q284.3 -7.1 279.6 -15.3Q274.8 -23.4 274.8 -34.6ZM314.6 0.1Q321.4 0.1 327.0 -3.5Q332.6 -7.1 335.9 -14.6Q339.2 -22.0 339.2 -33.1Q339.2 -45.2 335.4 -53.8Q331.5 -62.4 325.1 -66.8Q318.6 -71.3 310.9 -71.3Q304.1 -71.3 298.6 -67.8Q293.0 -64.2 289.7 -56.8Q286.4 -49.3 286.4 -38.2Q286.4 -26.1 290.2 -17.5Q294.0 -8.8 300.5 -4.4Q306.9 0.1 314.6 0.1Z"/><path fill="#F7F6F2" d="M409.2 -12.6 398.0 -36.1H382.5V-2.5L389.5 -0.5V0.0H365.0V-0.5L371.9 -2.5V-68.7L365.0 -70.7V-71.2H393.5Q406.6 -71.2 412.9 -67.0Q419.2 -62.8 419.2 -55.7Q419.2 -49.6 415.0 -45.7Q410.7 -41.8 403.9 -40.2V-40.1L421.0 -12.2Q424.1 -7.1 426.3 -5.4Q428.5 -3.7 431.1 -3.7Q433.0 -3.7 435.5 -4.6V-3.9L431.1 -2.2Q427.3 -0.7 425.2 -0.0Q423.1 0.6 421.0 0.6Q418.7 0.6 417.0 -0.6Q415.2 -1.8 413.5 -4.6Q411.8 -7.3 409.2 -12.6ZM393.2 -37.3Q400.0 -37.3 404.4 -41.8Q408.7 -46.3 408.7 -53.7Q408.7 -61.2 404.4 -65.7Q400.0 -70.1 393.1 -70.1H382.5V-37.3ZM444.0 -0.5 450.9 -2.5V-68.7L444.0 -70.7V-71.2H487.4L488.5 -77.0H489.0L491.8 -55.0H491.3L490.8 -56.7Q488.8 -61.9 486.4 -64.8Q483.9 -67.6 479.5 -68.9Q475.0 -70.1 467.3 -70.1H461.4V-38.5H468.4Q474.4 -38.6 477.4 -41.2Q480.4 -43.9 481.5 -49.6H482.0V-24.8H481.5Q480.4 -31.3 477.4 -34.3Q474.4 -37.3 468.4 -37.4H461.4V-1.1H467.6Q476.9 -1.2 482.6 -3.0Q488.2 -4.8 491.4 -8.4Q494.6 -11.9 496.8 -18.0L497.7 -20.5H498.2L494.4 0.0H444.0ZM554.3 -12.6 543.1 -36.1H527.6V-2.5L534.6 -0.5V0.0H510.1V-0.5L517.0 -2.5V-68.7L510.1 -70.7V-71.2H538.6Q551.7 -71.2 558.0 -67.0Q564.3 -62.8 564.3 -55.7Q564.3 -49.6 560.1 -45.7Q555.8 -41.8 549.0 -40.2V-40.1L566.1 -12.2Q569.2 -7.1 571.4 -5.4Q573.6 -3.7 576.2 -3.7Q578.1 -3.7 580.6 -4.6V-3.9L576.2 -2.2Q572.4 -0.7 570.3 -0.0Q568.2 0.6 566.1 0.6Q563.8 0.6 562.1 -0.6Q560.3 -1.8 558.6 -4.6Q556.9 -7.3 554.3 -12.6ZM538.3 -37.3Q545.1 -37.3 549.5 -41.8Q553.8 -46.3 553.8 -53.7Q553.8 -61.2 549.5 -65.7Q545.1 -70.1 538.2 -70.1H527.6V-37.3ZM589.1 -0.5 596.0 -2.5V-68.7L589.1 -70.7V-71.2H613.5V-70.7L606.6 -68.7V-2.5L613.5 -0.5V0.0H589.1ZM606.7 -92.7H615.5V-92.4Q609.3 -85.5 600.2 -77.4H599.7Q603.2 -83.7 606.7 -92.7ZM622.9 -0.5 627.9 -2.5 657.0 -73.0H657.2L688.3 -2.5L693.2 -0.5V0.0H669.6V-0.5L676.8 -2.5L665.3 -29.0H640.3Q635.3 -16.1 635.3 -9.9Q635.3 -5.7 637.5 -3.8Q639.6 -1.8 644.3 -0.8L646.0 -0.5V0.0H622.9ZM664.8 -30.2 652.4 -58.9 642.0 -33.3 640.8 -30.2Z"/><path fill="#F7F6F2" d="M121.9 204.1 134.5 200.2 183.3 75.2 171.9 70.7V69.7H202.5L212.8 180.1H212.9L285.5 69.7H313.5V70.7L299.0 74.5L276.2 200.2L286.3 204.1V205.0H243.9V204.1L258.2 200.2L280.0 82.3H279.8L197.7 209.9H197.2L185.0 77.1H184.8L163.9 131.3Q155.4 153.1 151.5 166.4Q147.6 179.7 147.6 187.3Q147.6 194.7 151.1 198.2Q154.6 201.6 162.0 203.5L164.5 204.1V205.0H121.9ZM354.7 151.2 371.8 119.7Q365.9 114.4 362.3 112.0Q358.7 109.6 354.5 109.6Q346.1 109.6 337.0 119.7Q327.9 129.8 321.7 145.3Q315.5 160.9 315.5 175.9Q315.5 184.7 318.3 188.8Q321.1 192.8 324.9 192.8Q328.3 192.8 332.1 188.8Q335.9 184.7 340.7 176.4Q345.6 168.1 354.7 151.2ZM360.8 106.2Q366.3 106.2 371.1 108.3Q376.0 110.4 385.7 115.7L391.9 106.6H392.9L373.3 175.2Q370.8 183.9 370.8 188.3Q370.8 194.0 374.4 194.0Q376.9 194.0 379.9 190.8Q382.8 187.5 389.1 178.8H390.8Q381.5 192.1 374.5 199.7Q367.6 207.3 361.5 207.3Q357.7 207.3 355.3 204.0Q352.8 200.6 352.8 193.6Q352.8 185.4 355.8 175.4L367.8 134.5H366.1L356.6 152.2L350.5 163.6Q341.8 180.3 336.7 188.8Q331.7 197.2 326.7 202.2Q321.6 207.3 316.1 207.3Q311.6 207.3 307.4 204.1Q303.2 200.8 300.5 194.7Q297.9 188.7 297.9 180.5Q297.9 164.2 308.2 146.8Q318.6 129.4 333.5 117.8Q348.4 106.2 360.8 106.2ZM416.1 123.5Q416.1 118.4 412.6 118.4Q409.8 118.4 406.6 122.0Q403.3 125.6 396.9 134.7H395.2Q405.0 120.8 411.9 113.5Q418.7 106.2 425.2 106.2Q429.0 106.2 431.4 109.2Q433.9 112.3 433.9 118.5Q433.9 124.8 431.3 133.6L416.8 182.2H418.5L427.3 162.6Q437.5 140.0 444.0 128.0Q450.4 116.1 455.1 111.1Q459.8 106.2 464.3 106.2Q467.5 106.2 469.4 108.7Q471.3 111.1 471.3 115.3Q471.3 119.1 470.4 121.6Q461.7 121.6 455.4 125.2Q449.1 128.8 443.0 137.7Q437.0 146.7 429.4 163.6L410.5 205.0H393.1L414.5 132.2Q416.1 127.1 416.1 123.5ZM442.5 221.9Q445.3 228.9 450.7 233.6Q456.1 238.2 462.8 238.2Q473.8 238.2 481.3 226.1Q488.8 213.9 492.4 195.3Q496.0 176.7 496.0 157.3Q496.0 140.4 492.9 129.4Q489.8 118.4 484.5 118.4Q481.8 118.4 478.7 121.6Q475.5 124.8 467.9 134.7H466.2Q477.8 118.7 484.2 112.5Q490.5 106.2 495.9 106.2Q504.2 106.2 508.6 118.0Q513.0 129.8 513.1 148.6H513.5Q522.1 126.5 528.9 116.4Q535.8 106.2 543.5 106.2Q549.6 106.2 554.4 111.9Q559.1 117.6 559.1 127.5Q559.1 145.9 540.7 173.9Q522.3 202.0 496.5 222.8Q470.8 243.6 450.1 243.6Q442.8 243.6 438.8 240.7Q434.7 237.9 434.7 233.1Q434.7 229.7 436.9 226.8Q439.0 223.8 442.5 221.9ZM503.3 214.3Q524.2 194.6 534.5 175.3Q544.9 156.0 544.9 136.0Q544.9 127.3 542.1 122.8Q539.4 118.4 535.6 118.4Q532.5 118.4 529.9 120.9Q527.2 123.5 523.2 131.3Q519.2 139.1 513.1 154.5Q512.8 170.2 510.1 186.1Q507.4 202.0 502.9 214.3Z"/></svg></span>
+  <div class="legal"><p>Web de muestra de Covalente.</p><p>Las personas y fotos de esta muestra están creadas con IA.</p></div>
+</div></footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="tres.js"></script>
+</body>
+</html>
