@@ -529,6 +529,12 @@ figcaption b, .pie b, .lista b, .mas b, .nota b{font-weight:600; color:var(--neg
   .c-legal a:first-child{display:block}
   .c-fecha{left:16mm; right:16mm; top:273mm; text-align:center}
 }
+@media print{
+  .boton{box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 0 #051914 !important}
+  .verde .boton{box-shadow:inset 0 1px 0 rgba(255,255,255,.38), 0 1px 0 #6E5426 !important}
+  .m-mov, .h-20 .m-mov, .montaje .m-mov{box-shadow:none !important}
+  .nav-marco{box-shadow:0 0 0 var(--linea) rgba(26,26,26,.12) !important}
+}
 .boton svg.fino{fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
 .cierre .c-cuest{margin-top:56px; text-align:center}
 .c-cuest .boton{min-height:54px; padding:0 26px; font-size:17px}
