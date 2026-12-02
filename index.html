@@ -368,16 +368,14 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 @media (prefers-reduced-motion:reduce){ .x-marca, .paquete, .barra i, .p-incluye summary svg{transition:none} .p-incluye[open] ul{animation:none} .presupuesto.cambia .p-total b{animation:none} }
 
 /* ——— Cómo trabajamos: la molécula del logo es el camino. Cada átomo, un paso; la flecha sube hasta «brilla».
-   1/12/2026 (Dirección: el polvo de oro, una sola vez, en la apertura): al verse la sección, la molécula se dibuja de izquierda a derecha
-   hasta «brilla» y salen los pasos. Sin polvo. ——— */
+   Al verse la sección, el polvo de oro la llena y se junta en la molécula; el puntero lo aparta. ——— */
 .con-polvo{overflow:hidden}
 .con-polvo .polvo{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
 .con-polvo .caja{position:relative; z-index:2}
 .reaccion{position:relative}
 .molecula{position:relative; height:clamp(190px, 52vw, 260px); margin:8px 4px 36px; pointer-events:none}
 .mol-fija{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-.mol-fija{transition:clip-path 1.6s cubic-bezier(.4,0,.2,1)}
-.esperando:not(.en-marcha) .mol-fija{clip-path:inset(0 100% 0 0)}
+.con-canvas .mol-fija{display:none}
 .molecula .rot{position:absolute; left:97%; top:4.5%; transform:translate(calc(-100% - 30px), -50%); font-family:var(--titulo); font-size:clamp(20px, 2vw, 28px); font-weight:500; color:var(--oro); white-space:nowrap; transition:opacity .8s}
 .molecula .num{position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); translate:12px 8px; font-size:13px; font-weight:700; color:var(--oro); transition:opacity .6s}
 .esperando .rot, .esperando .num{opacity:0}
@@ -800,6 +798,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 </section>
 
 <section class="oscuro con-polvo" id="como" aria-labelledby="t-como">
+  <canvas class="polvo" aria-hidden="true"></canvas>
   <div class="caja seccion">
     <h2 id="t-como">Cómo trabajamos</h2>
     <div class="reaccion">
@@ -884,17 +883,121 @@ if (ORIGEN[origen]) {
   document.querySelectorAll('a[href^="casos/"], a[href="cuestionario/"]').forEach(a => { a.href = a.getAttribute('href') + '?o=' + origen; }); // el cuestionario la apunta en el expediente
 }
 
-// La reacción, en «Cómo trabajamos» (1/12/2026: sin el polvo de oro, que sale una sola vez, en la apertura): al verse casi media sección,
-// la molécula se dibuja hasta «brilla» y salen los pasos; con «reducir movimiento» o sin JavaScript, todo quieto desde el principio.
+// La reacción, en «Cómo trabajamos»: al verse, el polvo de oro llena la sección y se junta en la molécula del logo, cuyos átomos son los pasos; sube hasta «brilla» y el puntero lo aparta.
+// Se mueve como mucho 5 s seguidos (WCAG 2.2.2) y vuelve a moverse con el puntero. Va por pasos fijos de 1/60 s, interpolados al pintar,
+// y pinta los granos por lotes de color y opacidad. Sin canvas o sin JavaScript queda la molécula fija en SVG.
 (() => {
-  const ini = document.querySelector('.con-polvo');
-  if (!ini || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ini.classList.add('esperando');
-  const io = new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio < .45) return;
-    io.disconnect(); ini.classList.add('en-marcha'); setTimeout(() => ini.classList.remove('esperando'), 1700);
-  }, { threshold: [0, .45] });
-  io.observe(ini);
+  const ini = document.querySelector('.con-polvo'), cv = ini.querySelector('.polvo'), mol = ini.querySelector('.molecula');
+  const ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx) return;
+  ini.classList.add('con-canvas');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La molécula del logo, en su caja de 300 × 200: los enlaces (con el doble enlace y la flecha) y los átomos
+  const TRAMOS = [[14, 176, 64, 112], [64, 112, 106, 140], [106, 140, 156, 68], [156, 68, 198, 96], [198, 96, 282, 18], [121.6, 131.6, 153.6, 85.5], [260.2, 21, 282, 18], [282, 18, 277.4, 39.5]];
+  const ATOMOS = [[14, 176], [64, 112], [106, 140], [156, 68], [198, 96]];
+  const TONOS = ['#C9A35C', '#E2C27F', '#F3ECDD'], NIVELES = 5, PASO = 1000 / 60, CHISPA = 1700, VIVO = 5000;
+  const HALO = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  HALO.addColorStop(0, 'rgba(241,215,156,.5)'); HALO.addColorStop(1, 'rgba(201,163,92,0)');
+  const cubos = Array.from({ length: TONOS.length * NIVELES }, () => []);
+  let W = 0, H = 0, esc = 1, granos = [], burbujas = [], chispas = [], brillo = [0, 0], ts = 0, ultimo = 0, acum = 0, raf = 0, hasta = 0;
+  let enVista = false, pestana = !document.hidden, ptr = null, estallo = false, empezado = false;
+  if (!quieto) ini.classList.add('esperando');
+  const montar = (deCero) => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = ini.getBoundingClientRect(), m = mol.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ex = m.width / 300, ey = m.height / 200; esc = Math.min(ex, ey); // la caja de la molécula se estira con el escaparate
+    const ox = m.left - r.left, oy = m.top - r.top, P = (x, y) => [ox + x * ex, oy + y * ey], casas = [], denso = esc < 2 ? 1.7 : 1; // en el móvil, más granos para que se lea
+    for (const [x1, y1, x2, y2] of TRAMOS) {
+      const [a, b] = P(x1, y1), [c, d] = P(x2, y2), L = Math.hypot(c - a, d - b), n = Math.max(2, Math.round(L / 1.7 * denso)), nx = (b - d) / L, ny = (c - a) / L;
+      for (let i = 0; i <= n; i++) { const k = i / n, j = (Math.random() - .5) * 2.6 * Math.max(1, esc / 1.6); casas.push([a + (c - a) * k + nx * j, b + (d - b) * k + ny * j, 0]); }
+    }
+    for (const [x, y] of ATOMOS) {
+      const [cx, cy] = P(x, y), R = 9.5 * esc, n = Math.round(R * R * .5 * denso);
+      for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, d = R * Math.sqrt(Math.random()); casas.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1]); }
+    }
+    brillo = P(291, 9);
+    const suelto = deCero && !quieto; // empieza esparcido por toda la portada
+    granos = casas.map(([hx, hy, at]) => {
+      const x = suelto ? Math.random() * W : hx, y = suelto ? Math.random() * H : hy;
+      return { hx, hy, at, x, y, px: x, py: y, vx: 0, vy: 0, r: at ? .8 + Math.random() * 1.1 : .7 + Math.random(),
+        t: Math.random() < .12 ? 2 : Math.random() < .45 ? 1 : 0, f: Math.random() * 6.2832, v: 1.5 + Math.random() * 3,
+        espera: suelto ? 350 + (hx - ox) / m.width * 1000 : 0 };
+    });
+    burbujas = Array.from({ length: Math.round(W * H / 8000) }, () => { const x = Math.random() * W, y = Math.random() * H; return { x, y, px: x, py: y, r: .5 + Math.random(), f: Math.random() * 6.2832, s: .1 + Math.random() * .3 }; });
+    if (deCero) { ts = suelto ? 0 : CHISPA + 1000; estallo = !suelto; chispas = []; }
+  };
+  const paso = () => {
+    ts += PASO;
+    for (const b of burbujas) { b.px = b.x; b.py = b.y; b.y -= b.s; b.x += Math.sin(ts / 1500 + b.f) * .12; if (b.y < -4) { b.y = b.py = H + 4; b.x = b.px = Math.random() * W; } }
+    const R = Math.max(90, 40 * esc);
+    for (const g of granos) {
+      g.px = g.x; g.py = g.y;
+      if (ts > g.espera) {
+        let ax = (g.hx - g.x) * .05, ay = (g.hy - g.y) * .05;
+        if (ptr) { const dx = g.x - ptr[0], dy = g.y - ptr[1], d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, k = (1 - d / R) * 2.4; ax += dx / d * k; ay += dy / d * k; } }
+        g.vx = (g.vx + ax) * .82; g.vy = (g.vy + ay) * .82; g.x += g.vx; g.y += g.vy;
+      } else { g.x += Math.sin(ts / 1000 + g.f) * .25; g.y -= .2; }
+    }
+    if (!estallo && ts > CHISPA) { estallo = true; ini.classList.remove('esperando'); for (let i = 0; i < 28; i++) { const a = Math.random() * 6.2832, v = 1.5 + Math.random() * 3.5; chispas.push({ x: brillo[0], y: brillo[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1 }); } }
+    for (const c of chispas) { c.x += c.vx; c.y += c.vy; c.vx *= .95; c.vy *= .95; c.vida -= .017; }
+    chispas = chispas.filter(c => c.vida > 0);
+  };
+  const estrella = (x, y, R, giro) => {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(giro); ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? R * .2 : R; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  };
+  const pintar = (ahora, avanzar = true) => {
+    if (!quieto && avanzar) { acum += Math.min(ahora - (ultimo || ahora), 1000); ultimo = ahora; let n = 0; while (acum >= PASO && n < 90) { paso(); acum -= PASO; n++; } if (n >= 90) acum = 0; }
+    const k = quieto || !avanzar ? 1 : acum / PASO; // fracción entre el paso anterior y el actual
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    // Burbujas que suben despacio, como en un matraz
+    ctx.fillStyle = TONOS[0]; ctx.globalAlpha = .14; ctx.beginPath();
+    for (const b of burbujas) { const x = b.px + (b.x - b.px) * k, y = b.py + (b.y - b.py) * k; ctx.moveTo(x + b.r, y); ctx.arc(x, y, b.r, 0, 6.2832); }
+    ctx.fill();
+    // Granos de la molécula, por lotes de tono y opacidad
+    for (const c of cubos) c.length = 0;
+    for (const g of granos) {
+      const a = quieto ? .8 : .5 + .5 * Math.sin(ahora / 1000 * g.v + g.f), alfa = g.at ? .6 + .4 * a : .4 + .55 * a;
+      cubos[g.t * NIVELES + Math.min(NIVELES - 1, Math.floor(alfa * NIVELES))].push(g);
+    }
+    cubos.forEach((c, i) => {
+      if (!c.length) return;
+      ctx.fillStyle = TONOS[Math.floor(i / NIVELES)]; ctx.globalAlpha = (i % NIVELES + .5) / NIVELES; ctx.beginPath();
+      for (const g of c) { const x = g.px + (g.x - g.px) * k, y = g.py + (g.y - g.py) * k; ctx.moveTo(x + g.r, y); ctx.arc(x, y, g.r, 0, 6.2832); }
+      ctx.fill();
+    });
+    // La chispa: aparece cuando la molécula ya está hecha y luego late despacio
+    const e = Math.min(1, Math.max(0, (ts - CHISPA) / 600));
+    if (e > 0) {
+      const R = (10 + 5 * esc) * (1 - Math.pow(1 - e, 3)) * (quieto ? 1 : .88 + .12 * Math.sin(ahora / 700));
+      ctx.globalAlpha = 1; ctx.save(); ctx.translate(brillo[0], brillo[1]); ctx.scale(R * 2.6, R * 2.6); ctx.fillStyle = HALO; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#F7E9C4'; estrella(brillo[0], brillo[1], R, quieto ? 0 : ahora / 5000);
+    }
+    if (chispas.length) {
+      ctx.fillStyle = '#F1D79C';
+      for (const c of chispas) { ctx.globalAlpha = c.vida; ctx.beginPath(); ctx.arc(c.x, c.y, 1.4, 0, 6.2832); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  };
+  const bucle = (ahora) => { pintar(ahora); raf = enVista && pestana && ts < hasta ? requestAnimationFrame(bucle) : 0; };
+  const arrancar = () => { if (quieto) pintar(performance.now()); else if (empezado && !raf) { ultimo = 0; raf = requestAnimationFrame(bucle); } };
+  const despertar = () => { if (!empezado) return; hasta = ts + VIVO; if (enVista && pestana) arrancar(); };
+  // La reacción empieza en cuanto se ve casi media sección
+  new IntersectionObserver(([e]) => {
+    enVista = e.isIntersecting;
+    if (!empezado && e.intersectionRatio >= .45) { empezado = true; ini.classList.add('en-marcha'); despertar(); }
+    if (enVista) arrancar();
+  }, { threshold: [0, .45, .7] }).observe(ini);
+  document.addEventListener('visibilitychange', () => { pestana = !document.hidden; if (pestana) arrancar(); });
+  const donde = e => { const r = ini.getBoundingClientRect(); ptr = [e.clientX - r.left, e.clientY - r.top]; despertar(); };
+  ini.addEventListener('pointermove', donde, { passive: true });
+  ini.addEventListener('pointerdown', donde, { passive: true });
+  ini.addEventListener('pointerleave', () => { ptr = null; });
+  ini.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { ptr = null; }, 350); });
+  let ancho = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; montar(!empezado); empezado ? arrancar() : pintar(performance.now(), false); } });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { montar(true); pintar(performance.now(), false); });
 })();
 // Paneles vivos (los de «Trabajos» y el escaparate de la portada): al aparecer, cada web pasa por sus momentos una vez (menos de 5 s, WCAG 2.2.2)
 // y vuelve al primero; con el ratón encima sigue pasando y el panel se inclina hacia el puntero. Con movimiento reducido, quietos.
