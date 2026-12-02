@@ -206,7 +206,7 @@
     tw(360, e => { d.style.opacity = e.toFixed(3); d.style.transform = `translate3d(0,${(10 * (1 - e)).toFixed(1)}px,0)`; }); return d; };
   const fmtTel = v => { const d = v.replace(/\D/g, '').slice(0, 9); return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' '); };
   tel.addEventListener('input', () => { const p = tel.selectionStart === tel.value.length; tel.value = fmtTel(tel.value); if (p) tel.selectionStart = tel.selectionEnd = tel.value.length; err.textContent = ''; });
-  // 1/12 (Gabriela): solo mensajes de la tienda, sin conversación. Uno al recibir la prenda y otro cuando está lista, con el horario y el ticket.
+  // 1/12: solo mensajes de la tienda, sin conversación. Uno al recibir la prenda y otro cuando está lista, con el horario y el ticket.
   const RECIBIDA = 'Hola. Hemos recibido tu abrigo de paño (ticket 4127). Te avisamos por aquí cuando esté listo.';
   // cuándo puede pasar: lo que queda de hoy o el próximo día abierto, con la hora de Madrid
   const ventana = () => { const t = madrid();
