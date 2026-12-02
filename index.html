@@ -355,10 +355,20 @@ footer.oscuro{background:var(--verde-2)}
 /* Navidad en Covalente (1-24/12): una sola línea, sin cifras ni descuento; los precios son los nuestros.
    Se oculta sola el 25/12 a las 00:00, hora de Madrid (BF en el código). Sin JavaScript, o si no se puede leer la fecha, no sale. El 25/12 se quita del HTML (servicios.md) */
 .bf[hidden]{display:none !important}
-.bf-banda{margin:0;padding:12px 16px;background:#0A2C25;color:#F3ECDD;font-size:16px;line-height:1.45;text-align:center;border-bottom:1px solid rgba(201,163,92,.35)}
-.bf-banda b{color:#D9B672;font-weight:600}
-.bf-banda a{color:#F3ECDD;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;white-space:nowrap;margin-left:.35em}
-.bf-banda a:focus-visible{outline:2px solid #F3ECDD;outline-offset:3px}
+/* 2/12, noche (Gabriela: «la franja que dice Navidad arriba, que se vea con colores navideños, fácil de identificar, con elementos navideños, brillos»):
+   rojo de Navidad con el oro de la casa, dos copos finos a los lados del nombre y destellos de oro y nieve que titilan (quietos con movimiento reducido) */
+.bf-banda{position:relative;overflow:hidden;isolation:isolate;margin:0;padding:12px 16px;background:linear-gradient(90deg,#6E0F17 0%,#9C1C25 50%,#6E0F17 100%);color:#FBF5EA;font-size:16px;line-height:1.45;text-align:center;border-bottom:1px solid #D9B672;box-shadow:inset 0 -2px 0 rgba(15,59,50,.9)}
+.bf-banda b{color:#F2D78F;font-weight:600}
+.bf-banda .bf-copo{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin:0 .5em;color:#F2D78F}
+.bf-brillos{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bf-brillos i{position:absolute;left:var(--x);top:var(--y);width:var(--s,6px);height:var(--s,6px);background:var(--c,#F2D78F);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:.25;filter:drop-shadow(0 0 3px rgba(255,226,150,.9));animation:bf-titila var(--d,2.6s) ease-in-out infinite;animation-delay:var(--r,0s)}
+.bf-banda::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,236,190,.22) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;animation:bf-brillo 7s ease-in-out infinite}
+@keyframes bf-brillo{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+.bf-brillos i.n{clip-path:circle(50%);background:#FFFFFF;--s:3px}
+@keyframes bf-titila{0%,100%{opacity:.2;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bf-brillos i,.bf-banda::after{animation:none}.bf-brillos i{opacity:.7}}
+.bf-banda a{color:#FBF5EA;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;white-space:nowrap;margin-left:.35em}
+.bf-banda a:focus-visible{outline:2px solid #F2D78F;outline-offset:3px}
 @media (max-width:760px){.bf-banda .bf-mas{display:none}.bf-banda b::after{content:"."}}
 body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 @media (min-width:1000px){body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(150px + 46px)}}
@@ -608,7 +618,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 
 <!-- 1/12: la franja de arriba de Navidad en Covalente, hasta el 24/12 a las 23:59:59 (la misma comprobación que la línea de Precios). Sin cifras, sin descuento ni oferta (LCD). -->
 <header class="oscuro">
-  <p class="bf bf-banda" hidden><b>Navidad en Covalente</b><span class="bf-mas">: marca y web a medida, por mucho menos de lo que cobran otros estudios.</span> <a href="#precios">Ver los precios</a></p>
+  <p class="bf bf-banda" hidden><span class="bf-brillos" aria-hidden="true"><i style="--x:3%;--y:30%;--s:11px;--r:0s;--d:2.4s"></i><i style="--x:8%;--y:70%;--s:8px;--r:.7s;--d:3.1s"></i><i class="n" style="--x:14%;--y:25%;--r:1.3s;--d:2.8s"></i><i style="--x:19%;--y:62%;--s:10px;--r:.2s;--d:2.2s"></i><i class="n" style="--x:26%;--y:35%;--r:1.8s;--d:3.3s"></i><i style="--x:33%;--y:72%;--s:9px;--r:1s;--d:2.6s"></i><i class="n" style="--x:41%;--y:22%;--r:.4s;--d:2.9s"></i><i class="n" style="--x:58%;--y:74%;--r:1.5s;--d:2.5s"></i><i style="--x:64%;--y:28%;--s:10px;--r:.9s;--d:3.2s"></i><i class="n" style="--x:71%;--y:68%;--r:.1s;--d:2.7s"></i><i style="--x:77%;--y:30%;--s:9px;--r:1.7s;--d:2.3s"></i><i class="n" style="--x:84%;--y:66%;--r:.6s;--d:3s"></i><i style="--x:90%;--y:26%;--s:11px;--r:1.2s;--d:2.6s"></i><i style="--x:96%;--y:62%;--s:8px;--r:.3s;--d:2.9s"></i><i style="--x:11%;--y:50%;--s:9px;--r:2s;--d:2.7s"></i><i style="--x:23%;--y:20%;--s:7px;--r:1.1s;--d:3s"></i><i style="--x:37%;--y:58%;--s:8px;--r:.5s;--d:2.4s"></i><i style="--x:52%;--y:18%;--s:7px;--r:2.2s;--d:3.1s"></i><i style="--x:67%;--y:52%;--s:9px;--r:1.4s;--d:2.5s"></i><i style="--x:81%;--y:18%;--s:8px;--r:.8s;--d:2.9s"></i><i style="--x:93%;--y:48%;--s:9px;--r:1.9s;--d:2.6s"></i></span><svg class="bf-copo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l3 .8M3.3 7l.8 3M20.7 17l-3-.8M20.7 17l-.8-3M3.3 17l.8-3M3.3 17l3-.8M20.7 7l-3 .8M20.7 7l-.8 3"/></svg><b>Navidad en Covalente</b><span class="bf-mas">: marca y web a medida, por mucho menos de lo que cobran otros estudios.</span> <a href="#precios">Ver los precios</a><svg class="bf-copo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l3 .8M3.3 7l.8 3M20.7 17l-3-.8M20.7 17l-.8-3M3.3 17l.8-3M3.3 17l3-.8M20.7 7l-3 .8M20.7 7l-.8 3"/></svg></p>
   <div class="caja cabecera">
     <a class="marca" href="./" aria-label="Covalente, inicio"><img src="img/covalente-horizontal-oscuro.svg" alt="" width="851" height="134"></a>
     <nav aria-label="Secciones">
