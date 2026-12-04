@@ -14,18 +14,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nerea Nails, web de muestra de Covalente</title>
-<meta name="description" content="Web de muestra de Covalente: la web de un estudio de uñas en el barrio de las Letras. Eliges el servicio, ves cómo queda y pides cita por WhatsApp, con el mensaje ya escrito.">
+<title>Web de muestra de salón de uñas: Nerea Nails | Covalente</title>
+<meta name="description" content="Web de muestra de Covalente para un salón de uñas ficticio en Huertas: eliges el servicio, ves el antes y el después y pides cita por WhatsApp.">
+<link rel="canonical" href="https://covalente.eu/casos/nerea-nails/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://covalente.eu/casos/nerea-nails/">
-<meta property="og:title" content="Nerea Nails, web de muestra de Covalente">
-<meta property="og:description" content="Estudio de uñas en el barrio de las Letras. Eliges el servicio y pides cita por WhatsApp. Web de muestra de Covalente.">
+<meta property="og:title" content="Web de muestra de salón de uñas: Nerea Nails | Covalente">
+<meta property="og:description" content="Web de muestra de Covalente para un salón de uñas ficticio en Huertas: eliges el servicio, ves el antes y el después y pides cita por WhatsApp.">
 <meta property="og:image" content="https://covalente.eu/casos/nerea-nails/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="El nombre Nerea Nails y su signo NN en rojo cereza sobre fondo rosa claro">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web de muestra de salón de uñas: Nerea Nails | Covalente">
+<meta name="twitter:description" content="Web de muestra de Covalente para un salón de uñas ficticio en Huertas: eliges el servicio, ves el antes y el después y pides cita por WhatsApp.">
+<meta name="twitter:image" content="https://covalente.eu/casos/nerea-nails/img/og.jpg">
 <meta name="theme-color" content="#F6EEEC">
 <link rel="preload" href="fuentes/MaziusDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -287,6 +291,16 @@ dialog.hoja:not([open]){display:none; transform:translateY(28px); opacity:0}
 @starting-style{dialog.hoja[open]{transform:translateY(28px); opacity:0}}
 dialog.hoja::backdrop{background:rgba(29,20,24,.45)}
 @media (min-width:900px){dialog.hoja{inset:0 0 0 auto; width:460px; height:100dvh; max-height:100dvh; border-radius:0}}
+/* 4/12 (Gabriela, en su iPhone: «sale muy pequeño, en un tercio de la pantalla»): en el móvil, cada hoja es una pantalla entera encima de la página,
+   con su «Cerrar» arriba, el botón de seguir abajo y lo de en medio con su propio scroll. La página de debajo no se mueve mientras está abierta */
+@media (max-width:899px){
+  dialog.hoja{inset:0; width:100%; height:100vh; height:100dvh; max-height:none; border-radius:0}
+  .hoja .arriba{padding-top:calc(14px + env(safe-area-inset-top))}
+}
+.hoja .cuerpo{min-height:0}
+html:has(dialog.hoja[open]){overflow:hidden}
+/* los campos, a 17 px como el texto (de 16 px para arriba el iPhone no acerca la página al tocarlos) */
+.hoja input:not([type=radio]):not([type=checkbox]),.hoja select{font-size:17px}
 .hoja .arriba{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px 8px}
 /* Volver es el signo ‹ solo, sin caja ni borde (20/11: «la flecha de atrás, ponla este signo, el de comparación, solo, sin botón»).
    Por dentro sigue siendo un botón, con su nombre, 44 × 44 de zona de toque y el foco visible; se arrima a la izquierda para alinearse con el título */
@@ -472,7 +486,8 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     <div class="mando">
       <p class="pista"><b>Antes y después.</b> <span class="con-movimiento">Pulsa la foto y míralo otra vez.</span><span class="sin-movimiento">Pulsa la foto para cambiar.</span></p>
       <p class="intro">Manicura y pedicura en Huertas, con cita.</p>
-      <div class="elegir" role="group" aria-label="Elige el servicio" id="elegir"></div>
+      <!-- 4/12: los servicios ya en el HTML, como los pinta el guion, para que no empujen lo de debajo al llegar -->
+      <div class="elegir" role="group" aria-label="Elige el servicio" id="elegir"><button type="button" data-servicio="semi" aria-pressed="true"><picture><source type="image/avif" srcset="img/tec-semi-360.avif 360w, img/tec-semi-720.avif 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw"><img src="img/tec-semi-720.jpg" srcset="img/tec-semi-360.jpg 360w, img/tec-semi-720.jpg 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">Semipermanente</span><span class="p">25 €</span></span></button><button type="button" data-servicio="rusa" aria-pressed="false"><picture><source type="image/avif" srcset="img/tec-rusa-360.avif 360w, img/tec-rusa-720.avif 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw"><img src="img/tec-rusa-720.jpg" srcset="img/tec-rusa-360.jpg 360w, img/tec-rusa-720.jpg 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">Manicura rusa</span><span class="p">35 €</span></span></button><button type="button" data-servicio="retirada" aria-pressed="false"><picture><source type="image/avif" srcset="img/tec-retirada-360.avif 360w, img/tec-retirada-720.avif 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw"><img src="img/tec-retirada-720.jpg" srcset="img/tec-retirada-360.jpg 360w, img/tec-retirada-720.jpg 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">Retirada y semi</span><span class="p">29 €</span></span></button><button type="button" data-servicio="pedi" aria-pressed="false"><picture><source type="image/avif" srcset="img/tec-pedi-360.avif 360w, img/tec-pedi-720.avif 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw"><img src="img/tec-pedi-720.jpg" srcset="img/tec-pedi-360.jpg 360w, img/tec-pedi-720.jpg 720w" sizes="(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">Pedicura semi</span><span class="p">30 €</span></span></button></div>
       <div class="detalle" id="detalle" aria-live="polite">
         <h2 id="t-servicio">Semipermanente</h2>
         <p class="cifras" id="cifras"><b>25 €</b><span><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>45 minutos</span><span><svg class="ico" aria-hidden="true"><use href="#i-vuelve"/></svg>Se renueva cada 2 o 3 semanas</span></p>
@@ -536,7 +551,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
 </main>
 
 <footer>
-  <span>Web de muestra diseñada por <a href="https://covalente.eu">Covalente</a>. Fotos creadas con IA. <a href="/legal.html">Aviso legal</a></span>
+  <span>Web de muestra diseñada por <a href="https://covalente.eu">Covalente</a>. <a href="https://covalente.eu/pagina-web/">Cómo hacemos las páginas web</a>. Fotos creadas con IA. <a href="/legal.html">Aviso legal</a></span>
   <button class="boton contorno" type="button" id="abrir-panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.2" width="16.8" height="15.6" rx="1.6"/><path d="M3.6 9.2h16.8M9.4 9.2v10.6"/></svg>Ver el panel de Nerea</button>
 </footer>
 
@@ -612,7 +627,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
   /* =================== Servicios: cada botón lleva un detalle de cerca de su técnica y, al elegirlo, la foto grande enseña la escena entera =================== */
   let actual = SERVICIOS.find(s => s.id === new URLSearchParams(location.search).get('s')) || SERVICIOS[0];
   const TAM_TEC = '(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw';      // lo que mide la foto de cada botón
-  $('#elegir').innerHTML = SERVICIOS.map(s => `<button type="button" data-servicio="${s.id}" aria-pressed="${s === actual}"><picture><source type="image/avif" srcset="img/tec-${s.id}-360.avif 360w, img/tec-${s.id}-720.avif 720w" sizes="${TAM_TEC}"><img src="img/tec-${s.id}-720.jpg" srcset="img/tec-${s.id}-360.jpg 360w, img/tec-${s.id}-720.jpg 720w" sizes="${TAM_TEC}" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">${s.n}</span><span class="p">${s.p} €</span></span></button>`).join('');
+  if (!$('#elegir [data-servicio]')) $('#elegir').innerHTML = SERVICIOS.map(s => `<button type="button" data-servicio="${s.id}" aria-pressed="${s === actual}"><picture><source type="image/avif" srcset="img/tec-${s.id}-360.avif 360w, img/tec-${s.id}-720.avif 720w" sizes="${TAM_TEC}"><img src="img/tec-${s.id}-720.jpg" srcset="img/tec-${s.id}-360.jpg 360w, img/tec-${s.id}-720.jpg 720w" sizes="${TAM_TEC}" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">${s.n}</span><span class="p">${s.p} €</span></span></button>`).join('');
   // Las fotos que no se ven al entrar se cargan después de la página (la primera pantalla pesa solo la primera foto).
   // Las dos de sección (pincel y mesa) solo existen en el escritorio: en el móvil no se descargan
   const ancho = matchMedia('(min-width: 900px) and (min-aspect-ratio: 23/20)');   // la misma condición que la columna fija del CSS
@@ -802,6 +817,13 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     r.paso = r.paso === 0 && !conDia() ? 1 : 2; pintarPaso(); $('#t-hoja').focus();
   };
 
+  /* 4/12: al cerrar una hoja (con «Cerrar», con Escape o tocando fuera), el foco vuelve a lo que la abrió */
+  document.querySelectorAll('dialog.hoja').forEach(d => {
+    const abrirModal = d.showModal.bind(d); let de = null;
+    d.showModal = () => { de = document.activeElement; abrirModal(); };
+    d.addEventListener('close', () => { if (de && de.isConnected && typeof de.focus === 'function') de.focus(); de = null; });
+  });
+
   /* ---------- Panel de la dueña ---------- */
   const panel = $('#panel');
   const pintarPanel = () => {
@@ -828,7 +850,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
 </script>
 <script>
 // Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
-(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href^="https://covalente.eu"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
+(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>
 </body>

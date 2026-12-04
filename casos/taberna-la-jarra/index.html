@@ -5,30 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#24170F">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<title>Taberna La Jarra, web de muestra de Covalente</title>
-<meta name="description" content="Taberna de toda la vida en el barrio de las Letras: café con porras, vermut de grifo, cocido los jueves y la vitrina de la barra. Web de muestra de Covalente.">
+<title>Web de muestra de taberna: Taberna La Jarra | Covalente</title>
+<meta name="description" content="Web de muestra de Covalente para una taberna ficticia del barrio de las Letras: al bajar entras de la acera a la barra, y la vitrina tiene sus precios.">
 <link rel="canonical" href="https://covalente.eu/casos/taberna-la-jarra/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://covalente.eu/casos/taberna-la-jarra/">
-<meta property="og:title" content="Taberna La Jarra, web de muestra de Covalente">
-<meta property="og:description" content="Taberna de toda la vida en el barrio de las Letras: café con porras, vermut de grifo y cocido los jueves. Web de muestra de Covalente.">
+<meta property="og:title" content="Web de muestra de taberna: Taberna La Jarra | Covalente">
+<meta property="og:description" content="Web de muestra de Covalente para una taberna ficticia del barrio de las Letras: al bajar entras de la acera a la barra, y la vitrina tiene sus precios.">
 <meta property="og:image" content="https://covalente.eu/casos/taberna-la-jarra/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La fachada azul de la Taberna La Jarra, con su rótulo de letras doradas, y al lado el nombre en letra de rótulo antiguo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Taberna La Jarra, web de muestra de Covalente">
-<meta name="twitter:description" content="Taberna de toda la vida en el barrio de las Letras: café con porras, vermut de grifo y cocido los jueves. Web de muestra de Covalente.">
+<meta name="twitter:title" content="Web de muestra de taberna: Taberna La Jarra | Covalente">
+<meta name="twitter:description" content="Web de muestra de Covalente para una taberna ficticia del barrio de las Letras: al bajar entras de la acera a la barra, y la vitrina tiene sus precios.">
 <meta name="twitter:image" content="https://covalente.eu/casos/taberna-la-jarra/img/og.jpg">
 <!-- Taberna La Jarra, web de muestra de Covalente. Letras: Forum, de Denis Masharov, y Proza Libre, de Jasper de Waard (SIL OFL 1.1, en fuentes/).
      Motor del recorrido: scroll-world (MIT, en vendor/). Mapa: © colaboradores de OpenStreetMap (ODbL). Fotos y vídeos creados con IA. -->
-<link rel="preload" href="fuentes/Forum-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fuentes/ProzaLibre-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<!-- 4/12 (velocidad en el móvil): las letras en woff2, sin tocar su contenido (OFL-FAQ 2.2.1), y la foto del primer tramo del recorrido, pedida pronto y con prioridad alta -->
+<link rel="preload" href="fuentes/Forum-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ProzaLibre-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tramo-1-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-width:860px), (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse)">
+<link rel="preload" href="img/tramo-1.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-width:861px) and (hover:hover), (prefers-reduced-motion:no-preference) and (min-width:861px) and (pointer:fine)">
+<script>/* con el recorrido (sin «reducir movimiento»), las fotos quietas de reserva no se piden; si el motor no carga, el guion de abajo quita la clase */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('con-motor');</script>
 <style>
-@font-face{font-family:"Forum";src:url("fuentes/Forum-Regular.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Proza Libre";src:url("fuentes/ProzaLibre-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Proza Libre";src:url("fuentes/ProzaLibre-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Forum";src:url("fuentes/Forum-Regular.woff2") format("woff2"),url("fuentes/Forum-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Proza Libre";src:url("fuentes/ProzaLibre-Regular.woff2") format("woff2"),url("fuentes/ProzaLibre-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Proza Libre";src:url("fuentes/ProzaLibre-Italic.woff2") format("woff2"),url("fuentes/ProzaLibre-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
 :root{--caoba:#24170F;--caoba-2:#2F2016;--caoba-3:#3A291D;--cal:#EFE6D4;--cal-2:#CBBFA9;--zinc:#9AA3A6;--azul:#2F3B78;
   --lado:clamp(16px,5vw,72px);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box;margin:0}
@@ -81,6 +86,9 @@ html.pasado .sw-root{visibility:hidden}
 .quieto h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
 .quieto p{max-width:34rem;color:var(--cal)}
 .con-motor .quieto{display:none}
+/* 4/12: el sitio del recorrido, reservado desde el principio (el motor lo hace de 6,1 pantallas; esto es algo menos, así que al montarse no cambia nada).
+   Sin él, lo de debajo cae en la primera pantalla mientras carga y sus fotos se piden al abrir aunque vayan en diferido */
+.con-motor #mundo{min-height:600svh}
 
 /* Lo que va después del recorrido tapa el escenario fijo del motor */
 .tras{position:relative;z-index:80;background:var(--caoba)}
@@ -195,8 +203,11 @@ html.pasado .sw-root{visibility:hidden}
 .donde p{max-width:30rem}
 .mapa{position:relative;height:320px;overflow:hidden;background:#33251A;container-type:size;touch-action:pan-x pan-y}
 .mapa img{position:absolute;max-width:none;--w:max(100cqw,620px,165cqh);width:var(--w);height:auto;left:calc(50cqw - .52 * var(--w));top:calc(50cqh - .35 * var(--w))}
-.mapa>svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
-.mapa.arrastra>svg{cursor:grabbing}
+/* 4/12: el plano va dentro de un enlace a la ruta en Google Maps (sin nada insertado de Google, sin cookies) */
+.mapa-ir{position:absolute;inset:0;display:block;cursor:pointer}
+.mapa-ir:focus-visible{outline:2px solid var(--cal);outline-offset:-4px}
+.mapa-ir>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.mapa.arrastra .mapa-ir{cursor:grabbing}
 .mapa:focus-visible{outline:2px solid var(--cal);outline-offset:3px}
 .mapa .m-llegada{opacity:0;transform:translateY(-10px);transition:opacity .3s ease-out,transform .45s var(--ease-out)}
 .mapa.llegado .m-llegada{opacity:1;transform:none}
@@ -256,16 +267,16 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 <body>
 <header class="cab" id="cab">
   <a class="saltar" href="#vitrina-t">Saltar el recorrido e ir a la vitrina</a>
-  <h1 class="titulo"><a class="rotulo" href="#" aria-label="Taberna La Jarra"><small>Taberna</small><span>La Jarra</span></a></h1>
+  <h1 class="titulo"><a class="rotulo" href="./" aria-label="Taberna La Jarra"><small>Taberna</small><span>La Jarra</span></a></h1>
   <p class="muestra-cab">Web de muestra<b>de Covalente</b></p>
 </header>
 
 <main>
 <div id="mundo"></div>
 <section class="quieto" aria-label="De la acera a la vitrina">
-  <figure><img src="img/tramo-1.jpg" width="1920" height="1080" alt="La fachada de la taberna, de madera pintada de azul, con el rótulo Taberna La Jarra en letras doradas, el zócalo de azulejos y la puerta abierta a la calle."><figcaption><h2>Pasa, que está abierto.</h2><p>Calle de Echegaray, en el barrio de las Letras. Abrimos a las ocho de la mañana.</p></figcaption></figure>
-  <figure><img src="img/tramo-2.jpg" width="1920" height="1080" alt="La barra de zinc por la mañana, con un café con leche, porras, una tostada con tomate y un pincho de tortilla; detrás, la pared azul, el zócalo y los grifos de latón." loading="lazy"><figcaption><h2>El café, con porras y sobre el zinc.</h2><p>Por la mañana, café, porras y tostadas. A mediodía, el vermut de grifo.</p></figcaption></figure>
-  <figure><img src="img/tramo-3.jpg" width="1920" height="1080" alt="La vitrina de la barra vista desde arriba, con su cristal cerrado sobre seis bandejas de acero en hielo." loading="lazy"><figcaption><h2>Y en la vitrina, lo de hoy.</h2></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-1-960.webp 960w, img/tramo-1.webp 1920w" sizes="(min-width:80rem) 80rem, 100vw" width="1920" height="1080"><img src="img/tramo-1.jpg" width="1920" height="1080" alt="La fachada de la taberna, de madera pintada de azul, con el rótulo Taberna La Jarra en letras doradas, el zócalo de azulejos y la puerta abierta a la calle." loading="lazy"></picture><figcaption><h2>Pasa, que está abierto.</h2><p>Calle de Echegaray, en el barrio de las Letras. Abrimos a las ocho de la mañana.</p></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-2-960.webp 960w, img/tramo-2.webp 1920w" sizes="(min-width:80rem) 80rem, 100vw" width="1920" height="1080"><img src="img/tramo-2.jpg" width="1920" height="1080" alt="La barra de zinc por la mañana, con un café con leche, porras, una tostada con tomate y un pincho de tortilla; detrás, la pared azul, el zócalo y los grifos de latón." loading="lazy"></picture><figcaption><h2>El café, con porras y sobre el zinc.</h2><p>Por la mañana, café, porras y tostadas. A mediodía, el vermut de grifo.</p></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-3-960.webp 960w, img/tramo-3.webp 1920w" sizes="(min-width:80rem) 80rem, 100vw" width="1920" height="1080"><img src="img/tramo-3.jpg" width="1920" height="1080" alt="La vitrina de la barra vista desde arriba, con su cristal cerrado sobre seis bandejas de acero en hielo." loading="lazy"></picture><figcaption><h2>Y en la vitrina, lo de hoy.</h2></figcaption></figure>
 </section>
 
 <div class="tras">
@@ -277,7 +288,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   <div class="vitrina" id="vitrina">
     <picture>
       <source media="(max-width:899px)" srcset="img/vitrina-movil-760.jpg 760w, img/vitrina-movil-1125.jpg 1125w" sizes="100vw" width="1125" height="2000">
-      <img src="img/vitrina-1920.jpg" srcset="img/vitrina-1280.jpg 1280w, img/vitrina-1920.jpg 1920w" sizes="(min-width:900px) 66vw, 100vw" width="2000" height="1125" alt="La vitrina de la barra abierta, vista desde arriba: seis bandejas de acero sobre hielo picado.">
+      <img src="img/vitrina-1920.jpg" srcset="img/vitrina-1280.jpg 1280w, img/vitrina-1920.jpg 1920w" sizes="(min-width:900px) 66vw, 100vw" width="2000" height="1125" alt="La vitrina de la barra abierta, vista desde arriba: seis bandejas de acero sobre hielo picado." loading="lazy">
     </picture>
     <div class="foco" id="foco" aria-hidden="true"></div>
     <ul class="bandejas" id="bandejas" aria-label="Las bandejas de la vitrina"></ul>
@@ -288,7 +299,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   </div>
   <div class="racion vacia" id="racion" role="region" aria-live="polite" aria-label="La ración elegida">
     <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar la ración"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <img class="foto" id="r-foto" src="img/bandeja-boquerones-540.jpg" width="540" height="405" alt="" hidden>
+    <img class="foto" id="r-foto" src="img/bandeja-boquerones-540.jpg" width="540" height="405" alt="" loading="lazy" hidden>
     <div class="dentro">
       <h3 id="r-nombre">Elige una bandeja</h3>
       <p class="precio" id="r-precio" hidden></p>
@@ -368,10 +379,10 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   <div>
     <h2 id="t-donde">Cómo llegar</h2>
     <p>Calle de Echegaray, en el barrio de las Letras: a tres minutos andando del metro de Antón Martín.</p>
-    <a class="fino" href="https://www.openstreetmap.org/directions?route=40.41246%2C-3.69938%3B40.41422%2C-3.69953#map=18/40.41335/-3.69930" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2"/><path d="M8.5 17.5h6a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h7"/><path d="m14.5 3.5 2 2-2 2"/></svg>Abrir la ruta en el mapa</a>
+    <a class="fino" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Echegaray%2C%20Barrio%20de%20las%20Letras%2C%20Madrid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2"/><path d="M8.5 17.5h6a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h7"/><path d="m14.5 3.5 2 2-2 2"/></svg>Abrir la ruta en Google Maps</a>
   </div>
   <div>
-    <div class="mapa" id="mapa"><img src="img/mapa.svg" width="760" height="560" alt="Plano del barrio con la ruta a pie desde el metro de Antón Martín hasta la taberna, en la calle de Echegaray." loading="lazy"></div>
+    <div class="mapa" id="mapa"><a class="mapa-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Echegaray%2C%20Barrio%20de%20las%20Letras%2C%20Madrid" aria-label="Abrir en Google Maps la ruta hasta la taberna, en la calle de Echegaray"><img src="img/mapa.svg" width="760" height="560" alt="Plano del barrio con la ruta a pie desde el metro de Antón Martín hasta la taberna, en la calle de Echegaray." loading="lazy"></a></div>
     <p class="atrib">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
     <p class="aviso-mapa" id="aviso-mapa" aria-live="polite"></p>
     <p class="oculto" id="mapa-ayuda" hidden>Con las flechas se mueve el mapa, y con más y menos se acerca y se aleja.</p>
@@ -380,6 +391,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 
 <footer class="pie">
   <p class="muestra">Web de muestra de <a href="https://covalente.eu/">Covalente</a></p>
+  <p class="ia"><a href="https://covalente.eu/pagina-web/">Cómo hacemos las páginas web</a></p>
   <p class="ia">Las fotos de esta web están creadas con IA.</p>
   <p class="ia"><a href="/legal.html">Aviso legal</a></p>
 </footer>
@@ -401,16 +413,17 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ── El recorrido al bajar (sin él, con reducir movimiento: las tres fotos quietas)
+  if (!window.mountScrollWorld) document.documentElement.classList.remove('con-motor');
   if (!reduce && window.mountScrollWorld) {
     document.documentElement.classList.add('con-motor');
     mountScrollWorld($('#mundo'), {
       nav: false, atmosphere: false, route: false, hint: 'Baja para entrar', crossfade: 0.02, release: 3.2,
       sections: [
-        { id: 'acera', label: 'La acera', still: 'img/tramo-1.jpg', stillMobile: 'img/tramo-1-m.jpg', clip: 'vid/tramo-1.mp4', clipMobile: 'vid/tramo-1-m.mp4', scroll: 1.7, linger: .25,
+        { id: 'acera', label: 'La acera', still: 'img/tramo-1.webp', stillMobile: 'img/tramo-1-m.webp', clip: 'vid/tramo-1.mp4', clipMobile: 'vid/tramo-1-m.mp4', scroll: 1.7, linger: .25,
           title: 'Pasa, que está abierto.', body: 'Calle de Echegaray, en el barrio de las Letras. Abrimos a las ocho de la mañana.' },
-        { id: 'barra', label: 'La barra', still: 'img/tramo-2.jpg', stillMobile: 'img/tramo-2-m.jpg', clip: 'vid/tramo-2.mp4', clipMobile: 'vid/tramo-2-m.mp4', scroll: 1.5, linger: .3,
+        { id: 'barra', label: 'La barra', still: 'img/tramo-2.webp', stillMobile: 'img/tramo-2-m.webp', clip: 'vid/tramo-2.mp4', clipMobile: 'vid/tramo-2-m.mp4', scroll: 1.5, linger: .3,
           title: 'El café, con porras y sobre el zinc.' },
-        { id: 'vitrina', label: 'La vitrina', still: 'img/tramo-3.jpg', stillMobile: 'img/tramo-3-m.jpg', clip: 'vid/tramo-3.mp4', clipMobile: 'vid/tramo-3-m.mp4', scroll: 1.9, linger: 0,
+        { id: 'vitrina', label: 'La vitrina', still: 'img/tramo-3.webp', stillMobile: 'img/tramo-3-m.webp', clip: 'vid/tramo-3.mp4', clipMobile: 'vid/tramo-3-m.mp4', scroll: 1.9, linger: 0,
           title: 'Y en la vitrina, lo de hoy.' },
       ],
       connectors: [],
@@ -420,6 +433,8 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const tras = $('.tras'), cab = $('#cab');
   const mirar = () => { const t = tras.getBoundingClientRect().top; cab.classList.toggle('dentro', t < innerHeight * .25); document.documentElement.classList.toggle('pasado', t <= 0); };
   addEventListener('scroll', mirar, { passive: true }); addEventListener('resize', mirar); mirar();
+  // 4/12: la foto de la vitrina no se pide al abrir; justo después del load, sí, para que «Saltar el recorrido» la encuentre ya cargada
+  addEventListener('load', () => document.querySelectorAll('.vitrina img').forEach(i => { i.loading = 'eager'; }), { once: true });
 
   // ── La vitrina: cada bandeja es un botón (lista para el lector de pantalla); el nombre y el precio salen solo en la que miras.
   // Cajas en % de la foto horizontal de la B (2400 × 1380, desde y = 233), pasadas al recorte de ahora (x 250-2250, y 327-1452).
@@ -684,6 +699,12 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     const soltar = () => { arr = null; caja.classList.remove('arrastra'); };
     svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
     svg.addEventListener('dblclick', e => { const r = caja.getBoundingClientRect(); zoomEn(1.6, e.clientX - r.left, e.clientY - r.top); });
+    // 4/12: tocar el plano abre la ruta en Google Maps (el plano va dentro de un enlace); después de arrastrarlo con el ratón, no.
+    // Con un dedo la página baja y con dos el plano se mueve: ninguno de los dos gestos abre nada
+    const ir = caja.querySelector('.mapa-ir'); let ini = null, movido = false;
+    svg.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; movido = false; });
+    svg.addEventListener('pointermove', e => { if (ini && e.buttons && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 4) movido = true; });
+    if (ir) ir.addEventListener('click', e => { if (movido) { e.preventDefault(); movido = false; } });
     // la rueda acerca solo con Ctrl o ⌘ (y el pellizco del trackpad, que llega con Ctrl); sola, la página sigue bajando
     caja.addEventListener('wheel', e => {
       if (!(e.ctrlKey || e.metaKey)) return avisar(mac ? 'Usa ⌘ y la rueda para acercar el mapa' : 'Usa Ctrl y la rueda para acercar el mapa');
@@ -720,7 +741,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 </script>
 <script>
 // Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
-(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href^="https://covalente.eu"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
+(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>
 </body>

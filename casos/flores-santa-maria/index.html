@@ -4,27 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#266699">
-<title>Flores Santa María, web de muestra de Covalente</title>
-<meta name="description" content="Flores Santa María, floristería en la calle de Santa María (Madrid): de la acera al ramo envuelto en kraft, cinco ramos cada día, cada uno con su color, para recoger o en casa. Web de muestra de Covalente.">
+<title>Web de muestra de floristería: Flores Santa María | Covalente</title>
+<meta name="description" content="Web de muestra de Covalente para una floristería ficticia del barrio de las Letras: de la acera al ramo envuelto en kraft, y cinco ramos de su color.">
 <link rel="canonical" href="https://covalente.eu/casos/flores-santa-maria/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://covalente.eu/casos/flores-santa-maria/">
-<meta property="og:title" content="Flores Santa María, web de muestra de Covalente">
-<meta property="og:description" content="De la acera al ramo envuelto en kraft: cinco ramos cada día, cada uno con su color, en el barrio de las Letras. Web de muestra de Covalente.">
+<meta property="og:title" content="Web de muestra de floristería: Flores Santa María | Covalente">
+<meta property="og:description" content="Web de muestra de Covalente para una floristería ficticia del barrio de las Letras: de la acera al ramo envuelto en kraft, y cinco ramos de su color.">
 <meta property="og:image" content="https://covalente.eu/casos/flores-santa-maria/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La fachada de madera verde de la floristería, con la puerta abierta y cubos de flores en la acera, y al lado el nombre Flores Santa María sobre azul.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Flores Santa María, web de muestra de Covalente">
-<meta name="twitter:description" content="De la acera al ramo envuelto en kraft: cinco ramos cada día, cada uno con su color, en el barrio de las Letras. Web de muestra de Covalente.">
+<meta name="twitter:title" content="Web de muestra de floristería: Flores Santa María | Covalente">
+<meta name="twitter:description" content="Web de muestra de Covalente para una floristería ficticia del barrio de las Letras: de la acera al ramo envuelto en kraft, y cinco ramos de su color.">
 <meta name="twitter:image" content="https://covalente.eu/casos/flores-santa-maria/img/og.jpg">
 <!-- Flores Santa María, web de muestra de Covalente. Letras: Fraunces (Undercase Type, SIL OFL 1.1, en fuentes/) e Instrument Sans (SIL OFL 1.1).
      Motor del recorrido: scroll-world (MIT, en vendor/). Mapa: © colaboradores de OpenStreetMap (ODbL). Fotos y vídeos creados con IA. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23266699'/%3E%3Cpath d='M16 26V12M16 17c-4 0-6-3-6-6 4 0 6 3 6 6Zm0-2c4 0 6-3 6-6-4 0-6 3-6 6Z' fill='none' stroke='%23FFF4E4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 4/12 (velocidad en el móvil): la foto del primer tramo del recorrido, pedida pronto y con prioridad alta -->
+<link rel="preload" href="img/tramo-1-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-width:860px), (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse)">
+<link rel="preload" href="img/tramo-1.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-width:861px) and (hover:hover), (prefers-reduced-motion:no-preference) and (min-width:861px) and (pointer:fine)">
+<script>/* con el recorrido (sin «reducir movimiento»), las fotos quietas de reserva no se piden; si el motor no carga, el guion de abajo quita la clase */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('con-motor');</script>
 <style>
 @font-face{font-family:"Fraunces"; src:url(fuentes/Fraunces.woff2) format("woff2"); font-weight:300 700; font-display:swap}
 @font-face{font-family:"Instrument Sans"; src:url(fuentes/InstrumentSans.woff2) format("woff2"); font-weight:400 700; font-stretch:75% 100%; font-display:swap}
@@ -272,6 +277,9 @@ html.dentro .cab-rec{opacity:0; visibility:hidden}
 .quieto img{width:100%; height:auto}
 .quieto h2{font:400 clamp(30px, 4vw, 48px)/1.08 var(--serif); font-variation-settings:"opsz" 96; letter-spacing:-.02em}
 .con-motor .quieto{display:none}
+/* 4/12: el sitio del recorrido, reservado desde el principio (el motor lo hace de 5,7 pantallas; esto es algo menos, así que al montarse no cambia nada).
+   Sin él, lo de debajo cae en la primera pantalla mientras carga y sus fotos se piden al abrir aunque vayan en diferido */
+.con-motor #mundo{min-height:560svh}
 .sw-root{--sw-bg:var(--papel); --sw-ink:var(--negro); --sw-ink-soft:var(--gris); --sw-accent:var(--negro);
   --sw-font-display:"Fraunces", Georgia, serif; --sw-font-body:"Instrument Sans", system-ui, sans-serif}
 .sw-scrollbar, .sw-copy__num, .sw-route{display:none !important}
@@ -297,8 +305,11 @@ html.pasado .sw-root{visibility:hidden}
 /* ——— Cómo llegar: el plano del barrio se mueve como un mapa (con dos dedos en el móvil, con el ratón en el ordenador) ——— */
 .mapa{position:relative; height:320px; overflow:hidden; border-radius:4px; background:#F1EEE8; container-type:size; touch-action:pan-x pan-y}
 .mapa img{position:absolute; max-width:none; --w:max(100cqw, 620px, 165cqh); width:var(--w); height:auto; left:calc(50cqw - .5 * var(--w)); top:calc(50cqh - .4 * var(--w))}
-.mapa > svg{position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; user-select:none; -webkit-user-select:none}
-.mapa.arrastra > svg{cursor:grabbing}
+/* 4/12: el plano va dentro de un enlace a la ruta en Google Maps (sin nada insertado de Google, sin cookies) */
+.mapa-ir{position:absolute;inset:0;display:block;cursor:pointer}
+.mapa-ir:focus-visible{outline:2px solid var(--negro);outline-offset:-4px}
+.mapa-ir>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.mapa.arrastra .mapa-ir{cursor:grabbing}
 .mapa:focus-visible{outline:2px solid var(--negro); outline-offset:3px}
 .mapa .m-llegada{opacity:0; transform:translateY(-10px); transition:opacity .3s ease-out, transform .45s cubic-bezier(.23,1,.32,1)}
 .mapa.llegado .m-llegada{opacity:1; transform:none}
@@ -326,9 +337,9 @@ html.pasado .sw-root{visibility:hidden}
 <main>
 <div id="mundo"></div>
 <section class="quieto" aria-label="De la acera al ramo">
-  <figure><img src="img/tramo-1.jpg" width="1920" height="1080" alt="La tienda desde la acera: fachada de madera verde, la puerta abierta y cubos de zinc con flores a los dos lados."><figcaption><h2>Las flores, en la acera desde primera hora.</h2></figcaption></figure>
-  <figure><img src="img/tramo-2.jpg" width="1920" height="1080" alt="Cubos de zinc con rosas, tulipanes, ranúnculos, claveles, gerberas, paniculata y eucalipto sobre el suelo de barro." loading="lazy"><figcaption><h2>En cada cubo, lo&nbsp;de&nbsp;esta&nbsp;semana.</h2></figcaption></figure>
-  <figure><img src="img/tramo-3.jpg" width="1920" height="1080" alt="Un ramo de rosas rosas y eucalipto envuelto en papel kraft." loading="lazy"><figcaption><h2>Tu ramo, atado a mano.</h2></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-1-960.webp 960w, img/tramo-1.webp 1920w" sizes="(min-width:72rem) 72rem, 100vw" width="1920" height="1080"><img src="img/tramo-1.jpg" width="1920" height="1080" alt="La tienda desde la acera: fachada de madera verde, la puerta abierta y cubos de zinc con flores a los dos lados." loading="lazy"></picture><figcaption><h2>Las flores, en la acera desde primera hora.</h2></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-2-960.webp 960w, img/tramo-2.webp 1920w" sizes="(min-width:72rem) 72rem, 100vw" width="1920" height="1080"><img src="img/tramo-2.jpg" width="1920" height="1080" alt="Cubos de zinc con rosas, tulipanes, ranúnculos, claveles, gerberas, paniculata y eucalipto sobre el suelo de barro." loading="lazy"></picture><figcaption><h2>En cada cubo, lo&nbsp;de&nbsp;esta&nbsp;semana.</h2></figcaption></figure>
+  <figure><picture><source type="image/webp" srcset="img/tramo-3-960.webp 960w, img/tramo-3.webp 1920w" sizes="(min-width:72rem) 72rem, 100vw" width="1920" height="1080"><img src="img/tramo-3.jpg" width="1920" height="1080" alt="Un ramo de rosas rosas y eucalipto envuelto en papel kraft." loading="lazy"></picture><figcaption><h2>Tu ramo, atado a mano.</h2></figcaption></figure>
 </section>
 <div class="tras">
   <section class="pared" id="ramos-hoy" tabindex="-1" aria-labelledby="t-tienda-h">
@@ -400,16 +411,16 @@ html.pasado .sw-root{visibility:hidden}
       <h2 id="t-tienda">Calle de Santa María</h2>
       <p>A 3 minutos andando del metro de Antón Martín.</p>
       <dl class="horario" id="horario"></dl>
-      <div class="mapa" id="mapa"><img src="img/mapa.svg" width="760" height="560" alt="Plano del barrio con la ruta a pie desde el metro de Antón Martín hasta la floristería, en la calle de Santa María." loading="lazy"></div>
+      <div class="mapa" id="mapa"><a class="mapa-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Santa%20Mar%C3%ADa%2C%20Barrio%20de%20las%20Letras%2C%20Madrid" aria-label="Abrir en Google Maps la ruta hasta la floristería, en la calle de Santa María"><img src="img/mapa.svg" width="760" height="560" alt="Plano del barrio con la ruta a pie desde el metro de Antón Martín hasta la floristería, en la calle de Santa María." loading="lazy"></a></div>
       <p class="aviso-mapa" id="aviso-mapa" aria-live="polite"></p>
       <p class="oculto" id="mapa-ayuda" hidden>Con las flechas se mueve el mapa, y con más y menos se acerca y se aleja.</p>
-      <div class="llegar"><a class="boton claro" href="https://www.openstreetmap.org/directions?route=40.41227%2C-3.69871%3B40.41276%2C-3.69654#map=18/40.41255/-3.69760"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-6.6-5.9-6.6-11.3a6.6 6.6 0 0 1 13.2 0c0 5.4-6.6 11.3-6.6 11.3Z"/><circle cx="12" cy="9.9" r="2.3"/></svg>Cómo llegar</a></div>
+      <div class="llegar"><a class="boton claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20Santa%20Mar%C3%ADa%2C%20Barrio%20de%20las%20Letras%2C%20Madrid"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-6.6-5.9-6.6-11.3a6.6 6.6 0 0 1 13.2 0c0 5.4-6.6 11.3-6.6 11.3Z"/><circle cx="12" cy="9.9" r="2.3"/></svg>Cómo llegar</a></div>
       <p class="atrib">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
     </div>
   </section>
 
 <footer>
-  <p>Web de muestra de <a href="https://covalente.eu">Covalente</a>. Las fotos y los vídeos de esta web están creados con IA. <a href="/legal.html">Aviso legal</a></p>
+  <p>Web de muestra de <a href="https://covalente.eu">Covalente</a>. <a href="https://covalente.eu/pagina-web/">Cómo hacemos las páginas web</a>. Las fotos y los vídeos de esta web están creados con IA. <a href="/legal.html">Aviso legal</a></p>
   <button class="boton claro" type="button" id="abrir-panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.2" width="16.8" height="15.6" rx="1.6"/><path d="M3.6 9.2h16.8M9.4 9.2v10.6"/></svg>Ver el panel de Inés</button>
 </footer>
 </div>
@@ -481,16 +492,17 @@ html.pasado .sw-root{visibility:hidden}
 // El recorrido al bajar: el de la prueba, con las mismas fotos, la misma cámara y el mismo ritmo. Con «reducir movimiento», las tres fotos quietas.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.mountScrollWorld) document.documentElement.classList.remove('con-motor');
   if (!reduce && window.mountScrollWorld) {
     document.documentElement.classList.add('con-motor');
     mountScrollWorld(document.getElementById('mundo'), {
       nav: false, atmosphere: false, route: false, hint: 'Baja para entrar', crossfade: 0.02, release: 3.2,
       sections: [
-        { id: 'acera', label: 'La acera', still: 'img/tramo-1.jpg', stillMobile: 'img/tramo-1-m.jpg', clip: 'vid/tramo-1.mp4', clipMobile: 'vid/tramo-1-m.mp4', scroll: 1.7, linger: .25,
+        { id: 'acera', label: 'La acera', still: 'img/tramo-1.webp', stillMobile: 'img/tramo-1-m.webp', clip: 'vid/tramo-1.mp4', clipMobile: 'vid/tramo-1-m.mp4', scroll: 1.7, linger: .25,
           title: 'Las flores, en la acera desde primera hora.' },
-        { id: 'cubos', label: 'Los cubos', still: 'img/tramo-2.jpg', stillMobile: 'img/tramo-2-m.jpg', clip: 'vid/tramo-2.mp4', clipMobile: 'vid/tramo-2-m.mp4', scroll: 1.4, linger: .35,
+        { id: 'cubos', label: 'Los cubos', still: 'img/tramo-2.webp', stillMobile: 'img/tramo-2-m.webp', clip: 'vid/tramo-2.mp4', clipMobile: 'vid/tramo-2-m.mp4', scroll: 1.4, linger: .35,
           title: 'En cada cubo, lo\u00a0de\u00a0esta\u00a0semana.' },
-        { id: 'ramo', label: 'El ramo', still: 'img/tramo-3.jpg', stillMobile: 'img/tramo-3-m.jpg', clip: 'vid/tramo-3.mp4', clipMobile: 'vid/tramo-3-m.mp4', scroll: 1.6, linger: .3,
+        { id: 'ramo', label: 'El ramo', still: 'img/tramo-3.webp', stillMobile: 'img/tramo-3-m.webp', clip: 'vid/tramo-3.mp4', clipMobile: 'vid/tramo-3-m.mp4', scroll: 1.6, linger: .3,
           title: 'Tu ramo, atado a mano.', cta: { primary: { label: 'Ver los ramos de hoy', href: '#ramos-hoy' } } },
       ],
       connectors: [],
@@ -605,6 +617,12 @@ html.pasado .sw-root{visibility:hidden}
     const soltar = () => { arr = null; caja.classList.remove('arrastra'); };
     svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
     svg.addEventListener('dblclick', e => { const r = caja.getBoundingClientRect(); zoomEn(1.6, e.clientX - r.left, e.clientY - r.top); });
+    // 4/12: tocar el plano abre la ruta en Google Maps (el plano va dentro de un enlace); después de arrastrarlo con el ratón, no.
+    // Con un dedo la página baja y con dos el plano se mueve: ninguno de los dos gestos abre nada
+    const ir = caja.querySelector('.mapa-ir'); let ini = null, movido = false;
+    svg.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; movido = false; });
+    svg.addEventListener('pointermove', e => { if (ini && e.buttons && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 4) movido = true; });
+    if (ir) ir.addEventListener('click', e => { if (movido) { e.preventDefault(); movido = false; } });
     // la rueda acerca solo con Ctrl o ⌘ (y el pellizco del trackpad, que llega con Ctrl); sola, la página sigue bajando
     caja.addEventListener('wheel', e => {
       if (!(e.ctrlKey || e.metaKey)) return avisar(mac ? 'Usa ⌘ y la rueda para acercar el mapa' : 'Usa Ctrl y la rueda para acercar el mapa');
@@ -664,7 +682,9 @@ html.pasado .sw-root{visibility:hidden}
   const est = { ramo: RAMOS[pedido] ? pedido : 'mandarina', t: TAMANO[ptam] ? ptam : 'm', entrega: 'tienda', hora: null, cuando: 'Hoy', reparto: true, envio: 4, mezcla: new Set(Object.keys(TONOS)) };
   const mezclaTexto = () => { const l = [...est.mezcla].map(k => TONOS[k].n.toLowerCase()); return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l.at(-1) : l.join(''); };
   const foto = (id, w) => `img/ramos/${id}-${w}.jpg`;
-  const bola = (el, id) => { el.style.setProperty('--c', RAMOS[id].pared); el.style.backgroundImage = `url(${foto(id, 960)})`; };
+  // 4/12 (velocidad en el móvil): las fotos de la pared y de las bolas, después del load; si se llega directo a los ramos, en seguida
+  const tarde = fn => { if (document.readyState === 'complete' || location.hash === '#ramos-hoy') fn(); else addEventListener('load', fn, { once: true }); };
+  const bola = (el, id) => { el.style.setProperty('--c', RAMOS[id].pared); tarde(() => { el.style.backgroundImage = `url(${foto(id, 960)})`; }); };
 
   // ——— Hora de Madrid (o la de ?hora=HH:MM) ———
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -702,6 +722,7 @@ html.pasado .sw-root{visibility:hidden}
     </div></div>`).join('');
   const sizes = () => { const e = $('#escenas'); return Math.ceil(Math.max(e.clientWidth, e.clientHeight * 1.3394)) + 'px'; };
   function cargar(id, prioridad) {
+    if (document.readyState !== 'complete' && location.hash !== '#ramos-hoy') return tarde(() => cargar(id, prioridad));
     document.querySelectorAll(`.escena[data-id="${id}"] img[data-srcset]`).forEach(i => {
       i.sizes = sizes(); if (prioridad) i.fetchPriority = 'high'; i.srcset = i.dataset.srcset; i.removeAttribute('data-srcset');
     });
@@ -864,7 +885,7 @@ html.pasado .sw-root{visibility:hidden}
 </script>
 <script>
 // Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
-(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href^="https://covalente.eu"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
+(() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>
 </body>

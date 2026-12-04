@@ -4,7 +4,10 @@
    2) lo que no se ve no recibe el foco (inert en los textos apagados; WCAG 2.4.7 y 2.4.11);
    3) sin partículas ni su aspecto (la página pone su letra, su color y lang="es"); el texto sin JavaScript lo da la página;
    4) config.release (vh) y config.route=false para quitar la columna de puntos.
-   5) (La Jarra B2, 2/12) el último tramo no se apaga al acabar: se queda en su último fotograma y lo de después sube por encima. */
+   5) (La Jarra B2, 2/12) el último tramo no se apaga al acabar: se queda en su último fotograma y lo de después sube por encima.
+   6) (Dirección, 4/12, velocidad en el móvil) nada pesado al abrir: la foto fija del primer tramo se pide sin espera y con prioridad
+      alta; las de los demás tramos y todos los vídeos esperan al evento load o al primer gesto (bajar, tocar o una tecla), y desde
+      ahí cada vídeo se pide al acercarse, como antes. Mientras tanto, la foto fija hace de cartel. */
 /* ============================================================================
    scroll-world — portable scroll-scrubbed camera-flight engine
    ----------------------------------------------------------------------------
@@ -147,11 +150,14 @@ function mountScrollWorld(container, config) {
   hint.setAttribute('aria-hidden', 'true');
 
   // segment scenes
-  SEGMENTS.forEach(s => {
+  // Covalente 6: hasta el load (o el primer gesto) solo se pide la foto del primer tramo; lo demás, después
+  let arrancado = document.readyState === 'complete';
+  SEGMENTS.forEach((s, k) => {
     const scene = el('div', 'sw-scene'); scene.style.setProperty('--sw-accent', s.accent || '');
-    const img = el('img', 'sw-scene__still'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+    const img = el('img', 'sw-scene__still'); img.alt = ''; img.decoding = 'async';
     const poster = (isMobile() && s.stillM) ? s.stillM : s.still;
-    if (poster) img.src = poster;
+    if (k === 0) { img.loading = 'eager'; img.fetchPriority = 'high'; if (poster) img.src = poster; }
+    else { img.loading = 'lazy'; s.poster = poster; if (arrancado && poster) img.src = poster; }
     scene.appendChild(img); stage.appendChild(scene);
     s.el = scene; s.img = img; s.video = null; s.hasClip = false;
     s.loading = false; s.ready = false; s.cur = 0; s.target = 0; s.visible = false;
@@ -245,7 +251,7 @@ function mountScrollWorld(container, config) {
 
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
-      if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);
+      if (arrancado && y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);   // Covalente 6
       else if (s.video && (y < s.start - REL * vh || y > s.end + REL * vh)) unloadClip(s);   // Covalente 1
       const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
       s.target = s.linger ? lingerEase(local, s.linger) : local;
@@ -325,6 +331,18 @@ function mountScrollWorld(container, config) {
   }
   window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
   window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
+
+  // Covalente 6: al cargar la página, o antes si la persona ya baja, toca o pulsa una tecla, se piden las demás fotos y los vídeos
+  function arrancar() {
+    if (arrancado) return;
+    arrancado = true;
+    SEGMENTS.forEach(s => { if (s.poster && !s.img.getAttribute('src')) s.img.src = s.poster; });
+    read();
+  }
+  if (!arrancado) {
+    window.addEventListener('load', arrancar, { once: true });
+    ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, arrancar, { once: true, passive: true }));
+  }
 
   // Particles are a per-frame cost we can't afford alongside video scrubbing on a phone.
   if (config.atmosphere !== false) seedParticles(particles, reduce || coarse);   // Covalente 3
