@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Valdos Joyeros, propuesta de Covalente</title>
+<meta name="description" content="Página privada de Covalente para Valdos Joyeros: su web de hoy, cómo podría ser y lo que costaría.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Valdos Joyeros, propuesta de Covalente">
+<meta property="og:description" content="Su web de hoy, cómo podría ser y lo que costaría.">
+<meta name="theme-color" content="#F3ECDD">
+<link rel="icon" href="../comun/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/comun.css">
+<!-- Página privada para Valdos Joyeros (b_valdosjoyeros.com), Covalente, Diseño, 5/12/2026. Estructura de la piloto (../grupombc-35167916/); ver ../COMO-SE-HACE.md.
+     Lo de Covalente, en ../comun/. Lo de Valdos Joyeros: la simulación (sim/index.html) y el apunte de marca de abajo, con Trirong y Urbanist (OFL).      Tercera vuelta (8/12/2026): el Kit con la marca nueva (marca/: el brillante VJ), iconos de Lucide 0.460.0 (ISC) y WhatsApp de Simple Icons 13.21.0 (CC0), de ../comun/iconos/.
+     Cuarta vuelta (9/12/2026): cifras que se cuentan (../comun/contar-cifras.js) y el tercer punto del momento, el horario a la vista. -->
+<style>
+@font-face{font-family:"Trirong";src:url("sim/fuentes/Trirong-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("sim/fuentes/Urbanist-wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+.ico.lleno{fill:currentColor;stroke:none}
+/* las cifras que se cuentan van en línea, aunque comun.css ponga en bloque los span de algunas listas */
+[data-cifra]{display:inline!important;color:inherit!important;font:inherit!important}
+/* el Kit del taller */
+.lamina.vj{background:#121314;color:#E7E5E0;display:grid;justify-items:center;align-content:center;text-align:center;gap:clamp(16px,2vw,24px);grid-template-columns:minmax(0,1fr)}
+.vj .signo{width:clamp(150px,17vw,230px);height:auto;color:#C47E5C;--vj-letra:#E7E5E0}
+.vj .nombre{font:300 clamp(30px,3.6vw,46px)/1 "Trirong",Georgia,serif;letter-spacing:.32em;margin-right:-.32em}
+.vj .oficio{font:300 clamp(14px,1.4vw,17px)/1 "Trirong",Georgia,serif;letter-spacing:.5em;margin-right:-.5em;color:#B9BCC0}
+.paleta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:var(--e1)}
+.paleta li{min-height:84px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.3}
+.paleta b{font-weight:600}
+.piezas{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e4);align-items:center;justify-items:center;margin-top:var(--e3);padding:clamp(24px,4vw,56px);background:#E7E5E0;border-radius:2px}
+.piezas figure{margin:0}
+.piezas .f-estuche{justify-self:stretch;display:grid;justify-items:center}
+.app{width:132px;height:132px;border-radius:30px;background:#121314;display:grid;place-items:center;box-shadow:0 18px 36px -20px rgb(0 0 0/.7)}
+.app svg{width:88px;height:88px;color:#C47E5C}
+.estuche{width:min(100%,300px);aspect-ratio:1;border-radius:6px;background:radial-gradient(120% 100% at 30% 20%,#2C2E31,#121314);display:grid;place-items:center;align-content:center;gap:14px;box-shadow:0 30px 40px -24px rgb(0 0 0/.9),inset 0 0 0 10px rgb(231 229 224/.04)}
+.estuche svg{width:120px;height:80px;color:#C47E5C}
+.estuche span{font:300 20px/1 "Trirong",Georgia,serif;letter-spacing:.32em;margin-right:-.32em;color:#C47E5C}
+.etiqueta{position:relative;width:116px;height:64px;background:#F4F2EE;border-radius:3px 32px 32px 3px;display:grid;place-items:center;box-shadow:0 12px 20px -14px rgb(0 0 0/.7)}
+.etiqueta::after{content:"";position:absolute;right:14px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#E7E5E0;box-shadow:inset 0 1px 2px rgb(0 0 0/.3)}
+.etiqueta svg{width:50px;height:33px;color:#121314;margin-right:22px}
+@media (max-width:900px){.piezas{grid-template-columns:1fr 1fr}.piezas .f-estuche{grid-column:1/-1;order:-1}}
+@media (max-width:600px){.paleta{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vj-signo" viewBox="0 0 58 38"><path d="M7 1.5h44l5.5 5.5v24L51 36.5H7L1.5 31V7Z" fill="none" stroke="var(--vj-filete,currentColor)" stroke-width="1"/><path d="M9.5 4.5h39l4 4v21l-4 4h-39l-4-4v-21Z" fill="none" stroke="var(--vj-filete,currentColor)" stroke-width=".6" opacity=".6"/><text x="29" y="25.5" text-anchor="middle" font-family="Trirong,Georgia,serif" font-weight="300" font-size="17" letter-spacing="2" fill="var(--vj-letra,currentColor)">VJ</text></symbol>
+</svg>
+
+<header class="cab ancho" aria-label="Para Valdos Joyeros">
+  <div class="cab-arriba">
+    <img src="../comun/img/covalente-horizontal-claro.svg" alt="Covalente" width="851" height="134">
+    <span>Página privada</span>
+  </div>
+  <div class="cab-centro">
+    <h1>Para Valdos Joyeros, <em>de Covalente</em></h1>
+    <hr class="filete-oro">
+    <p class="frase">Su web de hoy, la nueva y lo que costaría.</p>
+  </div>
+  <p class="cab-abajo">Diciembre de 2026.</p>
+</header>
+
+<main>
+<section class="bloque" id="hoy" aria-labelledby="t-hoy" style="border-top:1px solid var(--linea)">
+  <div class="ancho">
+    <h2 class="t2" id="t-hoy">Su web de hoy, en el móvil</h2>
+    <div class="hoy-in">
+      <figure>
+        <div class="movil"><img src="img/hoy-movil.jpg" alt="La portada de valdosjoyeros.com en un móvil: la foto de una modelo con pendientes y collar, una cita de Audrey Hepburn y debajo el texto del taller en mayúsculas." width="290" height="628"></div>
+      </figure>
+      <ol class="ganas">
+        <li><span class="n" aria-hidden="true">1</span><b>Que se vea en segundos</b><span class="d">Hoy, <span data-cifra>6,2 s</span> con poca cobertura.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Sin el aviso de No es segura</b><span class="d">Hoy sale en su formulario.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Cita con un toque</b><span class="d">Hoy no hay WhatsApp.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bloque verde" id="simulacion" aria-labelledby="t-sim">
+  <div class="ancho">
+    <div class="sim-intro">
+      <h2 class="t2" id="t-sim">Del boceto a la joya</h2>
+    </div>
+    <div class="sim-in">
+      <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Valdos Joyeros, en el móvil" width="320" height="700"></iframe></div>
+      <ol class="momento">
+        <li><span class="n" aria-hidden="true">1</span><b>El boceto se dibuja solo</b><span class="d">La sortija se abre desde la piedra.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><b>El encargo, en fotos</b><span class="d">Escuchamos, dibujamos, hacemos.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Abierto o cerrado, a la vista</b><span class="d">La semana y el metro de Lista.</span></li>
+      </ol>
+    </div>
+    <div class="rotulo">
+      <span class="linea-oro" aria-hidden="true"></span>
+      <span>Simulación de Covalente para Valdos Joyeros. Se puede tocar.</span>
+      <a class="abrir-sim" href="sim/index.html"><span>Abrir la simulación a pantalla completa</span></a>
+    </div>
+
+    <div class="ordenador">
+      <h3 class="t3">En el ordenador</h3>
+      <div class="marco">
+        <div class="marco-barra" aria-hidden="true"><i></i><i></i><i></i><span>valdosjoyeros.com</span></div>
+        <div class="pantalla"><iframe src="sim/index.html" title="Simulación de Covalente para Valdos Joyeros, en el ordenador" width="1440" height="900"></iframe></div>
+      </div>
+    </div>
+
+    <div class="apunte">
+      <div class="lamina vj" role="img" aria-label="El logotipo: las iniciales VJ, finas, dentro de un cartucho de esquinas cortadas con filete doble en cobre, como el contraste que el orfebre graba en la pieza, y debajo VALDOS espaciado y JOYEROS más pequeño, en platino sobre negro.">
+        <svg class="signo" viewBox="0 0 58 38" aria-hidden="true"><use href="#vj-signo"/></svg>
+        <span class="nombre" aria-hidden="true">VALDOS</span>
+        <span class="oficio" aria-hidden="true">JOYEROS</span>
+      </div>
+      <div class="texto">
+        <h3 class="t3">Su marca: VJ, como el contraste del orfebre</h3>
+        <p class="j">Sus iniciales en el cartucho que el orfebre graba en cada pieza.</p>
+        <ul class="paleta" aria-label="Los colores de la marca, con sus códigos">
+          <li style="background:#121314;color:#E7E5E0"><b>#121314</b></li>
+          <li style="background:#2A2C2F;color:#E7E5E0"><b>#2A2C2F</b></li>
+          <li style="background:#7C8086;color:#121314"><b>#7C8086</b></li>
+          <li style="background:#E7E5E0;color:#121314"><b>#E7E5E0</b></li>
+          <li style="background:#C47E5C;color:#121314"><b>#C47E5C</b></li>
+          <li style="background:#82513F;color:#fff"><b>#82513F</b></li>
+        </ul>
+        <p style="font-size:16px">Letras: Trirong y Urbanist.</p>
+      </div>
+    </div>
+    <div class="piezas">
+      <figure><div class="app" role="img" aria-label="Icono de app: el contraste VJ en cobre sobre negro."><svg aria-hidden="true" viewBox="0 0 58 38"><use href="#vj-signo"/></svg></div></figure>
+      <figure class="f-estuche"><div class="estuche" role="img" aria-label="Estuche negro con el contraste VJ grabado en cobre en la tapa."><svg aria-hidden="true" viewBox="0 0 58 38"><use href="#vj-signo"/></svg></div></figure>
+      <figure><div class="etiqueta" role="img" aria-label="Etiqueta de joya, con el contraste VJ en negro."><svg aria-hidden="true" viewBox="0 0 58 38"><use href="#vj-signo"/></svg></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
+  <div class="ancho">
+    <h2 class="t2" id="t-propuesta">Marca y web, a juego</h2>
+    <div class="trato">
+      <div class="precio">
+        <p class="nombre">Kit + web</p>
+        <p class="cifra"><span data-cifra>69&nbsp;€</span><small>(+ IVA)</small></p>
+        <p class="otros">Otros estudios <s><span data-cifra>1.080&nbsp;€</span></s></p>
+        <p class="navidad">Marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
+        <ul class="condiciones">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>La mitad al empezar y la otra mitad con el visto bueno al diseño final.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Cambios todas las veces que quiera, hasta que le guste.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Todo listo en 10 a 15 días laborables desde el primer pago y sus respuestas.</span></li>
+        </ul>
+      </div>
+      <div class="incluye">
+        <h3>Lo que incluye</h3>
+        <ul>
+          <li><b>Logotipo e icono</b></li>
+          <li><b>Colores y letras</b></li>
+          <li><b>Guía de marca en PDF</b></li>
+          <li><b><span data-cifra>6</span> plantillas de Instagram</b></li>
+          <li><b>Foto de perfil</b></li>
+          <li><b>Web a medida para el móvil</b></li>
+          <li><b>Botón de WhatsApp</b></li>
+          <li><b>Alojamiento gratis y conexión segura</b></li>
+          <li><b>Preparada para Google</b></li>
+          <li><b>Todo es suyo, por escrito</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="extras">
+      <h3>Si quiere sumar</h3>
+      <ul>
+        <li><b>Ficha en Google Maps</b><span class="d j">Horario, fotos y su web.</span><span class="pr"><span data-cifra>19&nbsp;€</span><small>(+ IVA)</small></span></li>
+        <li><b><span data-cifra>6</span> plantillas más</b><span class="d j">Además de las del Kit.</span><span class="pr"><span data-cifra>19&nbsp;€</span><small>(+ IVA)</small></span></li>
+      </ul>
+      <p class="nota j">Otros estudios: la mitad de los estudios de Madrid y en línea que hemos mirado cobra eso o más (precios públicos, octubre de 2026). <a href="https://covalente.eu/legal.html#comparaciones">Cómo lo hemos medido</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="verde">
+    <div class="ancho seguir">
+      <h2 class="t2">¿Seguimos?</h2>
+      <p class="j">Si le interesa, escríbanos y le contamos cómo empezaríamos. Si no, no volveremos a escribirle.</p>
+      <div class="acciones">
+        <a class="ir" href="https://wa.me/34621357503?text=Hola%2C%20Covalente.%20Les%20escribo%20de%20Valdos%20Joyeros%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbanos por WhatsApp</a>
+        <a class="fino" href="mailto:covalente.madrid@gmail.com?subject=Valdos%20Joyeros&amp;body=Hola%2C%20Covalente.%20Les%20escribo%20de%20Valdos%20Joyeros%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>covalente.madrid@gmail.com</span></a>
+        <a class="fino" href="https://covalente.eu/?o=propuesta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Conocer Covalente</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="ancho">
+      <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
+      <p>Página privada para Valdos Joyeros</p>
+      <p>Las fotos de la simulación están creadas con IA.</p>
+      <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../comun/comun.js"></script>
+<script src="../comun/contar-cifras.js" defer></script>
+</body>
+</html>

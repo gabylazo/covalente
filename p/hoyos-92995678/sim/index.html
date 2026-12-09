@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hoyos Gestión, simulación de Covalente</title>
+<link rel="icon" href="../marca/favicon-32.svg" type="image/svg+xml">
+<!-- Simulación de la web nueva de Hoyos Gestión G.A. (Covalente, Diseño; primera vuelta 5/12/2026, tercera 8/12/2026). Se ve dentro de la página privada (móvil y 1440) y sola.
+     Letras: Enriqueta (Natalia Raices y Eduardo Tunni) y Radio Canada (Charles Daoud), SIL OFL 1.1, de google/fonts, en fuentes/.
+     Colores: papel #F3EFE6, tinta #1D2029, manila #D8C49A, tampón #4A3F6B, grafito #5F594D.
+     Marca (tercera vuelta): «La puerta del Sol», un portal de medio punto con medio sol en el montante (../marca/, hecha con ../marca/hacer-marca.mjs).
+     Textos: solo lo que dice su web (hoyosgestion.com, leída el 5/12 y el 8/12/2026, robots.txt inexistente). Su web no da plazos ni precios.
+     Los botones de llamar, escribir o subir documentos no llaman, ni escriben, ni guardan nada: dicen lo que harían en su web.
+     El momento: el sello de registro de entrada que cae sobre el trámite, con la rueda del año. Cuarta vuelta (9/12): fuera la banda del timbre
+     con MCMXXXVI; el año va en cifra normal y se cuenta (../../comun/contar-cifras.js), como los 12 profesionales y los metros del acceso.
+     El plano de manzanas y la semana del horario los dibuja sim/hacer-plano.py, a mano: nada de teselas ni servicios de mapas.
+     Cómo llegar (9/12): solo el plano, la dirección y el acceso de Metro y Cercanías Sol más cercano (datos abiertos del CRTM), a 35 m del portal.
+     Iconos de contacto y transporte: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/, copiados en línea. -->
+<style>
+@font-face{font-family:"Enriqueta";src:url("fuentes/Enriqueta-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Enriqueta";src:url("fuentes/Enriqueta-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Radio Canada";src:url("fuentes/RadioCanada-wdth-wght.ttf") format("truetype");font-weight:300 700;font-stretch:75% 100%;font-display:swap}
+:root{--papel:#F3EFE6;--tinta:#1D2029;--manila:#D8C49A;--manila-2:#E6D7B5;--tampon:#4A3F6B;--grafito:#5F594D;--filete:#D6CEBE;
+  --serif:"Enriqueta",Georgia,serif;--sans:"Radio Canada",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--papel);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.incrustada{scrollbar-width:none}
+html.incrustada::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--sans)}
+p,h1,h2,h3,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.envuelve{padding-inline:var(--lado)}
+.solo-lector{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* iconos: los de trazo (Lucide) finos y los de relleno (Simple Icons), a 20 px y en el color del texto */
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.relleno{fill:currentColor;stroke:none}
+.simb{fill:currentColor}
+
+.rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:#D9D3C6;font-size:16px;line-height:1.3}
+
+/* cabecera: el portal y el nombre */
+.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--filete)}
+.marca{display:inline-flex;align-items:flex-end;gap:12px;text-decoration:none;min-height:44px;padding-bottom:4px}
+.marca svg{height:40px;width:auto;color:var(--tampon)}
+.marca .hoyos{font:400 34px/1 var(--serif);letter-spacing:-.01em}
+.marca .gestion{font:400 16px/1 var(--sans);font-stretch:85%;letter-spacing:.3em;color:var(--grafito);margin-bottom:3px}
+.cab nav{display:flex;gap:34px}
+.cab nav a{font-size:17px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cab nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;color:var(--tampon)}
+.tel span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* portada: amanece en Sol, al lado del trámite */
+.portada{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(32px,4.4vw,80px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:32px 40px}
+.lugar{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--grafito)}
+.portada h1{font-size:clamp(38px,4.3vw,62px);letter-spacing:-.015em;margin-top:14px}
+.rueda{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.rueda .tira{display:flex;flex-direction:column}
+.rueda .tira span{display:block;height:1em;line-height:1}
+
+.expediente{position:relative;background:var(--manila-2);padding:30px clamp(20px,2.6vw,40px) 28px;border-radius:0 3px 3px 3px;box-shadow:0 26px 44px -30px rgb(29 32 41/.55)}
+.expediente::before{content:"";position:absolute;left:0;top:-20px;width:46%;height:21px;background:var(--manila-2);border-radius:3px 12px 0 0}
+.exp-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.exp-cab h2{font-size:clamp(24px,2.1vw,30px)}
+.pestanas{display:flex;gap:22px}
+.pestanas button{min-height:44px;font-size:17px;color:var(--grafito);border-bottom:1px solid transparent}
+.pestanas button[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--tinta)}
+.tramites{margin-top:6px;border-top:1px solid rgb(29 32 41/.25)}
+.tramites[hidden]{display:none}
+.tramite{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:6px 0;border-bottom:1px solid rgb(29 32 41/.18);font-size:18px}
+.tramite .marca-t{width:18px;height:18px;flex:none;border:1px solid var(--tinta);border-radius:50%;display:grid;place-items:center}
+.tramite .marca-t::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--tampon);transform:scale(0);transition:transform 160ms var(--entra)}
+.tramite[aria-checked="true"]{color:var(--tampon)}
+.tramite[aria-checked="true"] .marca-t{border-color:var(--tampon)}
+.tramite[aria-checked="true"] .marca-t::after{transform:scale(1)}
+.pasos-exp{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:20px;align-items:center}
+.adjuntar,.registrar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 18px;border-radius:2px;font-size:17px;font-weight:600}
+.adjuntar{background:var(--papel);box-shadow:0 1px 0 rgb(255 255 255/.6) inset,0 2px 0 rgb(29 32 41/.25)}
+.registrar{background:var(--tampon);color:#F3EFE6;box-shadow:0 1px 0 rgb(255 255 255/.18) inset,0 2px 0 rgb(0 0 0/.35)}
+.registrar:disabled{opacity:.55;cursor:not-allowed}
+.adjuntos{grid-column:1/-1;font-size:16px;color:#3E3A33;min-height:26px}
+@media (min-width:861px){.adjuntos,.respuesta{padding-right:clamp(160px,14vw,200px)}.expediente{padding-bottom:84px}}
+.respuesta{margin-top:10px;font-size:17px;color:var(--tinta)}
+/* el fechador: sin JavaScript, el sello ya puesto; con él, cae sobre el expediente cuando el año llega a hoy */
+.sello{position:absolute;right:clamp(16px,2.4vw,34px);bottom:16px;display:grid;justify-items:center;gap:4px;padding:10px 16px;border:2px solid var(--tampon);outline:1px solid var(--tampon);outline-offset:3px;
+  color:var(--tampon);font:600 16px/1.15 var(--sans);font-stretch:78%;letter-spacing:.1em;text-align:center;transform:rotate(-7deg);opacity:.88;pointer-events:none;mix-blend-mode:multiply}
+.sello svg{height:22px;width:auto}
+.sello b{font:600 26px/1 var(--serif);letter-spacing:.02em;display:flex;gap:.3em;align-items:flex-end}
+.sombra-sello{position:absolute;right:clamp(16px,2.4vw,34px);bottom:6px;width:190px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgb(29 32 41/.28),rgb(29 32 41/0));opacity:0;pointer-events:none}
+
+/* los 12 profesionales, con su foto */
+.doce{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin:0;background:var(--tinta);color:#ECE6D9}
+.foto{position:relative;overflow:hidden;background:linear-gradient(160deg,#E2D3B0,#C9B48A)}
+.doce .foto{min-height:520px}
+.foto > span{position:absolute;left:.06em;bottom:-.16em;font:600 clamp(150px,18vw,280px)/1 var(--serif);color:rgb(74 63 107/.12)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.doce figcaption{padding:64px var(--lado);display:grid;align-content:center;gap:6px}
+.doce .cifra{font:600 clamp(110px,12vw,180px)/.85 var(--serif);letter-spacing:-.03em;color:#ECE6D9}
+.doce .que{font:400 clamp(24px,2.4vw,32px)/1.2 var(--serif);color:#D9D3C6}
+.doce .ia{margin-top:18px;font-size:16px;color:#B9B2A4}
+
+/* las cuatro asesorías: carpetas con su pestaña */
+.areas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center;padding-block:104px;border-top:1px solid var(--filete)}
+.areas .foto{aspect-ratio:4/5}
+/* mientras llega tramite.jpg: la placa de latón del portal, en su muro; la foto la tapa cuando llegue */
+.foto.muro{display:grid;place-items:center;background:#CFC7B8 repeating-linear-gradient(to bottom,transparent 0 79px,rgb(29 32 41/.13) 79px 80px)}
+.placa{width:62%;aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:12px;padding:8%;position:relative;color:#2B2418;
+  background:linear-gradient(135deg,#B8975A,#E1C98F 42%,#C6A465 70%,#A8884D);box-shadow:0 2px 0 rgb(255 255 255/.35) inset,0 26px 40px -24px rgb(0 0 0/.6)}
+.placa::before,.placa::after{content:"";position:absolute;top:14px;left:14px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F1E2B8,#8A6E3C)}
+.placa::after{left:auto;right:14px}
+.placa svg{height:clamp(52px,6vw,84px);width:auto;opacity:.88}
+.placa .nm{font:400 clamp(28px,3vw,40px)/1 var(--serif)}
+.placa .sb{font:400 14px/1 var(--sans);letter-spacing:.32em;margin-right:-.32em}
+/* junto al horario: la marca en grande, en tampón, debajo de la foto de los expedientes */
+.foto.sello-grande{display:grid;place-items:center;background:var(--tampon);color:var(--manila)}
+.foto.sello-grande > svg{height:34%;max-height:220px;width:auto}
+.areas h2,.conocen h2,.llegar h2{font-size:clamp(34px,4vw,54px)}
+.archivador{margin-top:40px}
+.lengetas{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:14px}
+.lengetas button{min-height:44px;font-size:18px;color:var(--grafito);border-bottom:1px solid transparent;transition:color 120ms var(--entra)}
+.lengetas button:hover{color:var(--tinta)}
+.lengetas button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--tinta)}
+.carpeta{background:var(--manila-2);padding:28px clamp(20px,2.6vw,36px);box-shadow:0 22px 40px -30px rgb(29 32 41/.5);min-height:212px}
+.carpeta[hidden]{display:none}
+.carpeta li{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid rgb(29 32 41/.18);font:400 clamp(20px,1.8vw,24px)/1.3 var(--serif)}
+.carpeta li::before{content:"";width:9px;height:9px;flex:none;border:1px solid var(--tampon);transform:rotate(45deg)}
+
+/* ya nos conocen: un listado con filetes finos, sin cajas */
+.conocen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,5vw,88px);align-items:start;background:var(--tinta);color:#ECE6D9;padding-block:96px}
+.directorio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid rgb(216 196 154/.35)}
+.directorio li{padding:18px 0;border-bottom:1px solid rgb(216 196 154/.35);font:400 clamp(21px,1.9vw,26px)/1.25 var(--serif);color:#ECE6D9}
+
+/* cómo llegar: el plano de la Puerta del Sol */
+.llegar{padding-block:104px;border-top:1px solid var(--filete)}
+.llegar-in{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(32px,4vw,72px);margin-top:36px;align-items:start}
+.llegar-datos{display:grid;gap:4px;align-content:start}
+.llegar-datos p{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--filete);font-size:18px;line-height:1.4}
+.llegar-datos p:first-child{border-top:1px solid var(--filete)}
+.llegar-datos .ico{color:var(--tampon);margin-top:2px}
+.llegar-datos b{font-weight:600}
+.llegar-datos .m{display:block;color:var(--grafito);font-size:17px}
+/* el plano lleva su botón a Google Maps, en una pestaña nueva (Gabriela, 9/12): carpeta manila en relieve; el plano sigue siendo nuestro */
+.gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 20px;border-radius:2px;background:linear-gradient(var(--manila-2),var(--manila));color:var(--tinta);font:600 18px/1.1 var(--sans);text-decoration:none;
+  box-shadow:0 1px 0 rgb(255 255 255/.55) inset,0 2px 0 #B5A276,0 12px 22px -14px rgb(29 32 41/.55);transition:transform 120ms var(--entra)}
+.gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+.gmaps:hover{background:linear-gradient(#EDE2C8,var(--manila-2))}
+.gmaps:active{transform:translateY(1px)}
+.marco-plano{position:relative;border:1px solid var(--filete);background:#F8F5EE;overflow:hidden}
+.plano{display:block;width:100%;height:auto}
+.plano .suelo{fill:#F8F5EE}
+.plano .mz{fill:#E8E0CF;stroke:#C7B995;stroke-width:.8;stroke-linejoin:round}
+.plano .correos-mz{fill:#DDD3BD}
+.plano .hoyos-edif{fill:var(--tampon)}
+.plano .fuente{fill:none;stroke:#B3A585;stroke-width:.8}
+.plano .estatua{fill:#C7B995}
+.plano text{font-family:var(--sans)}
+.plano .plaza-nombre{font:italic 400 24px var(--serif);letter-spacing:.14em;fill:#6B6457}
+.plano .edif{font:italic 400 15px var(--serif);fill:#6B6457}
+.plano .rotulos text{font-size:15px;font-weight:500;letter-spacing:.05em;fill:#5F594D}
+.plano .rotulos .g{font-size:18px}
+.plano .rotulos .m{font-size:13px;font-weight:400;fill:#6B6457}
+.plano .solo-movil{display:none}
+.plano .cota .linea{fill:none;stroke:var(--tampon);stroke-width:1.6;stroke-dasharray:5 4}
+.plano .cota .topes{fill:none;stroke:var(--tampon);stroke-width:1.6}
+.plano .cota text{font:600 17.5px var(--sans);fill:var(--tampon);paint-order:stroke;stroke:#F8F5EE;stroke-width:5px;stroke-linejoin:round}
+.plano .km0 rect{fill:var(--manila);stroke:var(--tinta);stroke-width:.8}
+.plano .km0 text{font-size:14px;font-weight:600;fill:var(--tinta)}
+.plano .acceso circle,.plano .acceso rect{fill:var(--tampon);stroke:var(--tampon);stroke-width:1}
+.plano .acceso text{font-size:17px;font-weight:700;fill:#F3EFE6}
+.plano .acceso .punto{fill:var(--tampon);stroke:#F8F5EE;stroke-width:2}
+.plano .portal{fill:var(--tampon)}
+.plano .portal text{font-size:15px;font-weight:600}
+.plano .portal .n4{font:400 30px var(--serif)}
+.plano .onda{fill:none;stroke:var(--tampon);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.plano .escala path,.plano .norte path{fill:none;stroke:var(--tinta);stroke-width:1.1}
+.plano .escala text,.plano .norte text{font-size:14px;font-weight:500;fill:var(--tinta)}
+/* plano más pequeño (Gabriela, 8/12): 500 px a 1440, encuadrado en la plaza y con los rótulos subidos para que pasen de 11 px */
+.plano .rotulos text{font-size:17.5px}.plano .rotulos .g{font-size:21px}.plano .rotulos .m{font-size:17.5px}
+.plano .edif,.plano .portal text,.plano .km0 text{font-size:17.5px}
+.plano .escala text,.plano .norte text{font-size:17.5px}
+.orientativo{position:absolute;right:10px;bottom:8px;font-size:16px;color:#4A453B;background:#E4DAC4;padding:0 6px}
+
+/* contacto y horario */
+.contacto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--papel);border-top:1px solid var(--filete)}
+.contacto .texto{padding:96px var(--lado);display:grid;gap:48px;align-content:center}
+.datos{display:grid;gap:4px}
+.datos > *{display:flex;align-items:center;gap:14px;min-height:48px;font-size:18px;color:var(--tinta);text-decoration:none}
+.datos .tel{color:var(--tinta)}
+.datos .tel span{text-decoration-color:var(--filete)}
+.datos .ico{color:var(--tampon)}
+.contacto .foto{min-height:100%}
+
+/* el horario (cuarta vuelta, 9/12): la semana en siete columnas, de 8:00 arriba a 19:00 abajo, como un cuadrante de oficina con papel pautado;
+   las horas abiertas, franjas de carpeta manila con las horas escritas dentro; hoy, en tampón; los días cerrados, casilla anulada */
+.horario-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.horario-cab h2{font-size:clamp(28px,2.6vw,36px);display:flex;align-items:center;gap:12px}
+.horario-cab h2 .ico{width:24px;height:24px;color:var(--tampon)}
+.temporada{display:flex;gap:20px}
+.temporada button{min-height:44px;font-size:17px;color:var(--grafito);border-bottom:1px solid transparent}
+.temporada button[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--tinta)}
+.ahora{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:18px;min-height:28px}
+.ahora i{width:10px;height:10px;border-radius:50%;background:var(--grafito);flex:none}
+.ahora.abierto i{background:#2F6B4F}
+.ahora b{font-weight:600}
+.semana{--alto:352px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 10px;margin-top:22px}
+.semana[hidden]{display:none}
+.semana .dia{font:600 17px/1 var(--sans);text-align:center;color:var(--grafito);padding:10px 0 9px;border-bottom:2px solid var(--tinta)}
+.semana .tira{position:relative;height:var(--alto);background:repeating-linear-gradient(to bottom,var(--filete) 0 1px,transparent 1px calc(var(--alto) / 11))}
+.semana .franja{position:absolute;left:0;right:0;display:flex;flex-direction:column;justify-content:space-between;padding:6px 4px;background:var(--manila-2);
+  border-top:2px solid #B49A63;color:var(--tinta);font:600 16px/1.1 var(--sans);font-stretch:80%;text-align:center;font-variant-numeric:tabular-nums;
+  box-shadow:0 8px 14px -12px rgb(29 32 41/.6)}
+.semana .franja b{font-weight:600}
+.semana .anulada{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 9px,rgb(95 89 77/.28) 9px 10px)}
+.semana .anulada span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;color:var(--grafito);background:var(--papel);padding:10px 3px}
+.semana .hoy .dia{background:var(--tampon);color:#F3EFE6;border-bottom-color:var(--tampon)}
+.semana .hoy .franja{background:var(--tampon);border-top-color:#2E2645;color:#F3EFE6}
+.semana .ya{position:absolute;left:-5px;right:-5px;height:2px;background:var(--tinta);z-index:2}
+.semana .ya::before{content:"";position:absolute;left:-3px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--tinta)}
+
+.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:32px;font-size:16px;color:var(--grafito);border-top:1px solid var(--filete)}
+
+.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--tinta);color:#F3EFE6;
+  font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
+.aviso.ve{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){.llegar-in{grid-template-columns:1fr}.marco-plano{max-width:520px}}
+@media (max-width:860px){
+  .cab nav{display:none}
+  .cab{min-height:76px}
+  .marca svg{height:34px}
+  .marca .hoyos{font-size:29px}
+  .marca .gestion{display:none}
+  .cab .tel span{display:none}
+  .cab .tel{min-width:44px;justify-content:center}
+  .portada{grid-template-columns:1fr;min-height:0;padding-block:28px 56px}
+  .semana{--alto:286px;gap:0 6px}
+  .semana .franja{padding:5px 2px}
+  .expediente{margin-top:28px}
+  .pasos-exp{grid-template-columns:1fr}
+  .respuesta{margin-bottom:108px}
+  .portada{overflow-x:clip}
+  .doce{grid-template-columns:1fr}
+  .doce .foto{min-height:0;aspect-ratio:4/3}
+  .doce figcaption{padding:40px var(--lado) 48px}
+  .areas{grid-template-columns:1fr;padding-block:72px}
+  .areas .foto{aspect-ratio:3/2}
+  .conocen,.llegar{padding-block:72px}
+  .contacto{grid-template-columns:1fr}
+  .contacto .texto{padding:64px var(--lado)}
+  .contacto .foto{min-height:0;aspect-ratio:3/2;order:-1}
+  /* en el móvil el plano se encuadra en la plaza, entero y sin arrastrar (8/12: antes era más grande y se arrastraba de lado) */
+  .plano .solo-ancho{display:none}.plano .solo-movil{display:inline}
+  .plano .rotulos text{font-size:17px}.plano .rotulos .g{font-size:20px}.plano .rotulos .m{font-size:16.5px}.plano .acceso text{font-size:16px}.plano .km0 text,.plano .escala text,.plano .norte text{font-size:16.5px}.plano .plaza-nombre{font-size:26px}.plano .edif{font-size:17px}.plano .portal text{font-size:17px}
+  .orientativo{position:sticky;left:0;display:inline-block;margin:6px 0 0 6px}
+}
+@media (max-width:860px){.conocen{grid-template-columns:1fr}.directorio{grid-template-columns:1fr}.directorio li{padding:14px 0}.placa{width:70%}}
+@media (max-width:520px){.lengetas{gap:4px 20px}.lengetas button{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<p class="rotulo">Simulación de Covalente. Fotos creadas con IA.</p>
+<div class="cab envuelve">
+  <a class="marca" href="#tramites" aria-label="Hoyos Gestión, al principio">
+    <svg viewBox="30 -975 667 975" aria-hidden="true" focusable="false"><g class="simb"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path class="sol-cab" d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg>
+    <span class="hoyos" aria-hidden="true">Hoyos</span><span class="gestion" aria-hidden="true">GESTIÓN</span></a>
+  <nav aria-label="Secciones">
+    <a href="#tramites">Trámites</a>
+    <a href="#areas">Asesorías</a>
+    <a href="#llegar">Cómo llegar</a>
+    <a href="#contacto">Horario</a>
+  </nav>
+  <button class="tel" type="button" aria-label="Llamar al 91 522 28 80" data-aviso="En su web, este número se pulsa y llama al 91 522 28 80."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>91 522 28 80</span></button>
+</div>
+</header>
+
+<main>
+<section class="portada envuelve" id="tramites" aria-labelledby="t-portada">
+  <div class="izq">
+    <p class="lugar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Puerta del Sol, 4. Madrid</p>
+    <h1 id="t-portada">Desde <span data-cifra>1936</span>, sus trámites con la Administración</h1>
+  </div>
+
+  <div class="expediente" role="group" aria-labelledby="t-exp">
+    <div class="exp-cab">
+      <h2 id="t-exp">Empiece su trámite</h2>
+      <div class="pestanas" role="group" aria-label="Tipo de trámite">
+        <button type="button" aria-pressed="true" data-p="trafico">Tráfico</button>
+        <button type="button" aria-pressed="false" data-p="transporte">Transporte</button>
+      </div>
+    </div>
+    <div class="tramites" data-p="trafico" role="radiogroup" aria-label="Trámites de tráfico">
+      <button class="tramite" type="button" role="radio" aria-checked="true"><span class="marca-t" aria-hidden="true"></span>Transferencia de vehículos</button>
+      <button class="tramite" type="button" role="radio" aria-checked="false"><span class="marca-t" aria-hidden="true"></span>Matriculación</button>
+      <button class="tramite" type="button" role="radio" aria-checked="false"><span class="marca-t" aria-hidden="true"></span>Canje del permiso de conducir</button>
+    </div>
+    <div class="tramites" data-p="transporte" role="radiogroup" aria-label="Trámites de transporte" hidden>
+      <button class="tramite" type="button" role="radio" aria-checked="true"><span class="marca-t" aria-hidden="true"></span>Tarjeta de tacógrafo</button>
+      <button class="tramite" type="button" role="radio" aria-checked="false"><span class="marca-t" aria-hidden="true"></span>Autorizaciones de transporte</button>
+      <button class="tramite" type="button" role="radio" aria-checked="false"><span class="marca-t" aria-hidden="true"></span>Licencia comunitaria</button>
+    </div>
+    <div class="pasos-exp">
+      <button class="adjuntar" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l5.5-5.5a3 3 0 0 1 4.2 4.2l-7 7a5 5 0 0 1-7-7L11 4"/></svg>Subir la documentación</button>
+      <button class="registrar" type="button" disabled>Entregar en el registro</button>
+      <p class="adjuntos" aria-live="polite"></p>
+    </div>
+    <p class="respuesta">Plazo y presupuesto, antes de empezar.</p>
+    <span class="sombra-sello" aria-hidden="true"></span>
+    <div class="sello" aria-hidden="true"><svg viewBox="30 -975 667 975" focusable="false"><g class="simb"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg><b class="fecha"><span class="fecha-dia">8 DIC</span><span class="rueda"><span class="tira"><span>2026</span></span></span></b><span>Registro de entrada</span></div>
+  </div>
+</section>
+
+<figure class="doce" aria-labelledby="t-doce">
+  <div class="foto"><span aria-hidden="true">1936</span><img src="img/equipo.jpg" alt="Una gestora sonríe en el mostrador mientras repasa con una clienta los papeles de un trámite." width="1600" height="1195" decoding="async" onerror="this.remove()"></div>
+  <figcaption>
+    <p class="cifra" id="t-doce" data-cifra>12</p>
+    <p class="que">profesionales, desde <span data-cifra>1936</span></p>
+  </figcaption>
+</figure>
+
+<section class="areas envuelve" id="areas" aria-labelledby="t-areas">
+  <div class="foto muro"><div class="placa" aria-hidden="true"><svg viewBox="30 -975 667 975" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg><span class="nm">Hoyos</span><span class="sb">GESTIÓN</span></div><img src="img/tramite.jpg" alt="Un gestor sonríe al entregar a un cliente su carpeta de trámite ya sellada, en el mostrador de la gestoría." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()"></div>
+  <div>
+    <h2 id="t-areas">Cuatro asesorías</h2>
+    <div class="archivador">
+      <div class="lengetas" role="tablist" aria-label="Asesorías">
+        <button type="button" role="tab" id="l-fiscal" aria-selected="true" aria-controls="c-fiscal">Fiscal</button>
+        <button type="button" role="tab" id="l-laboral" aria-selected="false" aria-controls="c-laboral" tabindex="-1">Laboral</button>
+        <button type="button" role="tab" id="l-juridica" aria-selected="false" aria-controls="c-juridica" tabindex="-1">Jurídica</button>
+        <button type="button" role="tab" id="l-otros" aria-selected="false" aria-controls="c-otros" tabindex="-1">Otros</button>
+      </div>
+      <div class="carpeta" role="tabpanel" id="c-fiscal" aria-labelledby="l-fiscal"><ul><li>Renta y patrimonio</li><li>Sociedades e IVA</li><li>Sucesiones y donaciones</li></ul></div>
+      <div class="carpeta" role="tabpanel" id="c-laboral" aria-labelledby="l-laboral" hidden><ul><li>Contratos y nóminas</li><li>Altas de autónomos</li><li>Permisos de trabajo</li></ul></div>
+      <div class="carpeta" role="tabpanel" id="c-juridica" aria-labelledby="l-juridica" hidden><ul><li>Testamentos y herencias</li><li>Arrendamientos</li><li>Constitución de sociedades</li></ul></div>
+      <div class="carpeta" role="tabpanel" id="c-otros" aria-labelledby="l-otros" hidden><ul><li>Registros</li><li>Licencias</li><li>Certificados digitales</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="conocen envuelve" id="conocen" aria-labelledby="t-conocen">
+  <h2 id="t-conocen">Empresas que trabajan con nosotros</h2>
+  <ul class="directorio">
+    <li>Autocares Herranz</li><li>Autocares Casanz</li><li>Hostal Pretoria</li><li>Aula del Caballo</li><li>BBM Abogados</li><li>Interstuhl</li><li>Nordic Forward</li>
+  </ul>
+</section>
+
+<section class="llegar envuelve" id="llegar" aria-labelledby="t-llegar">
+  <h2 id="t-llegar">Cómo llegar</h2>
+  <div class="llegar-in">
+    <div class="marco-plano" role="region" aria-label="Plano orientativo de la Puerta del Sol"><!--plano--><svg class="plano" viewBox="180 40 780 560" data-ancho="180 40 780 560" data-movil="330 150 520 360" role="img" aria-labelledby="t-plano-svg"><title id="t-plano-svg">Plano orientativo a escala de la Puerta del Sol: la plaza en media luna con la fachada sur casi recta; Mayor y Arenal al oeste, Preciados, Carmen y Montera al norte, Alcalá y la Carrera de San Jerónimo al este, y Correo, Carretas, Espoz y Mina y Victoria al sur. El kilómetro cero, delante de la Real Casa de Correos; Hoyos Gestión, en el número 4, en el lado sur, entre Carretas y Espoz y Mina; y el acceso de Metro y Cercanías Sol más cercano, delante del número 5, a unos 35 metros de su puerta.</title><rect class="suelo" x="0" y="0" width="1100" height="640"/><g class="manzanas"><polygon class="mz" points="0,118 292,118 276,0 0,0"/><polygon class="mz" points="0,198 240,285 298,262 332,206 300,145 0,150"/><polygon class="mz" points="388,197 338,100 318,0 430,0 440,178"/><polygon class="mz" points="468,182 460,0 645,0 570,172"/><polygon class="mz" points="605,168 690,0 1100,0 1100,35 692,188 650,190"/><polygon class="mz" points="730,303 724,262 745,228 1100,108 1100,300 1050,328"/><polygon class="mz" points="0,252 222,336 200,350 130,358 0,362"/><polygon class="mz" points="0,396 122,392 96,640 0,640"/><polygon class="mz" points="150,384 300,359 300,640 120,640"/><polygon class="mz correos-mz" points="326,355 505,334 505,477 330,480"/><polygon class="mz" points="330,494 505,492 505,640 330,640"/><polygon class="mz" points="532,332 707,330 707,555 532,553"/><polygon class="mz" points="532,575 707,577 707,640 532,640"/><polygon class="mz" points="727,332 840,337 840,468 727,466"/><polygon class="mz" points="727,486 840,488 840,640 727,640"/><polygon class="mz" points="857,339 1045,357 1056,373 857,530"/><polygon class="mz" points="880,600 1072,405 1100,400 1100,640 870,640"/></g><polygon class="hoyos-edif" points="622,330.4 660,330 660,384 622,384"/><g class="plaza-detalle"><circle class="fuente" cx="400" cy="270" r="16"/><circle class="fuente" cx="400" cy="270" r="9"/><circle class="fuente" cx="530" cy="258" r="16"/><circle class="fuente" cx="530" cy="258" r="9"/><rect class="estatua" x="455" y="232" width="14" height="18"/></g><text class="plaza-nombre" x="430" y="304" text-anchor="middle" transform="rotate(-4 430 304)">Puerta del Sol</text><text class="edif" x="417" y="402" text-anchor="middle">Real Casa</text><text class="edif" x="417" y="421" text-anchor="middle">de Correos</text><g class="rotulos"><text class="c" x="222" y="381" transform="rotate(-1 222 381)" text-anchor="middle" dominant-baseline="central">Mayor</text><text class="c" x="212" y="282" transform="rotate(20 212 282)" text-anchor="middle" dominant-baseline="central">Arenal</text><text class="c" x="344" y="112" transform="rotate(69 344 112)" text-anchor="middle" dominant-baseline="central">Preciados</text><text class="c" x="450" y="92" transform="rotate(-87 450 92)" text-anchor="middle" dominant-baseline="central">Carmen</text><text class="c" x="612" y="92" transform="rotate(-66 612 92)" text-anchor="middle" dominant-baseline="central">Montera</text><text class="g" x="915" y="120" transform="rotate(-20 915 120)" text-anchor="middle" dominant-baseline="central">Alcalá</text><text class="c solo-ancho" x="840" y="314" transform="rotate(4.5 840 314)" text-anchor="middle" dominant-baseline="central">Carrera de San Jerónimo</text><text class="c solo-ancho" x="717" y="512" transform="rotate(90 717 512)" text-anchor="middle" dominant-baseline="central">Espoz y Mina</text><text class="c" x="519" y="562" transform="rotate(90 519 562)" text-anchor="middle" dominant-baseline="central">Carretas</text><text class="m" x="313" y="560" transform="rotate(90 313 560)" text-anchor="middle" dominant-baseline="central">Correo</text><text class="m solo-ancho" x="849" y="415" transform="rotate(90 849 415)" text-anchor="middle" dominant-baseline="central">Victoria</text><text class="m" x="116" y="560" transform="rotate(-83 116 560)" text-anchor="middle" dominant-baseline="central">Esparteros</text><text class="c solo-movil" aria-hidden="true" x="843" y="290" transform="rotate(0 843 290)" text-anchor="end" dominant-baseline="central">Carrera de</text><text class="c solo-movil" aria-hidden="true" x="843" y="311" transform="rotate(0 843 311)" text-anchor="end" dominant-baseline="central">San Jerónimo</text><text class="c solo-movil" aria-hidden="true" x="717" y="450" transform="rotate(90 717 450)" text-anchor="middle" dominant-baseline="central">Espoz y Mina</text></g><g class="cota"><path class="linea" d="M598.1 287.1L624.0 313.0"/><path class="topes" d="M593.2 292.1L603.1 282.2M619.1 318.0L629.0 308.1"/><text x="623.1" y="288.1">35 m</text></g><g class="km0"><rect x="412" y="332" width="10" height="10" transform="rotate(45 417 337)"/><text x="407" y="325" text-anchor="end">Km 0</text></g><g class="acceso"><circle class="punto" cx="584" cy="273" r="4"/><circle cx="583" cy="247" r="13"/><text x="583" y="247.5" text-anchor="middle" dominant-baseline="central">M</text><rect x="600" y="235" width="28" height="24" rx="2"/><text x="614" y="247.5" text-anchor="middle" dominant-baseline="central">C</text></g><g class="portal"><circle class="onda" cx="641" cy="316" r="18"/><g transform="translate(631.5 327) scale(0.027)"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g><text class="n4" x="641" y="406" text-anchor="middle">4</text><text x="641" y="428" text-anchor="middle">Hoyos Gestión</text></g><g class="escala" transform="translate(200 580)"><path d="M0 0H114M0 -5V0M57 -3V0M114 -5V0"/><text x="122" y="1" dominant-baseline="central">50 m</text></g><g class="norte" transform="translate(930 70)"><path d="M0 18V-14M-5 -6 0 -16 5 -6"/><text x="0" y="34" text-anchor="middle">N</text></g></svg><!--/plano--><span class="orientativo">Plano orientativo</span></div>
+    <div class="llegar-datos">
+      <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Puerta del Sol, 4<span class="m">28013 Madrid</span></span></p>
+      <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V12a10 10 0 1 1 20 0v10"/><path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8"/><path d="M10 15h.01"/><path d="M14 15h.01"/><path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z"/><path d="m9 19-2 3"/><path d="m15 19 2 3"/></svg><span>Metro y Cercanías Sol<span class="m">El acceso, a unos <span data-cifra>35</span> m de la puerta</span></span></p>
+      <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Hoyos%20Gesti%C3%B3n%20GA%2C%20Plaza%20de%20la%20Puerta%20del%20Sol%204%2C%2028013%20Madrid" target="_blank" rel="noopener" aria-label="Abrir en Google Maps: Hoyos Gestión GA (se abre en una pestaña nueva)"><svg class="gm-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg><span>Abrir en Google Maps</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto" aria-labelledby="t-horario">
+  <div class="texto">
+    <div class="horario">
+      <div class="horario-cab">
+        <h2 id="t-horario">Horario</h2>
+        <div class="temporada" role="group" aria-label="Temporada">
+          <button type="button" aria-pressed="true" data-t="invierno">Invierno</button>
+          <button type="button" aria-pressed="false" data-t="verano">Verano</button>
+        </div>
+      </div>
+      <p class="ahora" aria-live="polite"><i aria-hidden="true"></i><span></span></p>
+      <!--semana--><div class="semana" data-t="invierno" role="img" aria-label="Horario de invierno: de lunes a jueves, de 8:30 a 13:30 y de 15:30 a 18:30; viernes, de 8:00 a 15:00; sábado y domingo, cerrado."><div class="col" data-d="1"><p class="dia">Lun</p><div class="tira"><span class="franja" style="top:4.545%;height:45.455%"><b>8:30</b><b>13:30</b></span><span class="franja" style="top:68.182%;height:27.273%"><b>15:30</b><b>18:30</b></span></div></div><div class="col" data-d="2"><p class="dia">Mar</p><div class="tira"><span class="franja" style="top:4.545%;height:45.455%"><b>8:30</b><b>13:30</b></span><span class="franja" style="top:68.182%;height:27.273%"><b>15:30</b><b>18:30</b></span></div></div><div class="col" data-d="3"><p class="dia">Mié</p><div class="tira"><span class="franja" style="top:4.545%;height:45.455%"><b>8:30</b><b>13:30</b></span><span class="franja" style="top:68.182%;height:27.273%"><b>15:30</b><b>18:30</b></span></div></div><div class="col" data-d="4"><p class="dia">Jue</p><div class="tira"><span class="franja" style="top:4.545%;height:45.455%"><b>8:30</b><b>13:30</b></span><span class="franja" style="top:68.182%;height:27.273%"><b>15:30</b><b>18:30</b></span></div></div><div class="col" data-d="5"><p class="dia">Vie</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col cerrada" data-d="6"><p class="dia">Sáb</p><div class="tira"><span class="anulada"><span>Cerrado</span></span></div></div><div class="col cerrada" data-d="0"><p class="dia">Dom</p><div class="tira"><span class="anulada"><span>Cerrado</span></span></div></div></div><div class="semana" data-t="verano" role="img" aria-label="Horario de verano, del 21 de julio al 30 de septiembre: de lunes a viernes, de 8:00 a 15:00; sábado y domingo, cerrado." hidden><div class="col" data-d="1"><p class="dia">Lun</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col" data-d="2"><p class="dia">Mar</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col" data-d="3"><p class="dia">Mié</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col" data-d="4"><p class="dia">Jue</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col" data-d="5"><p class="dia">Vie</p><div class="tira"><span class="franja" style="top:0%;height:63.636%"><b>8:00</b><b>15:00</b></span></div></div><div class="col cerrada" data-d="6"><p class="dia">Sáb</p><div class="tira"><span class="anulada"><span>Cerrado</span></span></div></div><div class="col cerrada" data-d="0"><p class="dia">Dom</p><div class="tira"><span class="anulada"><span>Cerrado</span></span></div></div></div><!--/semana-->
+    </div>
+    <div class="datos">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Puerta del Sol, 4. 28013 Madrid</span>
+      <button class="tel" type="button" data-aviso="En su web, este número se pulsa y llama al 91 522 28 80."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>91 522 28 80</span></button>
+      <button class="tel" type="button" data-aviso="En su web, este botón abre WhatsApp con el número que elija la gestoría y el mensaje ya empezado."><svg class="ico relleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></button>
+      <button class="tel" type="button" data-aviso="En su web, este botón abre un correo a hoyosgestion1@hoyosgestion.net."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>hoyosgestion1@hoyosgestion.net</span></button>
+    </div>
+  </div>
+  <div class="foto sello-grande"><svg viewBox="30 -975 667 975" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg><img src="img/expedientes.jpg" alt="Carpetas de expedientes atadas con cinta, un fechador y un tampón sobre una mesa de madera junto a la ventana." width="1200" height="1607" decoding="async" onerror="this.remove()"></div>
+</section>
+</main>
+
+<footer class="pie-sim envuelve">
+  <span>Hoyos Gestión G.A., SLP</span>
+</footer>
+
+<p class="aviso" role="status" aria-live="polite"></p>
+
+<script src="../../comun/contar-cifras.js" defer></script>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  if (window.self !== window.top) document.documentElement.classList.add('incrustada');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, curva = 'cubic-bezier(.16,1,.3,1)', cae = 'cubic-bezier(.55,0,.85,.35)';
+  const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
+  const aviso = $('.aviso'); let t;
+  const di = txt => { aviso.textContent = 'Simulación. ' + txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
+  $$('[data-aviso]').forEach(b => b.addEventListener('click', () => di(b.dataset.aviso)));
+
+  // la hora de Madrid, para el sello, el horario y el año
+  const madrid = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).map(x => [x.type, x.value]));
+    const dias = { lun: 1, mar: 2, 'mié': 3, jue: 4, vie: 5, 'sáb': 6, dom: 0 };
+    return { ano: +p.year, mes: +p.month, dia: +p.day, sem: dias[p.weekday.replace('.', '')] ?? new Date().getDay(), h: +p.hour + +p.minute / 60 }; };
+  const M = madrid();
+
+  // ---------- tráfico o transporte, y el trámite ----------
+  const sello = $('.sello'), adj = $('.adjuntar'), reg = $('.registrar'), lista = $('.adjuntos');
+  let vivas = [];
+  const reinicia = () => { vivas.forEach(a => a.cancel()); vivas = []; sello.style.opacity = 0; reg.disabled = true; lista.textContent = ''; };
+  $$('.pestanas button').forEach(b => b.addEventListener('click', () => {
+    $$('.pestanas button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    $$('.tramites').forEach(l => { l.hidden = l.dataset.p !== b.dataset.p; }); reinicia();
+  }));
+  $$('.tramites').forEach(g => $$('.tramite', g).forEach(b => b.addEventListener('click', () => {
+    $$('.tramite', g).forEach(o => o.setAttribute('aria-checked', String(o === b))); reinicia();
+  })));
+  adj.addEventListener('click', () => { di('En su web, este botón abre WhatsApp o un correo a la gestoría con el trámite ya escrito, para adjuntar los documentos.'); lista.textContent = '2 documentos, listos para entregar.'; reg.disabled = false; });
+
+  // ---------- el fechador: la fecha de hoy y una rueda con el año, de década en década desde 1936 ----------
+  const meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'], ano = M.ano;
+  $('.fecha-dia', sello).textContent = M.dia + ' ' + meses[M.mes - 1];
+  const anos = []; for (let a = 1936; a < ano; a += 10) anos.push(a); anos.push(ano);
+  const llena = tira => tira.replaceChildren(...anos.map(a => { const s = document.createElement('span'); s.textContent = a; return s; }));
+  const tiraSello = $('.tira', sello); llena(tiraSello);
+  const fin = `translateY(-${anos.length - 1}em)`;
+  tiraSello.style.transform = fin;
+  const sombra = $('.sombra-sello');
+  const A = (el, kf, op) => { const a = el.animate(kf, { fill: 'both', easing: curva, ...op }); vivas.push(a); return a; };
+  const arriba = 'translateY(-30px) rotate(-7deg) scale(1.22)';
+  // cae: el sello baja del aire y deja la tinta; con gira, la rueda del año da su vuelta antes
+  const sella = (gira = 0, espera = 0) => {
+    vivas.forEach(a => a.cancel()); vivas = []; sello.style.opacity = '';
+    if (quieto) return;
+    A(sello, [{ opacity: 0, transform: arriba }, { opacity: .96, transform: arriba }], { duration: 200, delay: espera, easing: 'linear' });
+    A(sombra, [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: .7, transform: 'scale(1.25)' }], { duration: 200, delay: espera });
+    if (gira) A(tiraSello, [{ transform: 'translateY(0)' }, { transform: fin }], { duration: gira, delay: espera + 100, easing: 'cubic-bezier(.3,0,.2,1)' });
+    const baja = espera + 200 + gira;
+    A(sello, [{ opacity: .96, transform: arriba }, { opacity: .96, transform: 'translateY(0) rotate(-7deg) scale(.96)', offset: .72 }, { opacity: .88, transform: 'rotate(-7deg)' }], { duration: 300, delay: baja, easing: cae, fill: 'forwards' });
+    A(sombra, [{ opacity: .7, transform: 'scale(1.25)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 220, delay: baja, fill: 'forwards' });
+  };
+  reg.addEventListener('click', () => { sella(650);
+    di('En su web, la documentación llegaría a la gestoría por WhatsApp o por correo, con el trámite ya dicho, y le contestarían con el plazo y el presupuesto.'); });
+  lista.textContent = '2 documentos, entregados.'; reg.disabled = false;
+
+  // ---------- la entrada (cuarta vuelta, 9/12: sin la banda del timbre) ----------
+  // 0 ms el lugar y el título (el año se cuenta con contar-cifras.js); 350 ms el expediente; 1.200 ms cae el sello.
+  const entrada = () => {
+    if (quieto) return;
+    const E = (el, kf, op) => el && el.animate(kf, { fill: 'both', easing: curva, ...op });
+    const sube = [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }];
+    E($('.lugar'), sube, { duration: 500 }); E($('.portada h1'), sube, { duration: 600, delay: 100 });
+    E($('.expediente'), sube, { duration: 700, delay: 350 });
+    sella(0, 1200);
+  };
+  entrada();
+
+  // ---------- las cuatro asesorías ----------
+  const lens = $$('.lengetas [role="tab"]');
+  const abre = b => { lens.forEach(o => { const si = o === b; o.setAttribute('aria-selected', String(si)); o.tabIndex = si ? 0 : -1; $('#' + o.getAttribute('aria-controls')).hidden = !si; }); };
+  lens.forEach((b, i) => { b.addEventListener('click', () => abre(b));
+    b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); const n = lens[(i + k + lens.length) % lens.length]; abre(n); n.focus(); }); });
+
+  // ---------- cómo llegar (9/12): sin caminos; la primera vez que se ve el plano, se tiende la cota del acceso al portal y el portal hace una onda ----------
+  const plano = $('.plano'), marco = $('.marco-plano');
+  if ('IntersectionObserver' in window && !quieto) {
+    const linea = $('.cota .linea', plano);
+    const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      $$('.cota .topes, .cota text', plano).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700, fill: 'both' }));
+      linea.animate([{ clipPath: 'inset(0 100% 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 800, easing: curva, fill: 'both' });
+      $('.onda', plano).animate([{ opacity: .9, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(1.7)' }], { duration: 800, delay: 800, fill: 'both', easing: curva });
+    }, { threshold: .4 }); io.observe(marco); }
+  // el encuadre: la plaza entera en el ordenador y, en el móvil, de cerca, para que los nombres se lean (8/12, plano más pequeño)
+  const encuadra = () => {
+    const v = (innerWidth <= 860 ? plano.dataset.movil : plano.dataset.ancho).split(' ').map(Number);
+    plano.setAttribute('viewBox', v.join(' '));
+    $('.escala', plano).setAttribute('transform', `translate(${v[0] + v[2] - 175} ${v[1] + 26})`);
+    $('.norte', plano).setAttribute('transform', `translate(${v[0] + 26} ${v[1] + 30})`);
+  };
+  encuadra(); addEventListener('resize', encuadra);
+
+  // ---------- el horario: la semana (cuarta vuelta, 9/12) ----------
+  // hoy, marcado en las dos semanas; la raya de ahora, solo en la de la temporada que toca; Invierno y Verano se eligen
+  const H = { invierno: { 1: [[8.5, 13.5], [15.5, 18.5]], 2: [[8.5, 13.5], [15.5, 18.5]], 3: [[8.5, 13.5], [15.5, 18.5]], 4: [[8.5, 13.5], [15.5, 18.5]], 5: [[8, 15]] },
+              verano: { 1: [[8, 15]], 2: [[8, 15]], 3: [[8, 15]], 4: [[8, 15]], 5: [[8, 15]] } };
+  const enVerano = (M.mes === 7 && M.dia >= 21) || M.mes === 8 || M.mes === 9, toca = enVerano ? 'verano' : 'invierno';
+  const hh = h => Math.floor(h) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0');
+  const semanas = $$('.semana');
+  semanas.forEach(s => { const c = $(`.col[data-d="${M.sem}"]`, s); if (c) c.classList.add('hoy'); });
+  const tiraHoy = $(`.semana[data-t="${toca}"] .col[data-d="${M.sem}"] .tira`);
+  if (tiraHoy && M.h >= 8 && M.h <= 19) { const ya = document.createElement('i'); ya.className = 'ya'; ya.style.top = ((M.h - 8) / 11 * 100).toFixed(2) + '%'; tiraHoy.append(ya); }
+  let tem = toca;
+  const estampa = s => { if (quieto) return; $$('.col', s).forEach((c, i) => $$('.franja, .anulada', c).forEach(f =>
+    f.animate([{ opacity: 0, transform: 'translateY(-10px) scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 70, easing: curva, fill: 'backwards' }))); };
+  const muestra = anima => {
+    $$('.temporada button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tem)));
+    semanas.forEach(s => { s.hidden = s.dataset.t !== tem; if (!s.hidden && anima) estampa(s); });
+  };
+  // ahora mismo, en hora de Madrid (con la temporada de hoy, no con la elegida)
+  const nombres = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
+  const hoy = H[toca], tramos = hoy[M.sem] || [], abierto = tramos.find(([a, b]) => M.h >= a && M.h < b);
+  let txt;
+  if (abierto) txt = `<b>Abierto ahora</b>, hasta las ${hh(abierto[1])}`;
+  else { const luego = tramos.find(([a]) => a > M.h);
+    if (luego) txt = `<b>Cerrado ahora</b>. Abre hoy a las ${hh(luego[0])}`;
+    else { for (let k = 1; k <= 7; k++) { const d = (M.sem + k) % 7; if (hoy[d]) { txt = `<b>Cerrado ahora</b>. Abre ${k === 1 ? 'mañana' : nombres[d]} a las ${hh(hoy[d][0][0])}`; break; } } } }
+  $('.ahora').classList.toggle('abierto', !!abierto); $('.ahora span').innerHTML = txt;
+  $$('.temporada button').forEach(b => b.addEventListener('click', () => { tem = b.dataset.t; muestra(true); }));
+  muestra(false);
+  // la primera vez que se ve la semana, las franjas se ponen día a día, como quien rellena el cuadrante
+  if ('IntersectionObserver' in window && !quieto) { const io2 = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io2.disconnect();
+      estampa($(`.semana[data-t="${tem}"]`)); }, { threshold: .3 }); io2.observe($('.horario')); }
+})();
+</script>
+</body>
+</html>

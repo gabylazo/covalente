@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Easybit School of English, simulación de Covalente</title>
+<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/SchibstedGrotesk-wght.ttf" as="font" type="font/ttf" crossorigin>
+<!-- Simulación de la web nueva de Easybit School of English (Covalente, Diseño). Primera vuelta 5/12, segunda 6/12, tercera 8/12/2026.
+     Tercera vuelta, por orden de Gabriela («Easybit, menos texto, otro diseño de marca, más fotos»): marca nueva (el ? inglés y el ¿ español con un solo punto),
+     letra nueva (Schibsted Grotesk, SIL OFL 1.1, en fuentes/), paleta nueva (tiza #F5F2EC, tinta #1C1A33, violeta #5B3FD4, coral #FF6F4E, melocotón #FFE2D8),
+     las fotos mandan en la portada, el plano de Aluche hasta la puerta y la pregunta que se arma en la banda de la prueba de nivel.
+     Se conserva el viaje desde Madrid por el mapa de Irlanda (segunda vuelta). Mapa de Irlanda: costa de Natural Earth (dominio público), 1:50 m.
+     Plano de Aluche (8/12, cuarta pasada): dibujado a mano y a escala sobre el plano zonal de Aluche del CRTM (1:1.250) como referencia de forma, repintado sin recorte;
+     generalizado y con estilo propio (plano/). La puerta, aproximada (a 0,31 km de la estación). Sin datos de datos.madrid.es ni de ningún servicio de mapas.
+     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. Sin precios. Los botones no llaman ni escriben a nadie. -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url("fuentes/SchibstedGrotesk-wght.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--tiza:#F5F2EC;--blanco:#FFFFFF;--tinta:#1C1A33;--violeta:#5B3FD4;--violeta-osc:#4630AE;--coral:#FF6F4E;--melocoton:#FFE2D8;--gris:#5A5870;--filete:#DAD5CB;--tierra:#E7E2D8;
+  --letra:"Schibsted Grotesk",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--tiza);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.incrustada{scrollbar-width:none}
+html.incrustada::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--tiza);color:var(--tinta);font:400 17px/1.55 var(--letra)}
+p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+.j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.envuelve{padding-inline:var(--lado)}
+.ico{width:20px;height:20px;flex:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:#E4E1EE;font-size:14px;line-height:1.3}
+
+/* cabecera: el logo nuevo */
+.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.marca{display:inline-flex;align-items:center;min-height:44px}
+.marca img{display:block;width:150px;height:auto}
+.cab nav{display:flex;gap:32px}
+.cab nav a{font-size:17px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cab nav a:hover{color:var(--violeta)}
+.tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;font-weight:600}
+.tel:hover{color:var(--violeta)}
+
+/* portada: las fotos mandan; al lado, el mapa de Irlanda con el viaje */
+.portada{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,2.4vw,40px);padding-block:4px 40px;align-items:start}
+.fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 210px;gap:10px;height:calc(900px - 36px - 76px - 44px)}
+.foto{position:relative;overflow:hidden;background:var(--melocoton);margin:0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto.grande{grid-column:1/-1;background:#3A3560}
+.foto.grande::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(28 26 51/.82))}
+.foto.grande h1{position:absolute;left:clamp(20px,2.6vw,40px);bottom:clamp(20px,2.6vw,36px);z-index:1;color:#fff;font-size:clamp(44px,5.6vw,84px);max-width:9.5em}
+.foto.grande h1 em{font-style:normal;color:var(--melocoton)}
+.foto.violeta{background:var(--violeta)}
+.foto figcaption{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;font-size:16px;font-weight:600;text-shadow:0 1px 8px rgb(0 0 0/.55)}
+.foto.violeta figcaption{text-shadow:none}
+
+.irlanda{display:grid;gap:12px;align-content:start}
+.mapa{position:relative;width:100%;max-width:360px;justify-self:center;margin:0}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .tierra{fill:var(--tierra);stroke:#C9C2B4;stroke-width:1}
+.mapa .punto{cursor:pointer}
+.mapa .punto circle.p{fill:var(--tinta);transition:fill 200ms var(--entra)}
+.mapa .punto circle.halo{fill:none;stroke:var(--violeta);stroke-width:1.6;opacity:0;transition:opacity 200ms var(--entra)}
+.mapa .punto.activo circle.p{fill:var(--coral)}
+.mapa .punto.activo circle.halo{opacity:1}
+.mapa text{font:600 34px var(--letra);fill:var(--tinta);paint-order:stroke;stroke:var(--tiza);stroke-width:7px;stroke-linejoin:round}
+.mapa text.mar{font-weight:400;fill:var(--gris);stroke:none}
+.mapa .etq{opacity:0;visibility:hidden;transition:opacity 200ms var(--entra),visibility 0s 200ms}
+.mapa .etq.ve{opacity:1;visibility:visible;transition:opacity 200ms var(--entra)}
+.mapa .viaje circle{fill:var(--violeta);transform-box:fill-box;transform-origin:center}
+.mapa .viaje .chico{opacity:.55}
+.mapa text.origen{fill:var(--violeta-osc)}
+.mapa .eco{fill:none;stroke:var(--coral);stroke-width:2.4;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.destinos{display:flex;flex-wrap:wrap;gap:2px 18px;border-top:1px solid var(--tinta);padding-top:6px}
+.dest{min-height:44px;font-weight:600;font-size:17px;color:var(--gris);border-bottom:2px solid transparent;transition:color 120ms var(--entra),border-color 120ms var(--entra)}
+.dest:hover{color:var(--tinta)}
+.dest[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--coral)}
+.ficha{background:var(--blanco);padding:20px 22px;box-shadow:0 1px 0 var(--filete),0 24px 48px -32px rgb(28 26 51/.35)}
+.ficha[hidden]{display:none}
+.ficha h2{font-size:28px}
+.ficha .tipo{font-size:16px;color:var(--gris);margin-top:4px}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--filete)}
+.datos div{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:500}
+.datos .ico{color:var(--violeta)}
+.completo{color:var(--violeta-osc);font-weight:700}
+.pedir{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:48px;padding:0 20px;margin-top:16px;background:var(--violeta);color:#fff;font-weight:700;font-size:17px;border-radius:3px;
+  box-shadow:0 1px 0 rgb(255 255 255/.22) inset,0 2px 0 var(--violeta-osc),0 12px 22px -14px rgb(28 26 51/.8);transition:transform 120ms var(--entra)}
+.pedir:active{transform:translateY(1px)}
+
+/* la escalera de Cambridge, con su foto */
+.cambridge{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px clamp(32px,4vw,72px);padding-block:104px;align-items:end}
+.cambridge h2,.cursos h2,.llegar h2{font-size:clamp(36px,4.2vw,60px)}
+.escalera{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:8px;margin-top:40px}
+.peldano{display:grid;align-content:start;gap:2px;width:100%;padding:14px 12px;background:var(--tierra);border-top:3px solid var(--tinta);transition:background 160ms var(--entra)}
+.peldano:nth-child(1){min-height:110px}.peldano:nth-child(2){min-height:145px}.peldano:nth-child(3){min-height:180px}
+.peldano:nth-child(4){min-height:215px}.peldano:nth-child(5){min-height:250px}.peldano:nth-child(6){min-height:285px}
+.peldano .niv{font-weight:700;font-size:16px;color:var(--violeta-osc)}
+.peldano .ex{font-weight:700;font-size:19px;line-height:1.15}
+.peldano[aria-pressed="true"]{background:var(--violeta);border-top-color:var(--coral);color:#fff}
+.peldano[aria-pressed="true"] .niv{color:var(--melocoton)}
+.peldano:hover{background:#DDD7CB}
+.peldano[aria-pressed="true"]:hover{background:var(--violeta)}
+.explica{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:20px}
+.explica p{font-size:18px;font-weight:500}
+.fino{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--violeta);font-weight:600}
+.cambridge .foto,.cursos .foto{aspect-ratio:4/5}
+
+/* la prueba de nivel: la pregunta se arma */
+.prueba{background:var(--tinta);color:#EEECF5}
+.prueba .envuelve{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px 56px;align-items:center;padding-block:64px}
+.pregunta{width:clamp(70px,7vw,100px);height:auto;overflow:visible}
+.pregunta .arriba,.pregunta .abajo,.pregunta .punto{transform-box:fill-box;transform-origin:center}
+.prueba h2{font-size:clamp(32px,3.4vw,48px);color:#fff}
+.prueba h2 em{font-style:normal;color:var(--melocoton)}
+.prueba .pedir{background:var(--coral);color:var(--tinta);box-shadow:0 1px 0 rgb(255 255 255/.4) inset,0 2px 0 #C8492D,0 12px 22px -14px #000}
+
+/* cursos en Aluche */
+.cursos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(32px,4vw,72px);padding-block:104px;align-items:center}
+.edades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:32px;border-top:1px solid var(--tinta)}
+.edades li{padding:18px 0;border-bottom:1px solid var(--filete);display:grid;gap:2px}
+.edades b{font-size:21px;font-weight:700;line-height:1.2}
+.edades span{font-size:16px;color:var(--gris)}
+
+.llegar{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:40px clamp(32px,4vw,72px);padding-block:0 104px;align-items:center}
+/* cómo llegar: el plano de Aluche, a escala, como en un cuaderno de cuadros (tercera vuelta, 8/12) */
+.plano{position:relative;background:#ECE8E0;margin:0;overflow:hidden;box-shadow:0 1px 0 var(--filete),0 24px 48px -32px rgb(28 26 51/.35)}
+.plano svg{display:block;width:100%;height:auto}
+.plano .suelo{fill:#ECE8E0}.plano .parque{fill:#DCE3D2}.plano .agua{fill:#CFD9EA}
+.plano .calle-borde{fill:none;stroke:#D3CDC1;stroke-linecap:round;stroke-linejoin:round}
+.plano .calle-firme{fill:none;stroke:#FBFAF7;stroke-linecap:round;stroke-linejoin:round}
+.plano .calle-borde.senda{stroke:none}.plano .calle-firme.senda{stroke:#F5F2EC}
+.plano .calle-firme-g{fill:#FBFAF7;stroke:#D3CDC1;stroke-width:1.2}.plano .isleta{fill:#DCE3D2}
+.plano .via{fill:none;stroke:#B6AFC6;stroke-width:9}.plano .via-traviesas{fill:none;stroke:#FBFAF7;stroke-width:2;stroke-dasharray:6 6}
+.plano .edificio{fill:#D6D0E2;stroke:#C4BDD3;stroke-width:.8}.plano .edificio.suyo{fill:var(--violeta);stroke:none}.plano .edificio.estacion{fill:#C2B8EC;stroke:none}
+.plano .nombre{font:600 11px var(--letra);fill:#4A4766;letter-spacing:.02em}.plano .nombre.mayor{font-size:12.5px}
+.plano .ruta{fill:none;stroke:var(--violeta);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.plano .ruta-punto{fill:none;stroke:var(--coral);stroke-width:11;stroke-linecap:round}
+.plano .transporte rect{fill:var(--tinta)}
+.plano .rotulo-estacion{font:800 15px var(--letra);fill:var(--tinta)}
+.plano .puerta .aro{fill:#fff;stroke:var(--tinta);stroke-width:2}.plano .puerta .p{fill:var(--coral)}
+.plano .rotulo-puerta{font:800 15px var(--letra);fill:var(--tinta);paint-order:stroke;stroke:#ECE8E0;stroke-width:4px;stroke-linejoin:round}
+.plano .rotulo-puerta.fino{font-weight:500;font-size:12px}
+.plano .norte path{fill:var(--tinta)}.plano .norte text,.plano .escala text,.plano .orientativo{font:600 11px var(--letra);fill:var(--tinta)}
+.plano .escala path{fill:none;stroke:var(--tinta);stroke-width:1.4}
+.plano .orientativo{font-weight:500;fill:#4A4766}
+/* plano más pequeño (Gabriela, 8/12): 500 px a 1440, encuadrado y con los nombres subidos para que pasen de 11 px */
+.plano .nombre{font-size:12px}.plano .nombre.mayor{font-size:13px}.plano .norte text,.plano .escala text,.plano .orientativo{font-size:11.5px}
+.modos{display:grid;gap:2px;margin-top:24px;border-top:1px solid var(--tinta)}
+.modo{display:flex;gap:14px;align-items:center;min-height:56px;padding:6px 0;border-bottom:1px solid var(--filete);font-weight:600;font-size:18px;color:var(--gris);transition:color 120ms var(--entra)}
+.modo .ico{color:var(--violeta)}
+.modo:hover{color:var(--tinta)}
+.modo[aria-pressed="true"]{color:var(--tinta)}
+.modo[aria-pressed="true"] .ico{color:var(--coral)}
+.modo .como{margin-left:auto;font-weight:400;font-size:16px;color:var(--gris);text-align:right}
+/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (Gabriela, 9/12); el plano sigue siendo nuestro */
+.plano-col{display:grid;gap:18px}
+.gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:3px;background:linear-gradient(#FFFFFF,#F6F3EE);color:var(--tinta);font-weight:700;font-size:17px;text-decoration:none;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #CFC8BB,0 12px 22px -14px rgb(28 26 51/.55);transition:transform 120ms var(--entra),background 120ms var(--entra)}
+.gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+.gmaps:hover{background:linear-gradient(#FFFFFF,#EEEAE2)}
+.gmaps:active{transform:translateY(1px)}
+.contacto{display:grid;gap:4px;margin-top:24px}
+.contacto .c{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}
+.contacto .c .ico{color:var(--violeta)}
+.contacto button.c:hover{color:var(--violeta)}
+.anos{display:inline-flex;align-items:baseline;gap:10px;margin-top:8px;font-weight:600;color:var(--gris)}
+.anos b{font-size:44px;font-weight:800;color:var(--violeta);letter-spacing:-.03em}
+
+.pie-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:28px;font-size:16px;color:var(--gris);border-top:1px solid var(--filete)}
+.pie-sim img{width:130px;height:auto;display:block}
+.pie-sim .lema{font-weight:700;color:var(--tinta)}
+.pie-sim button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--tinta);color:#fff;
+  font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
+.aviso.ve{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .cab nav{gap:20px}
+}
+@media (max-width:860px){
+  .cab nav{display:none}
+  .cab{min-height:66px}
+  .marca img{width:124px}
+  .tel span{display:none}
+  .portada,.cambridge,.cursos,.llegar{grid-template-columns:1fr}
+  .fotos{height:auto;grid-template-rows:auto auto}
+  .foto.grande{aspect-ratio:4/5}
+  .fotos .foto:not(.grande){aspect-ratio:1/1}
+  .mapa{max-width:300px}
+  .escalera{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .peldano:nth-child(n){min-height:0}
+  .peldano:nth-child(1),.peldano:nth-child(4){min-height:96px}
+  .peldano:nth-child(2),.peldano:nth-child(5){min-height:122px}
+  .peldano:nth-child(3),.peldano:nth-child(6){min-height:148px}
+  .edades{grid-template-columns:1fr 1fr}
+  .cambridge,.cursos{padding-block:72px}
+  .llegar{padding-bottom:72px}
+  .cambridge .foto,.cursos .foto{aspect-ratio:3/2}
+  .cursos .foto{order:2}
+  .prueba .envuelve{grid-template-columns:auto 1fr;padding-block:48px}
+  .prueba .pedir{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:520px){
+  .escalera{grid-template-columns:1fr;gap:6px}
+  .peldano:nth-child(n){min-height:0;display:flex;gap:12px;align-items:baseline;padding:10px 12px}
+  .peldano:nth-child(1){width:50%}.peldano:nth-child(2){width:60%}.peldano:nth-child(3){width:70%}
+  .peldano:nth-child(4){width:80%}.peldano:nth-child(5){width:90%}.peldano:nth-child(6){width:100%}
+  .peldano .ex{font-size:18px}
+  .datos{grid-template-columns:1fr}
+  .edades{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<p class="rotulo">Simulación de Covalente para Easybit. Personas y fotos creadas con IA.</p>
+<div class="cab envuelve">
+  <a class="marca" href="#verano"><img src="../marca/logo-corto.svg" alt="easybit, al principio" width="516" height="126"></a>
+  <nav aria-label="Secciones">
+    <a href="#verano">Irlanda</a>
+    <a href="#cambridge">Exámenes</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <button class="tel" type="button" aria-label="91 710 10 23" data-aviso="En su web, este número se pulsa y llama al 917 10 10 23."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg><span>91 710 10 23</span></button>
+</div>
+</header>
+
+<main>
+<section class="portada envuelve" id="verano" aria-labelledby="t-verano">
+  <div class="fotos">
+    <figure class="foto grande">
+      <img src="img/estudiantes.jpg" alt="Tres estudiantes jóvenes y su monitora sonríen en el paseo marítimo de un pueblo de la costa irlandesa." width="1600" height="1195" decoding="async" fetchpriority="high" onerror="this.remove()">
+      <h1 id="t-verano">Este verano, <em>en Irlanda</em></h1>
+    </figure>
+    <figure class="foto violeta">
+      <img src="img/familia.jpg" alt="Una estudiante española se ríe con su familia de acogida irlandesa en la cocina de su casa." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()">
+      <figcaption>En familia</figcaption>
+    </figure>
+    <figure class="foto">
+      <img src="img/costa.jpg" alt="Paseo marítimo de un pueblo de la costa irlandesa, con su barandilla, la playa de guijarros y un cabo verde al fondo." width="1600" height="1195" loading="lazy" decoding="async" onerror="this.remove()">
+      <figcaption>Junto al mar</figcaption>
+    </figure>
+  </div>
+
+  <div class="irlanda">
+    <figure class="mapa" aria-label="Mapa de Irlanda con los destinos">
+      <svg viewBox="0 0 600 687" role="group" aria-labelledby="t-mapa">
+        <title id="t-mapa">Irlanda, con los destinos de verano de Easybit: Carlingford, Bray, Dún Laoghaire, Dublín y la zona de Wicklow, Wexford y Athlone</title>
+        <path class="tierra" d="M741.9 -473.7 L742.8 -460.6 L741.6 -456.7 L739.4 -451.8 L732.2 -442.7 L713.2 -429.6 L678.6 -399.7 L658.1 -384.8 L655.3 -377.7 L653.8 -367.7 L666.0 -365.7 L670.7 -362.4 L667.8 -357.3 L649.7 -339.8 L644.3 -323.9 L658.2 -324.5 L669.7 -327.5 L692.6 -337.4 L714.0 -344.7 L724.3 -345.1 L744.4 -339.2 L748.9 -339.0 L757.5 -341.7 L766.1 -342.2 L824.4 -340.4 L840.6 -343.8 L851.3 -339.7 L860.2 -329.4 L868.8 -310.5 L868.5 -307.3 L863.4 -298.7 L853.9 -287.9 L845.7 -273.0 L843.3 -264.9 L841.7 -256.1 L839.1 -248.0 L822.8 -209.8 L807.0 -188.6 L799.9 -173.6 L791.2 -161.6 L782.8 -154.0 L773.8 -149.0 L747.9 -143.7 L740.6 -139.8 L732.0 -133.2 L722.9 -129.9 L733.5 -130.4 L744.1 -134.0 L763.3 -135.4 L785.5 -122.7 L783.4 -112.4 L774.5 -104.2 L754.3 -102.9 L735.4 -84.7 L726.9 -79.1 L717.9 -76.3 L706.6 -77.1 L686.2 -82.0 L677.2 -87.1 L685.3 -78.8 L694.5 -74.4 L747.7 -64.2 L750.9 -65.3 L767.9 -76.1 L790.5 -76.2 L833.6 -56.4 L846.0 -41.2 L863.8 -19.4 L873.5 -11.0 L880.4 -3.3 L884.7 8.3 L893.1 46.4 L902.6 83.6 L915.1 124.0 L920.7 135.2 L928.2 143.0 L965.8 161.1 L974.2 167.1 L988.8 184.5 L1002.8 203.0 L1015.9 217.2 L1030.1 228.7 L1023.2 234.7 L1018.5 244.1 L1022.0 256.9 L1027.8 269.1 L1039.1 288.7 L1049.1 310.0 L1045.4 306.8 L1041.5 305.0 L1036.2 305.5 L1031.1 304.5 L1021.5 297.8 L1012.4 289.6 L994.2 292.9 L984.0 291.5 L975.2 291.7 L991.9 296.4 L1010.1 296.7 L1050.3 332.5 L1063.9 353.7 L1072.0 381.8 L1066.5 394.4 L1057.9 402.5 L1049.9 411.9 L1042.5 422.4 L1064.7 437.9 L1069.5 437.4 L1074.5 435.2 L1079.2 430.0 L1087.2 417.2 L1091.3 412.6 L1105.2 411.0 L1116.8 411.9 L1128.4 414.8 L1138.6 413.9 L1159.2 419.4 L1169.7 424.3 L1195.9 446.7 L1201.5 458.9 L1204.1 474.7 L1204.4 492.1 L1200.0 508.1 L1195.0 522.6 L1191.9 541.2 L1189.7 547.9 L1186.6 553.2 L1172.7 567.9 L1163.5 573.9 L1159.6 571.3 L1155.5 571.7 L1155.0 575.2 L1159.4 582.7 L1159.5 591.8 L1151.3 598.5 L1143.0 601.3 L1129.1 597.8 L1109.7 610.3 L1123.6 616.7 L1126.4 623.5 L1122.9 635.5 L1114.2 640.9 L1104.5 643.2 L1094.6 643.8 L1086.4 646.8 L1078.5 652.4 L1088.4 649.4 L1095.3 652.0 L1099.6 662.2 L1103.5 665.0 L1122.8 669.4 L1134.8 669.3 L1157.8 666.9 L1168.9 666.9 L1172.9 668.8 L1172.9 677.1 L1171.2 697.7 L1168.1 702.0 L1137.6 719.2 L1131.3 731.3 L1129.5 738.6 L1111.7 737.3 L1103.3 745.1 L1088.8 750.2 L1077.6 755.7 L1066.6 762.6 L1057.6 764.6 L1018.7 756.4 L995.2 757.1 L963.3 764.3 L955.1 763.1 L942.8 756.2 L930.2 751.6 L915.7 749.6 L903.2 743.3 L911.0 755.4 L893.6 767.1 L885.6 769.5 L877.3 769.1 L860.4 772.3 L844.7 770.7 L847.0 779.0 L851.2 786.3 L847.8 789.4 L844.2 790.2 L814.3 784.7 L810.0 785.8 L806.3 790.8 L795.5 788.1 L784.9 779.6 L773.6 773.8 L761.8 771.1 L752.4 772.1 L713.8 785.5 L706.1 799.0 L702.3 818.1 L696.7 835.1 L687.6 848.2 L676.8 849.9 L666.6 840.9 L647.3 830.9 L640.7 824.1 L638.6 823.7 L636.4 826.1 L628.9 829.2 L621.0 829.3 L608.9 832.0 L587.8 840.1 L579.3 845.6 L561.0 860.9 L557.3 865.1 L550.6 880.4 L540.5 883.1 L531.2 873.3 L520.6 869.8 L509.4 873.2 L502.7 878.4 L499.5 874.2 L499.4 865.5 L507.6 855.1 L529.3 847.2 L548.4 826.8 L557.8 814.4 L561.5 807.4 L566.1 803.0 L572.0 801.3 L575.1 793.6 L601.6 762.5 L603.8 755.4 L605.1 742.7 L607.3 730.4 L628.9 722.5 L639.2 696.7 L642.1 694.6 L672.2 689.9 L694.5 690.3 L716.7 695.3 L728.0 695.8 L739.4 694.0 L748.4 687.1 L763.7 662.0 L772.3 651.0 L782.2 641.0 L791.4 629.6 L806.4 608.5 L796.3 615.7 L784.0 627.3 L776.9 634.0 L754.4 640.7 L744.7 647.6 L727.7 663.1 L724.5 664.4 L698.8 660.7 L679.7 640.5 L667.5 632.3 L662.5 631.4 L657.3 633.8 L646.2 636.3 L634.8 635.9 L640.6 626.6 L648.5 621.4 L630.8 617.8 L625.9 614.9 L620.4 608.4 L606.5 607.3 L599.9 609.0 L588.8 617.6 L571.2 626.8 L550.0 614.0 L545.9 608.5 L546.0 597.7 L542.8 589.2 L536.9 586.2 L544.4 575.1 L553.5 567.7 L573.5 560.4 L603.7 543.0 L620.7 535.5 L636.4 522.7 L642.9 514.9 L647.6 504.3 L652.3 491.2 L659.0 480.5 L652.5 478.0 L649.6 470.0 L650.4 461.8 L653.4 454.6 L650.7 445.5 L645.9 436.1 L646.2 428.7 L647.5 420.8 L635.3 421.2 L623.2 423.7 L612.2 429.3 L601.6 436.9 L592.1 438.3 L592.2 432.2 L596.3 424.7 L607.1 414.0 L618.6 405.1 L622.6 398.4 L625.9 390.5 L631.6 384.2 L646.6 372.4 L675.3 359.0 L679.6 358.2 L690.9 359.7 L701.9 357.7 L711.6 352.9 L721.3 351.9 L743.1 365.7 L736.6 344.3 L746.2 339.1 L760.1 358.5 L765.3 360.6 L776.2 357.8 L772.0 354.5 L767.1 354.3 L760.7 351.4 L755.2 345.2 L746.2 325.4 L746.7 313.7 L752.8 301.5 L759.5 290.3 L753.9 288.0 L749.4 283.8 L748.1 272.5 L749.8 262.6 L761.9 253.9 L765.5 240.6 L767.0 226.0 L765.0 219.3 L753.0 220.4 L747.2 223.1 L741.9 227.4 L736.6 227.2 L721.8 211.0 L713.3 198.8 L698.2 172.9 L696.0 157.4 L708.1 124.1 L726.9 102.8 L748.9 95.3 L744.7 93.9 L711.0 93.6 L700.0 96.3 L689.7 105.0 L683.9 107.6 L677.8 108.6 L672.2 113.0 L666.8 119.0 L661.2 122.8 L649.9 121.8 L644.5 123.1 L640.6 119.6 L637.3 113.9 L633.0 112.3 L628.2 114.1 L618.1 121.9 L607.9 126.5 L595.5 121.6 L579.2 112.4 L576.0 115.8 L572.4 124.2 L570.4 137.5 L558.8 126.0 L549.0 110.6 L545.7 101.0 L545.5 90.1 L550.8 85.9 L556.6 89.7 L565.2 64.0 L582.4 30.4 L588.5 20.6 L592.7 7.8 L592.0 -0.6 L588.2 -7.7 L572.2 -23.8 L572.4 -36.9 L574.1 -51.7 L578.5 -60.6 L580.3 -62.3 L601.5 -62.1 L593.2 -66.7 L576.8 -80.1 L577.0 -84.8 L580.9 -97.2 L579.1 -95.9 L575.6 -90.2 L568.8 -76.4 L564.7 -73.1 L553.1 -69.9 L551.0 -63.0 L549.1 -61.3 L543.3 -60.5 L541.5 -54.1 L538.5 -60.6 L538.4 -71.9 L540.7 -82.4 L545.1 -90.6 L562.2 -109.2 L553.9 -103.4 L535.0 -86.2 L525.4 -75.0 L522.8 -71.1 L522.0 -67.9 L522.1 -64.2 L526.4 -44.4 L525.2 -35.2 L508.9 25.6 L505.8 31.7 L503.0 34.9 L500.3 35.6 L492.3 34.5 L488.7 29.9 L488.8 24.8 L490.3 17.0 L497.0 -11.8 L499.9 -19.8 L504.3 -27.3 L513.9 -40.3 L507.2 -38.6 L504.5 -39.5 L502.6 -42.0 L503.9 -80.7 L509.0 -93.4 L511.0 -111.9 L515.4 -127.8 L520.6 -139.3 L524.6 -154.1 L530.5 -160.7 L532.1 -170.7 L538.8 -181.6 L544.0 -193.0 L541.2 -191.8 L508.2 -162.2 L499.8 -156.9 L488.3 -158.3 L479.5 -161.6 L472.7 -168.6 L469.6 -182.1 L461.2 -182.4 L453.9 -184.8 L454.0 -186.6 L463.4 -193.9 L478.3 -196.4 L492.3 -208.1 L479.9 -216.1 L480.9 -218.6 L491.8 -225.3 L505.6 -248.0 L508.4 -268.8 L501.8 -278.6 L499.4 -285.0 L486.2 -292.1 L484.0 -301.3 L485.5 -306.4 L489.8 -311.4 L496.3 -315.2 L506.5 -319.0 L497.3 -322.9 L493.8 -327.6 L491.2 -334.4 L491.0 -338.4 L495.7 -355.9 L498.5 -363.2 L504.0 -372.4 L528.7 -371.9 L531.5 -376.0 L534.3 -376.1 L546.9 -372.4 L545.1 -376.4 L524.4 -398.3 L522.6 -402.5 L528.4 -414.3 L528.9 -419.6 L528.0 -425.2 L529.7 -429.5 L536.2 -431.5 L556.2 -431.3 L561.1 -433.3 L558.9 -439.0 L554.2 -446.5 L553.3 -452.8 L554.4 -458.3 L554.7 -469.5 L555.6 -474.4 L560.3 -481.8 L564.2 -484.0 L569.1 -485.3 L580.0 -482.9 L584.2 -479.9 L589.0 -472.8 L592.6 -473.4 L606.2 -481.1 L610.3 -482.2 L615.9 -473.3 L639.2 -480.4 L670.5 -483.5 L689.4 -488.2 L709.2 -489.9 L727.7 -495.2 L747.3 -492.8 L748.0 -489.7 L747.0 -485.4 L741.9 -473.7Z M354.4 78.8 L361.8 80.1 L368.5 75.0 L376.5 58.7 L382.0 57.7 L388.1 59.0 L400.1 57.0 L421.4 49.4 L430.9 49.2 L444.4 53.2 L454.4 53.1 L463.3 64.8 L468.0 83.1 L479.1 101.2 L493.6 117.0 L494.2 126.7 L489.0 131.8 L478.2 138.3 L478.2 145.1 L485.4 141.7 L491.6 140.1 L506.4 141.6 L511.6 148.6 L515.2 159.1 L517.1 167.7 L515.8 177.0 L511.8 174.1 L507.8 165.7 L503.2 161.9 L498.0 159.8 L500.4 171.3 L499.4 186.6 L501.7 188.1 L508.8 188.3 L504.1 204.1 L494.5 208.3 L483.2 209.9 L480.5 215.5 L478.5 222.7 L472.6 233.4 L464.9 239.4 L455.3 238.2 L445.9 233.4 L449.9 239.0 L451.7 244.8 L444.7 247.0 L437.4 245.8 L433.8 249.6 L433.6 257.0 L436.0 266.4 L440.9 273.1 L444.9 288.2 L448.1 305.0 L453.2 315.1 L454.2 327.6 L453.5 333.8 L454.4 344.9 L452.2 348.8 L453.8 359.2 L459.8 380.8 L462.4 392.8 L464.1 419.0 L459.9 428.8 L454.2 438.1 L450.5 449.2 L447.7 461.1 L446.0 480.3 L433.8 502.8 L428.6 508.4 L422.6 511.9 L435.7 527.7 L425.0 534.7 L413.2 536.9 L400.3 533.0 L392.2 533.4 L384.8 538.5 L381.9 541.6 L379.6 540.1 L374.7 527.2 L371.1 540.6 L363.6 544.8 L350.8 543.9 L329.4 547.5 L321.2 551.3 L317.8 557.2 L315.3 564.1 L311.9 568.2 L308.1 570.3 L291.6 575.4 L288.4 577.4 L280.7 588.5 L270.7 594.9 L262.4 596.8 L255.0 590.4 L252.0 586.5 L248.5 584.5 L237.2 584.8 L240.8 586.8 L243.1 591.4 L244.2 600.1 L242.9 608.7 L237.4 613.1 L230.7 613.9 L220.2 622.7 L206.2 625.2 L198.7 633.4 L152.7 647.2 L150.1 647.4 L143.8 643.8 L136.9 642.3 L130.0 643.4 L110.7 651.1 L101.4 649.6 L113.3 630.4 L129.3 620.7 L131.0 618.0 L125.7 616.7 L95.3 623.4 L84.8 629.2 L74.2 630.8 L79.1 622.1 L92.7 610.1 L100.0 604.4 L104.5 602.2 L109.6 595.1 L123.9 587.1 L77.7 603.6 L65.6 601.6 L62.7 597.0 L53.2 599.2 L49.6 588.0 L63.7 571.1 L71.8 563.9 L81.5 559.9 L90.9 554.3 L94.3 547.4 L89.9 545.2 L62.0 547.0 L48.5 545.5 L49.3 540.0 L51.7 534.0 L65.6 523.7 L73.1 522.0 L79.8 523.0 L86.4 525.6 L91.7 529.1 L107.4 527.1 L100.9 520.5 L99.7 507.1 L94.7 502.6 L101.1 496.3 L108.5 492.6 L120.7 479.7 L125.1 477.7 L149.4 474.6 L175.6 467.8 L201.6 458.5 L188.3 453.3 L181.9 446.4 L171.6 460.3 L164.2 465.6 L143.4 468.5 L136.8 466.9 L127.5 462.6 L124.6 464.2 L121.9 467.6 L108.2 474.4 L93.7 476.1 L110.5 463.5 L131.9 442.3 L136.7 435.6 L143.5 423.9 L141.4 418.7 L137.0 415.7 L152.5 391.7 L157.9 387.4 L167.8 386.7 L175.1 382.9 L178.3 382.9 L181.2 381.4 L187.6 374.2 L177.8 369.7 L167.6 367.3 L136.1 369.8 L132.0 369.3 L128.1 367.1 L125.5 363.9 L123.6 355.7 L121.3 353.9 L114.2 353.9 L107.2 356.4 L102.3 356.2 L97.5 352.6 L105.2 344.2 L95.3 342.3 L85.3 343.9 L77.0 341.4 L76.8 336.1 L80.5 330.9 L75.6 326.0 L74.6 319.7 L79.8 316.6 L85.6 317.6 L97.3 313.0 L112.3 310.8 L99.4 306.2 L94.3 302.3 L94.1 296.3 L95.1 291.2 L110.0 282.5 L125.9 278.7 L124.7 273.0 L125.8 266.8 L109.8 265.0 L93.9 269.4 L95.6 257.6 L99.4 246.9 L100.1 239.9 L99.4 232.4 L92.0 235.6 L91.1 225.0 L87.9 217.7 L76.9 222.7 L77.2 213.1 L80.3 206.4 L86.1 203.5 L91.8 204.8 L102.4 204.6 L112.7 199.6 L127.4 198.3 L150.9 199.9 L167.1 214.1 L171.2 211.6 L177.7 202.6 L180.7 201.6 L205.1 205.5 L220.2 210.7 L224.2 209.1 L222.1 199.1 L216.8 192.2 L223.4 183.1 L231.3 177.0 L236.6 173.9 L248.9 170.1 L254.3 166.6 L257.8 154.9 L263.5 145.2 L232.7 150.3 L203.4 138.8 L208.1 130.7 L214.3 126.0 L224.9 122.5 L225.9 118.3 L231.3 114.8 L240.3 105.5 L237.0 93.4 L238.7 84.6 L245.2 78.8 L247.2 70.6 L250.0 64.5 L263.1 62.3 L275.6 56.7 L280.1 57.2 L294.9 55.9 L299.9 58.2 L298.8 48.2 L307.9 46.9 L311.4 48.9 L313.0 56.0 L317.1 60.5 L318.4 68.3 L315.6 74.4 L311.0 79.1 L315.3 83.9 L308.7 92.5 L315.8 88.8 L325.9 80.4 L325.3 73.4 L323.6 64.7 L320.8 56.9 L322.1 48.2 L327.8 42.8 L342.7 40.1 L336.6 30.3 L342.0 29.4 L347.9 31.5 L356.6 39.1 L365.7 45.1 L375.1 49.9 L366.1 59.4 L355.0 66.0 L350.6 73.2 L354.4 78.8Z M617.9 218.0 L598.6 238.2 L590.8 234.6 L584.2 236.5 L582.3 235.9 L586.1 228.6 L590.6 211.7 L598.6 204.9 L608.7 187.4 L616.7 182.5 L619.5 183.2 L621.2 184.9 L625.0 204.6 L619.8 211.6 L617.9 218.0Z M551.9 16.2 L539.9 16.3 L535.5 14.9 L530.3 11.0 L524.5 -10.9 L526.6 -18.7 L529.0 -22.5 L531.6 -25.4 L537.9 -26.7 L544.2 -22.5 L546.6 -18.7 L551.9 -3.8 L552.9 8.9 L551.9 16.2Z M487.8 -126.9 L449.9 -118.0 L436.8 -118.8 L435.6 -123.1 L438.2 -126.1 L449.1 -128.9 L453.4 -150.3 L437.1 -160.1 L436.2 -162.8 L437.5 -167.5 L439.4 -169.6 L449.3 -174.6 L453.5 -175.7 L456.9 -175.0 L463.8 -169.3 L471.7 -157.3 L482.3 -155.4 L489.4 -150.3 L487.8 -126.9Z M454.4 -60.8 L457.8 -40.3 L461.2 -27.6 L461.4 -23.2 L458.2 -17.2 L442.6 -9.1 L437.6 -9.1 L437.4 -11.0 L441.0 -19.2 L437.9 -28.5 L439.4 -35.5 L437.9 -36.8 L434.9 -35.8 L423.6 -24.6 L419.9 -23.5 L419.5 -25.8 L422.2 -35.0 L422.6 -41.3 L424.3 -45.1 L427.3 -48.7 L431.0 -51.3 L433.9 -51.7 L437.0 -49.0 L446.1 -56.6 L454.4 -60.8Z M469.5 -42.3 L467.5 -40.5 L462.7 -41.0 L460.9 -43.6 L459.9 -47.5 L459.8 -54.8 L462.7 -60.0 L475.1 -67.8 L469.5 -70.6 L469.3 -72.6 L472.5 -79.1 L485.8 -89.3 L489.3 -91.1 L492.8 -90.8 L486.0 -72.8 L469.5 -42.3Z M638.4 356.0 L642.4 359.0 L652.4 358.5 L649.1 365.1 L638.1 372.5 L630.6 379.8 L621.6 385.9 L617.3 378.9 L612.2 379.2 L604.5 365.7 L603.1 345.6 L613.2 340.3 L627.1 340.7 L638.4 356.0Z M90.7 261.4 L90.2 266.0 L83.2 260.3 L79.8 254.0 L60.4 251.1 L68.5 244.9 L72.4 246.7 L86.1 247.1 L89.9 249.6 L90.7 261.4Z"/>
+        <text class="origen" x="592" y="676" text-anchor="end" aria-hidden="true">desde Madrid</text>
+        <g class="viaje" aria-hidden="true"></g>
+        <g class="punto" data-d="carlingford" tabindex="0" role="button" aria-label="Carlingford"><circle class="halo" cx="448.8" cy="240.7" r="15"/><circle class="p" cx="448.8" cy="240.7" r="7"/><circle cx="448.8" cy="240.7" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="carlingford" x="424.8" y="250.7" text-anchor="end" aria-hidden="true">Carlingford</text>
+        <g class="punto" data-d="bray" tabindex="0" role="button" aria-label="Bray"><circle class="halo" cx="457.3" cy="374.9" r="15"/><circle class="p" cx="457.3" cy="374.9" r="7"/><circle cx="457.3" cy="374.9" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="bray" x="433.3" y="384.9" text-anchor="end" aria-hidden="true">Bray</text>
+        <g class="punto" data-d="dunlaoghaire" tabindex="0" role="button" aria-label="Dún Laoghaire"><circle class="halo" cx="453.9" cy="360.3" r="15"/><circle class="p" cx="453.9" cy="360.3" r="7"/><circle cx="453.9" cy="360.3" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="dunlaoghaire" x="429.9" y="370.3" text-anchor="end" aria-hidden="true">Dún Laoghaire</text>
+        <g class="punto" data-d="dcu" tabindex="0" role="button" aria-label="Dublín"><circle class="halo" cx="442.2" cy="345.7" r="15"/><circle class="p" cx="442.2" cy="345.7" r="7"/><circle cx="442.2" cy="345.7" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="dcu" x="418.2" y="355.7" text-anchor="end" aria-hidden="true">Dublín</text>
+        <g class="punto" data-d="familia" tabindex="0" role="button" aria-label="Wicklow"><circle class="halo" cx="462.9" cy="410.5" r="15"/><circle class="p" cx="462.9" cy="410.5" r="7"/><circle cx="462.9" cy="410.5" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="familia" x="438.9" y="420.5" text-anchor="end" aria-hidden="true">Wicklow</text>
+        <g class="punto" data-d="familia" tabindex="0" role="button" aria-label="Wexford"><circle class="halo" cx="422.5" cy="513.2" r="15"/><circle class="p" cx="422.5" cy="513.2" r="7"/><circle cx="422.5" cy="513.2" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="familia" x="398.5" y="523.2" text-anchor="end" aria-hidden="true">Wexford</text>
+        <g class="punto" data-d="familia" tabindex="0" role="button" aria-label="Athlone"><circle class="halo" cx="281.8" cy="339.6" r="15"/><circle class="p" cx="281.8" cy="339.6" r="7"/><circle cx="281.8" cy="339.6" r="22" fill="transparent"/></g>
+        <text class="etq" data-d="familia" x="257.8" y="349.6" text-anchor="end" aria-hidden="true">Athlone</text>
+      </svg>
+    </figure>
+    <div class="destinos" role="group" aria-label="Destinos">
+      <button class="dest" type="button" data-d="carlingford" aria-pressed="true">Carlingford</button>
+      <button class="dest" type="button" data-d="bray" aria-pressed="false">Bray</button>
+      <button class="dest" type="button" data-d="familia" aria-pressed="false">En familia</button>
+      <button class="dest" type="button" data-d="dunlaoghaire" aria-pressed="false">Dún Laoghaire</button>
+      <button class="dest" type="button" data-d="dcu" aria-pressed="false">DCU</button>
+    </div>
+    <div class="fichas" aria-live="polite">
+      <article class="ficha" data-d="carlingford">
+        <h2>Carlingford</h2><p class="tipo">Campamento de aventura</p>
+        <dl class="datos"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><dt class="vh">Edad</dt><dd>10 a 17 años</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg><dt class="vh">Fechas</dt><dd>21/6 a 12/7 <span class="completo">Completo</span></dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><dt class="vh">Alojamiento</dt><dd>Familia irlandesa</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg><dt class="vh">Incluye</dt><dd>Vuelo y monitor</dd></div></dl>
+        <button class="pedir" type="button" data-aviso="En su web, este botón pediría cita para la reunión informativa de Carlingford."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir la reunión</button>
+      </article>
+      <article class="ficha" data-d="bray" hidden>
+        <h2>Bray</h2><p class="tipo">Inglés junto al mar</p>
+        <dl class="datos"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><dt class="vh">Edad</dt><dd>12 a 17 años</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg><dt class="vh">Fechas</dt><dd>21/6 a 12/7</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><dt class="vh">Alojamiento</dt><dd>Familia irlandesa</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg><dt class="vh">Incluye</dt><dd>Vuelo y monitor</dd></div></dl>
+        <button class="pedir" type="button" data-aviso="En su web, este botón pediría cita para la reunión informativa de Bray."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir la reunión</button>
+      </article>
+      <article class="ficha" data-d="familia" hidden>
+        <h2>En familia</h2><p class="tipo">Wicklow, Wexford y Athlone</p>
+        <dl class="datos"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><dt class="vh">Edad</dt><dd>12 a 17 años</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg><dt class="vh">Duración</dt><dd>3 semanas</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><dt class="vh">Elija</dt><dd>Hípica o granja</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg><dt class="vh">Incluye</dt><dd>Vuelo y coordinador</dd></div></dl>
+        <button class="pedir" type="button" data-aviso="En su web, este botón pediría cita para la reunión informativa de la inmersión en familia."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir la reunión</button>
+      </article>
+      <article class="ficha" data-d="dunlaoghaire" hidden>
+        <h2>Dún Laoghaire</h2><p class="tipo">Programa internacional</p>
+        <dl class="datos"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><dt class="vh">Edad</dt><dd>Desde 16 años</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg><dt class="vh">Duración</dt><dd>2 semanas</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><dt class="vh">Alojamiento</dt><dd>Familia irlandesa</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg><dt class="vh">Incluye</dt><dd>Excursiones</dd></div></dl>
+        <button class="pedir" type="button" data-aviso="En su web, este botón abriría la inscripción del programa de Dún Laoghaire."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir información</button>
+      </article>
+      <article class="ficha" data-d="dcu" hidden>
+        <h2>Dublin City University</h2><p class="tipo">Para adultos</p>
+        <dl class="datos"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><dt class="vh">Edad</dt><dd>Desde 17 años</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg><dt class="vh">Empieza</dt><dd>Cualquier lunes</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><dt class="vh">Alojamiento</dt><dd>Familia o residencia</dd></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg><dt class="vh">Incluye</dt><dd>Certificado</dd></div></dl>
+        <button class="pedir" type="button" data-aviso="En su web, este botón abriría la inscripción del programa de Dublin City University."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir información</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cambridge envuelve" id="cambridge" aria-labelledby="t-cam">
+  <div>
+    <h2 id="t-cam">Exámenes de Cambridge</h2>
+    <div class="escalera" role="group" aria-label="Los exámenes, de menos a más nivel">
+      <button class="peldano" type="button" data-e="0" aria-pressed="false"><span class="niv">A1</span><span class="ex">Young Learners</span></button>
+      <button class="peldano" type="button" data-e="1" aria-pressed="false"><span class="niv">A2</span><span class="ex">Key</span></button>
+      <button class="peldano" type="button" data-e="2" aria-pressed="false"><span class="niv">B1</span><span class="ex">Preliminary</span></button>
+      <button class="peldano" type="button" data-e="3" aria-pressed="true"><span class="niv">B2</span><span class="ex">First</span></button>
+      <button class="peldano" type="button" data-e="4" aria-pressed="false"><span class="niv">C1</span><span class="ex">Advanced</span></button>
+      <button class="peldano" type="button" data-e="5" aria-pressed="false"><span class="niv">C2</span><span class="ex">Proficiency</span></button>
+    </div>
+    <div class="explica">
+      <p id="explica-t" aria-live="polite">Hablar con fluidez</p>
+      <button class="fino" type="button" data-aviso="En su web, aquí estarían las fechas de 2026 de cada examen, escritas y al día."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Fechas de 2026</button>
+    </div>
+  </div>
+  <figure class="foto">
+    <img src="img/examen.jpg" alt="Una alumna joven sonríe con su certificado de Cambridge en la mano, en un aula luminosa." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()">
+  </figure>
+</section>
+
+<section class="prueba" aria-labelledby="t-prueba">
+  <div class="envuelve">
+    <svg class="pregunta" viewBox="0 0 55.32 123.68" aria-hidden="true" focusable="false"><g transform="translate(0 0) scale(1) translate(-1.12 71.63)"><path class="arriba" fill="#F5F2EC" d="M22.36-24.51L22.36-24.51L22.27-27.49Q22.22-31.25 23.32-33.50Q24.41-35.74 26.20-37.08Q27.98-38.43 29.98-39.38Q31.98-40.33 33.76-41.43Q35.55-42.53 36.69-44.34Q37.84-46.14 37.84-49.27L37.84-49.27Q37.84-54.05 35.16-55.96Q32.47-57.86 28.86-57.86L28.86-57.86Q24.71-57.86 22.58-56.01Q20.46-54.15 19.63-51.42Q18.80-48.68 18.60-45.90L18.60-45.90L1.12-50.68Q1.71-54.88 4.10-58.67Q6.49-62.45 10.23-65.36Q13.96-68.26 18.77-69.95Q23.58-71.63 29.05-71.63L29.05-71.63Q33.79-71.63 38.53-70.31Q43.26-68.99 47.24-66.33Q51.22-63.67 53.61-59.67Q56.01-55.66 56.01-50.34L56.01-50.34Q56.01-45.36 54.00-42.33Q52.00-39.31 49.02-37.50Q46.04-35.69 43.02-34.38Q39.99-33.06 37.84-31.57Q35.69-30.08 35.45-27.49L35.45-27.49L35.21-24.56Q32.18-25.44 28.83-25.42Q25.49-25.39 22.36-24.51Z"/><path class="abajo" fill="#F5F2EC" d="M35.21 4.93L35.21 4.93L35.30 7.91Q35.35 11.67 34.25 13.92Q33.15 16.16 31.37 17.50Q29.59 18.85 27.59 19.80Q25.59 20.75 23.80 21.85Q22.02 22.95 20.87 24.76Q19.73 26.56 19.73 29.69L19.73 29.69Q19.73 34.47 22.41 36.38Q25.10 38.28 28.71 38.28L28.71 38.28Q32.86 38.28 34.99 36.43Q37.11 34.57 37.94 31.84Q38.77 29.10 38.96 26.32L38.96 26.32L56.45 31.10Q55.86 35.30 53.47 39.09Q51.07 42.87 47.34 45.78Q43.60 48.68 38.79 50.37Q33.98 52.05 28.52 52.05L28.52 52.05Q23.78 52.05 19.04 50.73Q14.31 49.41 10.33 46.75Q6.35 44.09 3.96 40.09Q1.56 36.08 1.56 30.76L1.56 30.76Q1.56 25.78 3.56 22.75Q5.57 19.73 8.54 17.92Q11.52 16.11 14.55 14.79Q17.58 13.48 19.73 11.99Q21.88 10.50 22.12 7.91L22.12 7.91L22.36 4.98Q25.39 5.86 28.74 5.83Q32.08 5.81 35.21 4.93Z"/><path class="punto" fill="#FF6F4E" d="M28.81 1.32L28.81 1.32Q23.73 1.32 20.70-1.68Q17.68-4.69 17.68-9.77L17.68-9.77Q17.68-14.84 20.70-17.87Q23.73-20.90 28.81-20.90L28.81-20.90Q33.89-20.90 36.89-17.87Q39.89-14.84 39.89-9.77L39.89-9.77Q39.89-4.69 36.89-1.68Q33.89 1.32 28.81 1.32Z"/></g></svg>
+    <h2 id="t-prueba">¿Qué nivel tiene? <em>La prueba es gratis.</em></h2>
+    <button class="pedir" type="button" data-aviso="En su web, este botón pediría la prueba de nivel con la edad y el nivel que cree tener."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pedir la prueba</button>
+  </div>
+</section>
+
+<section class="cursos envuelve" id="cursos" aria-labelledby="t-cursos">
+  <figure class="foto">
+    <img src="img/clase.jpg" alt="Alumnos adultos y su profesora se ríen durante una clase de inglés en un aula de Aluche." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()">
+  </figure>
+  <div>
+    <h2 id="t-cursos">En Aluche, todo el curso</h2>
+    <ul class="edades">
+      <li><b>Infant Club</b><span>Desde 4 años</span></li>
+      <li><b>Niños</b><span><span data-cifra>6</span> niveles</span></li>
+      <li><b>Jóvenes</b><span><span data-cifra>7</span> niveles</span></li>
+      <li><b>Adultos</b><span><span data-cifra>6</span> niveles</span></li>
+      <li><b>One-to-One</b><span>Individuales</span></li>
+      <li><b>Escuelas Pías</b><span>Extraescolares</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="llegar envuelve" id="llegar" aria-labelledby="t-llegar">
+  <div class="plano-col">
+  <figure class="plano">
+    <svg viewBox="0 0 500 470" role="img" aria-labelledby="t-plano" id="plano-svg">
+      <title id="t-plano">Plano orientativo de Aluche. Easybit está en la calle Camarena 256; la estación de Aluche (metro, línea 5, y Cercanías, C-5) y el intercambiador de autobuses quedan a unos 300 metros al suroeste, por la calle de Valmojado.</title>
+      <defs><pattern id="cuadricula" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#5B3FD4" stroke-opacity=".08" stroke-width=".6"/></pattern></defs>
+      <g aria-hidden="true">
+      <rect class="suelo" x="0" y="0" width="500" height="470"/>
+<path class="parque" d="M60 0 L215 0 L212 50 L185 110 L168 155 L128 162 L90 130 L60 90 Z"/>
+<path class="parque" d="M0 420 L90 420 L140 470 L0 470 Z"/>
+<path class="agua" d="M128 10 L158 8 L164 30 L150 52 L132 46 L124 25 Z"/>
+<path class="calle-borde senda" stroke-width="7.4" d="M370 170 L500 160"/>
+<path class="calle-borde " stroke-width="11.4" d="M200 330 L312 258"/>
+<path class="calle-borde " stroke-width="11.4" d="M220 370 L320 298"/>
+<path class="calle-borde " stroke-width="13.4" d="M175 310 L230 375 L278 422 L350 440 L520 432"/>
+<path class="calle-borde " stroke-width="14.4" d="M158 278 L240 246 L300 238 L345 250"/>
+<path class="calle-borde " stroke-width="15.4" d="M152 232 L185 190 L220 130 L250 60 L272 -5"/>
+<path class="calle-borde " stroke-width="15.4" d="M255 480 L292 402 L320 330 L345 250 L370 170 L390 80 L400 -5"/>
+<path class="calle-borde " stroke-width="16.4" d="M128 262 L60 182 L-30 60"/>
+<path class="calle-borde mayor" stroke-width="28.4" d="M122 298 L-40 395"/>
+<path class="calle-borde mayor" stroke-width="36.4" d="M-80 190 L240 510"/>
+<path class="calle-firme senda" stroke-width="5" d="M370 170 L500 160"/>
+<path class="calle-firme " stroke-width="9" d="M200 330 L312 258"/>
+<path class="calle-firme " stroke-width="9" d="M220 370 L320 298"/>
+<path class="calle-firme " stroke-width="11" d="M175 310 L230 375 L278 422 L350 440 L520 432"/>
+<path class="calle-firme " stroke-width="12" d="M158 278 L240 246 L300 238 L345 250"/>
+<path class="calle-firme " stroke-width="13" d="M152 232 L185 190 L220 130 L250 60 L272 -5"/>
+<path class="calle-firme " stroke-width="13" d="M255 480 L292 402 L320 330 L345 250 L370 170 L390 80 L400 -5"/>
+<path class="calle-firme " stroke-width="14" d="M128 262 L60 182 L-30 60"/>
+<path class="calle-firme mayor" stroke-width="26" d="M122 298 L-40 395"/>
+<path class="calle-firme mayor" stroke-width="34" d="M-80 190 L240 510"/>
+<circle class="calle-firme-g" cx="150" cy="250" r="20"/><circle class="isleta" cx="150" cy="250" r="9"/>
+<path class="via" d="M-90 -7 L220 480"/><path class="via-traviesas" d="M-90 -7 L220 480"/>
+<path class="edificio" d="M265.3 86.1 L332.3 108.1 L337.7 91.9 L270.7 69.9 Z"/>
+<path class="edificio" d="M250.0 115.0 L325.0 143.0 L331.0 127.0 L256.0 99.0 Z"/>
+<path class="edificio" d="M235.9 150.2 L315.9 170.2 L320.1 153.8 L240.1 133.8 Z"/>
+<path class="edificio" d="M217.2 186.0 L290.2 211.0 L295.8 195.0 L222.8 170.0 Z"/>
+<path class="edificio" d="M289.6 -26.9 L299.6 53.1 L316.4 50.9 L306.4 -29.1 Z"/>
+<path class="edificio" d="M329.5 -25.1 L337.5 52.9 L354.5 51.1 L346.5 -26.9 Z"/>
+<path class="edificio" d="M308.7 195.0 L325.7 231.0 L338.3 225.0 L321.3 189.0 Z"/>
+<path class="edificio" d="M235.9 299.0 L295.9 267.0 L290.7 257.3 L230.7 289.3 Z"/>
+<path class="edificio" d="M251.7 347.6 L313.7 303.6 L305.0 291.4 L243.0 335.4 Z"/>
+<path class="edificio" d="M269.7 391.6 L329.7 349.6 L321.1 337.3 L261.1 379.3 Z"/>
+<path class="edificio" d="M-14.2 225.6 L43.8 285.6 L76.2 254.4 L18.2 194.4 Z"/>
+<path class="edificio" d="M42.2 117.5 L88.2 165.5 L99.8 154.5 L53.8 106.5 Z"/>
+<path class="edificio estacion" d="M85 258 L98 252 L168 360 L155 367 Z"/>
+<text class="nombre mayor" transform="translate(153.0 407.0) rotate(45.0)" text-anchor="middle" dy=".35em">Avenida de los Poblados</text>
+<text class="nombre" transform="translate(37.0 349.0) rotate(-31.0)" text-anchor="middle" dy=".35em">Av. de las Águilas</text>
+<text class="nombre" transform="translate(67.5 190.0) rotate(51.2)" text-anchor="middle" dy=".35em">Maqueda</text>
+<text class="nombre" transform="translate(213.0 140.0) rotate(-63.4)" text-anchor="middle" dy=".35em">Valmojado</text>
+<text class="nombre" transform="translate(295.0 436.0) rotate(0.0)" text-anchor="middle" dy=".35em">Ocaña</text>
+<text class="nombre" transform="translate(386.0 110.0) rotate(-81.9)" text-anchor="middle" dy=".35em">Camarena</text>
+      <rect width="500" height="470" fill="url(#cuadricula)"/>
+      <path class="ruta" id="ruta" d="M149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170"/>
+      <path class="ruta-punto" id="ruta-punto" d="M149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170"/>
+      <g class="transporte"><rect x="138" y="299" width="22" height="22" rx="5"/><svg x="141.5" y="302.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22V12a10 10 0 1 1 20 0v10" />   <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" />   <path d="M10 15h.01" />   <path d="M14 15h.01" />   <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" />   <path d="m9 19-2 3" />   <path d="m15 19 2 3" /></svg></g>
+      <g class="transporte"><rect x="61" y="277" width="22" height="22" rx="5"/><svg x="64.5" y="280.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" />   <path d="m9 15-1-1" />   <path d="m15 15 1-1" />   <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" />   <path d="m8 19-2 3" />   <path d="m16 19 2 3" /></svg></g>
+      <g class="transporte"><rect x="152" y="358" width="22" height="22" rx="5"/><svg x="155.5" y="361.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 2 7" />   <path d="M10 6h4" />   <path d="m22 7-2-1" />   <rect width="16" height="16" x="4" y="3" rx="2" />   <path d="M4 11h16" />   <path d="M8 15h.01" />   <path d="M16 15h.01" />   <path d="M6 19v2" />   <path d="M18 21v-2" /></svg></g>
+      <text class="rotulo-estacion" x="133" y="315" text-anchor="end">Aluche</text>
+      <g class="puerta"><circle class="aro" cx="390" cy="170" r="13"/><circle class="p" cx="390" cy="170" r="6"/></g>
+      <text class="rotulo-puerta" x="368" y="140" text-anchor="end">easybit</text><text class="rotulo-puerta fino" x="368" y="155" text-anchor="end">Camarena 256</text>
+      <g class="norte" transform="translate(474 30)"><path d="M0 -16 L6 6 L0 2 L-6 6 Z"/><text y="20" text-anchor="middle">N</text></g>
+      <g class="escala" transform="translate(14 452)"><path d="M0 -5V0H50V-5M25 -3V0"/><text x="56" y="0">50 m</text></g>
+      <text class="orientativo" x="486" y="460" text-anchor="end">Plano orientativo</text>
+      </g>
+    </svg>
+  </figure>
+  <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Easybit%20School%20of%20English%2C%20Calle%20Camarena%20256%2C%2028047%20Madrid" target="_blank" rel="noopener" aria-label="Abrir en Google Maps: Easybit School of English (se abre en una pestaña nueva)"><svg class="gm-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg><span>Abrir en Google Maps</span></a>
+  </div>
+  <div>
+    <h2 id="t-llegar">Venga a vernos</h2>
+    <p class="anos"><b data-cifra>35</b>años en Aluche</p>
+    <div class="modos" role="group" aria-label="Cómo llegar">
+      <button class="modo" type="button" data-r="metro" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 22V12a10 10 0 1 1 20 0v10" /> <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" /> <path d="M10 15h.01" /> <path d="M14 15h.01" /> <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" /> <path d="m9 19-2 3" /> <path d="m15 19 2 3" /></svg>Metro<span class="como">Línea 5, 4 min</span></button>
+      <button class="modo" type="button" data-r="tren" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" /></svg>Cercanías<span class="como">C-5, 5 min</span></button>
+      <button class="modo" type="button" data-r="bus" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6 2 7" /> <path d="M10 6h4" /> <path d="m22 7-2-1" /> <rect width="16" height="16" x="4" y="3" rx="2" /> <path d="M4 11h16" /> <path d="M8 15h.01" /> <path d="M16 15h.01" /> <path d="M6 19v2" /> <path d="M18 21v-2" /></svg>Autobús<span class="como">5 min</span></button>
+      <button class="modo" type="button" data-r="coche" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /> <path d="M7 14h.01" /> <path d="M17 14h.01" /> <rect width="18" height="8" x="3" y="10" rx="2" /> <path d="M5 18v2" /> <path d="M19 18v2" /></svg>En coche</button>
+    </div>
+    <div class="contacto">
+      <p class="c"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>Calle Camarena 256, 28047 Madrid</p>
+      <button class="c" type="button" data-aviso="En su web, este número se pulsa y llama al 917 10 10 23."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>91 710 10 23</button>
+      <button class="c" type="button" data-aviso="En su web, esto abriría un correo a info@easybitonline.com."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>info@easybitonline.com</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sim envuelve">
+  <img src="../marca/logo-corto.svg" alt="easybit" width="516" height="126" loading="lazy">
+  <span class="lema">Learn English. Bit by Bit.</span>
+  <span><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button> y <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button></span>
+</footer>
+
+<p class="aviso" role="status" aria-live="polite"></p>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('incrustada');
+(() => {
+  const aviso = document.querySelector('.aviso'); let t;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-aviso]'); if (!b) return;
+    aviso.textContent = b.dataset.aviso; aviso.classList.add('ve');
+    clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4200);
+  });
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, robot = navigator.webdriver, // robot: las capturas automáticas ven el estado final
+    NS = 'http://www.w3.org/2000/svg', FRENA = 'cubic-bezier(.16,1,.3,1)';
+
+  // 1. el viaje por Irlanda (segunda vuelta): desde Madrid hasta el destino, en puntos que aparecen uno a uno
+  const dests = document.querySelectorAll('.dest'), puntos = document.querySelectorAll('.mapa .punto'), fichas = document.querySelectorAll('.ficha');
+  const viaje = document.querySelector('.mapa .viaje'), ORIGEN = [588, 640];
+  const centro = g => { const c = g.querySelector('circle.p'); return [+c.getAttribute('cx'), +c.getAttribute('cy')]; };
+  const tramo = ([x1, y1], [x2, y2], curva) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+    return `M${x1} ${y1}Q${(mx - dy * curva).toFixed(1)} ${(my + dx * curva).toFixed(1)} ${x2} ${y2}`; };
+  let vuelo = 0;
+  const traza = d => {
+    const yo = ++vuelo, viejos = [...viaje.children];
+    viejos.forEach(c => quieto ? c.remove() : c.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}).finished.then(() => c.remove()));
+    const destinos = [...puntos].filter(p => p.dataset.d === d).map(centro);
+    let t = quieto ? 0 : 160, desde = ORIGEN;
+    destinos.forEach((hasta, k) => {
+      const camino = document.createElementNS(NS, 'path'); camino.setAttribute('d', tramo(desde, hasta, k ? .18 : .24));
+      const largo = camino.getTotalLength(), n = Math.max(4, Math.round(largo / (k ? 13 : 15)));
+      for (let i = 1; i <= n; i++) {
+        const q = camino.getPointAtLength(largo * i / n), c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1)); c.setAttribute('r', k ? 2.6 : 3.4); if (k) c.setAttribute('class', 'chico');
+        viaje.append(c);
+        if (!quieto) c.animate([{opacity:0, transform:'scale(.2)'}, {opacity:k ? .55 : 1, transform:'none'}], {duration:240, delay:t + i * 26, fill:'backwards', easing:FRENA});
+      }
+      t += n * 26 + 60;
+      if (!quieto) setTimeout(() => { if (yo !== vuelo) return; const e = document.createElementNS(NS, 'circle'); e.setAttribute('class', 'eco'); e.setAttribute('cx', hasta[0]); e.setAttribute('cy', hasta[1]); e.setAttribute('r', 16);
+        viaje.append(e); e.animate([{opacity:.9, transform:'scale(.6)'}, {opacity:0, transform:'scale(2.2)'}], {duration:700, easing:FRENA}).finished.then(() => e.remove()); }, t);
+      desde = hasta;
+    });
+  };
+  const elige = (d, primera) => {
+    dests.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === d)));
+    puntos.forEach(p => p.classList.toggle('activo', p.dataset.d === d));
+    document.querySelectorAll('.mapa .etq').forEach(e => e.classList.toggle('ve', e.dataset.d === d));
+    fichas.forEach(f => { f.hidden = f.dataset.d !== d; });
+    if (!quieto && !primera) document.querySelector('.ficha:not([hidden])').animate([{opacity:0, transform:'translateX(18px)'}, {opacity:1, transform:'none'}], {duration:320, easing:FRENA});
+    if (quieto || !primera) traza(d);
+  };
+  dests.forEach(b => b.addEventListener('click', () => elige(b.dataset.d)));
+  puntos.forEach(p => {
+    p.addEventListener('click', () => elige(p.dataset.d));
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elige(p.dataset.d); } });
+  });
+  elige('carlingford', true);
+  // entrada orquestada: la foto grande y su titular (0 ms), las dos fotos pequeñas (120 y 220 ms), el mapa (320 ms) y el viaje (600 ms)
+  if (!quieto) {
+    const entra = (sel, ms, desde) => document.querySelectorAll(sel).forEach(el => el.animate([{opacity:0, transform:desde}, {opacity:1, transform:'none'}], {duration:700, delay:ms, easing:FRENA, fill:'backwards'}));
+    entra('.foto.grande img', 0, 'scale(1.06)'); entra('.foto.grande h1', 120, 'translateY(18px)');
+    document.querySelectorAll('.fotos .foto:not(.grande)').forEach((f, i) => f.animate([{clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:650, delay:120 + i * 100, easing:FRENA, fill:'backwards'}));
+    entra('.irlanda', 320, 'translateY(14px)');
+    setTimeout(() => traza('carlingford'), 600);
+  } else traza('carlingford');
+
+  // 2. la escalera de Cambridge
+  const textos = ['Los primeros exámenes', 'Situaciones sencillas', 'Desenvolverse de viaje', 'Hablar con fluidez', 'Expresarse con soltura', 'Entenderlo casi todo'];
+  const pel = document.querySelectorAll('.peldano'), ex = document.getElementById('explica-t');
+  pel.forEach(b => b.addEventListener('click', () => { pel.forEach(o => o.setAttribute('aria-pressed', String(o === b))); ex.textContent = textos[+b.dataset.e]; }));
+
+  // 3. la pregunta se arma al llegar a la banda: el ? baja, el ¿ da media vuelta y el punto cae en el centro
+  const preg = document.querySelector('.pregunta');
+  if (!quieto && !robot && 'IntersectionObserver' in window) {
+    const a = preg.querySelector('.arriba'), b = preg.querySelector('.abajo'), p = preg.querySelector('.punto');
+    [a, b, p].forEach(el => el.style.opacity = 0);
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+      a.animate([{opacity:0, transform:'translateY(-40%)'}, {opacity:1, transform:'none'}], {duration:520, easing:FRENA, fill:'forwards'});
+      b.animate([{opacity:0, transform:'rotate(180deg)'}, {opacity:1, transform:'none'}], {duration:640, delay:160, easing:FRENA, fill:'forwards'});
+      p.animate([{opacity:0, transform:'translateY(-260%) scale(.4)'}, {opacity:1, transform:'none'}], {duration:420, delay:520, easing:FRENA, fill:'forwards'});
+    }, {threshold:.6}).observe(preg);
+  }
+
+  // 4. el plano de Aluche: cada forma de llegar traza su camino hasta la puerta y el punto coral lo recorre (stroke-dashoffset)
+  const RUTAS = {"metro": "M149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "tren": "M72 288 L114 302 L149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "bus": "M163 369 L175 320 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "coche": "M257 470 L292 402 L320 330 L345 250 L370 170 L390 170"};
+  const ruta = document.getElementById('ruta'), punto = document.getElementById('ruta-punto'), modos = document.querySelectorAll('.modo'), psvg = document.getElementById('plano-svg');
+  const dibuja = (r, anima) => {
+    modos.forEach(m => m.setAttribute('aria-pressed', String(m.dataset.r === r)));
+    ruta.setAttribute('d', RUTAS[r]); punto.setAttribute('d', RUTAS[r]);
+    const L = ruta.getTotalLength(); ruta.style.strokeDasharray = L; punto.style.strokeDasharray = `0.01 ${L + 20}`;
+    if (!anima) { ruta.style.strokeDashoffset = 0; punto.style.strokeDashoffset = -L; return; }
+    ruta.animate([{strokeDashoffset:L}, {strokeDashoffset:0}], {duration:1100, easing:'cubic-bezier(.45,0,.2,1)', fill:'both'});
+    punto.animate([{strokeDashoffset:0}, {strokeDashoffset:-L}], {duration:1100, easing:'cubic-bezier(.45,0,.2,1)', fill:'both'});
+  };
+  // el plano se encuadra (y, en el móvil, más cerca, entre la estación y la puerta) para que los nombres se lean con el plano pequeño
+  const encuadre = () => {
+    const movil = innerWidth <= 860, [x, y, w, h] = movil ? [72, 92, 350, 292] : [0, 60, 500, 400];
+    psvg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    psvg.querySelector('.norte').setAttribute('transform', `translate(${x + 24} ${y + 30})`);
+    // en el móvil, la escala abajo a la derecha y el rótulo arriba, junto al norte: abajo a la izquierda están el tren y el autobús
+    psvg.querySelector('.escala').setAttribute('transform', movil ? `translate(${x + w - 104} ${y + h - 14})` : `translate(${x + 14} ${y + h - 18})`);
+    const o = psvg.querySelector('.orientativo'); o.setAttribute('text-anchor', movil ? 'start' : 'end'); o.setAttribute('x', movil ? x + 44 : x + w - 14); o.setAttribute('y', movil ? y + 22 : y + h - 10);
+  };
+  encuadre(); addEventListener('resize', encuadre);
+  modos.forEach(m => m.addEventListener('click', () => dibuja(m.dataset.r, !quieto)));
+  dibuja('metro', false);
+  if (!quieto && !robot && 'IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); dibuja('metro', true); } }, {threshold:.5}).observe(psvg);
+})();
+</script>
+<script src="../../comun/contar-cifras.js" defer></script>
+</body>
+</html>

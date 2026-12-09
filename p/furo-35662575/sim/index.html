@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Furo comunicación, simulación de Covalente</title>
+<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/EncodeSans-wdth-wght.ttf" as="font" type="font/ttf" crossorigin>
+<!-- Simulación de la web nueva de Furo comunicación (Covalente, Diseño). Primera vuelta 5/12, segunda 6/12, tercera 8/12/2026.
+     Tercera vuelta, por orden de Gabriela («mucho texto, optimiza eso, agrega más fotos ilustrativas, animaciones»): las fotos mandan en la portada,
+     el logo afinado (../marca/: su cuadrado naranja hecho pliego, con la f calada y sus marcas de corte), cuatro momentos orquestados
+     (1, la entrada; 2, el papel que sale de la máquina, de la segunda vuelta; 3, la pasada del cabezal sobre los trabajos; 4, el plano impreso y el horario que se entinta),
+     el plano de Arganzuela hasta la puerta y el horario a la vista. Letra: Encode Sans (Impallari Type y Andrés Torresi, SIL OFL 1.1), en fuentes/.
+     Plano: dibujado a mano, esquemático y orientativo, sin datos de ningún servicio de mapas; metro, autobuses y horario, de su web (Contacto, leída el 8/12/2026).
+     Cuarta vuelta (9/12/2026, Gabriela: «no me encanta, sobre todo las cosas básicas como el horario, la orden de trabajo, hay cosas raras»): el pedido de presupuesto
+     se explica arriba y la máquina imprime el resumen del pedido; el horario, la semana en columnas; en Cómo llegar, solo la dirección y el metro más cercano con su cota en metros.
+     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. Sin precios. Los botones no llaman ni escriben a nadie. -->
+<style>
+@font-face{font-family:"Encode Sans";src:url("fuentes/EncodeSans-wdth-wght.ttf") format("truetype");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
+:root{--papel:#F6F5F1;--blanco:#FFFFFF;--negro:#161616;--naranja:#FF4C00;--gris:#5A5B5D;--carton:#E4E1D9;--filete:#D6D2C8;--cian:#00A0E3;--magenta:#E5007D;
+  --f:"Encode Sans",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--papel);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.incrustada{scrollbar-width:none}
+html.incrustada::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--papel);color:var(--negro);font:400 17px/1.55 var(--f);font-stretch:100%}
+p,h1,h2,h3,ul,ol,fieldset,legend,figure{margin:0}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:760;font-stretch:75%;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--negro);outline-offset:3px}
+.envuelve{padding-inline:var(--lado)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none}
+
+.rotulo{margin:0;padding:8px var(--lado);background:var(--negro);color:#D9D6CE;font-size:14px;line-height:1.3}
+
+/* cabecera: el logo afinado */
+.cab{display:flex;align-items:center;gap:24px;min-height:80px;border-bottom:1px solid var(--filete)}
+.cab nav{margin-inline:auto}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{display:block;width:132px;height:auto}
+.cab nav{display:flex;gap:32px}
+.cab nav a{font-size:17px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cab nav a:hover{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:6px;text-decoration-thickness:2px}
+/* abierto o cerrado, en la cabecera: un vistazo y lleva al horario (cuarta vuelta, 9/12) */
+.ya{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:16px;font-stretch:87%;text-decoration:none;white-space:nowrap}
+.ya .t-c{display:none}
+@media (max-width:380px){.ya .t-a{display:none}.ya .t-c{display:inline}.logo img{width:96px!important}}
+.ya:hover span{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:6px;text-decoration-thickness:2px}
+.ya i,.estado i{width:12px;height:12px;flex:none;border:2px solid var(--gris)}
+.ya.abierto i,.estado.abierto i{background:var(--naranja);border-color:var(--naranja)}
+.tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;font-weight:600}
+
+/* portada: la foto manda; debajo, la máquina; al lado, la orden de trabajo */
+.portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,4vw,64px);padding-block:24px 40px;align-items:stretch}
+.portada>div:first-child{display:flex}
+.foto-portada{position:relative;margin:0;flex:1;min-height:420px;overflow:hidden;background:var(--carton)}
+.foto-portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-portada::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(22 22 22/.82))}
+.foto-portada h1{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff;font-size:clamp(46px,5vw,80px)}
+.foto-portada h1 em{font-style:normal;color:#FF9A6B}
+/* el momento (segunda vuelta): el papel que sale de la máquina. Cada cambio en la orden imprime su prueba: sale de la ranura (translateY dentro de un recorte),
+   a su proporción real, con las marcas de corte naranjas y la tira de control de color de imprenta. */
+.maquina{margin-top:10px}
+.prueba-t{font:700 19px/1.2 var(--f);font-stretch:87%;margin-top:16px}
+.lado-pedido{display:flex;flex-direction:column}
+.ranura{position:relative;height:30px;border-radius:3px;background:linear-gradient(#2A2A2A,#111);box-shadow:0 1px 0 rgb(255 255 255/.08) inset,0 10px 18px -10px rgb(0 0 0/.55);z-index:2}
+.ranura::after{content:"";position:absolute;left:18px;right:18px;bottom:7px;height:4px;border-radius:2px;background:#050505;box-shadow:0 1px 0 rgb(255 255 255/.12)}
+.ranura i{position:absolute;right:12px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--naranja);opacity:.35}
+.ranura i.on{animation:led 1.1s steps(2) 2}
+@keyframes led{50%{opacity:1}}
+.salida{position:relative;height:250px;margin:-11px 18px 0;overflow:hidden;clip-path:inset(0 -40px -40px -40px)}
+.hoja{position:absolute;left:50%;top:0;background:var(--blanco);transform:translate(-50%,-104%);
+  box-shadow:0 1px 0 var(--filete),0 18px 30px -18px rgb(22 22 22/.45);display:grid;grid-template-rows:1fr auto;padding:14px 14px 10px}
+.hoja.sale{transform:translate(-50%,0);transition:transform 1250ms cubic-bezier(.22,.8,.24,1)}
+.hoja.va{opacity:0;transform:translate(-50%,14px);transition:opacity 260ms ease-in,transform 260ms ease-in}
+.hoja.pila{box-shadow:0 1px 0 var(--filete),3px 3px 0 -1px #F3F1EC,3px 3px 0 0 var(--filete),6px 6px 0 -1px #EEEBE4,6px 6px 0 0 var(--filete),0 22px 30px -18px rgb(22 22 22/.45)}
+.hoja .k{position:absolute;width:12px;height:12px}
+.hoja .k::before,.hoja .k::after{content:"";position:absolute;background:var(--naranja)}
+.hoja .k::before{width:12px;height:2px}.hoja .k::after{width:2px;height:12px}
+.hoja .k1{left:4px;top:4px}.hoja .k2{right:4px;top:4px;transform:scaleX(-1)}.hoja .k3{left:4px;bottom:4px;transform:scaleY(-1)}.hoja .k4{right:4px;bottom:4px;transform:scale(-1)}
+.hoja .que{align-self:center;justify-self:center;text-align:center;display:grid;gap:4px;padding:6px}
+.hoja .que b{font:780 clamp(24px,2.2vw,32px)/.95 var(--f);font-stretch:75%;letter-spacing:-.01em}
+.hoja .que span{font-size:16px;color:var(--gris);line-height:1.25;white-space:pre-line}
+.hoja .que .arch{color:var(--negro);font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hoja .que .arch:empty{display:none}
+.hoja .tira{display:flex;height:9px;gap:0;justify-self:stretch}
+.hoja .tira i{flex:1}
+
+/* la orden de trabajo, con las marcas de corte en naranja */
+.orden{position:relative;background:var(--blanco);padding:clamp(22px,2.6vw,36px);box-shadow:0 1px 0 var(--filete),0 30px 60px -36px rgb(22 22 22/.45)}
+.corte{position:absolute;width:22px;height:22px;pointer-events:none}
+.corte::before,.corte::after{content:"";position:absolute;background:var(--naranja)}
+.corte::before{width:22px;height:3px}.corte::after{width:3px;height:22px}
+.c1{left:-11px;top:-11px}.c2{right:-11px;top:-11px;transform:scaleX(-1)}.c3{left:-11px;bottom:-11px;transform:scaleY(-1)}.c4{right:-11px;bottom:-11px;transform:scale(-1)}
+.orden-cab{display:grid;gap:8px;padding-bottom:16px;border-bottom:2px solid var(--negro)}
+.orden-cab h2{font-size:clamp(30px,2.6vw,38px)}
+.orden-cab p{font-size:17px;line-height:1.45;color:#3E3F41}
+.j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.orden-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,2.6vw,40px)}
+.paso{padding-top:18px}
+fieldset.paso{padding-top:0;margin-top:18px}
+fieldset.paso legend{margin-bottom:2px}
+.paso legend,.paso .tit{display:flex;gap:10px;align-items:baseline;font:700 19px/1.2 var(--f);font-stretch:87%;margin-bottom:8px}
+.paso legend .n,.paso .tit .n{font-variant-numeric:tabular-nums;color:var(--naranja);font-stretch:75%;font-size:22px;font-weight:800;-webkit-text-stroke:.2px var(--negro)}
+.opc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+.opc.una{grid-template-columns:1fr}
+.opc label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--filete);cursor:pointer;font-size:17px}
+.opc input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;flex:none;border:1.5px solid var(--negro);border-radius:50%;display:grid;place-items:center}
+.opc input::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--naranja);transform:scale(0);transition:transform 120ms var(--entra)}
+.opc input:checked::after{transform:scale(1)}
+.opc label:has(input:checked){font-weight:640}
+.opc input:focus-visible{outline:2px solid var(--negro);outline-offset:2px}
+.opc.cuantos{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.otra{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:16px;color:#3E3F41}
+.otra input{flex:1;min-width:0;max-width:190px;min-height:44px;padding:0 10px;font:500 17px var(--f);border:0;border-bottom:1.5px solid var(--negro);background:var(--papel);color:var(--negro)}
+.archivo{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:linear-gradient(#ECEAE4,#DDD9D0);color:var(--negro);font:600 17px/1.1 var(--f);cursor:pointer;border-radius:2px;
+  box-shadow:0 1px 0 rgb(255 255 255/.8) inset,0 2px 0 #B9B4A8,0 10px 18px -12px rgb(0 0 0/.5)}
+.archivo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.archivo-in:focus-visible + .archivo{outline:2px solid var(--negro);outline-offset:3px}
+.nombre-archivo{display:block;margin-top:8px;font-size:16px;color:var(--gris);min-height:24px}
+.pedir{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;margin-top:16px;padding:0 20px;background:linear-gradient(#FF5F1A,#F04700);color:var(--negro);
+  font:700 18px/1.1 var(--f);border-radius:2px;box-shadow:0 1px 0 rgb(255 255 255/.35) inset,0 2px 0 #B83600,0 14px 24px -14px rgb(0 0 0/.6);transition:transform 120ms var(--entra)}
+.pedir:active{transform:translateY(1px)}
+.pedir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.recoge{margin-top:10px;font-size:16px;color:var(--gris)}
+
+
+.pedir .ico{width:22px;height:22px}
+.pedir .ico.lleno,.contacto .ico.lleno{fill:currentColor;stroke:none}
+
+/* la pasada del cabezal: los trabajos, en fotos */
+.trabajos{padding-block:96px}
+.trabajos h2,.llegar h2{font-size:clamp(42px,5vw,72px)}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.fotos figure{position:relative;margin:0;aspect-ratio:4/5;background:var(--carton);overflow:hidden}
+.fotos figure.ancha{grid-column:span 2;aspect-ratio:auto}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.fotos figure[data-g]::before{content:attr(data-g);position:absolute;left:14px;top:22px;font:800 clamp(56px,6vw,110px)/1 var(--f);font-stretch:75%;letter-spacing:-.02em;color:rgb(22 22 22/.1)}
+.fotos figcaption{position:absolute;left:0;bottom:0;z-index:3;padding:8px 12px;background:var(--papel);font-weight:700;font-size:17px}
+.fotos .cabezal{position:absolute;left:-4%;right:-4%;top:0;height:3px;background:var(--naranja);box-shadow:0 0 12px var(--naranja);opacity:0;z-index:2;pointer-events:none}
+.fotos .marcaf{position:absolute;width:16px;height:16px;z-index:2;pointer-events:none}
+.fotos .marcaf::before,.fotos .marcaf::after{content:"";position:absolute;background:var(--naranja)}
+.fotos .marcaf::before{width:16px;height:2px}.fotos .marcaf::after{width:2px;height:16px}
+.fotos .m1{left:6px;top:6px}.fotos .m2{right:6px;top:6px;transform:scaleX(-1)}
+
+/* la casa */
+.casa-banda{background:var(--negro);color:#EDEBE5}
+.casa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,5vw,88px);padding-block:72px;align-items:end}
+.cifra{display:grid;gap:6px;border-top:1px solid #3A3A3A;padding-top:16px}
+.cifra b{font:800 clamp(48px,4.6vw,70px)/1 var(--f);font-stretch:75%;color:#fff;letter-spacing:-.01em}
+.cifra.gen b{color:var(--naranja)}
+.cifra>span{color:#CFCCC4;font-weight:500;font-size:18px}
+
+/* cómo llegar: el plano de Arganzuela, a escala, impreso como un pliego con su trama y sus marcas de corte (8/12, cuarta pasada; forma: planos zonales del CRTM) */
+.llegar{display:grid;grid-template-columns:minmax(0,524px) minmax(0,1fr);gap:40px clamp(32px,4vw,72px);padding-block:96px;align-items:start}
+.plano{position:relative;margin:12px 12px 0;background:#E7E3DA;box-shadow:0 1px 0 var(--filete),0 30px 60px -36px rgb(22 22 22/.45)}
+.plano svg{display:block;width:100%;height:auto}
+.plano .corte{position:absolute;width:22px;height:22px;pointer-events:none;z-index:1}
+.plano .corte::before,.plano .corte::after{content:"";position:absolute;background:var(--naranja)}
+.plano .corte::before{width:22px;height:3px}.plano .corte::after{width:3px;height:22px}
+.plano .c1{left:-11px;top:-11px}.plano .c2{right:-11px;top:-11px;transform:scaleX(-1)}.plano .c3{left:-11px;bottom:-11px;transform:scaleY(-1)}.plano .c4{right:-11px;bottom:-11px;transform:scale(-1)}
+.plano .suelo{fill:#E2DED4}
+.plano .calle-borde{fill:none;stroke:#CFC9BC;stroke-linecap:butt;stroke-linejoin:round}
+.plano .calle-firme{fill:none;stroke:#FBFAF7;stroke-linecap:butt;stroke-linejoin:round}
+.plano .calle-firme.mayor{stroke:#FFFFFF}
+.plano .calle-firme-g{fill:#FFFFFF;stroke:#CFC9BC;stroke-width:1.2}.plano .isleta{fill:#D5E0C6}
+.plano .edificio.suyo{fill:var(--naranja);stroke:none}
+.plano .nombre{font:600 14px var(--f);font-stretch:87%;fill:#4A4B4D;letter-spacing:.02em}.plano .nombre.mayor{font-size:15.5px;font-weight:700;fill:#2E2F31}
+.plano .cota path{fill:none;stroke:var(--negro);stroke-width:1.8;stroke-linecap:round}
+.plano .cota-t{font:800 18px var(--f);font-stretch:80%;fill:var(--negro);paint-order:stroke;stroke:#FBFAF7;stroke-width:5px;stroke-linejoin:round}
+.plano .transporte rect{fill:var(--negro)}
+.plano .rotulo-metro{font:700 15px var(--f);font-stretch:87%;fill:var(--negro);paint-order:stroke;stroke:#FBFAF7;stroke-width:4px;stroke-linejoin:round}
+.plano .registro{transform-box:fill-box;transform-origin:center}
+.plano .registro circle{fill:#fff;stroke:var(--naranja);stroke-width:3}
+.plano .registro path{stroke:var(--naranja);stroke-width:2.5}
+.plano .rotulo-puerta{font:800 17px var(--f);font-stretch:75%;fill:var(--negro);paint-order:stroke;stroke:#FBFAF7;stroke-width:5px;stroke-linejoin:round}
+.plano .norte path{fill:var(--negro)}.plano .norte text,.plano .escala text,.plano .orientativo{font:700 12px var(--f);font-stretch:87%;fill:var(--negro)}
+.plano .escala path{fill:none;stroke:var(--negro);stroke-width:1.6}
+/* plano más pequeño (Gabriela, 8/12): 500 px a 1440, encuadrado y con los nombres subidos para que pasen de 11 px */
+.plano .nombre{font-size:16px}.plano .nombre.mayor{font-size:17.5px}
+.plano .rotulo-metro{font-size:17px}.plano .cota-t{font-size:19px}.plano .rotulo-puerta{font-size:19px}
+.plano .norte text,.plano .escala text,.plano .orientativo{font-size:15.5px}
+.plano .orientativo{font-weight:500;fill:#4A4B4D}
+.plano .solo-movil{display:none}
+/* en el móvil el plano abarca la puerta y el metro: los nombres de las calles se quitan (la dirección va al lado) y los rótulos suben para pasar de 16 px (cuarta vuelta, 9/12) */
+@media (max-width:860px){.plano .nombre{display:none}.plano .solo-ancho{display:none}.plano .solo-movil{display:inline}.plano .rotulo-metro{font-size:28px}.plano .rotulo-puerta{font-size:30px}.plano .cota-t{font-size:30px}
+  .plano .norte text,.plano .escala text,.plano .orientativo{font-size:25px}.plano .transporte{transform-box:fill-box;transform-origin:center;transform:scale(1.4)}.plano .registro circle{r:15}}
+/* fin del plano */
+/* dónde: la dirección y la parada más cercana a la puerta, con sus metros medidos en el plano (cuarta vuelta, 9/12: sin rutas ni tiempos desde ningún sitio) */
+@media (min-width:861px){.llegar .plano{position:sticky;top:32px}}
+.donde{margin-top:24px;border-top:2px solid var(--negro)}
+.donde li{display:flex;gap:14px;align-items:flex-start;padding-block:14px;border-bottom:1px solid var(--filete)}
+.donde .ico{margin-top:3px}
+.donde b{display:block;font-weight:700;font-size:19px;line-height:1.3}
+.donde .d{display:block;font-size:17px;color:#3E3F41}
+/* la dirección lleva su botón a Google Maps, en una pestaña nueva (Gabriela, 9/12); el plano sigue siendo nuestro */
+.gmaps{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:20px;padding:0 20px;border-radius:2px;background:linear-gradient(#FFFFFF,#F0EEE8);color:var(--negro);font:700 18px/1.1 var(--f);font-stretch:87%;text-decoration:none;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #BDB8AC,0 14px 24px -14px rgb(0 0 0/.5);transition:transform 120ms var(--entra)}
+.gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+.gmaps:hover{background:linear-gradient(#FFFFFF,#E8E5DD)}
+.gmaps:active{transform:translateY(1px)}
+/* el horario: la semana en columnas, con las franjas en tinta y las horas dentro; hoy, en su naranja (cuarta vuelta, 9/12) */
+.horario{margin-top:44px;scroll-margin-top:24px}
+.hor-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.hor-cab h3{font-size:clamp(30px,2.6vw,38px)}
+.estado{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.semana{position:relative;margin-top:16px;padding:16px 18px 18px;background:var(--blanco);box-shadow:0 1px 0 var(--filete),0 22px 40px -30px rgb(22 22 22/.45)}
+.semana .k{position:absolute;width:14px;height:14px}
+.semana .k::before,.semana .k::after{content:"";position:absolute;background:var(--naranja)}
+.semana .k::before{width:14px;height:2px}.semana .k::after{width:2px;height:14px}
+.semana .k1{left:-7px;top:-7px}.semana .k2{right:-7px;top:-7px;transform:scaleX(-1)}.semana .k3{left:-7px;bottom:-7px;transform:scaleY(-1)}.semana .k4{right:-7px;bottom:-7px;transform:scale(-1)}
+.cols{--u:24px;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto calc(var(--u)*5) calc(var(--u)*2) calc(var(--u)*4);column-gap:8px}
+.dia{grid-row:1/-1;display:grid;grid-template-rows:subgrid}
+.dia[data-d="1"]{grid-column:1}.dia[data-d="2"]{grid-column:2}.dia[data-d="3"]{grid-column:3}.dia[data-d="4"]{grid-column:4}.dia[data-d="5"]{grid-column:5}.dia[data-d="6"]{grid-column:6}.dia[data-d="0"]{grid-column:7}
+.dn{margin-bottom:8px;padding:8px 0 7px;text-align:center;font:700 17px/1 var(--f);font-stretch:87%;border-bottom:2px solid var(--negro)}
+.dn abbr{text-decoration:none}
+.dia.hoy .dn{background:var(--naranja);border-color:var(--naranja)}
+.dia.finde .dn{color:#4A4B4D;border-color:var(--filete)}
+.f{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7px 2px;background:var(--negro);color:#fff;font:700 17px/1 var(--f);font-stretch:75%;font-variant-numeric:tabular-nums;transform-origin:top}
+.f.m{grid-row:2}.f.t{grid-row:4}
+.dia.hoy .f{background:var(--naranja);color:var(--negro)}
+.cerrado{grid-column:6/8;grid-row:2/5;display:grid;place-items:center;margin:0;background:repeating-linear-gradient(135deg,#E4E1D9 0 2px,transparent 2px 8px)}
+.cerrado span{padding:4px 10px;background:var(--blanco);font-weight:700;font-size:17px;color:#3E3F41}
+.ahora{display:none;grid-row:2/5;align-self:start;height:3px;margin-inline:-5px;background:var(--negro);box-shadow:0 0 0 1.5px var(--blanco);pointer-events:none}
+.ahora.ve{display:block}
+.contacto{display:grid;gap:2px;margin-top:32px}
+.contacto .c{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;text-align:left}
+.contacto button.c:hover{color:#B83600}
+
+.pie-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:28px;font-size:16px;color:var(--gris);border-top:1px solid var(--filete)}
+.pie-sim img{width:110px;height:auto;display:block}
+.pie-sim button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--negro);color:#fff;
+  font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
+.aviso.ve{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){.orden-in{grid-template-columns:minmax(0,1fr)}.cab nav{gap:20px}.lado-pedido .maquina{max-width:380px}}
+@media (max-width:860px){
+  .cab nav{display:none}
+  .cab{min-height:70px;gap:12px}
+  .ya{margin-left:auto}
+  .logo img{width:112px}
+  .tel span{display:none}
+  .portada,.llegar{grid-template-columns:minmax(0,1fr)}
+  .foto-portada{min-height:0;aspect-ratio:4/5}
+  .salida{height:230px}
+  .fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fotos figure.ancha{aspect-ratio:3/2}
+  .casa{grid-template-columns:1fr 1fr;padding-block:56px}
+  .casa .ancha{grid-column:1/-1}
+  .cols{--u:19px;column-gap:4px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.7fr) minmax(0,.7fr)}
+  .cerrado span{padding:4px 5px}
+  .semana{padding:12px 10px 14px}
+  .f{font-size:16px;padding:6px 0}
+  .dn{font-size:16px}
+  .trabajos,.llegar{padding-block:64px}
+  .plano{margin:12px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hoja{transform:translate(-50%,0)!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<header>
+<p class="rotulo">Simulación de Covalente para Furo. Personas y fotos creadas con IA.</p>
+<div class="cab envuelve">
+  <a class="logo" href="#pedido"><img src="../marca/logo-corto.svg" alt="furo comunicación, al principio" width="320" height="152"></a>
+  <nav aria-label="Secciones">
+    <a href="#pedido">Pedir</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="ya" href="#horario" id="ya"><i aria-hidden="true"></i><span class="t-a">Horario</span><span class="t-c">Horario</span></a>
+  <button class="tel" type="button" aria-label="91 474 49 98" data-aviso="En su web, este número se pulsa y llama al 914 74 49 98."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg><span>91 474 49 98</span></button>
+</div>
+</header>
+
+<main>
+<section class="portada envuelve" id="pedido" aria-labelledby="t-pedido">
+  <div>
+    <figure class="foto-portada">
+      <img src="img/mesa.jpg" alt="Trabajos impresos sobre la mesa de corte del taller: tarjetas, una caja, un cartel enrollado, una pegatina y una camiseta estampada." width="1600" height="1195" decoding="async" onerror="this.remove()">
+      <img class="equipo" src="img/equipo.jpg" alt="Padre e hija, impresores, sonríen junto a la impresora digital del taller con un pliego recién impreso." width="1500" height="1200" decoding="async" fetchpriority="high" onerror="this.remove()">
+      <h1 id="t-pedido">Mande el PDF <em>desde el móvil</em></h1>
+    </figure>
+  </div>
+  <form class="orden" id="orden" aria-labelledby="t-orden" aria-describedby="d-orden" onsubmit="return false">
+    <span class="corte c1" aria-hidden="true"></span><span class="corte c2" aria-hidden="true"></span><span class="corte c3" aria-hidden="true"></span><span class="corte c4" aria-hidden="true"></span>
+    <div class="orden-cab"><h2 id="t-orden">Pida su presupuesto</h2><p id="d-orden" class="j">Elija el trabajo y adjunte su archivo. Le contestamos con el precio por WhatsApp.</p></div>
+    <div class="orden-in">
+      <div>
+        <fieldset class="paso">
+          <legend><span class="n">1</span>¿Qué imprimimos?</legend>
+          <div class="opc" id="trabajos">
+            <label><input type="radio" name="trabajo" value="flyers" checked>Flyers</label>
+            <label><input type="radio" name="trabajo" value="tarjetas">Tarjetas</label>
+            <label><input type="radio" name="trabajo" value="carteles">Carteles</label>
+            <label><input type="radio" name="trabajo" value="vinilos">Vinilos</label>
+            <label><input type="radio" name="trabajo" value="gran">Gran formato</label>
+            <label><input type="radio" name="trabajo" value="camisetas">Camisetas</label>
+          </div>
+        </fieldset>
+        <fieldset class="paso">
+          <legend><span class="n">2</span><span id="t-medida">Medida</span></legend>
+          <div class="opc" id="medidas"></div>
+        </fieldset>
+        <fieldset class="paso">
+          <legend><span class="n">3</span>¿Cuántos?</legend>
+          <div class="opc cuantos" id="cuantos">
+            <label><input type="radio" name="cuantos" value="1">1</label>
+            <label><input type="radio" name="cuantos" value="100">100</label>
+            <label><input type="radio" name="cuantos" value="500" checked>500</label>
+            <label><input type="radio" name="cuantos" value="1.000">1.000</label>
+          </div>
+          <label class="otra"><span>Otra cantidad</span><input type="number" id="otra" min="1" inputmode="numeric" placeholder="Por ejemplo, 250"></label>
+        </fieldset>
+      </div>
+      <div class="lado-pedido">
+        <p class="prueba-t" aria-hidden="true">Su pedido</p>
+        <div class="maquina" aria-hidden="true">
+          <div class="ranura"><i id="led"></i></div>
+          <div class="salida"><div class="hoja" id="hoja"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span><p class="que"><b id="h-que">Flyers</b><span id="h-med">A5</span><span id="h-cu">500</span><span id="h-arch" class="arch"></span></p><p class="tira"><i style="background:#00A0E3"></i><i style="background:#E5007D"></i><i style="background:#FFED00"></i><i style="background:#161616"></i><i style="background:#8A8A8A"></i><i style="background:#C9C9C9"></i></p></div></div>
+        </div>
+        <p class="vh" aria-live="polite" id="mensaje"></p>
+        <div class="paso">
+          <p class="tit"><span class="n">4</span>Su archivo</p>
+          <input class="archivo-in vh" type="file" id="archivo" accept=".pdf,.jpg,.jpeg,.png,.ai,.svg">
+          <label class="archivo" for="archivo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 12v6" /> <path d="m15 15-3-3-3 3" /></svg>Adjuntar el PDF</label>
+          <span class="nombre-archivo" id="nombre-archivo" aria-live="polite">PDF, JPG o PNG</span>
+        </div>
+        <button class="pedir" type="button" id="pedir"><svg class="ico lleno" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir presupuesto</button>
+      </div>
+    </div>
+  </form>
+
+</section>
+
+<section class="trabajos envuelve" id="trabajos" aria-labelledby="t-trabajos">
+  <h2 id="t-trabajos">Trabajos del taller</h2>
+  <div class="fotos">
+    <figure class="ancha" data-g="Lona"><span class="marcaf m1" aria-hidden="true"></span><span class="marcaf m2" aria-hidden="true"></span><img src="img/gran-formato.jpg" alt="Un impresor sonríe mientras sale una lona de la impresora de gran formato." width="1500" height="1000" loading="lazy" decoding="async" onerror="this.remove()"><span class="cabezal" aria-hidden="true"></span><figcaption>Gran formato</figcaption></figure>
+    <figure data-g="Textil"><span class="marcaf m1" aria-hidden="true"></span><span class="marcaf m2" aria-hidden="true"></span><img src="img/camisetas.jpg" alt="Una impresora del taller levanta, sonriendo, una camiseta recién estampada." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()"><span class="cabezal" aria-hidden="true"></span><figcaption>Camisetas</figcaption></figure>
+    <figure data-g="500"><span class="marcaf m1" aria-hidden="true"></span><span class="marcaf m2" aria-hidden="true"></span><img src="img/entrega.jpg" alt="En el mostrador del taller, una clienta recoge sonriendo una caja de flyers." width="1200" height="1500" loading="lazy" decoding="async" onerror="this.remove()"><span class="cabezal" aria-hidden="true"></span><figcaption>Recogida</figcaption></figure>
+  </div>
+</section>
+
+<div class="casa-banda">
+<section class="casa envuelve" aria-label="El taller">
+  <p class="cifra gen"><b>2ª</b><span>generación, negocio familiar</span></p>
+  <p class="cifra"><b data-cifra>+40</b><span>años de oficio</span></p>
+  <p class="cifra ancha"><b>1 a <span data-cifra>1.000.000</span></b><span>impresiones, desde una sola</span></p>
+</section>
+</div>
+
+<section class="llegar envuelve" id="llegar" aria-labelledby="t-llegar">
+  <figure class="plano">
+    <span class="corte c1" aria-hidden="true"></span><span class="corte c2" aria-hidden="true"></span><span class="corte c3" aria-hidden="true"></span><span class="corte c4" aria-hidden="true"></span>
+    <svg viewBox="0 0 760 575" role="img" aria-labelledby="t-plano" id="plano-svg">
+      <title id="t-plano">Plano orientativo de Arganzuela. Furo está en el paseo de Santa María de la Cabeza 63, al sur de la glorieta de Santa María de la Cabeza. La boca de metro más cercana, Delicias, está a 460 metros en línea recta.</title>
+      <defs><pattern id="trama" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#161616" fill-opacity=".09"/></pattern></defs>
+      <g aria-hidden="true">
+      <rect class="suelo" x="0" y="0" width="760" height="575"/>
+<path class="calle-borde " stroke-width="12.4" d="M355 113 L502 120"/>
+<path class="calle-borde " stroke-width="12.4" d="M455 -8 L775 20"/>
+<path class="calle-borde " stroke-width="12.4" d="M127 450 L325 466"/>
+<path class="calle-borde " stroke-width="14.4" d="M279 207 L775 256"/>
+<path class="calle-borde " stroke-width="14.4" d="M316 164 L775 198"/>
+<path class="calle-borde " stroke-width="14.4" d="M277 378 L775 419"/>
+<path class="calle-borde " stroke-width="14.4" d="M325 466 L775 506"/>
+<path class="calle-borde " stroke-width="15.4" d="M353 538 L775 587"/>
+<path class="calle-borde " stroke-width="16.4" d="M464 575 L520 -60"/>
+<path class="calle-borde " stroke-width="16.4" d="M420 42 L775 74"/>
+<path class="calle-borde " stroke-width="18.4" d="M243 292 L775 325"/>
+<path class="calle-borde mayor" stroke-width="24.4" d="M105 -40 L135 60 L165 140 L190 210 L205 280 L223 308 L245 350 L310 440 L340 510 L365 590"/>
+<path class="calle-borde mayor" stroke-width="32.4" d="M651 575 L710 -60"/>
+<path class="calle-borde mayor" stroke-width="34.4" d="M8 580 L477 -60"/>
+<path class="calle-firme " stroke-width="10" d="M355 113 L502 120"/>
+<path class="calle-firme " stroke-width="10" d="M455 -8 L775 20"/>
+<path class="calle-firme " stroke-width="10" d="M127 450 L325 466"/>
+<path class="calle-firme " stroke-width="12" d="M279 207 L775 256"/>
+<path class="calle-firme " stroke-width="12" d="M316 164 L775 198"/>
+<path class="calle-firme " stroke-width="12" d="M277 378 L775 419"/>
+<path class="calle-firme " stroke-width="12" d="M325 466 L775 506"/>
+<path class="calle-firme " stroke-width="13" d="M353 538 L775 587"/>
+<path class="calle-firme " stroke-width="14" d="M464 575 L520 -60"/>
+<path class="calle-firme " stroke-width="14" d="M420 42 L775 74"/>
+<path class="calle-firme " stroke-width="16" d="M243 292 L775 325"/>
+<path class="calle-firme mayor" stroke-width="22" d="M105 -40 L135 60 L165 140 L190 210 L205 280 L223 308 L245 350 L310 440 L340 510 L365 590"/>
+<path class="calle-firme mayor" stroke-width="30" d="M651 575 L710 -60"/>
+<path class="calle-firme mayor" stroke-width="32" d="M8 580 L477 -60"/>
+<circle class="calle-firme-g" cx="220" cy="308" r="30"/><circle class="isleta" cx="220" cy="308" r="14"/>
+<text class="nombre mayor" transform="translate(354.0 114.0) rotate(-54.2)" text-anchor="middle" dy=".35em">Santa María de la Cabeza</text>
+<text class="nombre mayor" transform="translate(326.0 476.0) rotate(67.9)" text-anchor="middle" dy=".35em">Embajadores</text>
+<text class="nombre mayor" transform="translate(671.5 385.0) rotate(-84.7)" text-anchor="middle" dy=".35em">Paseo de las Delicias</text>
+<text class="nombre" transform="translate(485.0 330.0) rotate(-84.9)" text-anchor="middle" dy=".35em">Batalla del Salado</text>
+<text class="nombre" transform="translate(394.0 473.0) rotate(4.4)" text-anchor="middle" dy=".35em">General Palanca</text>
+<text class="nombre" transform="translate(328.0 383.5) rotate(4.1)" text-anchor="middle" dy=".35em">Ciudad Real</text>
+<text class="nombre" transform="translate(422.5 537.0) rotate(6.2)" text-anchor="middle" dy=".35em">Cáceres</text>
+<text class="nombre" transform="translate(570.0 310.5) rotate(4.1)" text-anchor="middle" dy=".35em">Ferrocarril</text>
+<text class="nombre" transform="translate(570.0 235.5) rotate(5.7)" text-anchor="middle" dy=".35em">Tarragona</text>
+<text class="nombre" transform="translate(570.0 182.5) rotate(4.1)" text-anchor="middle" dy=".35em">Canarias</text>
+      <rect class="trama" width="760" height="575" fill="url(#trama)"/>
+      <g class="cota" id="cota"><path class="cota-l" d="M174.0 405.9L604.0 428.1"/><path d="M173.6 413.9L174.4 397.9M603.6 436.1L604.4 420.1"/></g>
+      <text class="cota-t" transform="translate(387.3 449.0) rotate(3.0)" text-anchor="middle"><tspan data-cifra>460</tspan> m</text>
+      <g class="transporte"><rect x="609" y="417" width="24" height="24" rx="3"/><svg x="613.0" y="421.0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22V12a10 10 0 1 1 20 0v10" />   <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" />   <path d="M10 15h.01" />   <path d="M14 15h.01" />   <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" />   <path d="m9 19-2 3" />   <path d="m15 19 2 3" /></svg></g>
+      <text class="rotulo-metro" x="633" y="407" text-anchor="end">Metro Delicias</text>
+      <g class="registro" id="registro"><circle cx="157" cy="405" r="11"/><path d="M157 386v38M138 405h38"/></g>
+      <text class="rotulo-puerta solo-ancho" x="137" y="411" text-anchor="end">furo, 63</text>
+      <text class="rotulo-puerta solo-movil" x="157" y="457" text-anchor="middle">furo, 63</text>
+      <g class="norte" transform="translate(30 34)"><path d="M0 -18 L7 6 L0 1 L-7 6 Z"/><text y="22" text-anchor="middle">N</text></g>
+      <g class="escala" transform="translate(16 558)"><path d="M0 -6V0H100V-6M50 -4V0"/><text x="108" y="0">100 m</text></g>
+      <text class="orientativo" x="745" y="563" text-anchor="end">Plano orientativo</text>
+      </g>
+    </svg>
+  </figure>
+  <div>
+    <h2 id="t-llegar">Venga al taller</h2>
+    <ul class="donde">
+      <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />   <circle cx="12" cy="10" r="3" /></svg><span><b>Paseo de Santa María de la Cabeza&nbsp;63</b><span class="d">Arganzuela, Madrid</span></span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 22V12a10 10 0 1 1 20 0v10" />   <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" />   <path d="M10 15h.01" />   <path d="M14 15h.01" />   <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" />   <path d="m9 19-2 3" />   <path d="m15 19 2 3" /></svg><span><b>Metro Delicias</b><span class="d">a <span data-cifra>460</span> m del taller, en línea recta</span></span></li>
+    </ul>
+    <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Furo%20comunicaci%C3%B3n%2C%20Paseo%20de%20Santa%20Mar%C3%ADa%20de%20la%20Cabeza%2063%2C%20Madrid" target="_blank" rel="noopener" aria-label="Abrir en Google Maps: Furo comunicación (se abre en una pestaña nueva)"><svg class="gm-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg><span>Abrir en Google Maps</span></a>
+
+    <div class="horario" id="horario">
+      <div class="hor-cab">
+        <h3>Horario</h3>
+        <p class="estado" id="estado"><i aria-hidden="true"></i><span>Lunes a viernes</span></p>
+      </div>
+      <div class="semana" role="img" aria-label="Horario: de lunes a viernes, de 9:00 a 14:00 y de 16:00 a 20:00. Sábado y domingo, cerrado.">
+        <span class="k k1" aria-hidden="true"></span><span class="k k2" aria-hidden="true"></span><span class="k k3" aria-hidden="true"></span><span class="k k4" aria-hidden="true"></span>
+        <div class="cols" aria-hidden="true">
+          <div class="dia" data-d="1"><p class="dn"><abbr title="Lunes">Lun</abbr></p><p class="f m"><span>9:00</span><span>14:00</span></p><p class="f t"><span>16:00</span><span>20:00</span></p></div>
+          <div class="dia" data-d="2"><p class="dn"><abbr title="Martes">Mar</abbr></p><p class="f m"><span>9:00</span><span>14:00</span></p><p class="f t"><span>16:00</span><span>20:00</span></p></div>
+          <div class="dia" data-d="3"><p class="dn"><abbr title="Miércoles">Mié</abbr></p><p class="f m"><span>9:00</span><span>14:00</span></p><p class="f t"><span>16:00</span><span>20:00</span></p></div>
+          <div class="dia" data-d="4"><p class="dn"><abbr title="Jueves">Jue</abbr></p><p class="f m"><span>9:00</span><span>14:00</span></p><p class="f t"><span>16:00</span><span>20:00</span></p></div>
+          <div class="dia" data-d="5"><p class="dn"><abbr title="Viernes">Vie</abbr></p><p class="f m"><span>9:00</span><span>14:00</span></p><p class="f t"><span>16:00</span><span>20:00</span></p></div>
+          <div class="dia finde" data-d="6"><p class="dn"><abbr title="Sábado">Sáb</abbr></p></div>
+          <div class="dia finde" data-d="0"><p class="dn"><abbr title="Domingo">Dom</abbr></p></div>
+          <p class="cerrado"><span>Cerrado</span></p>
+          <i class="ahora" id="ahora"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacto">
+      <button class="c" type="button" data-aviso="En su web, este número se pulsa y llama al 914 74 49 98."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>91 474 49 98</button>
+      <button class="c" type="button" data-aviso="En su web, esto abriría un correo a comercial@furocomunicacion.es."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>comercial@furocomunicacion.es</button>
+      <button class="c" type="button" data-aviso="En su web, esto abriría su página de Facebook."><svg class="ico lleno" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sim envuelve">
+  <img src="../marca/logo.svg" alt="furo comunicación" width="436" height="262" loading="lazy" style="width:180px">
+  <span><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button> y <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button></span>
+</footer>
+
+<p class="aviso" role="status" aria-live="polite"></p>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('incrustada');
+(() => {
+  const aviso = document.querySelector('.aviso'); let t;
+  const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4800); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
+  const robot = navigator.webdriver, FRENA = 'cubic-bezier(.16,1,.3,1)'; // robot: las capturas automáticas ven el estado final
+
+  // medidas de cada trabajo (las de su web; lo demás, a medida)
+  const MED = {
+    flyers:    {tit:'Medida', ops:['A5','A4','A3','A medida'], nombre:'flyers'},
+    tarjetas:  {tit:'Medida', ops:['Tarjeta de visita','A medida'], nombre:'tarjetas de visita'},
+    carteles:  {tit:'Medida', ops:['A3','SRA3','33x74','A medida'], nombre:'carteles'},
+    vinilos:   {tit:'Tipo', ops:['Vinilo impreso','Vinilo de corte'], nombre:'vinilos'},
+    gran:      {tit:'Pieza', ops:['Lona','Roll up','Display','A medida'], nombre:'piezas de gran formato'},
+    camisetas: {tit:'Técnica', ops:['Vinilo textil','Transfer','Serigrafía','Impresión digital'], nombre:'camisetas'}
+  };
+  const med = document.getElementById('medidas'), titMed = document.getElementById('t-medida');
+  const msg = document.getElementById('mensaje'), otra = document.getElementById('otra'), arch = document.getElementById('archivo'), nomArch = document.getElementById('nombre-archivo');
+  const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  const pinta = () => {
+    const m = MED[val('trabajo')];
+    titMed.textContent = m.tit;
+    med.innerHTML = m.ops.map((o, i) => `<label><input type="radio" name="medida" value="${o}"${i === 0 ? ' checked' : ''}>${o}</label>`).join('');
+    escribe();
+  };
+  const escribe = () => {
+    const m = MED[val('trabajo')]; const c = otra.value ? Number(otra.value).toLocaleString('es-ES') : val('cuantos');
+    const f = arch.files && arch.files[0] ? arch.files[0].name : null;
+    imprime(m, val('medida'), c);
+    msg.textContent = `Su pedido: ${m.nombre}, ${val('medida')}, ${c} ${c === '1' ? 'unidad' : 'unidades'}.${f ? ' Archivo: ' + f + '.' : ''}`;
+    document.getElementById('h-arch').textContent = f || '';
+  };
+  // el papel que sale de la máquina: cada cambio imprime su prueba, a la proporción de su medida (ancho x alto, en mm)
+  const PROP = {'A5':[148,210],'A4':[210,297],'A3':[297,420],'SRA3':[320,450],'33x74':[330,740],'Tarjeta de visita':[85,55],'A medida':[210,297],
+    'Vinilo impreso':[300,300],'Vinilo de corte':[300,300],'Lona':[300,150],'Roll up':[85,200],'Display':[250,250]};
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const hoja = document.getElementById('hoja'), salida = hoja.parentElement, led = document.getElementById('led');
+  let ultimo = '', tSale;
+  const imprime = (m, medida, c) => {
+    const clave = m.nombre + medida + c; if (clave === ultimo) return; ultimo = clave;
+    const [w, h] = PROP[medida] || [260, 300];
+    const cajaW = Math.min(salida.clientWidth - 24, 250), cajaH = salida.clientHeight - 28, k = Math.min(cajaW / w, cajaH / h);
+    const pon = () => {
+      hoja.style.width = Math.max(150, w * k) + 'px'; hoja.style.height = Math.max(118, h * k) + 'px';
+      document.getElementById('h-que').textContent = m.nombre.charAt(0).toUpperCase() + m.nombre.slice(1);
+      document.getElementById('h-med').textContent = PROP[medida] && !/medida/.test(medida) && m.tit === 'Medida' && medida !== 'Tarjeta de visita' ? medida + '\n' + w + ' x ' + h + ' mm' : medida;
+      document.getElementById('h-cu').textContent = c + (c === '1' ? ' unidad' : ' unidades');
+      hoja.classList.toggle('pila', c !== '1');
+    };
+    if (quieto.matches || navigator.webdriver) { pon(); hoja.className = hoja.className.replace(/ ?(va|sale)/g, '') + ' sale'; return; }
+    clearTimeout(tSale);
+    hoja.classList.remove('sale'); hoja.classList.add('va');
+    tSale = setTimeout(() => {
+      hoja.classList.remove('va'); hoja.style.transition = 'none'; pon(); void hoja.offsetHeight; hoja.style.transition = '';
+      led.classList.remove('on'); void led.offsetWidth; led.classList.add('on');
+      requestAnimationFrame(() => hoja.classList.add('sale'));
+    }, hoja.classList.contains('sale') ? 280 : 500);
+  };
+
+
+  document.getElementById('trabajos').addEventListener('change', pinta);
+  med.addEventListener('change', escribe);
+  document.getElementById('cuantos').addEventListener('change', () => { otra.value = ''; escribe(); });
+  otra.addEventListener('input', escribe);
+  arch.addEventListener('change', () => { nomArch.textContent = arch.files[0] ? arch.files[0].name + ', listo' : 'PDF, JPG o PNG'; escribe(); });
+  document.getElementById('pedir').addEventListener('click', () => avisa('En su web, este botón abriría WhatsApp en el móvil con el archivo y el pedido ya escrito, para mandárselo a Furo. La web no guarda nada.'));
+
+  // 1. la entrada, orquestada: la foto (0 ms), el titular (120 ms), la orden (240 ms) y, a los 500 ms, la máquina imprime su primera prueba
+  const mueve = !quieto.matches && !robot;
+  if (mueve) {
+    const entra = (sel, ms, desde) => document.querySelectorAll(sel).forEach(el => el.animate([{opacity:0, transform:desde}, {opacity:1, transform:'none'}], {duration:700, delay:ms, easing:FRENA, fill:'backwards'}));
+    document.querySelector('.foto-portada').animate([{clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:800, easing:FRENA, fill:'backwards'});
+    entra('.foto-portada h1', 120, 'translateY(18px)'); entra('.orden', 240, 'translateY(16px)');
+  }
+  pinta();
+  addEventListener('resize', () => { ultimo = ''; escribe(); });
+  // 2. dentro de la pantalla del ordenador de la propuesta, la máquina va imprimiendo sola los trabajos, hasta que se toca
+  if (window.self !== window.top && innerWidth >= 1000 && mueve) {
+    const radios = [...document.querySelectorAll('input[name="trabajo"]')], cu = [...document.querySelectorAll('input[name="cuantos"]')];
+    let i = 0, sigue = true; const para = () => { sigue = false; };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, para, { passive: true, once: true }));
+    const otro = () => { if (!sigue) return; i = (i + 1) % radios.length; radios[i].checked = true; cu[[2, 1, 3, 0, 1, 2][i]].checked = true; pinta(); setTimeout(otro, 3400); };
+    setTimeout(otro, 3600);
+  }
+
+  // 3. la pasada del cabezal: al llegar, una línea naranja baja por cada foto y la va descubriendo, una detrás de otra
+  const vista = (el, fn, umbral = .35) => { if (!mueve || !('IntersectionObserver' in window)) return; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, {threshold:umbral}).observe(el); };
+  const figs = document.querySelectorAll('.fotos figure');
+  if (mueve) figs.forEach(f => f.style.clipPath = 'inset(0 0 100% 0)');
+  vista(document.querySelector('.fotos'), () => figs.forEach((f, i) => {
+    const ms = i * 180, cab = f.querySelector('.cabezal');
+    f.animate([{clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:900, delay:ms, easing:'cubic-bezier(.45,0,.2,1)', fill:'forwards'}).finished.then(() => f.style.clipPath = '');
+    cab.animate([{opacity:1, transform:'translateY(0)'}, {opacity:1, transform:`translateY(${f.clientHeight}px)`, offset:.98}, {opacity:0, transform:`translateY(${f.clientHeight}px)`}], {duration:900, delay:ms, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
+  }));
+
+  // 4. el plano: la puerta y la boca de metro más cercana, con su cota en metros (medida en el plano, en línea recta); al llegar, la cota se traza y la marca de registro de la puerta gira y casa
+  const psvg = document.getElementById('plano-svg'), reg = document.getElementById('registro'), cotaL = psvg.querySelector('.cota-l');
+  // el plano se encuadra: a 1440 el barrio entero; en el móvil, de la puerta al metro
+  const encuadre = () => {
+    const movil = innerWidth <= 860, [x, y, w, h] = movil ? [60, 160, 625, 415] : [10, 20, 700, 510];
+    psvg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    psvg.querySelector('.norte').setAttribute('transform', `translate(${x + 30} ${y + 34})${movil ? ' scale(1.6)' : ''}`);
+    psvg.querySelector('.escala').setAttribute('transform', movil ? `translate(${x + w - 240} ${y + 42})` : `translate(${x + 16} ${y + h - 17})`);
+    const o = psvg.querySelector('.orientativo'); o.setAttribute('x', x + w - 15); o.setAttribute('y', y + h - 14);
+  };
+  encuadre(); addEventListener('resize', encuadre);
+  vista(psvg, () => {
+    const L = cotaL.getTotalLength();
+    cotaL.animate([{strokeDasharray:`0 ${L}`}, {strokeDasharray:`${L} 0`}], {duration:1100, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
+    reg.animate([{transform:'rotate(-90deg) scale(1.6)', opacity:.3}, {transform:'none', opacity:1}], {duration:600, delay:250, easing:FRENA, fill:'backwards'});
+  }, .5);
+
+  // 5. el horario: la semana en columnas con la hora de Madrid; hoy en su naranja, la raya de ahora y, arriba y en la cabecera, si está abierto
+  const partes = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Madrid', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday), hora = +partes.hour + +partes.minute / 60, laborable = d => d >= 1 && d <= 5;
+  const TRAMOS = [[9, 14], [16, 20]];
+  const abierto = laborable(dia) && TRAMOS.find(([a, b]) => hora >= a && hora < b);
+  let largo, corto;
+  let minimo; // el móvil estrecho (el marco de la página, 320 px): la cabecera, en lo justo
+  if (abierto) { largo = `Abierto ahora, hasta las ${abierto[1]}:00`; corto = `Abierto hasta las ${abierto[1]}:00`; minimo = `Abierto hasta ${abierto[1]}:00`; }
+  else {
+    const sig = laborable(dia) && TRAMOS.find(([a]) => hora < a);
+    const cuando = sig ? (sig[0] === 9 ? 'hoy a las 9:00' : `a las ${sig[0]}:00`) : laborable((dia + 1) % 7) ? 'mañana a las 9:00' : 'el lunes a las 9:00';
+    largo = `Cerrado ahora. Abre ${cuando}`; corto = sig ? `Cerrado, abre a las ${sig[0]}:00` : `Cerrado, abre ${cuando.replace(' a las 9:00', '')}`; minimo = corto.replace('Cerrado, abre', 'Abre');
+  }
+  const est = document.getElementById('estado'), ya = document.getElementById('ya');
+  est.querySelector('span').textContent = largo; ya.querySelector('.t-a').textContent = corto; ya.querySelector('.t-c').textContent = minimo; ya.setAttribute('aria-label', largo + '. Ver el horario');
+  [est, ya].forEach(e => e.classList.toggle('abierto', !!abierto));
+  const hoyCol = document.querySelector(`.dia[data-d="${dia}"]`); hoyCol.classList.add('hoy'); hoyCol.querySelector('abbr').title += ', hoy';
+  if (laborable(dia) && hora >= 9 && hora < 20) {
+    const ah = document.getElementById('ahora'); ah.style.gridColumn = String(dia); ah.style.marginTop = `calc(var(--u) * ${(hora - 9).toFixed(3)})`; ah.classList.add('ve');
+  }
+  // las franjas se entintan de arriba abajo, día a día, como una pasada de la máquina
+  if (mueve) vista(document.querySelector('.semana'), () => document.querySelectorAll('.semana .f').forEach((f, i) => f.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:520, delay:Math.floor(i / 2) * 70 + (i % 2) * 140, easing:FRENA, fill:'backwards'})), .45);
+})();
+</script>
+<script src="../../comun/contar-cifras.js" defer></script>
+</body>
+</html>

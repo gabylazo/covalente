@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Grupo MBC, propuesta de Covalente</title>
+<meta name="description" content="Página privada de Covalente para Grupo MBC: su web de hoy, cómo podría ser y lo que costaría.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Grupo MBC, propuesta de Covalente">
+<meta property="og:description" content="Su web de hoy, cómo podría ser y lo que costaría.">
+<meta name="theme-color" content="#F3ECDD">
+<link rel="icon" href="../comun/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/comun.css">
+<!-- Página privada para Grupo MBC (c2239_grupombc.es), Covalente, Diseño, 5/12/2026. La piloto de las diez: ver ../COMO-SE-HACE.md.
+     Lo de Covalente, en ../comun/. Lo de MBC: la simulación (sim/index.html) y el apunte de marca de abajo, con Hedvig Letters (OFL). -->
+<style>
+/* solo de esta página: el apunte de marca de MBC, con sus letras y sus colores */
+@font-face{font-family:"Hedvig Serif";src:url("sim/fuentes/HedvigLettersSerif-opsz.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Hedvig Sans";src:url("sim/fuentes/HedvigLettersSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.lamina.mbc{background:#ECE7DE;color:#1F2124;display:grid;justify-items:center;text-align:center}
+.mbc .grupo{font:400 clamp(16px,1.6vw,20px)/1 "Hedvig Sans",sans-serif;letter-spacing:.7em;margin-right:-.7em}
+.mbc .nombre{font:400 clamp(72px,11vw,148px)/1 "Hedvig Serif",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;margin-top:clamp(10px,1.4vw,18px)}
+.mbc .filete{width:100%;max-width:420px;height:1px;background:#614A37;margin:clamp(18px,2.4vw,28px) 0}
+.mbc .areas{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:10px clamp(20px,3vw,40px);font:400 16px/1.3 "Hedvig Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#614A37}
+.mbc .empresas{margin-top:clamp(20px,2.6vw,32px);font:400 clamp(18px,1.7vw,21px)/1.5 "Hedvig Serif",Georgia,serif;color:#1F2124;max-width:30rem}
+.paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--e2)}
+.paleta li{min-height:88px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.3}
+.paleta b{font-weight:600}
+@media (max-width:600px){.mbc .areas{grid-template-columns:repeat(2,auto)}.paleta{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="cab ancho" aria-label="Para Grupo MBC">
+  <div class="cab-arriba">
+    <img src="../comun/img/covalente-horizontal-claro.svg" alt="Covalente" width="851" height="134">
+    <span>Página privada</span>
+  </div>
+  <div class="cab-centro">
+    <h1>Para Grupo MBC, <em>de Covalente</em></h1>
+    <hr class="filete-oro">
+    <p class="frase j">Su web de hoy, cómo podría ser y lo que costaría, en una sola página.</p>
+  </div>
+  <p class="cab-abajo">Covalente, estudio de diseño del barrio de las Letras. Diciembre de 2026.</p>
+</header>
+
+<main>
+<section class="bloque" id="hoy" aria-labelledby="t-hoy" style="border-top:1px solid var(--linea)">
+  <div class="ancho">
+    <p class="antetitulo">Su web de hoy</p>
+    <h2 class="t2" id="t-hoy" style="margin-top:12px">En el móvil, como la ven sus clientes</h2>
+    <div class="hoy-in">
+      <figure>
+        <div class="movil"><img src="img/hoy-movil.jpg" alt="La portada de grupombc.es en un móvil: el titular Home, el logotipo de Grupo MBC y debajo un árbol de logos de las empresas del grupo." width="290" height="628"></div>
+      </figure>
+      <ol class="ganas">
+        <li><span class="n" aria-hidden="true">1</span><b>Que nadie vea el aviso de No es segura</b><span class="d">Hoy Chrome lo enseña al entrar.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Que la portada diga qué es Grupo MBC</b><span class="d">Hoy el titular es la palabra Home.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Que cada empresa se entienda por lo que resuelve</b><span class="d">Hoy es un árbol de siete logos sin explicar.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bloque verde" id="simulacion" aria-labelledby="t-sim">
+  <div class="ancho">
+    <div class="sim-intro">
+      <p class="antetitulo">Lo que le enseñaríamos</p>
+      <h2 class="t2" id="t-sim">Una sola puerta</h2>
+    </div>
+    <div class="sim-in">
+      <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Grupo MBC, en el móvil" width="320" height="700"></iframe></div>
+      <ol class="momento">
+        <li><span class="n" aria-hidden="true">1</span><b>Se entra por la necesidad</b><span class="d">Invertir, comprar, un asunto legal o construir.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><b>El recorrido se ilumina paso a paso</b><span class="d">Con la empresa del grupo que acompaña en cada uno.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Un contacto por área</b><span class="d">Para que la llamada llegue a quien toca.</span></li>
+      </ol>
+    </div>
+    <div class="rotulo">
+      <span class="linea-oro" aria-hidden="true"></span>
+      <span>Simulación de Covalente para Grupo MBC. Se puede tocar.</span>
+      <a class="abrir-sim" href="sim/index.html"><span>Abrir la simulación a pantalla completa</span></a>
+    </div>
+
+    <div class="ordenador">
+      <h3 class="t3">Y en el ordenador</h3>
+      <div class="marco">
+        <div class="marco-barra" aria-hidden="true"><i></i><i></i><i></i><span>grupombc.es</span></div>
+        <div class="pantalla"><iframe src="sim/index.html" title="Simulación de Covalente para Grupo MBC, en el ordenador" width="1440" height="900"></iframe></div>
+      </div>
+    </div>
+
+    <div class="apunte">
+      <div class="lamina mbc" role="img" aria-label="Apunte de marca: GRUPO encima de MBC en mayúsculas espaciadas, un filete fino en nogal y debajo las áreas del grupo, Jurídico, Urbanismo, Real estate, Inversiones, Financiera y Comunicación">
+        <span class="grupo" aria-hidden="true">GRUPO</span>
+        <span class="nombre" aria-hidden="true">MBC</span>
+        <span class="filete" aria-hidden="true"></span>
+        <span class="areas" aria-hidden="true"><span>Jurídico</span><span>Urbanismo</span><span>Real estate</span><span>Inversiones</span><span>Financiera</span><span>Comunicación</span></span>
+      </div>
+      <div class="texto">
+        <p class="antetitulo">Un apunte de marca</p>
+        <h3 class="t3">MBC, y debajo, cada área</h3>
+        <p class="j">Un apunte: el Kit incluye la marca completa.</p>
+        <ul class="paleta" aria-label="Los colores del apunte">
+          <li style="background:#ECE7DE;color:#1F2124"><b>Travertino</b>#ECE7DE</li>
+          <li style="background:#1F2124;color:#ECE7DE"><b>Granito</b>#1F2124</li>
+          <li style="background:#614A37;color:#F4F1EB"><b>Nogal</b>#614A37</li>
+          <li style="background:#2E3338;color:#ECE7DE"><b>Pizarra</b>#2E3338</li>
+        </ul>
+        <p style="font-size:16px">Letras: Hedvig Letters Serif y Sans, de licencia libre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
+  <div class="ancho">
+    <p class="antetitulo">Lo que le proponemos</p>
+    <h2 class="t2" id="t-propuesta" style="margin-top:12px">Marca y web, a juego</h2>
+    <div class="trato">
+      <div class="precio">
+        <p class="nombre">Kit + web</p>
+        <p class="cifra"><span data-cifra>69&nbsp;€</span><small>(+ IVA)</small></p>
+        <p class="otros">Otros estudios <s data-cifra>1.080&nbsp;€</s></p>
+        <p class="navidad">Marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
+        <ul class="condiciones">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg><span>La mitad al confirmar el encargo y la otra mitad cuando dé el visto bueno al diseño final.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M17.5 3.5v3.6h-3.6M6.5 20.5v-3.6h3.6"/></svg><span>Cambios todas las veces que quiera, hasta que le guste.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Todo listo en 10 a 15 días laborables desde el primer pago y sus respuestas.</span></li>
+        </ul>
+      </div>
+      <div class="incluye">
+        <h3>Lo que incluye</h3>
+        <ul>
+          <li><b>Logotipo, con su icono</b></li>
+          <li><b>Colores y letras, con sus códigos</b></li>
+          <li><b>Guía de marca en PDF</b></li>
+          <li><b><data value="6" data-cifra>6</data> plantillas para Instagram, en Canva</b></li>
+          <li><b>Foto de perfil para WhatsApp e Instagram</b></li>
+          <li><b>Su web, a medida, pensada para el móvil</b></li>
+          <li><b>Conexión segura y alojamiento gratis</b></li>
+          <li><b>Preparada para Google</b></li>
+          <li><b>Botón de WhatsApp, con el mensaje empezado</b></li>
+          <li><b>Todo es suyo, por escrito</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="extras">
+      <h3>Si quiere sumar</h3>
+      <ul>
+        <li><b>Mantenimiento</b><span class="d j"><span data-cifra>4</span> cambios pequeños al mes, sin permanencia.</span><span class="pr"><span data-cifra>12&nbsp;€/mes</span><small>(+ IVA)</small></span></li>
+      </ul>
+      <p class="nota j">Otros estudios: la mitad de los estudios de Madrid y en línea que hemos mirado cobra eso o más (precios públicos, octubre de 2026). <a href="https://covalente.eu/legal.html#comparaciones">Cómo lo hemos medido</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="verde">
+    <div class="ancho seguir">
+      <h2 class="t2">¿Seguimos?</h2>
+      <p class="j">Si le interesa, escríbanos y le contamos cómo empezaríamos. Si no, no volveremos a escribirle.</p>
+      <div class="acciones">
+        <a class="ir" href="https://wa.me/34621357503?text=Hola%2C%20Covalente.%20Les%20escribo%20de%20Grupo%20MBC%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2 5.1 16.3A8.5 8.5 0 1 1 8 19Z"/><path d="M9.3 7.8c.3-.3.8-.3 1 .1l.9 1.7c.1.3.1.6-.2.8l-.6.6a6 6 0 0 0 2.7 2.7l.6-.6c.2-.3.5-.3.8-.2l1.7.9c.4.2.4.7.1 1l-.7.7c-.6.6-1.5.8-2.3.4a9.8 9.8 0 0 1-4.6-4.6c-.4-.8-.2-1.7.4-2.3Z"/></svg>Escríbanos por WhatsApp</a>
+        <a class="fino" href="mailto:covalente.madrid@gmail.com?subject=Grupo%20MBC&amp;body=Hola%2C%20Covalente.%20Les%20escribo%20de%20Grupo%20MBC%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6.2L20 7"/></svg><span>covalente.madrid@gmail.com</span></a>
+        <a class="fino" href="https://covalente.eu/?o=propuesta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/></svg><span>Conocer Covalente</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="ancho">
+      <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
+      <p>Página privada para Grupo MBC</p>
+      <p>Las fotos de la simulación están creadas con IA.</p>
+      <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../comun/comun.js"></script>
+<script src="../comun/contar-cifras.js" defer></script>
+</body>
+</html>

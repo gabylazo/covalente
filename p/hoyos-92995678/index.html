@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hoyos Gestión GA, propuesta de Covalente</title>
+<meta name="description" content="Página privada de Covalente para Hoyos Gestión GA: su web de hoy, cómo podría ser y lo que costaría.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Hoyos Gestión GA, propuesta de Covalente">
+<meta property="og:description" content="Su web de hoy, cómo podría ser y lo que costaría.">
+<meta name="theme-color" content="#F3ECDD">
+<link rel="icon" href="../comun/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/comun.css">
+<!-- Página privada para Hoyos Gestión GA (c2095_hoyosgestion.com), Covalente, Diseño, 5/12/2026; tercera vuelta 8/12/2026. Estructura de la piloto (../grupombc-35167916/); ver ../COMO-SE-HACE.md.
+     Lo de Covalente, en ../comun/. Lo de Hoyos Gestión GA: la simulación (sim/index.html) y su Kit de marca (marca/, hecho con marca/hacer-marca.mjs),
+     con Enriqueta y Radio Canada (OFL). Iconos de contacto: Simple Icons 13.21.0 (CC0) y Lucide 0.460.0 (ISC), de ../comun/iconos/, en línea. -->
+<style>
+@font-face{font-family:"Enriqueta";src:url("sim/fuentes/Enriqueta-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Radio Canada";src:url("sim/fuentes/RadioCanada-wdth-wght.ttf") format("truetype");font-weight:300 700;font-stretch:75% 100%;font-display:swap}
+.ico.relleno{fill:currentColor;stroke:none}
+/* el Kit de marca, en sus colores: papel, tinta, manila, tampón y grafito */
+.kit{background:#F3EFE6;color:#1D2029}
+.kit .antetitulo{color:#5F594D}
+.kit-cab{display:grid;gap:12px;max-width:40rem}
+.kit-cab p.j{font-size:19px;color:#3E3A33}
+.lamina-logo{margin-top:var(--e5);display:grid;place-items:center;padding:clamp(48px,8vw,112px) var(--e3);background:#FBF9F4;border:1px solid #E2DACA}
+.lamina-logo svg{width:min(560px,100%);height:auto}
+.iconos{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:var(--e4);margin-top:var(--e4)}
+.iconos figure{display:grid;justify-items:center;gap:10px;font-size:16px;color:#5F594D}
+.iconos .app{width:112px;height:112px;border-radius:25px;box-shadow:0 18px 30px -20px rgb(29 32 41/.6)}
+.iconos .px32{width:32px;height:32px}.iconos .px16{width:16px;height:16px;image-rendering:pixelated}
+/* la paleta, en columnas */
+.paleta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--e5);border:1px solid #E2DACA}
+.paleta li{min-height:clamp(180px,22vw,280px);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:16px;line-height:1.3}
+.paleta b{font-weight:600;font-size:18px}
+/* las piezas: la tarjeta y la placa del portal */
+.piezas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e4);margin-top:var(--e5)}
+.pieza{position:relative;display:grid;place-items:center;min-height:clamp(320px,34vw,440px);overflow:hidden}
+.pieza figcaption{position:absolute;left:16px;bottom:12px;font-size:16px}
+.mesa{background:#DCD3C2}
+.mesa figcaption{color:#3E3A33}
+.tarjeta{position:relative;width:min(340px,78%);aspect-ratio:85/55;padding:7% 8%;display:grid;align-content:space-between;background:#FBF9F4;color:#1D2029;
+  box-shadow:0 1px 0 rgb(255 255 255/.8) inset,0 24px 40px -26px rgb(29 32 41/.7);transform:rotate(-4deg) translate(-6%,4%)}
+.tarjeta.dorso{position:absolute;background:#4A3F6B;color:#D8C49A;place-items:center;transform:rotate(5deg) translate(14%,-22%);z-index:0}
+.tarjeta.frente{z-index:1}
+.tarjeta .lg{display:flex;align-items:flex-end;gap:8px}
+.tarjeta .lg svg{height:30px;width:auto;color:#4A3F6B}
+.tarjeta .lg span{font:400 27px/1 "Enriqueta",Georgia,serif}
+.tarjeta .dt{display:grid;gap:2px;font:400 13px/1.35 "Radio Canada",sans-serif;color:#3E3A33}
+.tarjeta .dt span{display:flex;align-items:center;gap:6px}
+.tarjeta .dt .ico{width:13px;height:13px;stroke-width:1.6}
+.tarjeta.dorso svg{height:46%;width:auto}
+.muro{background:#CFC7B8 repeating-linear-gradient(to bottom,transparent 0 63px,rgb(29 32 41/.12) 63px 64px)}
+.muro figcaption{color:#2E2A24;background:rgb(207 199 184/.9);padding:0 4px}
+.placa{width:min(300px,72%);aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:10px;padding:8%;position:relative;
+  background:linear-gradient(135deg,#B8975A,#E1C98F 42%,#C6A465 70%,#A8884D);color:#2B2418;box-shadow:0 2px 0 rgb(255 255 255/.35) inset,0 22px 34px -22px rgb(0 0 0/.65)}
+.placa::before,.placa::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F1E2B8,#8A6E3C);top:12px;left:12px;box-shadow:calc(min(300px,72vw) * 0) 0 0 0}
+.placa::after{left:auto;right:12px}
+.placa svg{height:58px;width:auto;color:#2B2418;opacity:.88}
+.placa .nm{font:400 30px/1 "Enriqueta",Georgia,serif;letter-spacing:-.01em}
+.placa .sb{font:400 13px/1 "Radio Canada",sans-serif;letter-spacing:.32em;margin-right:-.32em}
+.letras{margin-top:var(--e4);font-size:16px;color:#5F594D}
+@media (max-width:760px){.piezas{grid-template-columns:1fr}.paleta{grid-template-columns:1fr 1fr}.paleta li:first-child{grid-column:1/-1}.paleta li{min-height:120px}}
+@media (prefers-reduced-motion:no-preference){.lamina-logo .sol-logo{transition:transform 900ms cubic-bezier(.16,1,.3,1)}}
+</style>
+</head>
+<body>
+
+<header class="cab ancho" aria-label="Para Hoyos Gestión GA">
+  <div class="cab-arriba">
+    <img src="../comun/img/covalente-horizontal-claro.svg" alt="Covalente" width="851" height="134">
+    <span>Página privada</span>
+  </div>
+  <div class="cab-centro">
+    <h1>Para Hoyos Gestión GA, <em>de Covalente</em></h1>
+    <hr class="filete-oro">
+    <p class="frase">Su web de hoy, cómo podría ser y lo que costaría.</p>
+  </div>
+  <p class="cab-abajo">Covalente, barrio de las Letras. Diciembre de 2026.</p>
+</header>
+
+<main>
+<section class="bloque" id="hoy" aria-labelledby="t-hoy" style="border-top:1px solid var(--linea)">
+  <div class="ancho">
+    <p class="antetitulo">Su web de hoy</p>
+    <h2 class="t2" id="t-hoy" style="margin-top:12px">Así la ven en el móvil</h2>
+    <div class="hoy-in">
+      <figure>
+        <div class="movil"><img src="img/hoy-movil.jpg" alt="La portada de hoyosgestion.com en un móvil: el logotipo de cuadrados rojos con HG, el menú de servicios en botones grises, una foto de la Puerta del Sol y otra de un martín pescador, con la página cortada por la derecha." width="290" height="628"></div>
+      </figure>
+      <ol class="ganas">
+        <li><span class="n" aria-hidden="true">1</span><b>Entera en el móvil</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Sin el aviso de No es segura</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Llamar o escribir con un toque</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bloque verde" id="simulacion" aria-labelledby="t-sim">
+  <div class="ancho">
+    <div class="sim-intro">
+      <p class="antetitulo">Lo que le enseñaríamos</p>
+      <h2 class="t2" id="t-sim">Desde <span data-cifra>1936</span>, y a un toque</h2>
+    </div>
+    <div class="sim-in">
+      <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Hoyos Gestión GA, en el móvil" width="320" height="700"></iframe></div>
+      <ol class="momento">
+        <li><span class="n" aria-hidden="true">1</span><b>El sello de entrada</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>La semana, de un vistazo</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Su portal en el plano</b></li>
+      </ol>
+    </div>
+    <div class="rotulo">
+      <span class="linea-oro" aria-hidden="true"></span>
+      <span>Simulación de Covalente. Se puede tocar.</span>
+      <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
+    </div>
+
+    <div class="ordenador">
+      <h3 class="t3">En el ordenador</h3>
+      <div class="marco">
+        <div class="marco-barra" aria-hidden="true"><i></i><i></i><i></i><span>hoyosgestion.com</span></div>
+        <div class="pantalla"><iframe src="sim/index.html" title="Simulación de Covalente para Hoyos Gestión GA, en el ordenador" width="1440" height="900"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque kit" id="marca" aria-labelledby="t-marca">
+  <div class="ancho">
+    <div class="kit-cab">
+      <p class="antetitulo">El Kit de marca</p>
+      <h2 class="t2" id="t-marca">La puerta del Sol</h2>
+      <p class="j">Su dirección, hecha signo.</p>
+    </div>
+
+    <div class="lamina-logo" role="img" aria-label="El logo de Hoyos Gestión: a la izquierda, el símbolo, un portal de medio punto en violeta de tampón con medio sol en el montante; a la derecha, Hoyos en una serif de losa y, debajo, GESTIÓN y 1936 separados por un filete.">
+      <!--logo--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3896 1724.5" width="974" height="431.13"><defs><clipPath id="montante-hoyos"><rect x="0" y="-1000" width="760" height="280"/></clipPath></defs><g transform="translate(130 1134.5)"><g transform="translate(0 0) scale(1)" fill="#4A3F6B"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><g clip-path="url(#montante-hoyos)"><path class="sol-logo" d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></g><path transform="translate(897 0)" fill="#1D2029" d="M647-654Q629-651 623.50-643.50Q618-636 618-616L618-616L618-104Q618-84 623.50-76.50Q629-69 647-66L647-66L697-57L697 0L451 0L451-57L506-66Q524-69 529.50-76.50Q535-84 535-104L535-104L535-344L192-344L192-104Q192-84 197.50-76.50Q203-69 221-66L221-66L276-57L276 0L30 0L30-57L80-66Q98-69 103.50-76.50Q109-84 109-104L109-104L109-616Q109-636 103.50-643.50Q98-651 80-654L80-654L30-663L30-720L276-720L276-663L221-654Q203-651 197.50-643.50Q192-636 192-616L192-616L192-410L535-410L535-616Q535-636 529.50-643.50Q524-651 506-654L506-654L451-663L451-720L697-720L697-663L647-654ZM987 10Q886 10 829-54Q772-118 772-224L772-224Q772-301 803-361.50Q834-422 890-456Q946-490 1020-490L1020-490Q1120-490 1177.50-426.50Q1235-363 1235-260L1235-260Q1235-183 1204.50-121.50Q1174-60 1117.50-25Q1061 10 987 10L987 10ZM1017-57Q1090-57 1119-100.50Q1148-144 1148-240L1148-240Q1148-329 1107-376.50Q1066-424 990-424L990-424Q917-424 888-380Q859-336 859-240L859-240Q859-149 900-103Q941-57 1017-57L1017-57ZM1577-480L1796-480L1796-428L1752-422Q1733-419 1723-395L1723-395L1525 129Q1482 250 1375 250L1375 250Q1346 250 1326.50 246.50Q1307 243 1285 237L1285 237L1275 177Q1289 181 1311.50 183.50Q1334 186 1347 186L1347 186Q1429 186 1462 99L1462 99L1490 23L1330-394Q1325-408 1318-414.50Q1311-421 1299-422L1299-422L1256-428L1256-480L1489-480L1489-429L1431-422Q1424-421 1419.50-417Q1415-413 1415-407L1415-407Q1415-402 1422-381L1422-381L1526-99L1538-63L1541-99L1645-381Q1651-399 1651-407L1651-407Q1651-413 1646.50-417Q1642-421 1636-422L1636-422L1577-429L1577-480ZM2031 10Q1930 10 1873-54Q1816-118 1816-224L1816-224Q1816-301 1847-361.50Q1878-422 1934-456Q1990-490 2064-490L2064-490Q2164-490 2221.50-426.50Q2279-363 2279-260L2279-260Q2279-183 2248.50-121.50Q2218-60 2161.50-25Q2105 10 2031 10L2031 10ZM2061-57Q2134-57 2163-100.50Q2192-144 2192-240L2192-240Q2192-329 2151-376.50Q2110-424 2034-424L2034-424Q1961-424 1932-380Q1903-336 1903-240L1903-240Q1903-149 1944-103Q1985-57 2061-57L2061-57ZM2352-25L2361-146L2419-146L2427-73Q2475-52 2531-52L2531-52Q2571-52 2599-69Q2627-86 2627-125L2627-125Q2627-148 2609-164.50Q2591-181 2554-196L2554-196L2484-224Q2421-249 2392.50-278Q2364-307 2364-358L2364-358Q2364-422 2416-456Q2468-490 2541-490L2541-490Q2612-490 2696-462L2696-462L2688-345L2631-345L2618-418Q2569-433 2523-433L2523-433Q2441-433 2441-370L2441-370Q2441-343 2460.50-325.50Q2480-308 2522-291L2522-291L2584-267Q2649-241 2679-214Q2709-187 2709-140L2709-140Q2709-94 2683.50-60Q2658-26 2616-8Q2574 10 2526 10L2526 10Q2474 10 2434 1Q2394-8 2352-25L2352-25Z"/><path transform="translate(915 430)" fill="#5F594D" d="M12-69L12-69Q12-86.20 17.10-99.40Q22.20-112.60 31.10-121.70Q40-130.80 51.70-135.40Q63.40-140 76.60-140L76.60-140Q89-140 99.80-135.80Q110.60-131.60 120-122.80L120-122.80L107.60-108.60Q101-115 93.20-118.40Q85.40-121.80 76.60-121.80L76.60-121.80Q63.80-121.80 53.60-115.80Q43.40-109.80 37.60-98.10Q31.80-86.40 31.80-69L31.80-69Q31.80-51.80 37.80-39.70Q43.80-27.60 54.20-21.40Q64.60-15.20 77.80-15.20L77.80-15.20Q85.40-15.20 92.10-17.10Q98.80-19 105-22.80L105-22.80L105-51.40L75-51.40L75-68.60L124.20-68.60L124.20-16.40Q115-8.40 102.40-3.20Q89.80 2 75.60 2L75.60 2Q62.20 2 50.70-2.60Q39.20-7.20 30.50-16.30Q21.80-25.40 16.90-38.60Q12-51.80 12-69ZM318.40 0L228.20 0L228.20-138L317.40-138L317.40-120.80L247.40-120.80L247.40-78.60L307.40-78.60L307.40-61.40L247.40-61.40L247.40-17.20L318.40-17.20L318.40 0ZM410.40-18.80L410.40-18.80L421.60-32.60Q430.40-24.40 441.50-19.90Q452.60-15.40 466-15.40L466-15.40Q475.40-15.40 481.70-18Q488-20.60 491.20-24.90Q494.40-29.20 494.40-34.20L494.40-34.20Q494.40-39.60 491.50-44.10Q488.60-48.60 481.30-52.80Q474-57 460.80-61.40L460.80-61.40Q443.80-67.20 434.10-73.30Q424.40-79.40 420.40-86.60Q416.40-93.80 416.40-102.40L416.40-102.40Q416.40-112.80 422.30-121.30Q428.20-129.80 438.80-134.90Q449.40-140 463.20-140L463.20-140Q475-140 487.40-135.40Q499.80-130.80 509.40-122.60L509.40-122.60L498.40-108.20Q491-115.40 481.70-119.40Q472.40-123.40 461.80-123.40L461.80-123.40Q448.40-123.40 441.70-117.70Q435-112 435-104.40L435-104.40Q435-100 437.70-96Q440.40-92 447.20-88.30Q454-84.60 466.40-80.60L466.40-80.60Q484.20-75 494.60-68.10Q505-61.20 509.60-53.30Q514.20-45.40 514.20-36.60L514.20-36.60Q514.20-26 508.40-17.20Q502.60-8.40 491.50-3.20Q480.40 2 464.40 2L464.40 2Q454.40 2 444.30-0.70Q434.20-3.40 425.40-8.10Q416.60-12.80 410.40-18.80ZM641.20-120.80L599.20-120.80L599.20-138L702.40-138L702.40-120.80L660.40-120.80L660.40 0L641.20 0L641.20-120.80ZM851.60 0L792.40 0L792.40-16.20L812.40-16.20L812.40-121.80L792.40-121.80L792.40-138L851.60-138L851.60-121.80L831.60-121.80L831.60-16.20L851.60-16.20L851.60 0ZM947.60-69L947.60-69Q947.60-86.40 952.30-99.70Q957.00-113 965.40-122Q973.80-131 984.80-135.50Q995.80-140 1008.20-140L1008.20-140Q1020.60-140 1031.60-135.50Q1042.60-131 1051.00-122Q1059.40-113 1064.10-99.70Q1068.80-86.40 1068.80-69L1068.80-69Q1068.80-51.60 1064.10-38.30Q1059.40-25 1051.00-16Q1042.60-7 1031.60-2.50Q1020.60 2 1008.20 2L1008.20 2Q995.80 2 984.80-2.50Q973.80-7 965.40-16Q957.00-25 952.30-38.30Q947.60-51.60 947.60-69ZM967.40-69L967.40-69Q967.40-55.80 970.50-45.80Q973.60-35.80 979.10-29.10Q984.60-22.40 992.00-19.10Q999.40-15.80 1008.20-15.80L1008.20-15.80Q1017.00-15.80 1024.40-19.10Q1031.80-22.40 1037.30-29.10Q1042.80-35.80 1045.90-45.80Q1049.00-55.80 1049.00-69L1049.00-69Q1049.00-82.20 1045.90-92.20Q1042.80-102.20 1037.30-108.90Q1031.80-115.60 1024.40-118.90Q1017.00-122.20 1008.20-122.20L1008.20-122.20Q999.40-122.20 992.00-118.90Q984.60-115.60 979.10-108.90Q973.60-102.20 970.50-92.20Q967.40-82.20 967.40-69ZM1014.40-152L999.20-152L1014.20-182L1036.40-182L1014.40-152ZM1188.00 0L1168.80 0L1168.80-138L1198.00-138L1262.80-12.60L1258.80-11.60L1258.80-138L1278.00-138L1278.00 0L1248.80 0L1184.00-125.40L1188.00-126.40L1188.00 0Z"/><rect x="2263" y="356" width="700.4" height="10" fill="#5F594D"/><path transform="translate(3017 430)" fill="#5F594D" d="M103.60 0L16.40 0L16.40-16.20L51.40-16.20L51.40-117L23.20-104.20L16.40-119.80L56.60-138L70.60-138L70.60-16.20L103.60-16.20L103.60 0ZM171-93L171-93Q171-106.80 177.50-117.40Q184-128 194.90-134Q205.80-140 218.80-140L218.80-140Q233.40-140 244.90-132.30Q256.40-124.60 263-109.80Q269.60-95 269.60-74L269.60-74Q269.60-55 264.50-40.70Q259.40-26.40 250.70-16.90Q242-7.40 231.20-2.70Q220.40 2 209 2L209 2Q200.40 2 192.20-0.60Q184-3.20 177-8.20L177-8.20L186.80-24.20Q192-20.40 197.50-18.10Q203-15.80 211-15.80L211-15.80Q219.60-15.80 228.10-21Q236.60-26.20 242.60-37.50Q248.60-48.80 249.60-67.40L249.60-67.40Q243.60-59.20 234.10-54.40Q224.60-49.60 214.20-49.60L214.20-49.60Q201.80-49.60 192-55Q182.20-60.40 176.60-70.10Q171-79.80 171-93ZM190.80-93.60L190.80-93.60Q190.80-85.80 194.30-80.10Q197.80-74.40 203.90-71.20Q210-68 217.40-68L217.40-68Q227-68 235.10-71.80Q243.20-75.60 249.40-82.40L249.40-82.40Q248-102.40 239.30-112.60Q230.60-122.80 217.80-122.80L217.80-122.80Q210.60-122.80 204.40-119Q198.20-115.20 194.50-108.60Q190.80-102 190.80-93.60ZM328.60-16.80L328.60-16.80L341.60-30.40Q348.20-23 356.70-19.60Q365.20-16.20 375.80-16.20L375.80-16.20Q388.80-16.20 397.70-22.50Q406.60-28.80 406.60-41L406.60-41Q406.60-48.80 402.20-54.40Q397.80-60 390.20-62.90Q382.60-65.80 372.80-65.80L372.80-65.80L356.20-65.80L356.20-78L395-119.80L333-119.80L333-138L421.80-138L421.80-124.80L380.60-81.60Q393.80-81.40 404.20-76.70Q414.60-72 420.50-63.10Q426.40-54.20 426.40-41L426.40-41Q426.40-27.20 419.50-17.60Q412.60-8 401.10-3Q389.60 2 375.80 2L375.80 2Q361.40 2 349.70-2.60Q338-7.20 328.60-16.80ZM490.40-64L490.40-64Q490.40-83 495.50-97.20Q500.60-111.40 509.30-120.90Q518-130.40 528.80-135.20Q539.60-140 551-140L551-140Q559.80-140 567.90-137.50Q576-135 583-129.80L583-129.80L573.20-113.80Q568-117.80 562.50-120Q557-122.20 549-122.20L549-122.20Q540.40-122.20 531.90-117Q523.40-111.80 517.40-100.40Q511.40-89 510.40-70.60L510.40-70.60Q516.40-78.80 525.90-83.60Q535.40-88.40 545.80-88.40L545.80-88.40Q558.20-88.40 568-83.10Q577.80-77.80 583.40-68Q589-58.20 589-45L589-45Q589-31.20 582.50-20.60Q576-10 565.20-4Q554.40 2 541.20 2L541.20 2Q526.60 2 515.10-5.80Q503.60-13.60 497-28.30Q490.40-43 490.40-64ZM510.60-55.60L510.60-55.60Q512.20-35.60 520.80-25.40Q529.40-15.20 542.20-15.20L542.20-15.20Q549.60-15.20 555.70-19Q561.80-22.80 565.50-29.40Q569.20-36 569.20-44.40L569.20-44.40Q569.20-52.20 565.70-58Q562.20-63.80 556.20-66.90Q550.20-70 542.60-70L542.60-70Q536.20-70 530.40-68.30Q524.60-66.60 519.70-63.40Q514.80-60.20 510.60-55.60Z"/></g></svg><!--/logo-->
+    </div>
+    <div class="iconos">
+      <figure><img class="app" src="marca/icono-app-redondeado.svg" alt="El icono: el portal con el sol, en papel sobre violeta de tampón." width="112" height="112"><figcaption>Icono</figcaption></figure>
+      <figure><img class="px32" src="marca/favicon-32.svg" alt="" width="32" height="32"></figure>
+      <figure><img class="px16" src="marca/favicon-16.svg" alt="" width="16" height="16"></figure>
+    </div>
+
+    <ul class="paleta" aria-label="La paleta, con sus códigos">
+      <li style="background:#F3EFE6;color:#1D2029"><b>Papel</b>#F3EFE6</li>
+      <li style="background:#1D2029;color:#F3EFE6"><b>Tinta</b>#1D2029</li>
+      <li style="background:#D8C49A;color:#1D2029"><b>Manila</b>#D8C49A</li>
+      <li style="background:#4A3F6B;color:#F3EFE6"><b>Tampón</b>#4A3F6B</li>
+      <li style="background:#5F594D;color:#F3EFE6"><b>Grafito</b>#5F594D</li>
+    </ul>
+
+    <div class="piezas">
+      <figure class="pieza mesa">
+        <div class="tarjeta dorso" aria-hidden="true"><svg viewBox="30 -975 667 975" focusable="false"><g fill="currentColor"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg></div>
+        <div class="tarjeta frente" role="img" aria-label="La tarjeta: delante, el logo y los datos; detrás, el portal en manila sobre violeta.">
+          <span class="lg" aria-hidden="true"><svg viewBox="30 -975 667 975" focusable="false"><g fill="currentColor"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg><span>Hoyos</span></span>
+          <span class="dt" aria-hidden="true"><span><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>91 522 28 80</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Puerta del Sol, 4</span></span>
+        </div>
+        <figcaption>Tarjeta</figcaption>
+      </figure>
+      <figure class="pieza muro">
+        <div class="placa" role="img" aria-label="La placa del portal, en latón, con el portal grabado, Hoyos y GESTIÓN.">
+          <svg viewBox="30 -975 667 975" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M30 0H276V-57L221 -66Q192 -72 192 -104V-720A171.5 188.5 0 0 1 535 -720V-104Q535 -72 506 -66L451 -57V0H697V-57L647 -66Q618 -72 618 -104V-720A254.5 254.5 0 0 0 109 -720V-104Q109 -72 80 -66L30 -57Z"/><path d="M192 -720H535V-654H192Z"/><path d="M228 -720A135.5 135.5 0 0 1 499 -720Z"/></g></svg>
+          <span class="nm" aria-hidden="true">Hoyos</span><span class="sb" aria-hidden="true">GESTIÓN</span>
+        </div>
+        <figcaption>Placa del portal</figcaption>
+      </figure>
+    </div>
+    <p class="letras">Letras: Enriqueta y Radio Canada.</p>
+  </div>
+</section>
+
+<section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
+  <div class="ancho">
+    <p class="antetitulo">Lo que le proponemos</p>
+    <h2 class="t2" id="t-propuesta" style="margin-top:12px">Marca y web, a juego</h2>
+    <div class="trato">
+      <div class="precio">
+        <p class="nombre">Kit + web</p>
+        <p class="cifra"><span data-cifra>69&nbsp;€</span><small>(+ IVA)</small></p>
+        <p class="otros">Otros estudios <s data-cifra>1.080&nbsp;€</s></p>
+        <p class="navidad">Marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
+        <ul class="condiciones">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg><span>Mitad al confirmar el encargo y mitad al aprobar el diseño final.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M17.5 3.5v3.6h-3.6M6.5 20.5v-3.6h3.6"/></svg><span>Cambios todas las veces que quiera, hasta que le guste.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Listo en 10 a 15 días laborables desde el primer pago y sus respuestas.</span></li>
+        </ul>
+      </div>
+      <div class="incluye">
+        <h3>Lo que incluye</h3>
+        <ul>
+          <li><b>Logotipo, con su icono</b></li>
+          <li><b>Colores y letras</b></li>
+          <li><b>Guía de marca en PDF</b></li>
+          <li><b><span data-cifra style="display:inline;color:inherit;font-size:inherit">6</span> plantillas para Instagram</b></li>
+          <li><b>Foto de perfil para WhatsApp e Instagram</b></li>
+          <li><b>Su web a medida, para el móvil</b></li>
+          <li><b>Botón de WhatsApp</b></li>
+          <li><b>Conexión segura y alojamiento gratis</b></li>
+          <li><b>Preparada para Google</b></li>
+          <li><b>Todo es suyo, por escrito</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="extras">
+      <h3>Si quiere sumar</h3>
+      <ul>
+        <li><b>Ficha en Google Maps</b><span class="d j">Horario, fotos y su web.</span><span class="pr"><span data-cifra>19&nbsp;€</span><small>(+ IVA)</small></span></li>
+        <li><b>Tarjeta</b><span class="d j">Lista para la imprenta.</span><span class="pr"><span data-cifra>15&nbsp;€</span><small>(+ IVA)</small></span></li>
+      </ul>
+      <p class="nota j">Otros estudios: la mitad de los estudios de Madrid y en línea que hemos mirado cobra eso o más (precios públicos, octubre de 2026). <a href="https://covalente.eu/legal.html#comparaciones">Cómo lo hemos medido</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="verde">
+    <div class="ancho seguir">
+      <h2 class="t2">¿Seguimos?</h2>
+      <p class="j">Si le interesa, escríbanos y le contamos cómo empezaríamos. Si no, no volveremos a escribirle.</p>
+      <div class="acciones">
+        <a class="ir" href="https://wa.me/34621357503?text=Hola%2C%20Covalente.%20Les%20escribo%20de%20Hoyos%20Gesti%C3%B3n%20GA%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico relleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbanos por WhatsApp</a>
+        <a class="fino" href="mailto:covalente.madrid@gmail.com?subject=Hoyos%20Gesti%C3%B3n%20GA&amp;body=Hola%2C%20Covalente.%20Les%20escribo%20de%20Hoyos%20Gesti%C3%B3n%20GA%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>covalente.madrid@gmail.com</span></a>
+        <a class="fino" href="https://covalente.eu/?o=propuesta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/></svg><span>Conocer Covalente</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="ancho">
+      <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
+      <p>Página privada para Hoyos Gestión GA</p>
+      <p>Las fotos de la simulación están creadas con IA.</p>
+      <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../comun/comun.js"></script>
+<script src="../comun/contar-cifras.js" defer></script>
+<script>
+// el logo del Kit: la primera vez que se ve, el sol sale por el montante (solo transform; con movimiento reducido, quieto)
+(() => {
+  const sol = document.querySelector('.lamina-logo .sol-logo'); if (!sol || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  sol.style.transform = 'translateY(150px)';
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sol.style.transform = 'none'; } }, { threshold: .3 });
+  io.observe(sol.closest('.lamina-logo'));
+})();
+</script>
+</body>
+</html>
