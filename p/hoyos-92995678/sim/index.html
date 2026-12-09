@@ -223,7 +223,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .semana .ya{position:absolute;left:-5px;right:-5px;height:2px;background:var(--tinta);z-index:2}
 .semana .ya::before{content:"";position:absolute;left:-3px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--tinta)}
 
-.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:32px;font-size:16px;color:var(--grafito);border-top:1px solid var(--filete)}
+.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:32px;font-size:16px;color:var(--grafito);border-top:1px solid var(--filete)}
+.pie-sim .legal{font-size:14px}
+.pie-sim .legal button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--filete)}
+.pie-sim .legal button:hover{text-decoration-color:currentColor}
 
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--tinta);color:#F3EFE6;
   font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
@@ -389,6 +392,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <footer class="pie-sim envuelve">
   <span>Hoyos Gestión G.A., SLP</span>
+  <span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
 </footer>
 
 <p class="aviso" role="status" aria-live="polite"></p>

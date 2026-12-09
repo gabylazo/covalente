@@ -192,7 +192,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sitio .tel{color:#F4F1EB;margin-top:6px}
 .anima .sitio:not([hidden]){animation:llega 520ms var(--entra) both}
 
-.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-block:32px;font-size:16px;color:var(--gris)}
+.pie-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:32px;font-size:16px;color:var(--gris)}
+.pie-sim .legal{font-size:14px}
+.pie-sim .legal button{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* el aviso de los botones que en su web llamarían o escribirían */
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--granito);color:#F4F1EB;
@@ -403,6 +405,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <footer class="pie-sim envuelve">
   <span>Grupo MBC, paseo de la Castellana 123, Madrid</span>
   <span>Simulación de Covalente para Grupo MBC</span>
+  <span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
 </footer>
 
 <p class="aviso" role="status" aria-live="polite"></p>

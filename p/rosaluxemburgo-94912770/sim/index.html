@@ -206,7 +206,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .th-a{top:8px}.th-b{bottom:8px}
 .cerrada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:16px;color:var(--gris)}
 
-.pie-sim{display:flex;align-items:center;gap:12px;padding-block:28px;font-size:16px;color:var(--gris);border-top:1px solid var(--filete)}
+.pie-sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:28px;font-size:16px;color:var(--gris);border-top:1px solid var(--filete)}
+.pie-sim .legal{margin-left:auto;font-size:14px}
+.pie-sim .legal button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:rgb(23 26 33/.4)}
+.pie-sim .legal button:hover{text-decoration-color:currentColor}
+@media (max-width:520px){.pie-sim .legal{margin-left:0;flex-basis:100%}}
 .signo-pie{width:96px;height:96px}
 
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--noche);color:#F3EEEB;
@@ -404,7 +408,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </section>
 </main>
 
-<footer class="pie-sim envuelve"><svg class="signo-pie" role="img" aria-label="El sello de la Clínica Veterinaria Rosa Luxemburgo"><use href="#rl-sello"/></svg><span>Aravaca, Madrid</span></footer>
+<footer class="pie-sim envuelve"><svg class="signo-pie" role="img" aria-label="El sello de la Clínica Veterinaria Rosa Luxemburgo"><use href="#rl-sello"/></svg><span>Aravaca, Madrid</span><span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span></footer>
 
 <p class="aviso" role="status" aria-live="polite"></p>
 

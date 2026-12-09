@@ -228,6 +228,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .norte text,.plano .escala text{font-size:30px}
 
 .pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:28px;font-size:16px;color:var(--franela);border-top:1px solid var(--filete)}
+.pie-sim .legal{font-size:14px}
+.pie-sim .legal button{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--noche);color:var(--blanco);
   font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
@@ -429,6 +431,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <footer class="pie-sim envuelve">
   <span>Tailor &amp; Key</span>
   <span>Las fotos con personas están creadas con IA.</span>
+  <span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
 </footer>
 
 <p class="aviso" role="status" aria-live="polite"></p>
