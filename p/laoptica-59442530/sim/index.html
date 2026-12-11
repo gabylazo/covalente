@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Óptica Madrid, simulación de Covalente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23151515'/%3E%3Cpath d='M4 17c4-6 8-8 12-8s8 2 12 8c-4 5-8 7-12 7s-8-2-12-7z' fill='none' stroke='%23F6F5F1' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16.5' r='4' fill='%23F6F5F1'/%3E%3C/svg%3E">
+<!-- Simulación de La Óptica con un catálogo normal, sin probador (elegida por Gabriela el 11/12/2026; la del probador, en casos/versiones-anteriores/optica-antes-elegir-catalogo-2026-12-11/).
+     Covalente, Diseño.
+     Simulación de la web nueva de La Óptica Madrid (paseo de La Habana, 52, El Viso). Covalente, Diseño, 10/12/2026 (tanda 2); rehecha el mismo día en una
+     segunda vuelta (catálogo de monturas, revisión y preguntas). Página web: se conserva su marca (LA ÓPTICA con el ojo en la tilde, redibujada).
+     Letras: Optician Sans (Fábio Duarte Martins y Mark Bloom, SIL OFL 1.1), la letra de las cartas de la vista, para la carta y los nombres de las monturas
+     (no tiene Ñ); Onest (SIL OFL 1.1) para todo lo demás. En fuentes/.
+     Colores: vitrina #F6F5F1, montura negra #151515, azul tinta #1F3A68 (titulares y botones) y verde agua #2E6B5E (cifras, antetítulos, subrayados; sobre negro, #A8D5C8), gris de expositor #D9D6CF.
+     Fotos: las monturas, en sus dos vistas y sus colores, y los aparatos son de laopticamadrid.es (robots.txt leído como ClaudeBot el 10/12/2026, abierto), con el
+     fondo igualado y recortadas al contorno (el método, en el LEEME). img/foto-1.jpg, foto-2.jpg y foto-catalogo.jpg, si llegan, son de IA.
+     Norma del estudio (10/12): lo que su web no cuenta (cómo es la revisión, las preguntas frecuentes) se completa en general, marcado como texto de muestra,
+     sin inventar datos suyos. Qué forma de montura va con cada cara es la regla general de las ópticas, y así se dice.
+     Plano: ../plano/hacer-plano.py, con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0); sin servicios de mapas.
+     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/; x y chevron-down de Lucide 0.460.0, en iconos/. Los botones no llaman, no escriben ni reservan. -->
+<style>
+@font-face{font-family:"Optician";src:url("fuentes/Optician-Sans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Onest";src:url("fuentes/Onest-wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--vitrina:#F6F5F1;--negro:#151515;--tinta:#1F3A68;--agua:#2E6B5E;--azul:#1F3A68;--azul-c:#5A6E9C;--piedra:#E7E3DC;--gris:#D9D6CF;--suave:#5C5A55;--linea:#DEDBD4;
+  --f:"Onest",system-ui,sans-serif;--o:"Optician","Onest",sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--vitrina);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.incrustada{scrollbar-width:none}
+html.incrustada::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--vitrina);color:var(--negro);font:400 17px/1.55 var(--f)}
+p,h1,h2,h3,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance;color:var(--tinta)}
+.oscuro h1,.oscuro h2,.oscuro h3{color:inherit}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.oscuro :focus-visible{outline-color:#A8D5C8}
+.j{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.env{padding-inline:var(--lado)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.lleno{fill:currentColor;stroke:none}
+.rotulo{margin:0;padding:8px var(--lado);background:var(--negro);color:var(--vitrina);font-size:16px;line-height:1.3;text-wrap:balance}
+.muestra{display:inline-block;font-size:16px;color:var(--suave);font-style:italic}
+.oscuro .muestra{color:#B9B6AE}
+
+/* cabecera */
+.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--linea)}
+.marca{display:inline-flex;align-items:center;min-height:44px}
+.marca svg{height:38px;width:auto;display:block}
+.cab nav{display:flex;gap:30px}
+.cab nav a{font-size:17px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cab nav a:hover{color:var(--agua)}
+.contactos{display:flex;gap:6px}
+.icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;font-size:17px;font-weight:500}
+.icono-b:hover{color:var(--azul)}
+
+/* portada: la carta de la vista con sus marcas */
+.portada{overflow-x:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:36px}
+.lugar{font-size:17px;color:var(--suave)}
+.portada h1{font-size:clamp(42px,4.6vw,70px);margin-top:14px}
+.portada .sub{margin-top:18px;font-size:19px;color:var(--suave);max-width:30ch}
+.cifras{display:flex;gap:44px;margin-top:30px}
+.cifras b{display:block;font-size:48px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--agua)}
+.cifras span{font-size:16px;color:var(--suave)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:32px}
+.ir{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;background:var(--tinta);color:var(--vitrina);font-size:18px;font-weight:500;text-decoration:none;
+  box-shadow:0 12px 24px -16px rgb(21 21 21/.9);transition:background 120ms,transform 120ms var(--entra)}
+.ir:hover{background:var(--agua)}
+.ir:active{transform:translateY(1px)}
+.fino{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:var(--agua)}
+.fino:hover{color:var(--agua)}
+
+.atril{position:relative;padding:22px 22px 0;background:linear-gradient(180deg,#EDEAE4,#E3DFD8)}
+html.vivo .carta{position:relative;background:#FDFDFB;padding:clamp(40px,5vw,72px) clamp(28px,4vw,56px) clamp(32px,4vw,52px);box-shadow:0 1px 0 #CFCAC1,0 26px 40px -30px rgb(21 21 21/.55);overflow:hidden;cursor:crosshair;touch-action:pan-y}
+.carta .fila{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
+.carta .fila .m{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .6em;font-family:var(--o);line-height:1.2;letter-spacing:.06em;text-align:center;color:var(--tinta)}
+.carta .fila .m button{min-height:24px;letter-spacing:inherit;font-family:inherit}
+.carta .fila .m button:hover{color:var(--agua)}
+.carta .fila .n{font-size:13px;color:#8E8A83;font-variant-numeric:tabular-nums;width:2ch;text-align:right}
+.capa.borrosa{filter:blur(3px);opacity:.72}
+.capa.nitida{position:absolute;inset:0;padding:inherit;clip-path:circle(0 at 50% 30%)}
+.capa.nitida .lupa-in{transform-origin:50% 30%;transform:scale(1.06)}
+html.vivo .capa.nitida.va{transition:clip-path 900ms var(--entra)}
+.aro{position:absolute;width:var(--d,190px);height:var(--d,190px);left:0;top:0;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0;
+  box-shadow:0 0 0 2px #2A2A2A,0 0 0 5px #B9B6AE,0 0 0 6px #6B6862,0 10px 24px -6px rgb(0 0 0/.35),inset 0 0 0 1px rgb(255 255 255/.6)}
+.aro::after{content:"";position:absolute;left:calc(100% + 4px);top:calc(50% - 5px);width:58%;height:10px;border-radius:2px;background:linear-gradient(180deg,#8B877F,#55524D);transform-origin:left center;transform:rotate(-24deg)}
+html.vivo .aro.va{transition:left 900ms var(--entra),top 900ms var(--entra),opacity 300ms}
+.atril-pie{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 16px;font-size:16px;color:var(--suave)}
+.atril-pie b{color:var(--agua);font-weight:600}
+
+/* las monturas: el catálogo (prueba del 11/12, sin probador), sobre blanco total */
+.catalogo{background:#FFFFFF}
+.cat-cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(32px,4vw,64px);align-items:end}
+.cat-cab .sub-cat{font-size:18px;color:var(--suave);max-width:44ch;justify-self:end}
+.cat-cab .sub-cat b{color:var(--agua);font-weight:600}
+
+/* filtros: el tipo en pestañas y la forma y la marca en desplegables con su lista de círculos */
+.filtros{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;margin-top:40px;padding-bottom:6px;border-bottom:1px solid #ECEAE5}
+.pestanas{display:flex;gap:4px 28px;flex-wrap:wrap}
+.pestana{display:inline-flex;align-items:baseline;gap:7px;min-height:48px;font-size:18px;color:var(--suave);border-bottom:2px solid transparent;margin-bottom:-7px;transition:color 140ms,border-color 140ms}
+.pestana .n{font-size:16px;color:var(--suave);font-variant-numeric:tabular-nums}
+.pestana:hover{color:var(--negro)}
+.pestana[aria-pressed="true"]{color:var(--tinta);font-weight:600;border-bottom-color:var(--agua)}
+.pestana[aria-pressed="true"] .n{color:var(--agua);font-weight:600}
+.pestana:disabled{cursor:default;color:#76736D}
+.mas-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px}
+.desp{position:relative}
+.abre-d{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-size:17px;color:var(--negro)}
+.abre-d .val{color:var(--tinta);font-weight:600}
+.abre-d svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms var(--entra)}
+.abre-d[aria-expanded="true"] svg{transform:rotate(180deg)}
+.abre-d:hover{color:var(--agua)}
+.panel{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:250px;padding:10px 0;background:#FFFFFF;box-shadow:0 22px 44px -20px rgb(21 21 21/.42),0 2px 10px -4px rgb(21 21 21/.14)}
+html.vivo .panel:not([hidden]){animation:baja 220ms var(--entra)}
+@keyframes baja{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.op{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 20px;text-align:left;font-size:17px}
+.op:hover{background:#F6F5F1}
+.op .circ{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8E8A83;display:grid;place-items:center}
+.op[aria-pressed="true"] .circ{box-shadow:inset 0 0 0 1.5px var(--agua)}
+.op[aria-pressed="true"] .circ::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--agua)}
+.op[aria-pressed="true"]{color:var(--tinta);font-weight:600}
+.op .forma{width:22px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
+.op .n{margin-left:auto;font-size:16px;color:var(--suave);font-weight:400;font-variant-numeric:tabular-nums}
+.op:disabled{cursor:default;color:#76736D}
+.op:disabled:hover{background:none}
+.op:disabled .circ{box-shadow:inset 0 0 0 1.5px #D9D6CF}
+.cuenta{font-size:17px;color:var(--suave);min-width:9ch;text-align:right}
+.cuenta b{color:var(--agua);font-weight:600;font-variant-numeric:tabular-nums}
+.quitar{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-size:16px;color:var(--negro)}
+.quitar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.quitar:hover{color:var(--agua)}
+
+/* la rejilla: foto grande sobre blanco, sin cajas; al pasar el ratón, la otra vista; en el móvil, se desliza */
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:56px clamp(20px,2.6vw,44px);margin-top:44px}
+.pieza{position:relative;display:grid;align-content:start;gap:2px;min-width:0}
+html.vivo .pieza.entra{animation:entra 520ms var(--entra) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vistas{position:relative;aspect-ratio:16/9;background:#FFFFFF;overflow:hidden;cursor:pointer}
+.vistas img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);transition:opacity 260ms ease,transform 700ms var(--entra)}
+.vistas img.b{opacity:0}
+@media (hover:hover){
+  .pieza:hover .vistas.dos img.a{opacity:0}
+  .pieza:hover .vistas.dos img.b{opacity:1}
+  .pieza:hover .vistas:not(.dos) img.a{transform:translateY(-50%) scale(1.045)}
+}
+.puntos{display:none}
+@media (hover:none){
+  .vistas.dos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .vistas.dos::-webkit-scrollbar{display:none}
+  .vistas.dos img{position:relative;top:auto;transform:none;flex:0 0 100%;scroll-snap-align:center;object-fit:contain;height:100%;opacity:1}
+  .vistas.dos img.b{opacity:1}
+  .puntos{display:flex;justify-content:center;gap:6px;height:10px;align-items:center}
+  .puntos i{width:14px;height:2px;background:#D9D6CF;transition:background 200ms}
+  .puntos i.ve{background:var(--agua)}
+}
+.abre{display:grid;gap:2px;justify-items:start;text-align:left;min-height:44px;padding-top:10px}
+.abre .mod{font-family:var(--f);font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1.2;color:var(--tinta)}
+.abre .mar{font-size:16px;color:var(--tinta)}
+.abre:hover .mod{color:var(--agua)}
+.tono{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin-top:2px;min-height:32px}
+.tono .nom{font-size:16px;color:var(--suave)}
+.muestras{display:flex;gap:2px;margin-left:-8px}
+.muestra-c{width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.muestra-c i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.18)}
+.muestra-c[aria-pressed="true"] i{box-shadow:inset 0 0 0 1px rgb(0 0 0/.18),0 0 0 2px #FFFFFF,0 0 0 3.5px var(--negro)}
+.muestra-c:hover i{transform:scale(1.12)}
+.muestra-c i{transition:transform 140ms}
+
+/* la foto de una persona con gafas, dentro de la rejilla (solo cuando existe el fichero) */
+.foto-cat{grid-column:span 1;grid-row:span 2;margin:0}
+.foto-cat figure{margin:0;height:100%}
+.foto-cat img{width:100%;height:100%;min-height:100%;object-fit:cover;object-position:50% 30%}
+html.vivo .foto-cat.ve img{animation:campana 1200ms var(--entra) both}
+
+.vacio{margin-top:40px;font-size:18px;color:var(--suave)}
+.cierre-cat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:64px;padding-top:28px;border-top:1px solid #ECEAE5}
+.cierre-cat p{font-size:19px;max-width:46ch}
+.cierre-cat p b{color:var(--agua);font-weight:600}
+
+/* la ficha de una montura */
+.ficha-d{width:min(1180px,calc(100% - 64px));max-width:none;max-height:calc(100% - 64px);padding:0;border:0;background:#FFFFFF;color:var(--negro);overflow:auto;box-shadow:0 40px 80px -30px rgb(0 0 0/.45)}
+.ficha-d:focus{outline:none}
+.ficha-d::backdrop{background:rgb(21 21 21/.5)}
+html.vivo .ficha-d[open]{animation:abre-f 360ms var(--entra)}
+@keyframes abre-f{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html:has(.ficha-d[open]){overflow:hidden}
+.fi{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}
+.fi-fotos{position:relative;display:grid;align-content:center;gap:18px;padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
+.fi-grande{position:relative;aspect-ratio:16/9;overflow:hidden}
+.fi-grande img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);transition:opacity 320ms ease}
+.fi-grande img[data-v]:not(.ve){opacity:0}
+.fi-vistas{display:flex;justify-content:center;gap:14px}
+.fi-vista{display:grid;gap:4px;justify-items:center;width:112px;padding:4px 0 6px;font-size:16px;color:var(--suave);border-bottom:2px solid transparent}
+.fi-vista img{width:104px;height:52px;object-fit:contain}
+.fi-vista[aria-pressed="true"]{color:var(--tinta);font-weight:600;border-bottom-color:var(--agua)}
+.fi-texto{display:grid;align-content:center;gap:10px;padding:clamp(28px,4vw,56px) clamp(24px,3.6vw,56px);background:#F6F5F1}
+.fi-texto .fi-marca{font-size:17px;color:var(--tinta);font-weight:500}
+.fi-texto h3{font-family:var(--f);font-weight:600;font-size:clamp(32px,3vw,44px);letter-spacing:-.02em;line-height:1.05;color:var(--tinta)}
+.fi-texto .fi-tipo{font-size:17px;color:var(--suave)}
+.fi-tono{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:6px}
+.fi-tono .nom{font-size:17px}
+.fi-tono .nom b{font-weight:600;color:var(--tinta)}
+.fi-tono .muestras{margin-left:-6px}
+.fi-tono .muestra-c{width:40px;height:40px}
+.fi-tono .muestra-c i{width:22px;height:22px}
+.fi-tono .muestra-c[aria-pressed="true"] i{box-shadow:inset 0 0 0 1px rgb(0 0 0/.18),0 0 0 2px #F6F5F1,0 0 0 3.5px var(--negro)}
+.fi-datos{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:14px;padding-top:16px;border-top:1px solid #E3E0DA}
+.fi-datos dt{font-size:16px;color:var(--suave)}
+.fi-datos dd{font-size:17px}
+.fi-datos dd small{display:block;font-size:16px;color:var(--suave)}
+.fi-desc{font-size:17px;color:#3F3D39;margin-top:6px}
+.fi-lab{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--suave);margin-top:4px}
+.fi-lab b{color:var(--agua);font-weight:600}
+.fi-acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}
+.fi-acc .ir{font-size:17px;min-height:52px}
+.fi-cerrar{position:absolute;right:10px;top:10px;z-index:2;width:48px;height:48px;display:grid;place-items:center;color:var(--negro)}
+.fi-cerrar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fi-cerrar:hover{color:var(--agua)}
+.fi-pasa{display:flex;justify-content:space-between;position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}
+.fi-pasa button{pointer-events:auto;width:48px;height:48px;display:grid;place-items:center;color:var(--negro)}
+.fi-pasa button:hover{color:var(--agua)}
+.fi-pasa svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:1100px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.cat-cab .sub-cat{justify-self:start}}
+@media (max-width:860px){
+  .ficha-d{width:100%;height:100%;max-height:100%;margin:0}
+  .fi{grid-template-columns:1fr;min-height:100%;align-content:start}
+  .fi-fotos{padding:64px 16px 18px}
+  .fi-texto{padding:26px 20px 40px}
+}
+@media (max-width:560px){
+  .filtros{margin-top:28px;gap:0 20px;border-bottom:0;padding-bottom:0}
+  .pestanas{gap:0 20px;width:100%;border-bottom:1px solid #ECEAE5}
+  .pestana{font-size:17px;margin-bottom:-1px}
+  .mas-filtros{width:100%;justify-content:flex-start;gap:0 22px}
+  .desp{position:static}
+  .panel{left:0;right:0;min-width:0}
+  .cuenta{margin-left:auto}
+  .rejilla{gap:34px 14px;margin-top:28px}
+  .abre .mod{font-size:18px}
+  .abre .mar{font-size:16px}
+  .tono .nom{display:none}
+  .tono .nom.solo{display:inline}
+  .foto-cat{grid-column:span 2;grid-row:span 1}
+  .foto-cat img{aspect-ratio:4/5;height:auto}
+  .cierre-cat{margin-top:44px}
+}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.sec h2{font-size:clamp(36px,4vw,56px)}
+.ante{font-size:17px;color:var(--agua);font-weight:600}
+
+/* la revisión */
+.oscuro{background:var(--negro);color:var(--vitrina)}
+.oscuro .ante{color:#A8D5C8}
+.revision{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:start}
+.fotos{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end}
+.fotos .exp{grid-column:1/-1;margin-top:18px}
+.fotos figure{position:relative}
+.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.fotos figure:nth-of-type(3) img{aspect-ratio:4/5}
+/* con la foto de la clienta: grande arriba, y los dos aparatos debajo, más pequeños */
+.fotos.con-ia{grid-template-columns:1fr 1fr;align-items:start}
+.fotos.con-ia .foto-ia{grid-column:1/-1}
+.fotos.con-ia .foto-ia img{aspect-ratio:4/3;object-position:50% 30%}
+.fotos.con-ia figure:not(.foto-ia) img{aspect-ratio:4/3}
+/* la banda de campaña, arriba del catálogo: solo cuando existe la foto */
+.campana{margin:0 0 clamp(40px,5vw,64px);position:relative;overflow:hidden;background:#F2F0EC}
+.campana img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:30% 32%}
+html.vivo .campana.ve img{animation:campana 1200ms var(--entra) both}
+@keyframes campana{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@media (max-width:700px){.campana img{aspect-ratio:4/3}}
+.pasos{margin-top:26px;border-top:1px solid #333;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #333}
+.pasos li::before{counter-increment:p;content:counter(p);font-family:var(--o);font-size:30px;line-height:1;color:#A8D5C8}
+.pasos b{display:block;font-size:19px;font-weight:600}
+.pasos span{display:block;font-size:17px;color:#CFCBC3;margin-top:4px}
+.lentes{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:26px;align-items:baseline}
+.lentes dt{font-size:16px;color:#B9B6AE}
+.lentes dd{font-size:17px}
+.exp{display:flex;align-items:baseline;gap:14px;margin-top:22px}
+.exp b{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:#A8D5C8}
+
+/* preguntas */
+.preguntas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,72px);align-items:start}
+.preguntas details{border-top:1px solid var(--linea)}
+.preguntas details:last-child{border-bottom:1px solid var(--linea)}
+.preguntas summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:19px;font-weight:500;cursor:pointer;list-style:none}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"";width:12px;height:12px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform 200ms var(--entra);flex:none}
+.preguntas details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.preguntas details p{padding:0 0 20px;color:var(--suave);max-width:62ch}
+
+/* cómo llegar */
+.llegar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:start}
+.paradas{margin-top:26px;border-top:1px solid var(--linea)}
+.paradas li{border-bottom:1px solid var(--linea)}
+.parada{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;font-size:18px}
+.parada small{display:block;font-size:16px;color:var(--suave)}
+.parada[aria-pressed="true"] b{color:var(--azul)}
+.contacto{margin-top:22px;display:grid;gap:2px}
+.contacto li{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px}
+.contacto button{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-align:left}
+.contacto button:hover{color:var(--azul)}
+.plano-col{max-width:520px;width:100%;justify-self:end}
+.plano{margin:0}
+.plano-svg{width:100%;height:auto;display:block;box-shadow:0 1px 0 #CFCAC1}
+.plano figcaption{font-size:16px;color:var(--suave);margin-top:8px}
+.gmaps{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:var(--agua)}
+#plano .fondo{fill:#ECEAE4}
+#plano .c-b{fill:none;stroke:#D2CEC5;stroke-linecap:round;stroke-linejoin:round}
+#plano .c{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+#plano .nombre{font:500 34px var(--f);fill:var(--suave);paint-order:stroke;stroke:#ECEAE4;stroke-width:8px;stroke-linejoin:round}
+#plano .nombre.fuerte{font-weight:700;fill:var(--negro)}
+#plano .nombre.lupa{font-size:26px;fill:var(--negro)}
+#plano .camino{fill:none;stroke:var(--azul);stroke-width:5;stroke-dasharray:12 12;opacity:0;transition:opacity 200ms}
+#plano.camino-on .camino{opacity:1}
+#plano .estacion circle{fill:var(--negro)}
+#plano .ic-p{fill:none;stroke:var(--vitrina);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#plano .lente-fondo{fill:#ECEAE4}
+#plano .aro-p{fill:none;stroke:#2A2A2A;stroke-width:6}
+#plano .puerta .punto{fill:var(--azul)}
+#plano .puerta .gafas{fill:none;stroke:#fff;stroke-width:2}
+#plano .norte path,#plano .escala path{fill:none;stroke:var(--negro);stroke-width:3}
+#plano .norte text,#plano .escala text{font:500 32px var(--f);fill:var(--negro)}
+html.vivo #plano .lente{transform:scale(0);transform-box:fill-box;transform-origin:center}
+html.vivo #plano.mira .lente{transform:none;transition:transform 900ms var(--entra)}
+
+.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:28px;border-top:1px solid var(--linea);font-size:16px;color:var(--suave)}
+.pie-sim button{min-height:44px;color:var(--negro);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pie-sim svg{height:28px;width:auto}
+
+.aviso{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);max-width:min(560px,calc(100% - 32px));padding:14px 20px;background:var(--negro);color:var(--vitrina);font-size:17px;line-height:1.4;z-index:20;box-shadow:0 14px 30px -14px #000;visibility:hidden;transition:transform 260ms var(--entra),visibility 0s 260ms}
+.aviso.ve{transform:translate(-50%,0);visibility:visible;transition:transform 260ms var(--entra)}
+
+@media (max-width:1000px){
+  .cab nav{display:none}
+  .portada,.cat-cab,.vitrina,.revision,.preguntas,.llegar{grid-template-columns:1fr}
+  .portada{min-height:0}
+  .plano-col{justify-self:start}
+}
+@media (max-width:560px){
+  .marca svg{height:30px}
+  .icono-b span:not(.vh){display:none}
+  .portada{padding-top:24px}
+  .cifras{gap:30px}
+  .cifras b{font-size:40px}
+  .atril{padding:12px 12px 0}
+  .pasos li{grid-template-columns:40px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<script>
+// las fotos de IA (foto-1 y foto-2; la del catálogo, con fotoCat): sus huecos solo se ven cuando existe el fichero, y entonces el rótulo lo dice solo
+function iaLista(img) {
+  const f = img.closest('figure'); if (f) { f.hidden = false; f.classList.add('ve'); }
+  if (f && f.id === 'fig-ia-1') document.getElementById('fotos-rev').classList.add('con-ia');
+  document.querySelectorAll('.rotulo .ia').forEach(e => e.hidden = false);
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><path d="M2 22V12a10 10 0 1 1 20 0v10"/><path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8"/><path d="M10 15h.01"/><path d="M14 15h.01"/><path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z"/><path d="m9 19-2 3"/><path d="m15 19 2 3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-gafas" viewBox="0 0 24 24"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></symbol>
+
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-gmaps" viewBox="0 0 24 24"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol>
+  <symbol id="logo" viewBox="0 0 300 64"><text x="0" y="58" font-family="Onest,sans-serif" font-weight="800" font-size="50" letter-spacing="-1" fill="currentColor">LA OPTICA</text><g transform="translate(104 4)" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 12 C8 4 14 1 20 1 C26 1 32 4 38 12"/><circle cx="20" cy="11" r="4.6" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header>
+<p class="rotulo">Simulación de Covalente para La Óptica Madrid.<span class="ia" hidden> Fotos de personas creadas con IA.</span></p>
+<div class="cab env">
+  <a class="marca" href="#arriba" aria-label="La Óptica Madrid, inicio"><svg viewBox="0 0 300 64" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Secciones">
+    <a href="#monturas">Monturas</a>
+    <a href="#revision">La revisión</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <div class="contactos">
+    <button class="icono-b" type="button" data-aviso="En su web, esto abriría WhatsApp con La Óptica."><svg class="ic lleno" aria-hidden="true"><use href="#i-wa"/></svg><span class="vh">WhatsApp</span></button>
+    <button class="icono-b" type="button" data-aviso="En su web, esto llamaría al 91 831 16 90."><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>91 831 16 90</span><span class="vh">Llamar</span></button>
+  </div>
+</div>
+</header>
+
+<main id="arriba">
+<section class="portada env" aria-labelledby="t-portada">
+  <div>
+    <p class="lugar">Paseo de La Habana, 52. El Viso</p>
+    <h1 id="t-portada">Gafas de autor, a la medida de su cara</h1>
+    <p class="sub">Su revisión, sus monturas y el montaje en su laboratorio.</p>
+    <ul class="cifras">
+      <li><b data-cifra>19</b><span>marcas de autor</span></li>
+      <li><b data-cifra>1 h</b><span>montaje exprés</span></li>
+    </ul>
+    <div class="acciones">
+      <a class="ir" href="#monturas"><svg class="ic" aria-hidden="true"><use href="#i-gafas"/></svg>Ver monturas</a>
+      <button class="fino" type="button" data-aviso="En su web, esto abriría el calendario para pedir cita para la revisión de la vista."><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Pedir cita para la revisión</button>
+    </div>
+  </div>
+  <div class="atril">
+    <div class="carta" id="carta" aria-labelledby="t-carta">
+      <h2 class="vh" id="t-carta">Sus marcas, en una carta de la vista. Toque una para ver sus monturas.</h2>
+      <div class="capa borrosa" aria-hidden="true" id="capa-b"></div>
+      <div class="capa nitida" id="capa-n"><div class="lupa-in" id="lupa-in"></div></div>
+      <span class="aro" id="aro" aria-hidden="true"></span>
+    </div>
+    <p class="atril-pie"><span>Sus marcas, como en la carta de la vista</span><b id="lee" aria-live="polite">Pase la lente</b></p>
+  </div>
+</section>
+
+<section class="sec catalogo env" id="monturas" aria-labelledby="t-mont">
+  <figure class="campana" id="fig-ia-2" hidden><img src="img/foto-2.jpg" alt="Un hombre de unos cuarenta y cinco años sonríe con unas gafas de vista de pasta puestas, en una calle de barrio con luz natural." width="1800" height="1200" onload="iaLista(this)" onerror="this.closest('figure').remove()"></figure>
+  <div class="cat-cab">
+    <div>
+      <p class="ante">Las monturas</p>
+      <h2 id="t-mont">Monturas de autor, para ver y para el sol</h2>
+    </div>
+    <p class="sub-cat">De frente y de lado, en sus colores. Elija las suyas y pruébeselas en la tienda.</p>
+  </div>
+  <div class="filtros" id="filtros">
+    <div class="pestanas" role="group" aria-label="Tipo de gafas">
+      <button class="pestana" type="button" aria-pressed="true" data-u="">Todas <span class="n" data-n=""></span></button>
+      <button class="pestana" type="button" aria-pressed="false" data-u="vista">Graduadas <span class="n" data-n="vista"></span></button>
+      <button class="pestana" type="button" aria-pressed="false" data-u="sol">De sol <span class="n" data-n="sol"></span></button>
+    </div>
+    <div class="mas-filtros">
+      <div class="desp">
+        <button class="abre-d" type="button" id="b-forma" aria-expanded="false" aria-controls="d-forma"><span>Forma<span class="val" id="v-forma"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-abajo"/></svg></button>
+        <div class="panel" id="d-forma" role="group" aria-label="Forma de la montura" hidden></div>
+      </div>
+      <div class="desp">
+        <button class="abre-d" type="button" id="b-marca" aria-expanded="false" aria-controls="d-marca"><span>Marca<span class="val" id="v-marca"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-abajo"/></svg></button>
+        <div class="panel" id="d-marca" role="group" aria-label="Marca" hidden></div>
+      </div>
+      <button class="quitar" type="button" id="quitar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Quitar filtros</button>
+      <p class="cuenta" aria-live="polite"><b id="n-cuenta">15</b> <span id="t-cuenta">monturas</span></p>
+    </div>
+  </div>
+  <ul class="rejilla" id="rejilla" aria-label="Monturas"></ul>
+  <!-- la foto de una persona con gafas (prompts/foto-catalogo.txt). Cuando exista img/foto-catalogo.jpg, cambiar data-src por src: se enseña sola -->
+  <ul hidden><li class="foto-cat" id="foto-cat" hidden><figure><img src="img/foto-catalogo.jpg" alt="Una mujer de unos sesenta años, de pelo canoso, sonríe mientras la óptica le ajusta unas gafas de vista azules." width="1200" height="1500" onload="fotoCat(this)" onerror="this.closest('li').remove()"></figure></li></ul>
+  <p class="vacio" id="vacio" hidden>Ninguna montura con estos filtros. <button class="quitar" type="button" data-quitar>Quitar filtros</button></p>
+  <div class="cierre-cat">
+    <p>Esto es una parte. En la tienda le esperan sus <b>19 marcas</b>, para probárselas con calma.</p>
+    <button class="ir" type="button" data-aviso="En su web, esto abriría el calendario para pedir cita y probarse las monturas en el paseo de La Habana."><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Pedir cita para probármelas</button>
+  </div>
+</section>
+
+<dialog class="ficha-d" id="ficha" aria-labelledby="fi-modelo" tabindex="-1">
+  <button class="fi-cerrar" type="button" id="fi-cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span class="vh">Cerrar la ficha</span></button>
+  <div class="fi">
+    <div class="fi-fotos">
+      <div class="fi-grande" id="fi-grande"></div>
+      <div class="fi-vistas" id="fi-vistas" role="group" aria-label="Vistas"></div>
+      <div class="fi-pasa">
+        <button type="button" id="fi-ant"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-izq"/></svg><span class="vh">Montura anterior</span></button>
+        <button type="button" id="fi-sig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-der"/></svg><span class="vh">Montura siguiente</span></button>
+      </div>
+    </div>
+    <div class="fi-texto">
+      <p class="fi-marca" id="fi-marca"></p>
+      <h3 id="fi-modelo"></h3>
+      <p class="fi-tipo" id="fi-tipo"></p>
+      <div class="fi-tono"><p class="nom" id="fi-color"></p><div class="muestras" id="fi-muestras" role="group" aria-label="Colores"></div></div>
+      <dl class="fi-datos" id="fi-datos"></dl>
+      <p class="fi-desc j" id="fi-desc"></p>
+      <p class="fi-lab"><svg class="ic" aria-hidden="true"><use href="#i-gafas"/></svg><span>Montaje exprés en <b>1 h</b>, en su laboratorio.</span></p>
+      <div class="fi-acc">
+        <button class="ir" type="button" id="fi-cita"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Pedir cita para probármelas</button>
+        <button class="icono-b" type="button" id="fi-wa"><svg class="ic lleno" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<section class="sec oscuro env" id="revision" aria-labelledby="t-rev">
+  <div class="revision">
+    <div class="fotos" id="fotos-rev">
+      <figure class="foto-ia" id="fig-ia-1" hidden><img src="img/foto-1.jpg" alt="Una clienta de unos cuarenta años sonríe al probarse unas gafas de pasta frente al espejo de la óptica." width="1600" height="1200" onload="iaLista(this)" onerror="this.closest('figure').remove()"></figure>
+      <figure><img src="img/revision.jpg" alt="El autorrefractómetro de la óptica, con su pantalla encendida, para medir la graduación." width="500" height="334" loading="lazy"></figure>
+      <figure><img src="img/lentes.jpg" alt="El biomicroscopio de la consulta, con sus dos oculares." width="500" height="334" loading="lazy"></figure>
+      <p class="exp"><b data-cifra>1 h</b><span>Montaje exprés, en su propio laboratorio.</span></p>
+    </div>
+    <div>
+      <p class="ante">La revisión</p>
+      <h2 id="t-rev">Su vista, medida con aparatos de diagnóstico</h2>
+      <ol class="pasos">
+        <li><p><b>Primero, cómo usa la vista</b><span>Lee, conduce, pasa el día delante de una pantalla: de eso depende la lente.</span></p></li>
+        <li><p><b>La graduación, con refracción computerizada</b><span>Y el análisis de aberrometría ocular.</span></p></li>
+        <li><p><b>La córnea, con queratometría</b><span>También para adaptar lentes de contacto.</span></p></li>
+        <li><p><b>La lente y la montura, juntas</b><span>Con la montura puesta, se toman las medidas para centrar la lente.</span></p></li>
+      </ol>
+      <p class="muestra" style="margin-top:10px">Los pasos, texto de muestra; los aparatos, los de su web.</p>
+      <dl class="lentes">
+        <dt>Lentes</dt><dd>Monofocales, progresivas, ocupacionales, para conducir y con filtro de luz azul</dd>
+        <dt>De</dt><dd>Zeiss, Hoya y Leica</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec env" id="preguntas" aria-labelledby="t-preg">
+  <div class="preguntas">
+    <div>
+      <p class="ante">Antes de venir</p>
+      <h2 id="t-preg">Preguntas frecuentes</h2>
+      <p class="muestra" style="margin-top:14px">Texto de muestra: lo confirma la óptica.</p>
+    </div>
+    <div>
+      <details><summary>¿Hace falta pedir cita para la revisión?</summary><p class="j">Es lo mejor: así la revisión tiene su tiempo y la consulta está libre. Para mirar monturas o recoger unas gafas no hace falta cita.</p></details>
+      <details><summary>¿Puedo traer la receta de mi oftalmólogo?</summary><p class="j">Sí. Con la receta se preparan las lentes, y en la óptica se toman las medidas de la montura para centrarlas.</p></details>
+      <details><summary>¿Puedo probarme las monturas sin compromiso?</summary><p class="j">Sí. Elija en la web las que le gusten y pruébeselas en la tienda, junto con la revisión si la necesita.</p></details>
+      <details><summary>¿Cuándo están listas las gafas?</summary><p class="j">Muchas, en el día, porque se montan en su propio laboratorio. Si la lente se fabrica a medida, se lo dicen al hacer el encargo.</p></details>
+      <details><summary>¿Adaptan lentes de contacto?</summary><p class="j">Sí: son especialistas en lentes de contacto. La primera vez se miden la córnea y la lágrima, y se prueban antes de llevárselas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec env" id="llegar" aria-labelledby="t-llegar" style="background:#EFEDE8">
+  <div class="llegar">
+    <div>
+      <h2 id="t-llegar">Cómo llegar</h2>
+      <ul class="paradas">
+        <li><button class="parada" type="button" aria-pressed="false" id="b-est"><svg class="ic" aria-hidden="true"><use href="#i-metro"/></svg><span><b>Metro Concha Espina</b><small>A unos 790 m, al este</small></span></button></li>
+      </ul>
+      <ul class="contacto">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Paseo de La Habana, 52. 28036 Madrid</li>
+        <li><button type="button" data-aviso="En su web, esto llamaría al 91 831 16 90."><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>91 831 16 90</button></li>
+        <li><button type="button" data-aviso="En su web, esto abriría el correo a laopticamadrid@gmail.com."><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>laopticamadrid@gmail.com</button></li>
+      </ul>
+    </div>
+    <div class="plano-col">
+      <figure class="plano">
+<!-- plano: inicio -->
+<svg id="plano" class="plano-svg" viewBox="-440 -470 1320 900" data-movil="-300 -460 1180 900" role="img" aria-labelledby="plano-t">
+<title id="plano-t">Plano orientativo: La Óptica está en el paseo de La Habana, 52, que cruza el plano en diagonal; la avenida de Concha Espina pasa un poco al norte y el paseo de la Castellana, al oeste. La lente amplía las calles de alrededor de la puerta. La estación de metro de Concha Espina queda al este, a unos 790 m.</title>
+<defs><clipPath id="lente-c"><circle id="lente-r" cx="0" cy="0" r="150"/></clipPath></defs>
+<rect x="-440" y="-470" width="1320" height="900" class="fondo"/>
+<g><g class="bordes"><path class="c-b" stroke-width="24" d="M-315.5 383.1 L-281.3 332.7 L-262.6 294.5 L-240.1 259.0 L-220.1 221.8 L-202.6 177.8 L-162.4 135.6 L-104.4 99.5 L-62.2 67.1 L-40.5 30.8 L-17.8 -7.0 L33.7 -70.5 L104.5 -164.1 L149.8 -231.9 L169.9 -281.4 L202.6 -342.1 L259.1 -387.8 L332.8 -438.7 L408.6 -522.5 L453.2 -592.8 L472.2 -637.0 L495.6 -690.3"/><path class="c-b" stroke-width="28" d="M-391.9 697.2 L-351.5 608.9 L-334.7 539.3 L-358.7 459.0 L-442.9 389.9 L-482.1 340.4 L-417.1 285.4 L-345.1 221.0 L-319.4 157.2 L-330.7 98.5 L-343.8 44.6 L-365.6 -11.1 L-388.3 -67.8 L-374.0 -149.1 L-358.9 -262.6 L-343.6 -354.8 L-306.9 -423.8 L-284.6 -488.4 L-283.7 -536.8 L-273.9 -578.7 L-288.5 -630.2 L-350.4 -699.7"/><path class="c-b" stroke-width="18" d="M101.5 557.0 L152.5 520.2 L179.2 467.6 L208.4 390.2 L238.3 329.4 L267.8 286.0 L297.0 227.8 L328.0 155.7 L366.2 91.0 L394.7 37.3 L412.4 -10.4 L436.2 -62.2 L470.4 -120.0 L504.8 -172.3 L533.6 -220.8 L565.3 -263.2 L599.0 -295.0 L637.6 -317.6 L674.8 -343.5 L695.8 -406.9"/><path class="c-b" stroke-width="12" d="M-700.5 341.3 L-685.7 257.2 L-682.0 202.2 L-685.0 148.7 L-688.9 90.8 L-680.5 37.0 L-674.3 -21.3 L-682.0 -84.7 L-683.4 -166.8 L-672.9 -271.1 L-659.5 -352.4 L-655.2 -409.5 L-664.3 -471.6 L-674.2 -558.5 L-678.5 -689.8"/><path class="c-b" stroke-width="24" d="M-197.6 -109.9 L-112.4 -143.9 L-52.4 -121.3 L18.9 -105.1 L119.7 -104.5 L210.9 -98.2 L271.7 -94.7 L361.3 -98.2 L496.5 -105.5 L600.7 -106.5 L652.4 -113.9 L706.7 -136.8"/><path class="c-b" stroke-width="12" d="M369.3 -349.8 L457.8 -364.6 L511.9 -366.1 L559.2 -362.6 L619.9 -362.2"/><path class="c-b" stroke-width="12" d="M418.5 587.0 L482.6 531.2 L539.6 466.7 L599.9 337.3 L654.1 129.5 L676.4 -42.2 L667.6 -135.1 L662.5 -189.9 L666.1 -229.4 L663.8 -291.0"/><path class="c-b" stroke-width="12" d="M590.6 -701.2 L590.5 -609.4 L607.9 -552.9 L626.3 -516.1 L636.4 -478.9 L643.5 -434.2 L657.1 -374.3"/><path class="c-b" stroke-width="12" d="M251.2 592.6 L316.6 531.7 L392.0 493.1 L451.1 455.2 L490.1 412.9 L531.9 364.0 L582.9 312.3 L654.0 240.5"/><path class="c-b" stroke-width="12" d="M453.1 -504.4 L511.0 -536.1 L558.2 -558.1 L603.5 -577.2 L653.2 -590.2 L705.5 -611.6"/><path class="c-b" stroke-width="12" d="M90.4 -58.0 L157.5 -47.1 L212.3 -30.7 L269.9 5.2 L334.9 63.2"/><path class="c-b" stroke-width="12" d="M-683.8 -592.9 L-623.2 -616.6 L-572.8 -618.6 L-526.0 -627.1 L-482.9 -642.0 L-437.1 -641.0 L-369.6 -642.6"/><path class="c-b" stroke-width="12" d="M-214.1 -593.4 L-152.4 -576.2 L-97.5 -576.6 L-25.6 -578.7"/><path class="c-b" stroke-width="10" d="M-150.9 -97.6 L-151.3 -24.1 L-142.8 70.1"/><path class="c-b" stroke-width="14" d="M60.4 -208.4 L21.1 -314.4 L9.0 -424.8 L58.1 -509.3 L95.1 -558.4 L54.9 -636.8"/><path class="c-b" stroke-width="12" d="M-245.9 485.5 L-146.3 532.6 L-53.9 547.7 L14.0 537.5 L70.6 564.4 L132.8 643.7 L192.1 700.7"/><path class="c-b" stroke-width="12" d="M395.5 94.2 L472.1 111.5 L532.6 138.8 L614.5 183.9"/><path class="c-b" stroke-width="12" d="M-511.5 -307.9 L-506.0 -388.1 L-501.2 -449.9 L-497.2 -507.6 L-485.3 -574.0 L-460.7 -649.0 L-420.3 -708.7"/><path class="c-b" stroke-width="12" d="M-236.8 -406.2 L-185.8 -444.5 L-149.7 -478.1 L-141.8 -541.1 L-130.6 -619.3 L-65.5 -711.5"/><path class="c-b" stroke-width="12" d="M681.8 708.2 L684.2 540.6 L688.1 435.3 L688.7 311.1 L689.1 161.7 L691.2 68.0 L695.8 -0.5"/><path class="c-b" stroke-width="12" d="M-206.6 -629.3 L-102.8 -639.6 L-36.3 -664.5"/><path class="c-b" stroke-width="12" d="M563.6 -388.6 L598.8 -433.6 L622.7 -480.2"/><path class="c-b" stroke-width="12" d="M-556.8 -711.3 L-575.5 -596.4 L-555.5 -504.3 L-539.3 -404.1 L-539.9 -317.4"/><path class="c-b" stroke-width="12" d="M-670.8 -286.6 L-583.3 -234.8 L-581.0 -156.6 L-648.8 -76.4"/><path class="c-b" stroke-width="12" d="M500.3 586.1 L534.8 538.8 L563.8 499.8"/><path class="c-b" stroke-width="12" d="M-173.7 -423.3 L-117.9 -413.5 L-57.1 -399.6"/><path class="c-b" stroke-width="12" d="M-642.8 -493.9 L-528.3 -473.4 L-444.6 -458.0 L-367.1 -447.4"/><path class="c-b" stroke-width="12" d="M-257.8 493.2 L-211.0 358.4 L-171.0 273.5 L-93.9 153.6"/><path class="c-b" stroke-width="12" d="M-227.3 -525.8 L-124.6 -491.3 L-45.3 -485.8"/><path class="c-b" stroke-width="12" d="M523.7 -598.9 L550.9 -528.9 L573.2 -430.4"/><path class="c-b" stroke-width="11" d="M-280.4 -47.4 L-219.6 20.8 L-176.1 78.2"/><path class="c-b" stroke-width="12" d="M515.5 -605.4 L571.3 -649.1 L628.1 -667.7 L700.0 -666.2"/><path class="c-b" stroke-width="12" d="M505.6 -431.8 L506.0 -520.4"/><path class="c-b" stroke-width="12" d="M49.5 212.0 L61.8 127.1 L78.8 64.7 L92.7 -31.6"/><path class="c-b" stroke-width="12" d="M-121.1 397.5 L-33.6 442.1 L36.1 460.6 L109.8 473.2"/><path class="c-b" stroke-width="12" d="M-332.1 644.3 L-247.4 665.6 L-154.2 670.1 L7.2 676.4"/><path class="c-b" stroke-width="12" d="M210.5 -336.1 L249.1 -434.1 L265.8 -503.7 L279.0 -572.2 L312.2 -679.8"/><path class="c-b" stroke-width="12" d="M588.2 -491.2 L704.8 -535.3"/><path class="c-b" stroke-width="12" d="M-208.0 -11.9 L-130.8 17.9 L-73.5 50.6"/><path class="c-b" stroke-width="12" d="M416.2 -531.2 L445.3 -416.9 L430.2 -284.2"/><path class="c-b" stroke-width="12" d="M141.2 219.1 L132.4 143.9 L142.7 72.7 L156.9 7.6"/><path class="c-b" stroke-width="12" d="M338.6 577.9 L351.1 651.4 L387.4 705.6"/><path class="c-b" stroke-width="12" d="M-235.4 -125.4 L-217.5 -62.0 L-194.9 -8.2"/><path class="c-b" stroke-width="12" d="M-103.0 8.1 L-74.6 -43.6 L-62.3 -100.9"/><path class="c-b" stroke-width="12" d="M-140.2 220.7 L-43.7 234.2"/><path class="c-b" stroke-width="12" d="M441.8 152.0 L595.8 239.1"/><path class="c-b" stroke-width="12" d="M308.4 380.5 L431.4 120.7 L505.0 -9.5"/><path class="c-b" stroke-width="12" d="M98.2 549.9 L136.8 587.7 L151.9 657.5"/><path class="c-b" stroke-width="12" d="M428.8 335.6 L509.6 316.6"/><path class="c-b" stroke-width="12" d="M471.1 -292.0 L558.1 -295.5"/><path class="c-b" stroke-width="12" d="M101.5 -254.4 L128.7 -317.8"/><path class="c-b" stroke-width="12" d="M-461.0 -432.8 L-416.1 -377.1 L-377.7 -328.7"/><path class="c-b" stroke-width="12" d="M-660.8 354.2 L-641.1 233.9"/><path class="c-b" stroke-width="12" d="M535.0 -206.0 L674.1 -157.9"/><path class="c-b" stroke-width="12" d="M-674.5 -94.3 L-611.9 -60.4 L-605.0 18.0"/><path class="c-b" stroke-width="12" d="M193.5 449.3 L260.1 464.2 L325.1 465.6"/><path class="c-b" stroke-width="12" d="M-153.0 323.2 L11.1 376.3 L169.9 401.0"/><path class="c-b" stroke-width="12" d="M475.9 301.1 L491.3 176.3"/><path class="c-b" stroke-width="12" d="M479.5 -40.6 L535.2 16.0"/><path class="c-b" stroke-width="12" d="M308.2 377.6 L389.5 457.1 L473.2 544.9"/><path class="c-b" stroke-width="12" d="M179.1 109.9 L300.1 172.5"/><path class="c-b" stroke-width="12" d="M222.6 46.3 L293.6 109.1"/><path class="c-b" stroke-width="12" d="M-52.3 -701.3 L13.2 -647.1"/><path class="c-b" stroke-width="12" d="M-654.0 168.7 L-504.5 24.0"/><path class="c-b" stroke-width="12" d="M-278.0 230.4 L-251.7 147.0"/><path class="c-b" stroke-width="12" d="M366.6 321.3 L432.6 401.1"/><path class="c-b" stroke-width="12" d="M6.4 -101.6 L83.3 -53.2"/><path class="c-b" stroke-width="12" d="M120.6 292.1 L193.6 309.3"/><path class="c-b" stroke-width="12" d="M-603.8 469.3 L-491.5 456.0"/><path class="c-b" stroke-width="12" d="M290.8 -643.4 L388.0 -653.7"/><path class="c-b" stroke-width="12" d="M-66.8 587.2 L51.5 617.7"/><path class="c-b" stroke-width="12" d="M561.3 548.0 L622.9 590.4"/></g><g class="calles"><path class="c" stroke-width="22" d="M-315.5 383.1 L-281.3 332.7 L-262.6 294.5 L-240.1 259.0 L-220.1 221.8 L-202.6 177.8 L-162.4 135.6 L-104.4 99.5 L-62.2 67.1 L-40.5 30.8 L-17.8 -7.0 L33.7 -70.5 L104.5 -164.1 L149.8 -231.9 L169.9 -281.4 L202.6 -342.1 L259.1 -387.8 L332.8 -438.7 L408.6 -522.5 L453.2 -592.8 L472.2 -637.0 L495.6 -690.3"/><path class="c" stroke-width="26" d="M-391.9 697.2 L-351.5 608.9 L-334.7 539.3 L-358.7 459.0 L-442.9 389.9 L-482.1 340.4 L-417.1 285.4 L-345.1 221.0 L-319.4 157.2 L-330.7 98.5 L-343.8 44.6 L-365.6 -11.1 L-388.3 -67.8 L-374.0 -149.1 L-358.9 -262.6 L-343.6 -354.8 L-306.9 -423.8 L-284.6 -488.4 L-283.7 -536.8 L-273.9 -578.7 L-288.5 -630.2 L-350.4 -699.7"/><path class="c" stroke-width="16" d="M101.5 557.0 L152.5 520.2 L179.2 467.6 L208.4 390.2 L238.3 329.4 L267.8 286.0 L297.0 227.8 L328.0 155.7 L366.2 91.0 L394.7 37.3 L412.4 -10.4 L436.2 -62.2 L470.4 -120.0 L504.8 -172.3 L533.6 -220.8 L565.3 -263.2 L599.0 -295.0 L637.6 -317.6 L674.8 -343.5 L695.8 -406.9"/><path class="c" stroke-width="10" d="M-700.5 341.3 L-685.7 257.2 L-682.0 202.2 L-685.0 148.7 L-688.9 90.8 L-680.5 37.0 L-674.3 -21.3 L-682.0 -84.7 L-683.4 -166.8 L-672.9 -271.1 L-659.5 -352.4 L-655.2 -409.5 L-664.3 -471.6 L-674.2 -558.5 L-678.5 -689.8"/><path class="c" stroke-width="22" d="M-197.6 -109.9 L-112.4 -143.9 L-52.4 -121.3 L18.9 -105.1 L119.7 -104.5 L210.9 -98.2 L271.7 -94.7 L361.3 -98.2 L496.5 -105.5 L600.7 -106.5 L652.4 -113.9 L706.7 -136.8"/><path class="c" stroke-width="10" d="M369.3 -349.8 L457.8 -364.6 L511.9 -366.1 L559.2 -362.6 L619.9 -362.2"/><path class="c" stroke-width="10" d="M418.5 587.0 L482.6 531.2 L539.6 466.7 L599.9 337.3 L654.1 129.5 L676.4 -42.2 L667.6 -135.1 L662.5 -189.9 L666.1 -229.4 L663.8 -291.0"/><path class="c" stroke-width="10" d="M590.6 -701.2 L590.5 -609.4 L607.9 -552.9 L626.3 -516.1 L636.4 -478.9 L643.5 -434.2 L657.1 -374.3"/><path class="c" stroke-width="10" d="M251.2 592.6 L316.6 531.7 L392.0 493.1 L451.1 455.2 L490.1 412.9 L531.9 364.0 L582.9 312.3 L654.0 240.5"/><path class="c" stroke-width="10" d="M453.1 -504.4 L511.0 -536.1 L558.2 -558.1 L603.5 -577.2 L653.2 -590.2 L705.5 -611.6"/><path class="c" stroke-width="10" d="M90.4 -58.0 L157.5 -47.1 L212.3 -30.7 L269.9 5.2 L334.9 63.2"/><path class="c" stroke-width="10" d="M-683.8 -592.9 L-623.2 -616.6 L-572.8 -618.6 L-526.0 -627.1 L-482.9 -642.0 L-437.1 -641.0 L-369.6 -642.6"/><path class="c" stroke-width="10" d="M-214.1 -593.4 L-152.4 -576.2 L-97.5 -576.6 L-25.6 -578.7"/><path class="c" stroke-width="8" d="M-150.9 -97.6 L-151.3 -24.1 L-142.8 70.1"/><path class="c" stroke-width="12" d="M60.4 -208.4 L21.1 -314.4 L9.0 -424.8 L58.1 -509.3 L95.1 -558.4 L54.9 -636.8"/><path class="c" stroke-width="10" d="M-245.9 485.5 L-146.3 532.6 L-53.9 547.7 L14.0 537.5 L70.6 564.4 L132.8 643.7 L192.1 700.7"/><path class="c" stroke-width="10" d="M395.5 94.2 L472.1 111.5 L532.6 138.8 L614.5 183.9"/><path class="c" stroke-width="10" d="M-511.5 -307.9 L-506.0 -388.1 L-501.2 -449.9 L-497.2 -507.6 L-485.3 -574.0 L-460.7 -649.0 L-420.3 -708.7"/><path class="c" stroke-width="10" d="M-236.8 -406.2 L-185.8 -444.5 L-149.7 -478.1 L-141.8 -541.1 L-130.6 -619.3 L-65.5 -711.5"/><path class="c" stroke-width="10" d="M681.8 708.2 L684.2 540.6 L688.1 435.3 L688.7 311.1 L689.1 161.7 L691.2 68.0 L695.8 -0.5"/><path class="c" stroke-width="10" d="M-206.6 -629.3 L-102.8 -639.6 L-36.3 -664.5"/><path class="c" stroke-width="10" d="M563.6 -388.6 L598.8 -433.6 L622.7 -480.2"/><path class="c" stroke-width="10" d="M-556.8 -711.3 L-575.5 -596.4 L-555.5 -504.3 L-539.3 -404.1 L-539.9 -317.4"/><path class="c" stroke-width="10" d="M-670.8 -286.6 L-583.3 -234.8 L-581.0 -156.6 L-648.8 -76.4"/><path class="c" stroke-width="10" d="M500.3 586.1 L534.8 538.8 L563.8 499.8"/><path class="c" stroke-width="10" d="M-173.7 -423.3 L-117.9 -413.5 L-57.1 -399.6"/><path class="c" stroke-width="10" d="M-642.8 -493.9 L-528.3 -473.4 L-444.6 -458.0 L-367.1 -447.4"/><path class="c" stroke-width="10" d="M-257.8 493.2 L-211.0 358.4 L-171.0 273.5 L-93.9 153.6"/><path class="c" stroke-width="10" d="M-227.3 -525.8 L-124.6 -491.3 L-45.3 -485.8"/><path class="c" stroke-width="10" d="M523.7 -598.9 L550.9 -528.9 L573.2 -430.4"/><path class="c" stroke-width="9" d="M-280.4 -47.4 L-219.6 20.8 L-176.1 78.2"/><path class="c" stroke-width="10" d="M515.5 -605.4 L571.3 -649.1 L628.1 -667.7 L700.0 -666.2"/><path class="c" stroke-width="10" d="M505.6 -431.8 L506.0 -520.4"/><path class="c" stroke-width="10" d="M49.5 212.0 L61.8 127.1 L78.8 64.7 L92.7 -31.6"/><path class="c" stroke-width="10" d="M-121.1 397.5 L-33.6 442.1 L36.1 460.6 L109.8 473.2"/><path class="c" stroke-width="10" d="M-332.1 644.3 L-247.4 665.6 L-154.2 670.1 L7.2 676.4"/><path class="c" stroke-width="10" d="M210.5 -336.1 L249.1 -434.1 L265.8 -503.7 L279.0 -572.2 L312.2 -679.8"/><path class="c" stroke-width="10" d="M588.2 -491.2 L704.8 -535.3"/><path class="c" stroke-width="10" d="M-208.0 -11.9 L-130.8 17.9 L-73.5 50.6"/><path class="c" stroke-width="10" d="M416.2 -531.2 L445.3 -416.9 L430.2 -284.2"/><path class="c" stroke-width="10" d="M141.2 219.1 L132.4 143.9 L142.7 72.7 L156.9 7.6"/><path class="c" stroke-width="10" d="M338.6 577.9 L351.1 651.4 L387.4 705.6"/><path class="c" stroke-width="10" d="M-235.4 -125.4 L-217.5 -62.0 L-194.9 -8.2"/><path class="c" stroke-width="10" d="M-103.0 8.1 L-74.6 -43.6 L-62.3 -100.9"/><path class="c" stroke-width="10" d="M-140.2 220.7 L-43.7 234.2"/><path class="c" stroke-width="10" d="M441.8 152.0 L595.8 239.1"/><path class="c" stroke-width="10" d="M308.4 380.5 L431.4 120.7 L505.0 -9.5"/><path class="c" stroke-width="10" d="M98.2 549.9 L136.8 587.7 L151.9 657.5"/><path class="c" stroke-width="10" d="M428.8 335.6 L509.6 316.6"/><path class="c" stroke-width="10" d="M471.1 -292.0 L558.1 -295.5"/><path class="c" stroke-width="10" d="M101.5 -254.4 L128.7 -317.8"/><path class="c" stroke-width="10" d="M-461.0 -432.8 L-416.1 -377.1 L-377.7 -328.7"/><path class="c" stroke-width="10" d="M-660.8 354.2 L-641.1 233.9"/><path class="c" stroke-width="10" d="M535.0 -206.0 L674.1 -157.9"/><path class="c" stroke-width="10" d="M-674.5 -94.3 L-611.9 -60.4 L-605.0 18.0"/><path class="c" stroke-width="10" d="M193.5 449.3 L260.1 464.2 L325.1 465.6"/><path class="c" stroke-width="10" d="M-153.0 323.2 L11.1 376.3 L169.9 401.0"/><path class="c" stroke-width="10" d="M475.9 301.1 L491.3 176.3"/><path class="c" stroke-width="10" d="M479.5 -40.6 L535.2 16.0"/><path class="c" stroke-width="10" d="M308.2 377.6 L389.5 457.1 L473.2 544.9"/><path class="c" stroke-width="10" d="M179.1 109.9 L300.1 172.5"/><path class="c" stroke-width="10" d="M222.6 46.3 L293.6 109.1"/><path class="c" stroke-width="10" d="M-52.3 -701.3 L13.2 -647.1"/><path class="c" stroke-width="10" d="M-654.0 168.7 L-504.5 24.0"/><path class="c" stroke-width="10" d="M-278.0 230.4 L-251.7 147.0"/><path class="c" stroke-width="10" d="M366.6 321.3 L432.6 401.1"/><path class="c" stroke-width="10" d="M6.4 -101.6 L83.3 -53.2"/><path class="c" stroke-width="10" d="M120.6 292.1 L193.6 309.3"/><path class="c" stroke-width="10" d="M-603.8 469.3 L-491.5 456.0"/><path class="c" stroke-width="10" d="M290.8 -643.4 L388.0 -653.7"/><path class="c" stroke-width="10" d="M-66.8 587.2 L51.5 617.7"/><path class="c" stroke-width="10" d="M561.3 548.0 L622.9 590.4"/></g></g>
+<text class="nombre" transform="translate(176.3 -293.3) rotate(-61.7)" dy="-7" text-anchor="middle">Paseo de La Habana</text><text class="nombre" transform="translate(-344.8 42.0) rotate(68.6)" dy="-7" text-anchor="middle">Castellana</text><text class="nombre" transform="translate(382.0 61.3) rotate(-62.0)" dy="-7" text-anchor="middle">Serrano</text><text class="nombre" transform="translate(250.9 -95.9) rotate(3.4)" dy="-7" text-anchor="middle">Concha Espina</text>
+<path id="camino" class="camino" d="M0 0 L789 -64"/>
+<g class="estacion" transform="translate(789 -64)"><circle r="17"/><g transform="translate(-11 -11) scale(.92)" class="ic-p"><path d="M2 22V12a10 10 0 1 1 20 0v10"/><path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z"/><path d="m9 19-2 3"/><path d="m15 19 2 3"/></g></g>
+<text class="nombre fuerte" x="813" y="-14" text-anchor="end">Metro Concha Espina</text>
+<g class="lente">
+  <g clip-path="url(#lente-c)"><circle r="150" class="lente-fondo"/><g transform="scale(3)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#D2CEC5"><path stroke-width="24" d="M-315.5 383.1 L-281.3 332.7 L-262.6 294.5 L-240.1 259.0 L-220.1 221.8 L-202.6 177.8 L-162.4 135.6 L-104.4 99.5 L-62.2 67.1 L-40.5 30.8 L-17.8 -7.0 L33.7 -70.5 L104.5 -164.1 L149.8 -231.9 L169.9 -281.4 L202.6 -342.1 L259.1 -387.8 L332.8 -438.7 L408.6 -522.5 L453.2 -592.8 L472.2 -637.0 L495.6 -690.3"/><path stroke-width="28" d="M-391.9 697.2 L-351.5 608.9 L-334.7 539.3 L-358.7 459.0 L-442.9 389.9 L-482.1 340.4 L-417.1 285.4 L-345.1 221.0 L-319.4 157.2 L-330.7 98.5 L-343.8 44.6 L-365.6 -11.1 L-388.3 -67.8 L-374.0 -149.1 L-358.9 -262.6 L-343.6 -354.8 L-306.9 -423.8 L-284.6 -488.4 L-283.7 -536.8 L-273.9 -578.7 L-288.5 -630.2 L-350.4 -699.7"/><path stroke-width="18" d="M101.5 557.0 L152.5 520.2 L179.2 467.6 L208.4 390.2 L238.3 329.4 L267.8 286.0 L297.0 227.8 L328.0 155.7 L366.2 91.0 L394.7 37.3 L412.4 -10.4 L436.2 -62.2 L470.4 -120.0 L504.8 -172.3 L533.6 -220.8 L565.3 -263.2 L599.0 -295.0 L637.6 -317.6 L674.8 -343.5 L695.8 -406.9"/><path stroke-width="12" d="M-700.5 341.3 L-685.7 257.2 L-682.0 202.2 L-685.0 148.7 L-688.9 90.8 L-680.5 37.0 L-674.3 -21.3 L-682.0 -84.7 L-683.4 -166.8 L-672.9 -271.1 L-659.5 -352.4 L-655.2 -409.5 L-664.3 -471.6 L-674.2 -558.5 L-678.5 -689.8"/><path stroke-width="24" d="M-197.6 -109.9 L-112.4 -143.9 L-52.4 -121.3 L18.9 -105.1 L119.7 -104.5 L210.9 -98.2 L271.7 -94.7 L361.3 -98.2 L496.5 -105.5 L600.7 -106.5 L652.4 -113.9 L706.7 -136.8"/><path stroke-width="12" d="M369.3 -349.8 L457.8 -364.6 L511.9 -366.1 L559.2 -362.6 L619.9 -362.2"/><path stroke-width="12" d="M418.5 587.0 L482.6 531.2 L539.6 466.7 L599.9 337.3 L654.1 129.5 L676.4 -42.2 L667.6 -135.1 L662.5 -189.9 L666.1 -229.4 L663.8 -291.0"/><path stroke-width="12" d="M590.6 -701.2 L590.5 -609.4 L607.9 -552.9 L626.3 -516.1 L636.4 -478.9 L643.5 -434.2 L657.1 -374.3"/><path stroke-width="12" d="M251.2 592.6 L316.6 531.7 L392.0 493.1 L451.1 455.2 L490.1 412.9 L531.9 364.0 L582.9 312.3 L654.0 240.5"/><path stroke-width="12" d="M453.1 -504.4 L511.0 -536.1 L558.2 -558.1 L603.5 -577.2 L653.2 -590.2 L705.5 -611.6"/><path stroke-width="12" d="M90.4 -58.0 L157.5 -47.1 L212.3 -30.7 L269.9 5.2 L334.9 63.2"/><path stroke-width="12" d="M-683.8 -592.9 L-623.2 -616.6 L-572.8 -618.6 L-526.0 -627.1 L-482.9 -642.0 L-437.1 -641.0 L-369.6 -642.6"/><path stroke-width="12" d="M-214.1 -593.4 L-152.4 -576.2 L-97.5 -576.6 L-25.6 -578.7"/><path stroke-width="10" d="M-150.9 -97.6 L-151.3 -24.1 L-142.8 70.1"/><path stroke-width="14" d="M60.4 -208.4 L21.1 -314.4 L9.0 -424.8 L58.1 -509.3 L95.1 -558.4 L54.9 -636.8"/><path stroke-width="12" d="M-245.9 485.5 L-146.3 532.6 L-53.9 547.7 L14.0 537.5 L70.6 564.4 L132.8 643.7 L192.1 700.7"/><path stroke-width="12" d="M395.5 94.2 L472.1 111.5 L532.6 138.8 L614.5 183.9"/><path stroke-width="12" d="M-511.5 -307.9 L-506.0 -388.1 L-501.2 -449.9 L-497.2 -507.6 L-485.3 -574.0 L-460.7 -649.0 L-420.3 -708.7"/><path stroke-width="12" d="M-236.8 -406.2 L-185.8 -444.5 L-149.7 -478.1 L-141.8 -541.1 L-130.6 -619.3 L-65.5 -711.5"/><path stroke-width="12" d="M681.8 708.2 L684.2 540.6 L688.1 435.3 L688.7 311.1 L689.1 161.7 L691.2 68.0 L695.8 -0.5"/><path stroke-width="12" d="M-206.6 -629.3 L-102.8 -639.6 L-36.3 -664.5"/><path stroke-width="12" d="M563.6 -388.6 L598.8 -433.6 L622.7 -480.2"/><path stroke-width="12" d="M-556.8 -711.3 L-575.5 -596.4 L-555.5 -504.3 L-539.3 -404.1 L-539.9 -317.4"/><path stroke-width="12" d="M-670.8 -286.6 L-583.3 -234.8 L-581.0 -156.6 L-648.8 -76.4"/><path stroke-width="12" d="M500.3 586.1 L534.8 538.8 L563.8 499.8"/><path stroke-width="12" d="M-173.7 -423.3 L-117.9 -413.5 L-57.1 -399.6"/><path stroke-width="12" d="M-642.8 -493.9 L-528.3 -473.4 L-444.6 -458.0 L-367.1 -447.4"/><path stroke-width="12" d="M-257.8 493.2 L-211.0 358.4 L-171.0 273.5 L-93.9 153.6"/><path stroke-width="12" d="M-227.3 -525.8 L-124.6 -491.3 L-45.3 -485.8"/><path stroke-width="12" d="M523.7 -598.9 L550.9 -528.9 L573.2 -430.4"/><path stroke-width="11" d="M-280.4 -47.4 L-219.6 20.8 L-176.1 78.2"/><path stroke-width="12" d="M515.5 -605.4 L571.3 -649.1 L628.1 -667.7 L700.0 -666.2"/><path stroke-width="12" d="M505.6 -431.8 L506.0 -520.4"/><path stroke-width="12" d="M49.5 212.0 L61.8 127.1 L78.8 64.7 L92.7 -31.6"/><path stroke-width="12" d="M-121.1 397.5 L-33.6 442.1 L36.1 460.6 L109.8 473.2"/><path stroke-width="12" d="M-332.1 644.3 L-247.4 665.6 L-154.2 670.1 L7.2 676.4"/><path stroke-width="12" d="M210.5 -336.1 L249.1 -434.1 L265.8 -503.7 L279.0 -572.2 L312.2 -679.8"/><path stroke-width="12" d="M588.2 -491.2 L704.8 -535.3"/><path stroke-width="12" d="M-208.0 -11.9 L-130.8 17.9 L-73.5 50.6"/><path stroke-width="12" d="M416.2 -531.2 L445.3 -416.9 L430.2 -284.2"/><path stroke-width="12" d="M141.2 219.1 L132.4 143.9 L142.7 72.7 L156.9 7.6"/><path stroke-width="12" d="M338.6 577.9 L351.1 651.4 L387.4 705.6"/><path stroke-width="12" d="M-235.4 -125.4 L-217.5 -62.0 L-194.9 -8.2"/><path stroke-width="12" d="M-103.0 8.1 L-74.6 -43.6 L-62.3 -100.9"/><path stroke-width="12" d="M-140.2 220.7 L-43.7 234.2"/><path stroke-width="12" d="M441.8 152.0 L595.8 239.1"/><path stroke-width="12" d="M308.4 380.5 L431.4 120.7 L505.0 -9.5"/><path stroke-width="12" d="M98.2 549.9 L136.8 587.7 L151.9 657.5"/><path stroke-width="12" d="M428.8 335.6 L509.6 316.6"/><path stroke-width="12" d="M471.1 -292.0 L558.1 -295.5"/><path stroke-width="12" d="M101.5 -254.4 L128.7 -317.8"/><path stroke-width="12" d="M-461.0 -432.8 L-416.1 -377.1 L-377.7 -328.7"/><path stroke-width="12" d="M-660.8 354.2 L-641.1 233.9"/><path stroke-width="12" d="M535.0 -206.0 L674.1 -157.9"/><path stroke-width="12" d="M-674.5 -94.3 L-611.9 -60.4 L-605.0 18.0"/><path stroke-width="12" d="M193.5 449.3 L260.1 464.2 L325.1 465.6"/><path stroke-width="12" d="M-153.0 323.2 L11.1 376.3 L169.9 401.0"/><path stroke-width="12" d="M475.9 301.1 L491.3 176.3"/><path stroke-width="12" d="M479.5 -40.6 L535.2 16.0"/><path stroke-width="12" d="M308.2 377.6 L389.5 457.1 L473.2 544.9"/><path stroke-width="12" d="M179.1 109.9 L300.1 172.5"/><path stroke-width="12" d="M222.6 46.3 L293.6 109.1"/><path stroke-width="12" d="M-52.3 -701.3 L13.2 -647.1"/><path stroke-width="12" d="M-654.0 168.7 L-504.5 24.0"/><path stroke-width="12" d="M-278.0 230.4 L-251.7 147.0"/><path stroke-width="12" d="M366.6 321.3 L432.6 401.1"/><path stroke-width="12" d="M6.4 -101.6 L83.3 -53.2"/><path stroke-width="12" d="M120.6 292.1 L193.6 309.3"/><path stroke-width="12" d="M-603.8 469.3 L-491.5 456.0"/><path stroke-width="12" d="M290.8 -643.4 L388.0 -653.7"/><path stroke-width="12" d="M-66.8 587.2 L51.5 617.7"/><path stroke-width="12" d="M561.3 548.0 L622.9 590.4"/></g><g stroke="#FFFFFF"><path stroke-width="22" d="M-315.5 383.1 L-281.3 332.7 L-262.6 294.5 L-240.1 259.0 L-220.1 221.8 L-202.6 177.8 L-162.4 135.6 L-104.4 99.5 L-62.2 67.1 L-40.5 30.8 L-17.8 -7.0 L33.7 -70.5 L104.5 -164.1 L149.8 -231.9 L169.9 -281.4 L202.6 -342.1 L259.1 -387.8 L332.8 -438.7 L408.6 -522.5 L453.2 -592.8 L472.2 -637.0 L495.6 -690.3"/><path stroke-width="26" d="M-391.9 697.2 L-351.5 608.9 L-334.7 539.3 L-358.7 459.0 L-442.9 389.9 L-482.1 340.4 L-417.1 285.4 L-345.1 221.0 L-319.4 157.2 L-330.7 98.5 L-343.8 44.6 L-365.6 -11.1 L-388.3 -67.8 L-374.0 -149.1 L-358.9 -262.6 L-343.6 -354.8 L-306.9 -423.8 L-284.6 -488.4 L-283.7 -536.8 L-273.9 -578.7 L-288.5 -630.2 L-350.4 -699.7"/><path stroke-width="16" d="M101.5 557.0 L152.5 520.2 L179.2 467.6 L208.4 390.2 L238.3 329.4 L267.8 286.0 L297.0 227.8 L328.0 155.7 L366.2 91.0 L394.7 37.3 L412.4 -10.4 L436.2 -62.2 L470.4 -120.0 L504.8 -172.3 L533.6 -220.8 L565.3 -263.2 L599.0 -295.0 L637.6 -317.6 L674.8 -343.5 L695.8 -406.9"/><path stroke-width="10" d="M-700.5 341.3 L-685.7 257.2 L-682.0 202.2 L-685.0 148.7 L-688.9 90.8 L-680.5 37.0 L-674.3 -21.3 L-682.0 -84.7 L-683.4 -166.8 L-672.9 -271.1 L-659.5 -352.4 L-655.2 -409.5 L-664.3 -471.6 L-674.2 -558.5 L-678.5 -689.8"/><path stroke-width="22" d="M-197.6 -109.9 L-112.4 -143.9 L-52.4 -121.3 L18.9 -105.1 L119.7 -104.5 L210.9 -98.2 L271.7 -94.7 L361.3 -98.2 L496.5 -105.5 L600.7 -106.5 L652.4 -113.9 L706.7 -136.8"/><path stroke-width="10" d="M369.3 -349.8 L457.8 -364.6 L511.9 -366.1 L559.2 -362.6 L619.9 -362.2"/><path stroke-width="10" d="M418.5 587.0 L482.6 531.2 L539.6 466.7 L599.9 337.3 L654.1 129.5 L676.4 -42.2 L667.6 -135.1 L662.5 -189.9 L666.1 -229.4 L663.8 -291.0"/><path stroke-width="10" d="M590.6 -701.2 L590.5 -609.4 L607.9 -552.9 L626.3 -516.1 L636.4 -478.9 L643.5 -434.2 L657.1 -374.3"/><path stroke-width="10" d="M251.2 592.6 L316.6 531.7 L392.0 493.1 L451.1 455.2 L490.1 412.9 L531.9 364.0 L582.9 312.3 L654.0 240.5"/><path stroke-width="10" d="M453.1 -504.4 L511.0 -536.1 L558.2 -558.1 L603.5 -577.2 L653.2 -590.2 L705.5 -611.6"/><path stroke-width="10" d="M90.4 -58.0 L157.5 -47.1 L212.3 -30.7 L269.9 5.2 L334.9 63.2"/><path stroke-width="10" d="M-683.8 -592.9 L-623.2 -616.6 L-572.8 -618.6 L-526.0 -627.1 L-482.9 -642.0 L-437.1 -641.0 L-369.6 -642.6"/><path stroke-width="10" d="M-214.1 -593.4 L-152.4 -576.2 L-97.5 -576.6 L-25.6 -578.7"/><path stroke-width="8" d="M-150.9 -97.6 L-151.3 -24.1 L-142.8 70.1"/><path stroke-width="12" d="M60.4 -208.4 L21.1 -314.4 L9.0 -424.8 L58.1 -509.3 L95.1 -558.4 L54.9 -636.8"/><path stroke-width="10" d="M-245.9 485.5 L-146.3 532.6 L-53.9 547.7 L14.0 537.5 L70.6 564.4 L132.8 643.7 L192.1 700.7"/><path stroke-width="10" d="M395.5 94.2 L472.1 111.5 L532.6 138.8 L614.5 183.9"/><path stroke-width="10" d="M-511.5 -307.9 L-506.0 -388.1 L-501.2 -449.9 L-497.2 -507.6 L-485.3 -574.0 L-460.7 -649.0 L-420.3 -708.7"/><path stroke-width="10" d="M-236.8 -406.2 L-185.8 -444.5 L-149.7 -478.1 L-141.8 -541.1 L-130.6 -619.3 L-65.5 -711.5"/><path stroke-width="10" d="M681.8 708.2 L684.2 540.6 L688.1 435.3 L688.7 311.1 L689.1 161.7 L691.2 68.0 L695.8 -0.5"/><path stroke-width="10" d="M-206.6 -629.3 L-102.8 -639.6 L-36.3 -664.5"/><path stroke-width="10" d="M563.6 -388.6 L598.8 -433.6 L622.7 -480.2"/><path stroke-width="10" d="M-556.8 -711.3 L-575.5 -596.4 L-555.5 -504.3 L-539.3 -404.1 L-539.9 -317.4"/><path stroke-width="10" d="M-670.8 -286.6 L-583.3 -234.8 L-581.0 -156.6 L-648.8 -76.4"/><path stroke-width="10" d="M500.3 586.1 L534.8 538.8 L563.8 499.8"/><path stroke-width="10" d="M-173.7 -423.3 L-117.9 -413.5 L-57.1 -399.6"/><path stroke-width="10" d="M-642.8 -493.9 L-528.3 -473.4 L-444.6 -458.0 L-367.1 -447.4"/><path stroke-width="10" d="M-257.8 493.2 L-211.0 358.4 L-171.0 273.5 L-93.9 153.6"/><path stroke-width="10" d="M-227.3 -525.8 L-124.6 -491.3 L-45.3 -485.8"/><path stroke-width="10" d="M523.7 -598.9 L550.9 -528.9 L573.2 -430.4"/><path stroke-width="9" d="M-280.4 -47.4 L-219.6 20.8 L-176.1 78.2"/><path stroke-width="10" d="M515.5 -605.4 L571.3 -649.1 L628.1 -667.7 L700.0 -666.2"/><path stroke-width="10" d="M505.6 -431.8 L506.0 -520.4"/><path stroke-width="10" d="M49.5 212.0 L61.8 127.1 L78.8 64.7 L92.7 -31.6"/><path stroke-width="10" d="M-121.1 397.5 L-33.6 442.1 L36.1 460.6 L109.8 473.2"/><path stroke-width="10" d="M-332.1 644.3 L-247.4 665.6 L-154.2 670.1 L7.2 676.4"/><path stroke-width="10" d="M210.5 -336.1 L249.1 -434.1 L265.8 -503.7 L279.0 -572.2 L312.2 -679.8"/><path stroke-width="10" d="M588.2 -491.2 L704.8 -535.3"/><path stroke-width="10" d="M-208.0 -11.9 L-130.8 17.9 L-73.5 50.6"/><path stroke-width="10" d="M416.2 -531.2 L445.3 -416.9 L430.2 -284.2"/><path stroke-width="10" d="M141.2 219.1 L132.4 143.9 L142.7 72.7 L156.9 7.6"/><path stroke-width="10" d="M338.6 577.9 L351.1 651.4 L387.4 705.6"/><path stroke-width="10" d="M-235.4 -125.4 L-217.5 -62.0 L-194.9 -8.2"/><path stroke-width="10" d="M-103.0 8.1 L-74.6 -43.6 L-62.3 -100.9"/><path stroke-width="10" d="M-140.2 220.7 L-43.7 234.2"/><path stroke-width="10" d="M441.8 152.0 L595.8 239.1"/><path stroke-width="10" d="M308.4 380.5 L431.4 120.7 L505.0 -9.5"/><path stroke-width="10" d="M98.2 549.9 L136.8 587.7 L151.9 657.5"/><path stroke-width="10" d="M428.8 335.6 L509.6 316.6"/><path stroke-width="10" d="M471.1 -292.0 L558.1 -295.5"/><path stroke-width="10" d="M101.5 -254.4 L128.7 -317.8"/><path stroke-width="10" d="M-461.0 -432.8 L-416.1 -377.1 L-377.7 -328.7"/><path stroke-width="10" d="M-660.8 354.2 L-641.1 233.9"/><path stroke-width="10" d="M535.0 -206.0 L674.1 -157.9"/><path stroke-width="10" d="M-674.5 -94.3 L-611.9 -60.4 L-605.0 18.0"/><path stroke-width="10" d="M193.5 449.3 L260.1 464.2 L325.1 465.6"/><path stroke-width="10" d="M-153.0 323.2 L11.1 376.3 L169.9 401.0"/><path stroke-width="10" d="M475.9 301.1 L491.3 176.3"/><path stroke-width="10" d="M479.5 -40.6 L535.2 16.0"/><path stroke-width="10" d="M308.2 377.6 L389.5 457.1 L473.2 544.9"/><path stroke-width="10" d="M179.1 109.9 L300.1 172.5"/><path stroke-width="10" d="M222.6 46.3 L293.6 109.1"/><path stroke-width="10" d="M-52.3 -701.3 L13.2 -647.1"/><path stroke-width="10" d="M-654.0 168.7 L-504.5 24.0"/><path stroke-width="10" d="M-278.0 230.4 L-251.7 147.0"/><path stroke-width="10" d="M366.6 321.3 L432.6 401.1"/><path stroke-width="10" d="M6.4 -101.6 L83.3 -53.2"/><path stroke-width="10" d="M120.6 292.1 L193.6 309.3"/><path stroke-width="10" d="M-603.8 469.3 L-491.5 456.0"/><path stroke-width="10" d="M290.8 -643.4 L388.0 -653.7"/><path stroke-width="10" d="M-66.8 587.2 L51.5 617.7"/><path stroke-width="10" d="M561.3 548.0 L622.9 590.4"/></g></g>
+    <text class="nombre lupa" transform="rotate(-50) translate(0 -34)" text-anchor="middle">Paseo de La Habana</text>
+    
+    <g class="puerta"><circle r="16" class="punto"/><path d="M-9 2 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M0 2 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0" transform="translate(0 -2)" class="gafas"/></g>
+    </g>
+<text class="nombre fuerte" x="0" y="196" text-anchor="middle">La Óptica, 52</text>
+  <circle r="150" class="aro-p"/>
+</g>
+<g transform="translate(840 -436)" class="norte"><path d="M0 22 L0 -10 M-8 -2 L0 -13 L8 -2"/><text x="0" y="44" text-anchor="middle">N</text></g>
+<g transform="translate(-410 400)" class="escala"><path d="M0 0 H200 M0 -6 V6 M200 -6 V6"/><text x="214" y="7">200 m</text></g>
+</svg>
+<!-- plano: fin -->
+        <figcaption>Plano orientativo. La lente amplía la puerta.</figcaption>
+      </figure>
+      <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=La%20%C3%93ptica%20Madrid%2C%20Paseo%20de%20La%20Habana%2052%2C%2028036%20Madrid" target="_blank" rel="noopener"><svg class="ic lleno" aria-hidden="true"><use href="#i-gmaps"/></svg>Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sim env">
+  <svg viewBox="0 0 300 64" role="img" aria-label="La Óptica"><use href="#logo"/></svg>
+  <span>Paseo de La Habana, 52. Madrid</span>
+  <span><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
+</footer>
+
+<p class="aviso" role="status" aria-live="polite"></p>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('incrustada');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!quieto && 'IntersectionObserver' in window) document.documentElement.classList.add('vivo');
+(() => {
+  const vivo = document.documentElement.classList.contains('vivo');
+  const tactil = matchMedia('(hover: none)').matches;
+  const aviso = document.querySelector('.aviso'); let t;
+  const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 5000); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
+
+  // sus monturas (laopticamadrid.es, fotos de producto de su tienda): marca, modelo, uso, forma (puesta mirando la foto) y colores; de cada color, su foto
+  // de frente (i), la de lado si la hay (l), la talla y lo que dice su web (t, mat, d: solo las que se pudieron leer el 11/12; las demás, sin datos)
+  const M = [{"id": "exploration01", "n": "Exploration 01", "m": "Anne & Valentin", "u": "vista", "f": "geometrica", "t": ["46-24"], "mat": "Frontal de aluminio mate y varillas de acetato brillante", "d": "De la colección Alutitude, pensada en torno al aluminio: un frontal de presencia arquitectónica y unas varillas de acetato de formas redondeadas. El color es parte del diseño de Anne & Valentin.", "c": [{"n": "26C65", "e": "Rojo", "i": "exploration01-c65", "h": "#C2423A"}, {"n": "26C61", "e": "Azul marino", "i": "exploration01-c61", "h": "#2B3550"}, {"n": "26C66", "e": "Azul cielo", "i": "exploration01-c66", "h": "#B8D0DA"}]}, {"id": "hangar", "n": "Hangar II", "m": "Lool Eyewear", "u": "vista", "f": "redonda", "mat": "Frente de Cromatyl y varillas de beta titanio", "c": [{"n": "DBBL", "e": "Azul", "i": "hangar-dbbl", "h": "#2F3E5C", "l": "hangar-dbbl-l", "t": ["47-20", "49-20"]}, {"n": "GRBK", "e": "Gris y negro", "i": "hangar-grbk", "h": "#6E8F7E", "l": "hangar-grbk-l", "t": ["47-20"]}]}, {"id": "unico", "n": "Unico", "m": "Retrosuperfuture", "u": "sol", "f": "cuadrada", "t": ["50-20"], "mat": "Acetato italiano y lentes Zeiss", "d": "Negra, con lentes verde oscuro G-15.", "c": [{"n": "Black", "i": "unico", "h": "#1B1B1B", "l": "unico-l"}]}, {"id": "sya", "n": "Sya", "m": "Caroline Abram", "u": "vista", "f": "geometrica", "t": ["52-19"], "c": [{"n": "367", "e": "Azul", "i": "sya-367", "h": "#2D3E8C"}, {"n": "357", "e": "Rojo", "i": "sya-357", "h": "#C9464A"}]}, {"id": "echo", "n": "Echo", "m": "Retrosuperfuture", "u": "sol", "f": "gato", "t": ["53-20"], "mat": "Acetato italiano y lentes Zeiss", "c": [{"n": "Imperio Vintage", "i": "echo", "h": "#1B1B1B", "l": "echo-l"}]}, {"id": "exploration04", "n": "Exploration 04", "m": "Anne & Valentin", "u": "vista", "f": "cuadrada", "t": ["49-25"], "mat": "Frontal de aluminio mate y varillas de acetato brillante", "d": "De la colección Alutitude, pensada en torno al aluminio: un frontal de presencia arquitectónica y unas varillas de acetato de formas redondeadas. El color es parte del diseño de Anne & Valentin.", "c": [{"n": "26C60", "e": "Verde", "i": "exploration04", "h": "#2F4A3E"}]}, {"id": "axelle", "n": "Axelle", "m": "Caroline Abram", "u": "sol", "f": "geometrica", "t": ["53-18"], "c": [{"n": "394", "e": "Azul", "i": "axelle-394", "h": "#2E3E9A"}, {"n": "395", "e": "Negro y carey", "i": "axelle-395", "h": "#1E1C1A"}]}, {"id": "aldrin", "n": "Aldrin", "m": "Kaleos", "u": "vista", "f": "redonda", "fl": "pantos", "mat": "Frontal de acetato de alta densidad; varillas de acero inoxidable con terminal de acetato y bisagra sin tornillos", "d": "Forma pantos, de diseño atemporal, para el día a día. Plaquetas de acetato incorporadas. Hecha a mano.", "c": [{"n": "M 3", "e": "Gris oscuro mate", "i": "aldrin", "h": "#59606B", "l": "aldrin-l"}]}, {"id": "patrizia", "n": "Patrizia", "m": "Caroline Abram", "u": "sol", "f": "geometrica", "t": ["52-19"], "c": [{"n": "771", "e": "Violeta", "i": "patrizia-771", "h": "#4A2A8A"}, {"n": "770", "e": "Verde", "i": "patrizia-770", "h": "#1F5B45"}]}, {"id": "likers", "n": "Likers", "m": "Anne & Valentin", "u": "vista", "f": "cuadrada", "t": ["50-21"], "d": "Del concepto Puzzle de Anne & Valentin: un modelo sofisticado y alegre, que no pasa desapercibido.", "c": [{"n": "26C31", "e": "Ámbar y azul", "i": "likers", "h": "#B5703E"}]}, {"id": "ombra", "n": "Ombra", "m": "Retrosuperfuture", "u": "sol", "f": "aviador", "t": ["58-12"], "mat": "Acetato italiano y lentes Zeiss", "c": [{"n": "Vintage Brown", "i": "ombra", "h": "#1B1B1B", "l": "ombra-l"}]}, {"id": "orson", "n": "Orson", "m": "Anne & Valentin", "u": "vista", "f": "redonda", "t": ["46-25"], "mat": "Acetato y metal plegado", "d": "Del concepto Fold de Anne & Valentin: el metal plegado resalta los relieves y crea juegos de sombras, y el puente proyectado le da un aire retro y moderno.", "c": [{"n": "26C71", "e": "Carey y rojo", "i": "orson", "h": "#6B2E1E"}]}, {"id": "grange", "n": "Grange", "m": "Kaleos", "u": "vista", "f": "aviador", "t": ["55-15"], "mat": "Frontal y varillas de acetato premium", "d": "Forma de aviador, con un grosor que le da resistencia y estabilidad. Plaquetas nasales integradas, casi invisibles, y el logo de Kaleos en dorado al final de las varillas. Hechas a mano.", "c": [{"n": "5", "e": "Gris", "i": "grange", "h": "#C9C7C2", "l": "grange-l"}]}, {"id": "stacey", "n": "Stacey", "m": "Caroline Abram", "u": "sol", "f": "cuadrada", "t": ["51-20"], "c": [{"n": "355", "e": "Negro y gris", "i": "stacey", "h": "#2A2A2E"}]}];
+  const R = 'img/m/';
+  const FORMAS = [['redonda', 'Redonda'], ['cuadrada', 'Cuadrada'], ['geometrica', 'Geométrica'], ['aviador', 'Aviador'], ['gato', 'Ojo de gato']];
+  const FORMA_F = {redonda: 'redonda', cuadrada: 'cuadrada', geometrica: 'geométrica', aviador: 'de aviador', gato: 'de ojo de gato'};
+  const MARCAS = [...new Set(M.map(x => x.m))].sort((a, b) => a.localeCompare(b, 'es'));
+  const F = {u: '', f: '', m: ''};
+  const tono = new Map(M.map(x => [x.id, 0]));
+  const rej = document.getElementById('rejilla');
+  const fotoCatLi = document.getElementById('foto-cat');
+  const srcset = i => `${R}${i}-p.jpg 700w, ${R}${i}.jpg 1400w`;
+  const TAMS = '(max-width:560px) 50vw, (max-width:1100px) 46vw, 31vw';
+  const nomColor = c => c.e || c.n;
+
+  // la rejilla, una vez; los filtros solo esconden y vuelven a enseñar
+  rej.innerHTML = M.map((x, k) => {
+    const c = x.c[0];
+    return `<li class="pieza" data-id="${x.id}">
+      <div class="vistas${c.l ? ' dos' : ''}" aria-hidden="true"><img class="a" srcset="${srcset(c.i)}" sizes="${TAMS}" src="${R}${c.i}-p.jpg" alt="" width="1400" height="700" loading="lazy">${c.l ? `<img class="b" srcset="${srcset(c.l)}" sizes="${TAMS}" src="${R}${c.l}-p.jpg" alt="" width="1400" height="700" loading="lazy">` : ''}</div>
+      <div class="puntos" aria-hidden="true">${c.l ? '<i class="ve"></i><i></i>' : ''}</div>
+      <button class="abre" type="button" aria-haspopup="dialog"><b class="mod">${x.n}</b><span class="mar">${x.m}<span class="vh">, ${x.u === 'sol' ? 'gafas de sol' : 'gafas graduadas'}. Abrir su ficha</span></span></button>
+      <div class="tono">${x.c.length > 1 ? `<div class="muestras" role="group" aria-label="Colores de la ${x.n}">${x.c.map((k, j) => `<button class="muestra-c" type="button" aria-pressed="${j === 0}" data-ci="${j}" aria-label="${nomColor(k)}"><i style="background:${k.h}"></i></button>`).join('')}</div>` : ''}<span class="nom${x.c.length > 1 ? '' : ' solo'}">${nomColor(c)}</span></div>
+    </li>`;
+  }).join('');
+  const piezas = [...rej.children];
+  const pieza = id => rej.querySelector(`.pieza[data-id="${id}"]`);
+
+  // cambiar el color de una pieza: su foto de frente y la de lado
+  const ponTono = (x, ci) => {
+    tono.set(x.id, ci); const li = pieza(x.id), c = x.c[ci], v = li.querySelector('.vistas');
+    const a = v.querySelector('.a'); a.srcset = srcset(c.i); a.src = `${R}${c.i}-p.jpg`;
+    li.querySelectorAll('.muestra-c').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ci === ci));
+    li.querySelector('.tono .nom').textContent = nomColor(c);
+    if (vivo) { a.animate([{opacity: .2}, {opacity: 1}], {duration: 320, easing: 'ease-out'}); }
+  };
+  rej.addEventListener('click', e => {
+    const li = e.target.closest('.pieza'); if (!li) return; const x = M.find(z => z.id === li.dataset.id);
+    const m = e.target.closest('.muestra-c'); if (m) { ponTono(x, +m.dataset.ci); return; }
+    if (e.target.closest('.abre') || e.target.closest('.vistas')) abre(x);
+  });
+  // en el móvil, la foto se desliza a la otra vista: los dos trazos de debajo dicen cuál se ve
+  rej.querySelectorAll('.vistas.dos').forEach(v => v.addEventListener('scroll', () => {
+    const k = Math.round(v.scrollLeft / v.clientWidth); v.nextElementSibling.querySelectorAll('i').forEach((i, j) => i.classList.toggle('ve', j === k));
+  }, {passive: true}));
+
+  // los filtros: cuántas quedan con cada opción, contando los otros dos
+  const pasa = (x, sin) => (sin === 'u' || !F.u || x.u === F.u) && (sin === 'f' || !F.f || x.f === F.f) && (sin === 'm' || !F.m || x.m === F.m);
+  const cuantas = (k, v) => M.filter(x => pasa(x, k) && (!v || x[k] === v)).length;
+  const dF = document.getElementById('d-forma'), dM = document.getElementById('d-marca');
+  const opciones = (k, lista, todas) => `<button class="op" type="button" data-k="${k}" data-v="" aria-pressed="${!F[k]}"><span class="circ" aria-hidden="true"></span>${todas}<span class="n">${cuantas(k, '')}</span></button>` +
+    lista.map(([v, t]) => { const n = cuantas(k, v); return `<button class="op" type="button" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}"${n ? '' : ' disabled'}><span class="circ" aria-hidden="true"></span>${t}<span class="n">${n}</span></button>`; }).join('');
+  let primera = true;
+  const filtra = (anima = true) => {
+    const ls = M.filter(x => pasa(x));
+    piezas.forEach(li => { const ve = ls.some(x => x.id === li.dataset.id); li.hidden = !ve; li.classList.remove('entra'); });
+    if (anima && vivo && !primera) { void rej.offsetWidth; let i = 0; piezas.forEach(li => { if (!li.hidden) { li.style.setProperty('--i', i++); li.classList.add('entra'); } }); }
+    primera = false;
+    // la foto de la persona, en la tercera casilla, solo con la rejilla llena
+    if (fotoCatLi && fotoCatLi.dataset.lista) { const vis = piezas.filter(li => !li.hidden); fotoCatLi.hidden = vis.length < 6; if (vis[2]) rej.insertBefore(fotoCatLi, vis[2]); }
+    document.querySelectorAll('.pestana').forEach(b => { const n = cuantas('u', b.dataset.u); b.querySelector('.n').textContent = n; b.setAttribute('aria-pressed', F.u === b.dataset.u); b.disabled = !n && F.u !== b.dataset.u; });
+    dF.innerHTML = opciones('f', FORMAS, 'Todas las formas');
+    dM.innerHTML = opciones('m', MARCAS.map(m => [m, m]), 'Todas las marcas');
+    document.getElementById('v-forma').textContent = F.f ? `: ${FORMAS.find(z => z[0] === F.f)[1]}` : '';
+    document.getElementById('v-marca').textContent = F.m ? `: ${F.m}` : '';
+    document.getElementById('n-cuenta').textContent = ls.length;
+    document.getElementById('t-cuenta').textContent = ls.length === 1 ? 'montura' : 'monturas';
+    document.getElementById('quitar').hidden = !(F.u || F.f || F.m);
+    document.getElementById('vacio').hidden = ls.length > 0;
+  };
+  const cierraPaneles = (salvo) => document.querySelectorAll('.abre-d').forEach(b => { if (b !== salvo) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } });
+  document.querySelectorAll('.abre-d').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById(b.getAttribute('aria-controls')), abierto = b.getAttribute('aria-expanded') === 'true';
+    cierraPaneles(b); b.setAttribute('aria-expanded', !abierto); p.hidden = abierto;
+    if (!abierto) (p.querySelector('.op[aria-pressed="true"]') || p.querySelector('.op')).focus();
+  }));
+  document.getElementById('filtros').addEventListener('click', e => {
+    const o = e.target.closest('.op'); if (o && !o.disabled) { F[o.dataset.k] = o.dataset.v; const b = document.querySelector(`[aria-controls="${o.parentElement.id}"]`); cierraPaneles(); filtra(); b.focus(); return; }
+    const t = e.target.closest('.pestana'); if (t && !t.disabled) { F.u = t.dataset.u; cierraPaneles(); filtra(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.desp')) cierraPaneles(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = document.querySelector('.abre-d[aria-expanded="true"]'); if (b) { cierraPaneles(); b.focus(); } } });
+  const quita = () => { F.u = F.f = F.m = ''; cierraPaneles(); filtra(); };
+  document.getElementById('quitar').addEventListener('click', quita);
+  document.querySelector('[data-quitar]').addEventListener('click', quita);
+  filtra(false);
+  // la foto de la persona con gafas: cuando llega, entra en la rejilla y el rótulo dice que es de IA
+  window.fotoCat = img => { if (!fotoCatLi) return; fotoCatLi.dataset.lista = '1'; fotoCatLi.classList.add('ve'); iaLista(img); filtra(false); };
+  { const im = fotoCatLi && fotoCatLi.querySelector('img'); if (im && im.getAttribute('src') && im.complete && im.naturalWidth) window.fotoCat(im); }
+
+  // la ficha de una montura
+  const dlg = document.getElementById('ficha');
+  let fx = null, fci = 0, fv = 0;
+  const pintaFoto = () => {
+    const c = fx.x.c[fci], vs = [c.i, c.l].filter(Boolean), g = document.getElementById('fi-grande');
+    g.innerHTML = vs.map((i, j) => `<img data-v="${j}" class="${j === fv ? 've' : ''}" srcset="${srcset(i)}" sizes="(max-width:860px) 100vw, 640px" src="${R}${i}.jpg" alt="${j ? `La ${fx.x.n} de lado, en ${nomColor(c).toLowerCase()}.` : `La ${fx.x.n} de ${fx.x.m}, de frente, en ${nomColor(c).toLowerCase()}.`}" width="1400" height="700">`).join('');
+    document.getElementById('fi-vistas').innerHTML = vs.length > 1 ? vs.map((i, j) => `<button class="fi-vista" type="button" aria-pressed="${j === fv}" data-v="${j}"><img src="${R}${i}-p.jpg" alt="" width="700" height="350">${j ? 'De lado' : 'De frente'}</button>`).join('') : '';
+  };
+  const vista = j => { fv = j; document.querySelectorAll('#fi-grande img').forEach(im => im.classList.toggle('ve', +im.dataset.v === j)); document.querySelectorAll('.fi-vista').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === j)); };
+  const pintaFicha = () => {
+    const x = fx.x, c = x.c[fci];
+    document.getElementById('fi-marca').textContent = x.m;
+    document.getElementById('fi-modelo').textContent = x.n;
+    document.getElementById('fi-tipo').textContent = `${x.u === 'sol' ? 'Gafas de sol' : 'Gafas graduadas'}. Forma ${x.fl || FORMA_F[x.f]}.`;
+    document.getElementById('fi-color').innerHTML = `Color <b>${nomColor(c)}</b>${c.e ? ` ${c.n}` : ''}`;
+    document.getElementById('fi-muestras').innerHTML = x.c.length > 1 ? x.c.map((k, j) => `<button class="muestra-c" type="button" aria-pressed="${j === fci}" data-ci="${j}" aria-label="${nomColor(k)}"><i style="background:${k.h}"></i></button>`).join('') : '';
+    const t = c.t || x.t, dd = [];
+    if (t) dd.push(`<dt>Talla</dt><dd>${t.join(' o ')}<small>Calibre y puente, en milímetros</small></dd>`);
+    if (x.mat) dd.push(`<dt>Material</dt><dd>${x.mat}</dd>`);
+    if (!t) dd.push(`<dt>Talla</dt><dd>Se la confirman en la tienda</dd>`);
+    document.getElementById('fi-datos').innerHTML = dd.join('');
+    const d = document.getElementById('fi-desc'); d.textContent = x.d || ''; d.hidden = !x.d;
+    pintaFoto();
+  };
+  const abre = (x, ci = tono.get(x.id)) => {
+    fx = {x}; fci = ci; fv = 0; pintaFicha();
+    // el aviso, dentro de la ficha mientras está abierta (si no, quedaría debajo)
+    // al abrirse, el foco va a la ficha (no al botón de cerrar), y con el tabulador, a sus controles
+    if (!dlg.open) { dlg.append(aviso); dlg.showModal(); dlg.focus(); }
+  };
+  const visibles = () => piezas.filter(li => !li.hidden).map(li => M.find(z => z.id === li.dataset.id));
+  const pasaFicha = s => { const v = visibles(), k = v.indexOf(fx.x); abre(v[(k + s + v.length) % v.length]); };
+  document.getElementById('fi-ant').addEventListener('click', () => pasaFicha(-1));
+  document.getElementById('fi-sig').addEventListener('click', () => pasaFicha(1));
+  document.getElementById('fi-cerrar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { document.body.append(aviso); if (fx) { const b = pieza(fx.x.id); b && b.querySelector('.abre').focus({preventScroll: true}); } });
+  document.getElementById('fi-vistas').addEventListener('click', e => { const b = e.target.closest('.fi-vista'); if (b) vista(+b.dataset.v); });
+  document.getElementById('fi-grande').addEventListener('click', () => { const n = document.querySelectorAll('#fi-grande img').length; if (n > 1) vista((fv + 1) % n); });
+  document.getElementById('fi-muestras').addEventListener('click', e => { const b = e.target.closest('.muestra-c'); if (!b) return; fci = +b.dataset.ci; ponTono(fx.x, fci); pintaFicha(); });
+  document.getElementById('fi-cita').addEventListener('click', () => avisa(`En su web, esto pediría cita en el paseo de La Habana para probarse la ${fx.x.n} de ${fx.x.m}, en ${nomColor(fx.x.c[fci]).toLowerCase()}.`));
+  document.getElementById('fi-wa').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con La Óptica para preguntar por la ${fx.x.n}.`));
+
+  // la carta de la vista: sus marcas, borrosa; nítida y un poco más grande dentro de la lente de prueba
+  const FILAS = [['MOSCOT'], ['PERSOL', 'LINDBERG'], ['KALEOS', 'LOOL', 'VAVA'], ['CUTLER AND GROSS', 'WOOW'], ['OLIVER PEOPLES', 'THIERRY LASRY'], ['ANNE & VALENTIN', 'CAROLINE ABRAM'], ['RETROSUPERFUTURE', 'GARRETT LEIGHT', 'ANDY WOLF'], ['ETNIA BARCELONA', 'GIGI STUDIOS', 'MAUI JIM', 'EPOS MILANO']];
+  const TAM = [64, 46, 36, 28, 23, 19, 16, 16];
+  const PROB = {'LOOL': 'Lool Eyewear', 'KALEOS': 'Kaleos', 'ANNE & VALENTIN': 'Anne & Valentin', 'RETROSUPERFUTURE': 'Retrosuperfuture', 'CAROLINE ABRAM': 'Caroline Abram'};
+  const carta = document.getElementById('carta'), cb = document.getElementById('capa-b'), cn = document.getElementById('capa-n'), lin = document.getElementById('lupa-in'), aro = document.getElementById('aro');
+  const K = Math.min(1, (carta.clientWidth - 40) / 640);
+  const fila = botones => FILAS.map((f, i) => `<div class="fila" style="font-size:${Math.max(14, Math.round(TAM[i] * K))}px"><p class="m">${f.map(m => botones ? `<button type="button" data-m="${m}">${m}</button>` : `<span>${m}</span>`).join(' ')}</p><span class="n" aria-hidden="true">${i + 1}</span></div>`).join('');
+  cb.innerHTML = fila(false); lin.innerHTML = fila(true);
+  const D = () => Math.max(130, Math.min(220, carta.clientWidth * .32));
+  const lente = (x, y) => { const d = D(); cn.style.clipPath = `circle(${d / 2}px at ${x}px ${y}px)`; lin.style.transformOrigin = `${x}px ${y}px`; aro.style.setProperty('--d', d + 'px'); aro.style.left = x + 'px'; aro.style.top = y + 'px'; aro.style.opacity = 1; };
+  const centro = el => { const a = carta.getBoundingClientRect(), b = el.getBoundingClientRect(); return [b.left - a.left + b.width / 2, b.top - a.top + b.height / 2]; };
+  const lee = document.getElementById('lee');
+  const nombreM = m => m.split(' ').map(w => w === '&' ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+  const va = () => { cn.classList.add('va'); aro.classList.add('va'); setTimeout(() => { cn.classList.remove('va'); aro.classList.remove('va'); }, 950); };
+  if (!vivo) { cb.style.visibility = 'hidden'; cn.style.position = 'static'; cn.style.clipPath = 'none'; lin.style.transform = 'none'; lee.textContent = '19 marcas'; }
+  else {
+    requestAnimationFrame(() => { const r = carta.getBoundingClientRect(); lente(-90, r.height * .7); setTimeout(() => { va(); const [x, y] = centro(lin.querySelector('button')); lente(x, y); lee.textContent = 'Moscot'; }, 350); });
+    carta.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const a = carta.getBoundingClientRect(); lente(e.clientX - a.left, e.clientY - a.top); });
+    carta.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || e.target.closest('#capa-n button')) return; const a = carta.getBoundingClientRect(); va(); lente(e.clientX - a.left, e.clientY - a.top); });
+  }
+  cn.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && vivo) { const [x, y] = centro(b); lente(x, y); } });
+  cn.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const m = b.dataset.m; lee.textContent = nombreM(m);
+    if (vivo) { va(); const [x, y] = centro(b); lente(x, y); }
+    // con monturas en la tienda, el catálogo se filtra por esa marca; sin ellas, el aviso
+    if (PROB[m]) { F.u = ''; F.f = ''; F.m = PROB[m]; cierraPaneles(); filtra(); document.getElementById('monturas').scrollIntoView({behavior: vivo ? 'smooth' : 'auto'}); }
+    else avisa(`En su web, esto abriría la colección de ${nombreM(m)}.`);
+  });
+
+  // el plano: la lente se abre sobre la puerta al llegar
+  const pl = document.getElementById('plano');
+  if (pl) {
+    if (matchMedia('(max-width:560px)').matches) pl.setAttribute('viewBox', pl.dataset.movil);
+    if (vivo) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); pl.classList.add('mira'); } }, {threshold: .3}); io.observe(pl); } else pl.classList.add('mira');
+  }
+  const bE = document.getElementById('b-est');
+  bE.addEventListener('click', () => { const on = bE.getAttribute('aria-pressed') !== 'true'; bE.setAttribute('aria-pressed', on); pl && pl.classList.toggle('camino-on', on); });
+})();
+</script>
+<script src="../../comun/contar-cifras.js" defer></script>
+</body>
+</html>
