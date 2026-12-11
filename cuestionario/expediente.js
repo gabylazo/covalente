@@ -7,7 +7,7 @@
   function html(d) {
     d = d || {};
     var negocio = String(d.negocio || '').trim() || 'Tu negocio', numero = String(d.numero || '').trim();
-    var linea = [['Expediente', numero ? 'N.º ' + numero : ''], ['Abierto', d.fecha], ['Llegó por', mayus(d.origen)]].filter(function (x) { return x[1]; });
+    var linea = [['Tu expediente', numero], ['Abierto', d.fecha], ['Llegó por', mayus(d.origen)]].filter(function (x) { return x[1]; });
     var grupos = (d.grupos || []).filter(function (g) { return g && g[1] && g[1].length; });
     var n = d.nivel === 1 ? 1 : 2, hN = 'h' + n, hG = 'h' + (n + 1);
     return '<article class="exp-doc" aria-label="Expediente' + (numero ? ' ' + esc(numero) : '') + ' de ' + esc(negocio) + '">'

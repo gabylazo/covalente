@@ -1352,8 +1352,9 @@ function contacto(){
     try {
       const r = await fetch(DESTINO, {method:'POST', body: JSON.stringify({...A, o: params.get('o') || 'web', tarro: $('#tarro').value})});
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.numero) throw new Error(d.error || 'No se ha podido enviar. Vuelve a intentarlo en un momento.');
-      A.expediente = String(d.numero).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = origen; A.v = 5;
+      const cod = d.codigo || d.numero;
+      if (!r.ok || !cod) throw new Error(d.error || 'No se ha podido enviar. Vuelve a intentarlo en un momento.');
+      A.expediente = String(cod).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = origen; A.v = 5;
       abrir();
     } catch (e) {
       fallo.textContent = e instanceof TypeError ? 'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.' : e.message;
