@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .escena{position:relative;width:100%;max-width:680px;justify-self:end;aspect-ratio:1/1;overflow:hidden;background:#2E2A25}
 .escena video,.escena .plato{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .escena .plato{clip-path:circle(0% at 50% 55%);transition:clip-path 1100ms var(--entra)}
-.escena.servido .plato{clip-path:circle(75% at 50% 55%)}
+.escena.servido .plato{clip-path:circle(110% at 50% 55%)}
 .marcas{position:absolute;inset:0}
 .marcas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .marcas line{stroke:var(--loza);stroke-width:.25;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset 600ms var(--entra)}
@@ -129,6 +129,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .opciones button{min-width:56px;min-height:48px;padding:0 14px;font:700 20px/1 var(--t);color:var(--loza);background:rgb(255 255 255/.08);border-radius:2px;box-shadow:inset 0 -2px 0 rgb(0 0 0/.25);transition:background 120ms}
 .opciones button[aria-pressed="true"]{background:var(--loza);color:var(--pota);box-shadow:inset 0 -2px 0 var(--cobre)}
 .resumen{font:700 clamp(26px,2.4vw,34px)/1.15 var(--t);margin-top:6px}
+.mesa-plano{width:100%;max-width:440px;height:auto;margin:4px 0 -4px;overflow:visible}
+.mesa-plano .tabla{fill:rgb(255 255 255/.07);stroke:var(--loza);stroke-width:1.2}
+.mesa-plano .vela{fill:var(--cobre-c);opacity:0;transition:opacity 500ms var(--entra)}
+.mesa-plano .halo{fill:var(--cobre-c);opacity:0;transition:opacity 700ms var(--entra)}
+.mesa-plano.noche .vela{opacity:1}.mesa-plano.noche .halo{opacity:.16}
+.cubierto{transition:transform 520ms var(--entra),opacity 320ms ease}
+.cubierto .silla{fill:none;stroke:var(--loza);stroke-width:1.2;opacity:.55}
+.cubierto .plato{fill:var(--loza);fill-opacity:.12;stroke:var(--loza);stroke-width:1.2}
+.cubierto .borde{fill:none;stroke:var(--loza);stroke-width:.8;opacity:.7}
+.cubierto .copa{fill:none;stroke:var(--cobre-c);stroke-width:1.2}
+.cubierto line{stroke:var(--loza);stroke-width:1.4;stroke-linecap:round}
 .reservar .pedir{margin-top:8px}
 .res-izq{display:grid;gap:32px}
 .ventana{aspect-ratio:4/3;overflow:hidden}
@@ -171,6 +182,22 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
 @keyframes sube{from{clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{clip-path:inset(0 0 -12% 0);transform:none}}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 
+
+/* 12/12 (Gabriela: «todos tienen la misma estructura… que todo no sea imagen derecha texto izquierda»): portada a sangre.
+   En el ordenador el corte del pulpo llena la portada y el titular va encima; la ración servida se abre en su cuadro, a la derecha. */
+.cuadro{position:absolute;inset:0}
+.escena video{transition:filter 900ms var(--entra)}
+.servido video{filter:brightness(.5) saturate(.85)}
+@media (min-width:901px){
+  .portada{position:relative;display:block;min-height:clamp(620px,calc(100svh - 118px),820px);padding:0;overflow:hidden}
+  .portada>div:first-child{position:absolute;z-index:3;left:var(--lado);bottom:clamp(44px,8vh,88px);max-width:min(44vw,620px)}
+  .portada h1{font-size:clamp(56px,6.4vw,104px)}
+  .portada .escena{position:absolute;inset:0;max-width:none;aspect-ratio:auto;justify-self:auto;background:#1c1a17}
+  .portada .escena::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgb(18 16 14/.9) 0%,rgb(18 16 14/.6) 34%,rgb(18 16 14/.12) 60%,transparent 78%),linear-gradient(0deg,rgb(18 16 14/.6),transparent 38%)}
+  .cuadro{inset:auto;z-index:2;top:50%;right:var(--lado);width:min(64vh,560px,40vw);aspect-ratio:1/1;transform:translateY(-50%);transition:box-shadow 900ms var(--entra)}
+  .servido .cuadro{box-shadow:0 40px 80px -30px #000}
+}
 @media (max-width:900px){
   .cab nav{display:none}
   .tel span{display:none}
@@ -202,7 +229,7 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
 </head>
 <body>
 <header>
-<p class="rotulo">Simulación de Covalente para Restaurante Portomarín.</p>
+<p class="rotulo">Simulación de Covalente para Restaurante Portomarín. Fotos de su web, mejoradas con IA.</p>
 <div class="cab envuelve">
   <a class="marca" href="#arriba" aria-label="Portomarín, al principio"><img src="img/logo-rojo.png" alt="Portomarín" width="600" height="97"></a>
   <nav aria-label="Secciones">
@@ -227,6 +254,7 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
   </div>
   <figure class="escena" id="escena" aria-labelledby="escena-t">
     <video id="corte" src="img/pulpo-corte.mp4" poster="img/pulpo-corte.jpg" muted playsinline preload="metadata" width="960" height="556" aria-hidden="true"></video>
+    <div class="cuadro">
     <img class="plato" src="img/pulpo.jpg" alt="Una ración de pulpo a la gallega en su plato de madera: las rodajas alrededor de una patata cocida, con sal gruesa, pimentón y aceite." width="720" height="720">
     <div class="marcas" aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="24" y1="50" x2="16" y2="40"/><circle cx="24" cy="50" r=".8"/><line x1="48" y1="44" x2="40" y2="60"/><circle cx="48" cy="44" r=".8"/><line x1="51" y1="27" x2="56" y2="13"/><circle cx="51" cy="27" r=".8"/><line x1="82" y1="47" x2="84" y2="34"/><circle cx="82" cy="47" r=".8"/><line x1="64" y1="66" x2="74" y2="76"/><circle cx="64" cy="66" r=".8"/></svg>
@@ -236,7 +264,8 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
     <span class="et" style="left:56%;top:10%;transition-delay:900ms"><b>3</b><span>Sal gruesa</span></span>
     <span class="et" style="left:84%;top:31%;transition-delay:1050ms"><b>4</b><span>Pimentón</span></span>
     <span class="et e5" style="left:74%;top:80%;transition-delay:1200ms"><b>5</b><span>Aceite de oliva virgen</span></span>
-    <figcaption class="racion"><p id="escena-t">Pulpo a la gallega, <span data-cifra>25&nbsp;€</span><small>Precio de muestra, de su carta</small></p><button class="otra" type="button" id="otra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Verlo cortar</button></figcaption>
+    <div class="racion"><p id="escena-t">Pulpo a la gallega, <span data-cifra>25&nbsp;€</span><small>Precio de muestra, de su carta</small></p><button class="otra" type="button" id="otra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Verlo cortar</button></div>
+    </div>
   </figure>
   <ol class="leyenda" aria-label="La ración"><li><b>1</b>El pulpo, a tijera</li><li><b>2</b>Patata cocida</li><li><b>3</b>Sal gruesa</li><li><b>4</b>Pimentón</li><li><b>5</b>Aceite de oliva</li></ol>
 </section>
@@ -297,6 +326,7 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
         <div class="opciones" id="dias"></div></fieldset>
       <fieldset><legend>Para</legend>
         <div class="opciones" id="turno"><button type="button" aria-pressed="true" data-v="comer">Comer</button><button type="button" aria-pressed="false" data-v="cenar">Cenar</button></div></fieldset>
+      <svg class="mesa-plano" id="mesa-plano" viewBox="120 30 360 140" aria-hidden="true" focusable="false"><ellipse class="halo" cx="300" cy="100" rx="46" ry="30"/><rect class="tabla" x="150" y="60" width="300" height="80" rx="3"/><circle class="vela" cx="300" cy="100" r="3.2"/><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g><g class="cubierto"><rect class="silla" x="-17" y="-24" width="34" height="13" rx="5"/><circle class="plato" cx="0" cy="20" r="13"/><circle class="borde" cx="0" cy="20" r="8.5"/><circle class="copa" cx="21" cy="7" r="4.2"/><line x1="-20" y1="12" x2="-20" y2="29"/><line x1="19" y1="17" x2="19" y2="31"/></g></svg>
       <p class="resumen" id="resumen" aria-live="polite">Mesa para 2, hoy, para comer.</p>
       <button class="pedir" type="button" id="reservar-b"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir la mesa</button>
     </div>
@@ -405,6 +435,24 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const b = e.target.closest('button'); if (!b) return;
     b.parentNode.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o === b))); pinta();
   }));
+  // la mesa vista desde arriba: se ponen los cubiertos de las personas elegidas; para cenar, una vela
+  const plano = document.getElementById('mesa-plano'), cub = [...plano.querySelectorAll('.cubierto')];
+  const SITIOS = {2:[[300,60,0],[300,140,180]], 3:[[300,60,0],[300,140,180],[150,100,-90]], 4:[[240,60,0],[360,60,0],[240,140,180],[360,140,180]],
+    5:[[240,60,0],[360,60,0],[240,140,180],[360,140,180],[150,100,-90]], 6:[[210,60,0],[300,60,0],[390,60,0],[210,140,180],[300,140,180],[390,140,180]],
+    8:[[210,60,0],[300,60,0],[390,60,0],[210,140,180],[300,140,180],[390,140,180],[150,100,-90],[450,100,90]]};
+  const ponMesa = (primera) => {
+    const v = val('personas'), n = v === 'más de 6' ? 8 : +v, s = SITIOS[n];
+    cub.forEach((g, k) => { const [x, y, a] = s[k] || s[k % s.length];
+      g.style.transform = `translate(${x}px,${y}px) rotate(${a}deg)${s[k] ? '' : ' scale(.6)'}`; g.style.opacity = s[k] ? 1 : 0;
+      g.style.transitionDelay = primera ? `${k * 90}ms` : '0ms'; });
+    plano.classList.toggle('noche', val('turno') === 'cenar');
+  };
+  cub.forEach(g => { g.style.transform = 'translate(300px,100px) scale(.4)'; g.style.opacity = 0; });
+  if ('IntersectionObserver' in window && !quieto) {
+    const io3 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io3.disconnect(); ponMesa(true); } }, {threshold: .5});
+    io3.observe(plano);
+  } else ponMesa(false);
+  ['personas','turno'].forEach(id => document.getElementById(id).addEventListener('click', () => ponMesa(false)));
   document.getElementById('reservar-b').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con el mensaje escrito: ${res.textContent.charAt(0).toLowerCase() + res.textContent.slice(1)}`));
 
   // el plano: otra vista en el móvil; el camino del metro a la puerta se dibuja al llegar
