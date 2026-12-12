@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Talleres Peman, propuesta de Covalente</title>
+<meta name="description" content="Página privada de Covalente para Talleres Peman: su web de hoy, cómo podría ser y lo que costaría.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Talleres Peman, propuesta de Covalente">
+<meta property="og:description" content="Su web de hoy, cómo podría ser y lo que costaría.">
+<meta name="theme-color" content="#F3ECDD">
+<link rel="icon" href="../comun/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sim/fuentes/AsapCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../comun/comun.css">
+<!-- Página privada para Talleres Peman (b_tallerespemanmadrid.com), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md.
+     Lo de Covalente, en ../comun/. Lo de Peman: la simulación (sim/, se monta con sim/montar.py y plano/hacer-plano.py) y el Kit de marca (marca/hacer-marca.mjs). -->
+<style>
+/* solo de esta página: el Kit de marca de Peman, con su letra y sus colores */
+@font-face{font-family:"Asap C";src:url("sim/fuentes/AsapCondensed-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Asap C";src:url("sim/fuentes/AsapCondensed-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+.ico.lleno{fill:currentColor;stroke:none}
+.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
+.kit .lamina{background:#16181A;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(28px,3vw,44px);border-radius:2px}
+.kit .logo-grande{width:min(100%,440px);height:auto;justify-self:center}
+.kit .logo-grande .luz{opacity:.22;transition:opacity 220ms var(--entra)}
+.kit .logo-grande.on .luz{opacity:1}
+.piezas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.llavero{position:relative;justify-self:center;width:150px;padding:46px 16px 18px;border-radius:12px 12px 40px 40px;background:linear-gradient(#F5B240,#E39A12);color:#16181A;display:grid;gap:10px;justify-items:center;
+  font:600 16px/1.2 "Asap C",sans-serif;box-shadow:0 18px 30px -18px #000}
+.llavero::before{content:"";position:absolute;top:14px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#16181A;box-shadow:inset 0 0 0 3px #B97A06}
+.llavero img{width:58px;height:auto}
+.llavero b{font-size:34px;font-weight:800;line-height:1}
+.alfombrilla{justify-self:center;width:170px;aspect-ratio:3/4;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);background:#F4F2EC;display:grid;place-items:center;align-content:center;gap:12px;padding:16px;
+  font:600 16px/1.2 "Asap C",sans-serif;color:#16181A;text-align:center}
+.alfombrilla img{width:86px;height:auto}
+.alfombrilla b{font-size:24px;font-weight:800;letter-spacing:.02em}
+.piezas figcaption{margin-top:10px;font-size:16px;color:var(--suave);text-align:center}
+.kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
+.kit-fila figure{display:grid;gap:8px;font-size:16px;color:var(--suave)}
+.kit-fila .app{width:96px;height:96px;border-radius:22%}
+.kit-fila .fav{width:32px;height:32px}
+.kit .texto{display:grid;gap:var(--e3)}
+.kit .texto p{color:var(--suave)}
+.paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.paleta li{min-height:88px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.25}
+.paleta b{font-weight:600}
+@media (max-width:760px){.kit{grid-template-columns:1fr}.paleta{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.kit .logo-grande .luz{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="cab ancho" aria-label="Para Talleres Peman">
+  <div class="cab-arriba">
+    <img src="../comun/img/covalente-horizontal-claro.svg" alt="Covalente" width="851" height="134">
+    <span>Página privada</span>
+  </div>
+  <div class="cab-centro">
+    <h1>Para Talleres Peman, <em>de Covalente</em></h1>
+    <hr class="filete-oro">
+    <p class="frase">Su web, hoy y mañana.</p>
+  </div>
+  <p class="cab-abajo">Covalente, barrio de las Letras. Diciembre de 2026.</p>
+</header>
+
+<main>
+<section class="bloque" id="hoy" aria-labelledby="t-hoy" style="border-top:1px solid var(--linea)">
+  <div class="ancho">
+    <p class="antetitulo">Su web de hoy</p>
+    <h2 class="t2" id="t-hoy" style="margin-top:12px">En el móvil, como la ven sus clientes</h2>
+    <div class="hoy-in">
+      <figure>
+        <div class="movil"><img src="img/hoy-movil.jpg" alt="La portada de tallerespemanmadrid.com en un móvil: el teléfono y la dirección arriba, el logo con la silueta de un coche y, debajo, la foto oscura de un faro con un gran sello redondo de Mecánica General." width="290" height="628"></div>
+      </figure>
+      <ol class="ganas">
+        <li><span class="n" aria-hidden="true">1</span><b>Que se vea al momento</b><span class="d">Hoy tarda <span data-cifra>18,8</span> s con 4G lenta.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Que Chrome no avise de nada</b><span class="d">Hoy dice que no es segura.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Botones a la medida del dedo</b><span class="d">Hoy, <span data-cifra>18</span> de <span data-cifra>21</span> son pequeños.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bloque verde" id="simulacion" aria-labelledby="t-sim">
+  <div class="ancho">
+    <div class="sim-intro">
+      <p class="antetitulo">Lo que le enseñaríamos</p>
+      <h2 class="t2" id="t-sim">¿Qué se le ha encendido?</h2>
+    </div>
+    <div class="sim-in">
+      <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Talleres Peman, en el móvil" width="320" height="700"></iframe></div>
+      <ol class="momento">
+        <li><span class="n" aria-hidden="true">1</span><b>El cuadro que se enciende al entrar</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Cada testigo, lo que hace el taller</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>La garantía y la semana, de un vistazo</b></li>
+      </ol>
+    </div>
+    <div class="rotulo">
+      <span class="linea-oro" aria-hidden="true"></span>
+      <span>Simulación de Covalente para Talleres Peman. Se puede tocar.</span>
+      <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
+    </div>
+
+    <div class="ordenador">
+      <h3 class="t3">En el ordenador</h3>
+      <div class="marco">
+        <div class="marco-barra" aria-hidden="true"><i></i><i></i><i></i><span>tallerespemanmadrid.com</span></div>
+        <div class="pantalla"><iframe src="sim/index.html" title="Simulación de Covalente para Talleres Peman, en el ordenador" width="1440" height="900"></iframe></div>
+      </div>
+    </div>
+
+    <div class="kit">
+      <div class="lamina">
+        <svg class="logo-grande" id="logo-grande" viewBox="0 -4 280 84" role="img" aria-label="Logo de Talleres Peman: una P dentro de un círculo con dos arcos a los lados, como un testigo del cuadro de mandos encendido en ámbar, y al lado Talleres PEMAN."><g transform="translate(42 38) scale(.8)"><g fill="none" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#EDECE7" d="M-29.11 24.43A38 38 0 0 1 -29.11 -24.43M29.11 -24.43A38 38 0 0 1 29.11 24.43"/>
+<circle class="luz" stroke="#F2A31B" r="25"/>
+<path class="luz" stroke="#F2A31B" d="M-7 14V-13H3.5a8 8 0 0 1 0 16H-7"/></g></g>
+<path fill="#EDECE7" d="M111.85 21.05L111.15 21.05Q109.83 21.05 109.83 20.32L109.83 20.32L109.83 6.30L106.75 6.30Q106.10 6.30 106.10 5.22L106.10 5.22L106.10 4.57Q106.10 3.50 106.75 3.50L106.75 3.50L116.20 3.50Q116.88 3.50 116.88 4.57L116.88 4.57L116.88 5.22Q116.88 6.30 116.20 6.30L116.20 6.30L113.15 6.30L113.15 20.32Q113.15 21.05 111.85 21.05L111.85 21.05ZM121.98 21.18L121.98 21.18Q120.25 21.18 119.31 20.14Q118.38 19.10 118.38 17.27L118.38 17.27Q118.38 15.95 119 14.91Q119.63 13.88 121.03 13.26Q122.42 12.65 124.75 12.65L124.75 12.65L124.75 11.97Q124.75 11.20 124.36 10.74Q123.98 10.27 123.03 10.27L123.03 10.27Q122.13 10.27 121.40 10.47Q120.67 10.67 120.20 10.88Q119.73 11.07 119.53 11.07L119.53 11.07Q119.30 11.07 119.16 10.75Q119.03 10.42 118.96 10Q118.90 9.57 118.90 9.30L118.90 9.30Q118.90 8.97 119.54 8.61Q120.17 8.25 121.17 8Q122.17 7.75 123.23 7.75L123.23 7.75Q125.70 7.75 126.83 8.89Q127.95 10.02 127.95 11.88L127.95 11.88L127.95 16.90Q127.95 18.50 128.07 19.20Q128.20 19.90 128.20 20.23L128.20 20.23Q128.20 20.48 127.91 20.63Q127.63 20.77 127.23 20.86Q126.83 20.95 126.45 20.99Q126.08 21.02 125.90 21.02L125.90 21.02Q125.48 21.02 125.31 20.73Q125.15 20.43 125 19.65L125 19.65Q124.60 20.20 123.85 20.69Q123.10 21.18 121.98 21.18ZM122.98 18.82L122.98 18.82Q123.53 18.82 123.99 18.52Q124.45 18.23 124.75 17.73L124.75 17.73L124.75 14.68Q123 14.68 122.29 15.27Q121.58 15.88 121.58 17.07L121.58 17.07Q121.58 17.88 121.92 18.35Q122.28 18.82 122.98 18.82ZM134.15 21.18L134.15 21.18Q132.83 21.18 131.95 20.39Q131.08 19.60 131.08 17.75L131.08 17.75L131.08 2.90Q131.08 2.55 131.39 2.36Q131.70 2.18 132.40 2.18L132.40 2.18L132.95 2.18Q133.65 2.18 133.96 2.36Q134.28 2.55 134.28 2.90L134.28 2.90L134.28 17.43Q134.28 18.10 134.44 18.38Q134.60 18.65 135.03 18.65L135.03 18.65Q135.38 18.65 135.54 18.60Q135.70 18.55 135.88 18.55L135.88 18.55Q136.08 18.55 136.20 18.86Q136.33 19.18 136.39 19.55Q136.45 19.93 136.45 20.13L136.45 20.13Q136.45 20.45 136.10 20.69Q135.75 20.93 135.21 21.05Q134.68 21.18 134.15 21.18ZM141.38 21.18L141.38 21.18Q140.05 21.18 139.18 20.39Q138.30 19.60 138.30 17.75L138.30 17.75L138.30 2.90Q138.30 2.55 138.61 2.36Q138.93 2.18 139.63 2.18L139.63 2.18L140.18 2.18Q140.88 2.18 141.19 2.36Q141.50 2.55 141.50 2.90L141.50 2.90L141.50 17.43Q141.50 18.10 141.66 18.38Q141.83 18.65 142.25 18.65L142.25 18.65Q142.60 18.65 142.76 18.60Q142.93 18.55 143.10 18.55L143.10 18.55Q143.30 18.55 143.43 18.86Q143.55 19.18 143.61 19.55Q143.68 19.93 143.68 20.13L143.68 20.13Q143.68 20.45 143.33 20.69Q142.97 20.93 142.44 21.05Q141.90 21.18 141.38 21.18ZM150.57 21.18L150.57 21.18Q147.78 21.18 146.46 19.50Q145.15 17.82 145.15 14.55L145.15 14.55Q145.15 12.07 145.78 10.59Q146.40 9.10 147.54 8.42Q148.68 7.75 150.25 7.75L150.25 7.75Q152.65 7.75 153.72 9.49Q154.80 11.22 154.80 14.40L154.80 14.40Q154.80 15.72 153.75 15.72L153.75 15.72L148.38 15.72Q148.40 17.27 149.03 17.96Q149.65 18.65 150.75 18.65L150.75 18.65Q151.53 18.65 152.15 18.45Q152.78 18.25 153.19 18.05Q153.60 17.85 153.80 17.85L153.80 17.85Q154 17.85 154.15 18.15Q154.30 18.45 154.39 18.84Q154.47 19.23 154.47 19.48L154.47 19.48Q154.47 19.82 154.10 20.13Q153.72 20.43 153.11 20.66Q152.50 20.90 151.84 21.04Q151.18 21.18 150.57 21.18ZM148.35 13.65L148.35 13.65L151.85 13.65Q151.85 11.80 151.45 10.96Q151.05 10.13 150.20 10.13L150.20 10.13Q149.38 10.13 148.88 10.90Q148.38 11.67 148.35 13.65ZM159.32 21.05L158.82 21.05Q157.47 21.05 157.47 20.32L157.47 20.32L157.47 12.07Q157.47 10.45 157.35 9.75Q157.22 9.05 157.22 8.70L157.22 8.70Q157.22 8.40 157.69 8.24Q158.15 8.07 158.70 8.01Q159.25 7.95 159.50 7.95L159.50 7.95Q159.92 7.95 160.07 8.31Q160.22 8.67 160.45 9.80L160.45 9.80Q160.82 8.90 161.59 8.32Q162.35 7.75 163.10 7.75L163.10 7.75Q163.60 7.75 163.77 8Q163.95 8.25 163.95 8.75L163.95 8.75Q163.95 9.05 163.88 9.59Q163.80 10.13 163.64 10.56Q163.47 11 163.22 11L163.22 11Q163 11 162.75 10.90Q162.50 10.80 162.07 10.80L162.07 10.80Q161.63 10.80 161.24 11.05Q160.85 11.30 160.67 11.70L160.67 11.70L160.67 20.32Q160.67 21.05 159.32 21.05L159.32 21.05ZM170.50 21.18L170.50 21.18Q167.70 21.18 166.39 19.50Q165.07 17.82 165.07 14.55L165.07 14.55Q165.07 12.07 165.70 10.59Q166.32 9.10 167.46 8.42Q168.60 7.75 170.17 7.75L170.17 7.75Q172.57 7.75 173.65 9.49Q174.72 11.22 174.72 14.40L174.72 14.40Q174.72 15.72 173.67 15.72L173.67 15.72L168.30 15.72Q168.32 17.27 168.95 17.96Q169.57 18.65 170.67 18.65L170.67 18.65Q171.45 18.65 172.07 18.45Q172.70 18.25 173.11 18.05Q173.52 17.85 173.72 17.85L173.72 17.85Q173.92 17.85 174.07 18.15Q174.22 18.45 174.31 18.84Q174.40 19.23 174.40 19.48L174.40 19.48Q174.40 19.82 174.02 20.13Q173.65 20.43 173.04 20.66Q172.42 20.90 171.76 21.04Q171.10 21.18 170.50 21.18ZM168.27 13.65L168.27 13.65L171.77 13.65Q171.77 11.80 171.37 10.96Q170.97 10.13 170.12 10.13L170.12 10.13Q169.30 10.13 168.80 10.90Q168.30 11.67 168.27 13.65ZM180.22 21.20L180.22 21.20Q179.37 21.20 178.57 20.99Q177.77 20.77 177.25 20.41Q176.72 20.05 176.72 19.60L176.72 19.60Q176.72 19.32 176.94 18.90Q177.15 18.48 177.42 18.14Q177.70 17.80 177.92 17.80L177.92 17.80Q178.05 17.80 178.31 18Q178.57 18.20 178.97 18.40Q179.37 18.60 179.92 18.60L179.92 18.60Q181.40 18.60 181.40 17.35L181.40 17.35Q181.40 16.60 180.82 16.19Q180.25 15.77 179.42 15.32L179.42 15.32Q178.77 14.97 178.21 14.52Q177.65 14.07 177.30 13.38Q176.95 12.67 176.95 11.60L176.95 11.60Q176.95 9.80 178.07 8.76Q179.20 7.72 180.92 7.72L180.92 7.72Q181.55 7.72 182.27 7.88Q183.00 8.02 183.50 8.31Q184.00 8.60 184.00 9.05L184.00 9.05Q184.00 9.32 183.85 9.75Q183.70 10.17 183.47 10.51Q183.25 10.85 183.07 10.85L183.07 10.85Q182.92 10.85 182.49 10.59Q182.05 10.32 181.37 10.32L181.37 10.32Q180.77 10.32 180.37 10.60Q179.97 10.88 179.97 11.42L179.97 11.42Q179.97 12.15 180.60 12.54Q181.22 12.92 182.00 13.38L182.00 13.38Q182.97 13.93 183.69 14.76Q184.40 15.60 184.40 17.15L184.40 17.15Q184.40 18.95 183.26 20.07Q182.12 21.20 180.22 21.20Z"/><path fill="#EDECE7" d="M112.62 66.12L111.01 66.12Q108.71 66.12 107.66 65.50Q106.60 64.88 106.60 63.77L106.60 63.77L106.60 25.08Q106.60 22.60 109.58 22.60L109.58 22.60L119.93 22.60Q134.01 22.60 134.01 36.86L134.01 36.86Q134.01 51.12 119.93 51.12L119.93 51.12L117.02 51.12L117.02 63.77Q117.02 64.88 115.97 65.50Q114.91 66.12 112.62 66.12L112.62 66.12ZM117.02 32.09L117.02 41.63L120.18 41.63Q122.04 41.63 122.85 40.52Q123.65 39.40 123.65 36.86L123.65 36.86Q123.65 34.32 122.85 33.20Q122.04 32.09 120.18 32.09L120.18 32.09L117.02 32.09ZM159.19 66L141.46 66Q138.48 66 138.48 63.52L138.48 63.52L138.48 25.08Q138.48 22.60 141.46 22.60L141.46 22.60L159.19 22.60Q161.42 22.60 161.42 26.01L161.42 26.01L161.42 28.61Q161.42 32.09 159.19 32.09L159.19 32.09L148.90 32.09L148.90 39.03L158.01 39.03Q160.18 39.03 160.18 42.50L160.18 42.50L160.18 45.04Q160.18 48.52 158.01 48.52L158.01 48.52L148.90 48.52L148.90 56.51L159.19 56.51Q161.42 56.51 161.42 59.99L161.42 59.99L161.42 62.59Q161.42 66 159.19 66L159.19 66ZM171.91 66.12L170.80 66.12Q168.50 66.12 167.45 65.50Q166.40 64.88 166.40 63.77L166.40 63.77L166.40 24.83Q166.40 23.72 167.45 23.10Q168.50 22.48 170.80 22.48L170.80 22.48L172.29 22.48Q175.08 22.48 176.28 22.97Q177.49 23.47 178.05 25.02L178.05 25.02L183.32 38.53Q184.00 40.39 184.56 42.38L184.56 42.38Q184.75 41.51 185.06 40.46Q185.37 39.40 185.74 38.53L185.74 38.53L191.01 24.96Q191.57 23.47 192.81 22.97Q194.05 22.48 196.84 22.48L196.84 22.48L198.33 22.48Q200.62 22.48 201.67 23.10Q202.73 23.72 202.73 24.83L202.73 24.83L202.73 63.77Q202.73 64.88 201.67 65.50Q200.62 66.12 198.33 66.12L198.33 66.12L197.21 66.12Q194.92 66.12 193.86 65.50Q192.81 64.88 192.81 63.77L192.81 63.77L192.81 48.33Q192.81 47.28 192.87 46.16Q192.93 45.04 193.12 44.24L193.12 44.24L192.87 44.18Q192.62 44.92 192.31 45.63Q192.00 46.35 191.75 47.09L191.75 47.09L188.96 53.85Q188.53 54.90 187.54 55.27Q186.55 55.65 184.93 55.65L184.93 55.65L184.13 55.65Q182.52 55.65 181.49 55.24Q180.47 54.84 180.04 53.85L180.04 53.85L177.37 47.09Q177.12 46.35 176.84 45.63Q176.56 44.92 176.32 44.18L176.32 44.18L176.07 44.24Q176.19 45.11 176.25 46.22Q176.32 47.34 176.32 48.33L176.32 48.33L176.32 63.77Q176.32 64.88 175.26 65.50Q174.21 66.12 171.91 66.12L171.91 66.12ZM213.22 66.12L209.81 66.12Q206.52 66.12 206.52 64.39L206.52 64.39Q206.52 64.08 206.55 63.71Q206.58 63.33 206.71 62.71L206.71 62.71L214.40 25.51Q214.71 23.72 216.07 23.10Q217.43 22.48 220.10 22.48L220.10 22.48L223.88 22.48Q226.61 22.48 227.94 23.10Q229.28 23.72 229.65 25.51L229.65 25.51L237.34 62.71Q237.46 63.33 237.49 63.71Q237.52 64.08 237.52 64.39L237.52 64.39Q237.52 66.12 233.86 66.12L233.86 66.12L230.89 66.12Q229.46 66.12 228.31 65.75Q227.17 65.38 226.98 64.20L226.98 64.20L226.05 57.94L217.93 57.94L217 64.20Q216.81 65.38 215.73 65.75Q214.64 66.12 213.22 66.12L213.22 66.12ZM221.15 36.24L221.15 36.24L219.23 49.38L224.75 49.38L222.70 36.24Q222.58 35.25 222.39 34.10Q222.21 32.95 222.08 31.84L222.08 31.84L221.77 31.84Q221.65 32.95 221.50 34.10Q221.34 35.25 221.15 36.24ZM246.83 66.12L245.72 66.12Q243.42 66.12 242.37 65.50Q241.32 64.88 241.32 63.77L241.32 63.77L241.32 24.83Q241.32 23.72 242.37 23.10Q243.42 22.48 245.72 22.48L245.72 22.48L247.76 22.48Q250.31 22.48 251.42 22.97Q252.54 23.47 253.34 25.20L253.34 25.20L261.34 41.94Q261.84 42.94 262.15 43.87Q262.46 44.80 262.77 45.73L262.77 45.73L263.08 45.66Q262.95 44.67 262.86 43.68Q262.77 42.69 262.77 41.70L262.77 41.70L262.77 24.83Q262.77 23.72 263.82 23.10Q264.88 22.48 267.17 22.48L267.17 22.48L268.29 22.48Q270.58 22.48 271.63 23.10Q272.69 23.72 272.69 24.83L272.69 24.83L272.69 63.77Q272.69 64.88 271.63 65.50Q270.58 66.12 268.29 66.12L268.29 66.12L266.43 66.12Q263.88 66.12 262.77 65.63Q261.65 65.13 260.78 63.46L260.78 63.46L252.72 47.15Q252.23 46.22 251.89 45.26Q251.55 44.30 251.24 43.37L251.24 43.37L250.93 43.43Q251.05 44.42 251.14 45.42Q251.24 46.41 251.24 47.46L251.24 47.46L251.24 63.77Q251.24 64.88 250.18 65.50Q249.13 66.12 246.83 66.12L246.83 66.12Z"/></svg>
+        <div class="piezas">
+          <figure><div class="llavero"><img src="marca/simbolo-una-tinta.svg" alt="" width="400" height="400"><b>18</b><span>Luis Ruiz</span></div><figcaption>El llavero de las llaves</figcaption></figure>
+          <figure><div class="alfombrilla"><img src="marca/simbolo-una-tinta.svg" alt="" width="400" height="400"><b>PEMAN</b><span>91 408 60 34</span></div><figcaption>La alfombrilla de papel</figcaption></figure>
+        </div>
+      </div>
+      <div class="texto">
+        <p class="antetitulo">Su marca nueva</p>
+        <h3 class="t3">La P que se enciende</h3>
+        <p class="j">El testigo del cuadro, hecho con su inicial.</p>
+        <div class="kit-fila">
+          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app de Peman: el testigo P en ámbar sobre negro." width="96" height="96"><figcaption>Icono</figcaption></figure>
+          <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de Peman." width="32" height="32"><figcaption>Pestaña</figcaption></figure>
+        </div>
+        <ul class="paleta" aria-label="Los colores de la marca">
+          <li style="background:#16181A;color:#EDECE7;box-shadow:inset 0 0 0 1px rgba(243,236,221,.18)"><b>Cuadro</b>#16181A</li>
+          <li style="background:#EDECE7;color:#16181A"><b>Esfera</b>#EDECE7</li>
+          <li style="background:#F2A31B;color:#16181A"><b>Ámbar</b>#F2A31B</li>
+          <li style="background:#8B9096;color:#16181A"><b>Acero</b>#8B9096</li>
+        </ul>
+        <p style="font-size:16px">Letra: Asap Condensed, de licencia libre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
+  <div class="ancho">
+    <p class="antetitulo">Lo que le proponemos</p>
+    <h2 class="t2" id="t-propuesta" style="margin-top:12px">Marca y web, a juego</h2>
+    <div class="trato">
+      <div class="precio">
+        <p class="nombre">Kit + web</p>
+        <p class="cifra"><span data-cifra>69&nbsp;€</span><small>(+ IVA)</small></p>
+        <p class="otros">Otros estudios <s data-cifra>1.080&nbsp;€</s></p>
+        <p class="navidad">Marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
+        <ul class="condiciones">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>La mitad al confirmar el encargo y la otra mitad cuando dé el visto bueno al diseño final.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Cambios todas las veces que quiera, hasta que le guste.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Todo listo en 10 a 15 días laborables desde el primer pago y sus respuestas.</span></li>
+        </ul>
+      </div>
+      <div class="incluye">
+        <h3>Lo que incluye</h3>
+        <ul>
+          <li><b>Logotipo, con su icono</b></li>
+          <li><b>Colores y letras</b></li>
+          <li><b>Guía de marca en PDF</b></li>
+          <li><b><data value="6" data-cifra>6</data> plantillas para Instagram</b></li>
+          <li><b>Foto de perfil para sus redes</b></li>
+          <li><b>Su web a medida, para el móvil</b></li>
+          <li><b>Conexión segura y alojamiento gratis</b></li>
+          <li><b>Preparada para Google</b></li>
+          <li><b>Botón de WhatsApp</b></li>
+          <li><b>Todo es suyo, por escrito</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="extras">
+      <h3>Si quiere sumar</h3>
+      <ul>
+        <li><b>Ficha en Google Maps</b><span class="d">La verificación la hace usted.</span><span class="pr"><span data-cifra>19&nbsp;€</span><small>(+ IVA)</small></span></li>
+      </ul>
+      <p class="nota j">Otros estudios: la mitad de los estudios de Madrid y en línea que hemos mirado cobra eso o más (precios públicos, octubre de 2026). <a href="https://covalente.eu/legal.html#comparaciones">Cómo lo hemos medido</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="verde">
+    <div class="ancho seguir">
+      <h2 class="t2">¿Seguimos?</h2>
+      <p class="j">Si le interesa, escríbanos. Si no, no volveremos a escribirle.</p>
+      <div class="acciones">
+        <a class="ir" href="https://wa.me/34621357503?text=Hola%2C%20Covalente.%20Les%20escribo%20de%20Talleres%20Peman%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico lleno" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbanos por WhatsApp</a>
+        <a class="fino" href="mailto:covalente.madrid@gmail.com?subject=Talleres%20Peman&amp;body=Hola%2C%20Covalente.%20Les%20escribo%20de%20Talleres%20Peman%2C%20por%20la%20p%C3%A1gina%20que%20nos%20han%20preparado."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>covalente.madrid@gmail.com</span></a>
+        <a class="fino" href="https://covalente.eu/?o=propuesta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Conocer Covalente</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="ancho">
+      <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
+      <p>Página privada para Talleres Peman</p>
+      <!-- Cuando llegue sim/img/mecanico.jpg (IA, prompts/foto-1.txt), descomentar la línea de abajo y añadir «Fotos creadas con IA.» al rótulo de la simulación de arriba. -->
+      <!-- <p>Las fotos de la simulación están creadas con IA.</p> -->
+      <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../comun/comun.js"></script>
+<script src="../comun/contar-cifras.js" defer></script>
+<script>
+// el logo del Kit: el testigo se enciende cuando la lámina llega a la pantalla
+(() => {
+  const l = document.getElementById('logo-grande');
+  if (!l) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { l.classList.add('on'); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => l.classList.add('on'), 300); } }, {threshold: .6});
+  io.observe(l);
+})();
+</script>
+</body>
+</html>

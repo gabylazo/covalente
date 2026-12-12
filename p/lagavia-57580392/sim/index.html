@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fisioterapia La Gavia, simulación de Covalente</title>
+<link rel="preload" href="fuentes/Rosario-wght.ttf" as="font" type="font/ttf" crossorigin>
+<!-- Simulación de la web nueva de Fisioterapia La Gavia (avenida de la Gavia 70, Ensanche de Vallecas). Covalente, Diseño, 10/12/2026.
+     Solo Página web: se conserva su marca, el trazo granate de la pared de su recepción, redibujado aquí en SVG para que se trace.
+     Letra: Rosario (Omnibus-Type, Héctor Gatti), SIL OFL 1.1, en fuentes/.
+     Colores: pared #F3F0E7, tinta #2B2024, granate del trazo #7B2233, lila del mostrador #8D8FA8 (y #5E6078 para texto), rosa #EADDE0.
+     Fotos: pared.jpg es de su web (la pared de la recepción, recortada sin personas); consulta.jpg (persona sonriendo) es de IA y la
+     genera la Dirección (../prompts/foto-1.txt); mientras no llega, el hueco lleva la pared.
+     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/.
+     Textos y tarifas: solo lo que dice su web (portada y especialidades, leídas el 10/12/2026). Sin promesas de salud.
+     El plano lo mete ../plano/hacer-plano.py entre sus marcas; lo demás se cambia aquí. Los botones no llaman ni escriben a nadie. -->
+<style>
+@font-face{font-family:"Rosario";src:url("fuentes/Rosario-wght.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Rosario";font-style:italic;src:url("fuentes/Rosario-Italic-wght.ttf") format("truetype");font-weight:300 700;font-display:swap}
+:root{--pared:#F3F0E7;--pared-2:#EAE5D8;--tinta:#2B2024;--granate:#7B2233;--granate-2:#5F1826;--lila:#8D8FA8;--lila-t:#5E6078;--rosa:#EADDE0;--linea:#D9D2C4;
+  --f:"Rosario",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--pared);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.incrustada{scrollbar-width:none}
+html.incrustada::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--pared);color:var(--tinta);font:400 18px/1.55 var(--f);font-variant-numeric:lining-nums}
+p,h1,h2,h3,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:600;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--granate);outline-offset:3px}
+.j{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.envuelve{padding-inline:var(--lado)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.lleno{fill:currentColor;stroke:none}
+.rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:var(--pared);font-size:16px;line-height:1.3;text-wrap:balance}
+
+/* cabecera: su marca, el trazo y su nombre */
+.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--linea)}
+.marca{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--granate)}
+.marca svg{width:30px;height:40px}
+.marca span{display:grid;line-height:1}
+.marca i{font-style:italic;font-weight:400;font-size:17px;color:#9A4A5A}
+.marca b{font-weight:700;font-size:24px;letter-spacing:-.01em}
+.cab nav{display:flex;gap:32px}
+.cab nav a{font-size:18px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cab nav a:hover{color:var(--granate)}
+.contactos{display:flex;gap:6px;align-items:center}
+.icono-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;font-size:18px;font-weight:600}
+.icono-b:hover{color:var(--granate)}
+
+/* portada: el trazo de la pared se dibuja y lleva a elegir a qué viene */
+.portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". c" "t c" "a c" ". c";column-gap:clamp(32px,4vw,72px);min-height:calc(900px - 84px - 36px);padding-block:40px;align-items:center}
+.p-tit{grid-area:t}.p-acc{grid-area:a}.portada .consulta{grid-area:c}
+.lugar{font-size:18px;color:var(--lila-t);font-weight:500}
+.portada h1{font-size:clamp(48px,5vw,78px);margin-top:18px;color:var(--tinta)}
+.portada h1 em{font-style:italic;font-weight:400;color:var(--granate)}
+.equipo-l{margin-top:22px;font-size:19px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}
+.cita{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:3px;background:linear-gradient(#8A2A3D,#6E1D2D);color:#FBF7F2;font:600 18px/1 var(--f);
+  box-shadow:0 1px 0 rgb(255 255 255/.18) inset,0 2px 0 #4A1220,0 14px 24px -14px rgb(60 10 20/.6);transition:transform 120ms var(--entra)}
+.cita:active{transform:translateY(1px)}
+.suave{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:600;font-size:18px;text-decoration:none}
+.suave:hover{color:var(--granate)}
+
+.consulta{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--pared-2);min-height:600px}
+.trazo-c{position:relative;display:grid;place-items:center;padding:28px 10px;background:linear-gradient(#EFEBE1,#E6E0D2)}
+.trazo{width:min(100%,300px);height:auto;overflow:visible}
+.trazo path{fill:none;stroke:var(--granate);stroke-linecap:round}
+.trazo .arco{stroke-width:5.5}
+.trazo .hilo{stroke-width:4.2;transition:opacity 260ms var(--entra),stroke-width 260ms var(--entra)}
+.trazo.eligiendo .hilo{opacity:.28}
+.trazo.eligiendo .hilo.si{opacity:1;stroke-width:6.5}
+html.vivo .trazo path{stroke-dasharray:1;stroke-dashoffset:1}
+html.vivo .trazo.dibujado path{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.65,0,.35,1),opacity 260ms var(--entra),stroke-width 260ms var(--entra)}
+html.vivo .trazo.dibujado .arco:nth-child(2),html.vivo .trazo.dibujado .arco:nth-child(4){transition-delay:120ms}
+html.vivo .trazo.dibujado .hilo{transition-duration:820ms;transition-delay:380ms}
+html.vivo .trazo.dibujado .hilo:nth-of-type(6){transition-delay:460ms}
+html.vivo .trazo.dibujado .hilo:nth-of-type(7){transition-delay:540ms}
+.ficha{padding:clamp(22px,2.6vw,40px);display:grid;gap:22px;align-content:start}
+.ficha h2{font-size:clamp(28px,2.4vw,36px)}
+.motivos{display:grid;border-top:1px solid var(--tinta)}
+.motivos button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:20px;font-weight:600;transition:color 120ms var(--entra)}
+.motivos button svg{width:34px;height:14px;overflow:visible}
+.motivos button svg path{fill:none;stroke:var(--lila);stroke-width:2;stroke-linecap:round}
+.motivos button[aria-pressed="true"]{color:var(--granate)}
+.motivos button[aria-pressed="true"] svg path{stroke:var(--granate);stroke-width:3}
+.motivos button:hover{color:var(--granate)}
+.quien{display:grid;gap:4px}
+.quien li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px dotted var(--linea);font-size:17px}
+.quien li span:last-child{color:var(--lila-t);text-align:right}
+.bono{display:grid;gap:12px}
+.bono-elige{display:flex;flex-wrap:wrap;gap:4px 18px}
+.bono-elige button{min-height:44px;font-size:17px;font-weight:600;color:var(--lila-t);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;text-decoration-thickness:2px}
+.bono-elige button[aria-pressed="true"]{color:var(--tinta);text-decoration-color:var(--granate)}
+.hilo-bono{position:relative;display:flex;justify-content:space-between;align-items:center;height:18px}
+.hilo-bono::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--lila)}
+.hilo-bono i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--pared-2);box-shadow:inset 0 0 0 1.5px var(--lila);transition:background 200ms var(--entra),box-shadow 200ms var(--entra)}
+.hilo-bono i.si{background:var(--granate);box-shadow:none}
+.precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.precio b{font-size:clamp(44px,4vw,58px);font-weight:700;line-height:.95;color:var(--granate);font-variant-numeric:tabular-nums}
+.precio span{font-size:17px;color:var(--lila-t)}
+
+/* la foto: una persona sonriendo (o la pared, mientras no llega) */
+.banda-foto{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;align-items:stretch;background:var(--tinta);color:var(--pared)}
+.banda-foto figure{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--pared-2)}
+.banda-foto img{width:100%;height:100%;object-fit:cover}
+.banda-foto .texto{display:grid;align-content:center;gap:18px;padding:clamp(28px,4vw,72px)}
+.banda-foto h2{font-size:clamp(36px,3.6vw,54px)}
+.banda-foto p{font-size:19px;color:#E6DCDD}
+
+/* el equipo */
+.sec{padding-block:96px;border-top:1px solid var(--linea)}
+.sec h2{font-size:clamp(40px,4.4vw,62px)}
+.equipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--tinta)}
+.equipo>li{padding:26px 28px 8px 0;display:grid;gap:10px;align-content:start}
+.equipo>li+li{padding-left:28px;border-left:1px solid var(--linea)}
+.equipo b{font-size:30px;font-weight:600;line-height:1}
+.equipo .col{font-size:16px;color:var(--lila-t)}
+.equipo ul{display:grid;gap:4px;font-size:17px}
+
+/* la semana: elegir la franja para pedir cita */
+.sem-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.estado{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}
+.estado i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lila)}
+.estado.abierto{color:var(--granate)}
+.estado.abierto i{background:var(--granate);border-color:var(--granate)}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:30px}
+.dia{display:grid;grid-template-rows:auto 1fr 1fr;gap:8px}
+.dia h3{font-size:18px;font-weight:600;text-align:center;padding:8px 0;border-bottom:2px solid var(--linea)}
+.dia.hoy h3{border-color:var(--granate);color:var(--granate)}
+.franja{display:grid;place-content:center;gap:2px;min-height:96px;border-radius:3px;background:#E3DDD0;text-align:center;font-size:17px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 0 rgb(255 255 255/.7) inset,0 2px 0 #CFC7B6;transition:background 140ms var(--entra),color 140ms var(--entra),transform 120ms var(--entra)}
+.franja small{font-size:16px;font-weight:500;color:var(--lila-t)}
+.franja:hover{background:#DAD3C4}
+.franja[aria-pressed="true"]{background:var(--granate);color:#FBF7F2;box-shadow:0 2px 0 var(--granate-2)}
+.franja[aria-pressed="true"] small{color:#F1DDE1}
+.cerrado{display:grid;place-content:center;grid-row:2/4;border:1px dashed #C9C1B0;border-radius:3px;color:var(--lila-t);font-size:16px}
+.pedir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px;margin-top:26px;padding:20px 24px;background:var(--pared-2);border-left:3px solid var(--granate)}
+.pedir p{font-size:19px;font-weight:600}
+.sem-extra{margin-top:16px;font-size:16px;color:var(--lila-t)}
+html.vivo .semana:not(.puesta) .franja{opacity:0;transform:translateY(10px)}
+.semana .franja{transition:opacity 420ms var(--entra),transform 420ms var(--entra),background 140ms var(--entra)}
+
+/* cómo llegar */
+.llegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px clamp(40px,5vw,88px);align-items:start}
+.datos{display:grid;gap:8px;margin-top:30px}
+.datos p,.datos button{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:19px;font-weight:500;text-align:left}
+.datos .ic{color:var(--granate)}
+.datos button:hover{color:var(--granate)}
+.plano-col{display:grid;gap:18px}
+.plano{margin:0}
+.plano svg{width:100%;height:auto;display:block;border:1px solid var(--linea)}
+.plano .p-calle{fill:#FBF9F4}
+.plano .p-manzana{fill:#E7E1D3;stroke:#E7E1D3;stroke-width:1.2;stroke-linejoin:round}
+.plano .p-edificio{fill:#D6CEBD;stroke:#CBC2AF;stroke-width:.5}
+.plano text{font-family:var(--f);font-variant-numeric:lining-nums}
+.plano .r{fill:#5E5A55;font-size:12px;font-weight:600;font-style:italic;paint-order:stroke;stroke:#FBF9F4;stroke-width:4px;stroke-linejoin:round}
+.plano .r.c1{font-size:15px;font-weight:700;fill:var(--tinta)}
+.plano .r.c3{font-size:11px}
+.plano .cota-l{stroke:var(--granate);stroke-width:2;stroke-dasharray:.012 .01;fill:none}
+.plano .metro rect{fill:var(--tinta)}
+.plano .metro text{fill:var(--pared);font-size:13px;font-weight:700}
+.plano .portal .aro{fill:var(--pared);stroke:var(--granate);stroke-width:4}
+.plano .portal .onda{fill:none;stroke:var(--granate);stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0}
+.plano .portal .onda.late{animation:late 1100ms var(--entra) both}
+.plano .et-metro text,.plano .et-cota text{fill:var(--tinta);font-size:13px;font-weight:700;paint-order:stroke;stroke:#FBF9F4;stroke-width:4px;stroke-linejoin:round}
+.plano #norte path{fill:var(--tinta)}
+.plano #norte text,.plano #escala text{fill:var(--tinta);font-size:12px;font-weight:700}
+.plano #escala line{stroke:var(--tinta);stroke-width:1.6}
+@keyframes late{from{transform:scale(1);opacity:.95}to{transform:scale(3.2);opacity:0}}
+.plano figcaption{font-size:16px;color:var(--lila-t);margin-top:10px}
+.gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:3px;background:linear-gradient(#FFFFFF,#ECE7DC);color:var(--tinta);font:600 18px/1 var(--f);text-decoration:none;
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #CFC7B6,0 14px 24px -14px rgb(43 32 36/.4);transition:transform 120ms var(--entra)}
+.gmaps:active{transform:translateY(1px)}
+
+.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:28px;border-top:1px solid var(--linea);font-size:16px;color:var(--lila-t)}
+.pie-sim button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.pie-sim .redes{display:flex;gap:4px}
+.pie-sim .icono-b{color:var(--lila-t)}
+
+.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--tinta);color:var(--pared);
+  font-size:17px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.5);z-index:5}
+.aviso.ve{opacity:1;transform:translate(-50%,0)}
+
+html.vivo .portada .lugar,html.vivo .portada h1,html.vivo .equipo-l,html.vivo .portada .acciones{animation:sube 620ms var(--entra) both}
+html.vivo .portada h1{animation-delay:80ms}
+html.vivo .equipo-l{animation-delay:700ms}
+html.vivo .portada .acciones{animation-delay:800ms}
+html.vivo .ficha{animation:aparece 600ms var(--entra) 900ms both}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+
+@media (max-width:1180px){.portada{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"t" "c" "a";row-gap:28px}.llegar{grid-template-columns:1fr}.banda-foto{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .cab nav{display:none}
+  .cab{min-height:72px}
+  .marca b{font-size:21px}.marca i{font-size:16px}
+  .contactos .icono-b span:not(.vh){display:none}
+  .portada{min-height:0;padding-block:26px 48px;gap:28px}
+  .portada h1{font-size:clamp(40px,11vw,58px);margin-top:12px}
+  .consulta{grid-template-columns:1fr;min-height:0}
+  .trazo-c{padding:20px 10px}
+  .trazo{width:150px}
+  .sec{padding-block:64px}
+  .equipo{grid-template-columns:1fr}
+  .equipo>li,.equipo>li+li{padding:22px 0;border-left:0;border-bottom:1px solid var(--linea)}
+  .semana{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .dia.finde{display:none}
+  .franja{min-height:84px;font-size:16px}
+  .franja .a{display:none}
+  .plano .r{font-size:17px}.plano .r.c1{font-size:20px}.plano .r.c3{font-size:16px}
+  .plano .et-metro text,.plano .et-cota text{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+<p class="rotulo" id="rotulo">Simulación de Covalente para Fisioterapia La Gavia.</p>
+<div class="cab envuelve">
+  <a class="marca" href="#arriba" aria-label="Fisioterapia La Gavia, al principio">
+    <svg viewBox="40 0 220 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="14" d="M121 76A112 128 0 0 0 94 311M188 80A112 128 0 0 1 214 305"/><path stroke-width="12" d="M170 18C186 90 176 150 158 200C140 250 130 310 140 392"/></g></svg>
+    <span><i>fisioterapia</i><b>la gavia</b></span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#horario">Cita</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <div class="contactos">
+    <button class="icono-b" type="button" data-aviso="En su web, este botón abre WhatsApp con el 671 976 097 y el mensaje empezado." aria-label="WhatsApp, 671 976 097"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></button>
+    <button class="icono-b" type="button" data-aviso="En su web, este número se pulsa y llama al 91 425 63 96."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>91 425 63 96</span><span class="vh">Llamar</span></button>
+  </div>
+</div>
+</header>
+
+<main id="arriba">
+<section class="portada envuelve" aria-labelledby="t-portada" id="tratamientos">
+  <div class="p-tit">
+    <p class="lugar">Avenida de la Gavia 70, Ensanche de Vallecas</p>
+    <h1 id="t-portada">Fisioterapia, <em>osteopatía</em> y pilates</h1>
+  </div>
+  <div class="p-acc">
+    <p class="equipo-l">Con Luz, Sergio y Annabel, fisioterapeutas colegiados.</p>
+    <div class="acciones">
+      <a class="cita" href="#horario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar-check"/></svg>Pedir cita</a>
+      <a class="suave" href="#equipo">Conocer al equipo</a>
+    </div>
+  </div>
+
+  <div class="consulta">
+    <div class="trazo-c">
+      <svg class="trazo" id="trazo" viewBox="40 0 220 400" role="img" aria-label="El trazo granate de la clínica: un óvalo de dos arcos dobles cruzado por una curva de tres hilos.">
+        <path class="arco" pathLength="1" d="M121 76A112 128 0 0 0 94 311"/>
+        <path class="arco" pathLength="1" d="M133 88A98 114 0 0 0 104 301"/>
+        <path class="arco" pathLength="1" d="M188 80A112 128 0 0 1 214 305"/>
+        <path class="arco" pathLength="1" d="M190 96A98 114 0 0 1 213 287"/>
+        <path class="hilo" pathLength="1" data-m="0" d="M164 22C174 90 162 150 145 200C127 252 120 312 135 388"/>
+        <path class="hilo" pathLength="1" data-m="1" d="M170 18C186 90 176 150 158 200C140 250 130 310 140 392"/>
+        <path class="hilo" pathLength="1" data-m="2" d="M176 22C198 92 190 152 171 200C153 248 141 308 145 388"/>
+      </svg>
+    </div>
+    <div class="ficha" aria-live="polite">
+      <h2>¿A qué viene?</h2>
+      <div class="motivos" role="group" aria-label="Elegir a qué viene" id="motivos"></div>
+      <ul class="quien" id="quien"></ul>
+      <div class="bono">
+        <div class="bono-elige" role="group" aria-label="Sesiones" id="bono-elige"></div>
+        <div class="hilo-bono" id="hilo-bono" aria-hidden="true"></div>
+        <p class="precio"><b id="precio-b" data-cifra>50 €</b><span id="precio-t">la sesión</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda-foto" aria-labelledby="t-foto">
+  <figure><img id="foto-persona" src="img/consulta.jpg" alt="Una fisioterapeuta con uniforme frambuesa sonríe mientras habla con una paciente sentada en la camilla." width="1800" height="1200" loading="lazy"></figure>
+  <div class="texto">
+    <h2 id="t-foto">Su sesión, en una sala tranquila</h2>
+    <p>Fisioterapia, osteopatía, suelo pélvico, punción seca, ATM y pilates, en el Ensanche de Vallecas.</p>
+  </div>
+</section>
+
+<section class="sec envuelve" id="equipo" aria-labelledby="t-eq">
+  <h2 id="t-eq">El equipo</h2>
+  <ul class="equipo">
+    <li><b>Luz</b><span class="col">Directora. Colegiada n.º 3466</span><ul><li>Osteopatía y osteopatía pediátrica</li><li>ATM y masaje infantil</li><li>Fisioterapia neurológica</li><li>Drenaje linfático</li></ul></li>
+    <li><b>Sergio</b><span class="col">Gerente. Colegiado n.º 13085</span><ul><li>Fisioterapia deportiva</li><li>Fisioterapia respiratoria pediátrica</li><li>Vendaje neuromuscular</li></ul></li>
+    <li><b>Annabel</b><span class="col">Fisioterapeuta. Colegiada n.º 10765</span><ul><li>Uroginecología y suelo pélvico</li><li>ATM y sistema fascial</li><li>Pilates suelo, de básico a avanzado</li></ul></li>
+  </ul>
+</section>
+
+<section class="sec envuelve" id="horario" aria-labelledby="t-sem">
+  <div class="sem-cab">
+    <h2 id="t-sem">Elija su franja</h2>
+    <p class="estado" id="estado" aria-live="polite"><i aria-hidden="true"></i><span>Horario</span></p>
+  </div>
+  <p class="vh">Horario: de lunes a viernes, de 9:00 a 14:00 y de 16:00 a 21:00; sábados y domingos, cerrado. Elija un día y una franja para pedir cita.</p>
+  <div class="semana" id="semana"></div>
+  <div class="pedir"><p id="pedir-t" aria-live="polite">Toque una franja de la semana.</p><button class="cita" type="button" id="pedir"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir por WhatsApp</button></div>
+  <p class="sem-extra">También a domicilio y de urgencia: pregunte al pedir cita.</p>
+</section>
+
+<section class="sec envuelve" id="llegar" aria-labelledby="t-llegar">
+  <div class="llegar">
+    <div>
+      <h2 id="t-llegar">Cómo llegar</h2>
+      <div class="datos">
+        <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg>Avenida de la Gavia 70, 28051 Madrid</p>
+        <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-train-front-tunnel"/></svg><span>Metro La Gavia, línea 1, a <span data-cifra>480</span> m en línea recta</span></p>
+        <button type="button" data-aviso="En su web, este número se pulsa y llama al 91 425 63 96."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>91 425 63 96 y 671 976 097</button>
+        <button type="button" data-aviso="En su web, este botón abre un correo a info@fisioterapialagavia.com."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>info@fisioterapialagavia.com</button>
+      </div>
+    </div>
+    <div class="plano-col">
+      <figure class="plano">
+<!-- plano: inicio -->
+<svg id="plano" viewBox="0 0 520 520" data-ancho="0 0 520 520" data-movil="28 20 482 480" role="img" aria-labelledby="plano-t">
+<title id="plano-t">Plano orientativo: Fisioterapia La Gavia está en la avenida de la Gavia 70, en la esquina con la avenida del Cerro Milano. El acceso de metro más cercano es el de la estación La Gavia, de la línea 1, en la avenida del Ensanche de Vallecas 16, a unos 480 metros en línea recta.</title>
+<rect class="p-calle" x="-200" y="-200" width="920" height="920"/>
+<path class="p-manzana" d="M-12.5 292L-13.5 293.5L-67 258.5L-77 258.5L-79.5 258.5L-82.5 258.5L-85 258L-88.5 257L-91.5 256L-92 255.5L-96.5 253.5L-100.5 251L-101 250.5L-106.5 247L-109.5 245L-111 243.5L-112.5 242L-114 240.5L-114 240L-115.5 238.5L-116.5 237L-117.5 236L-118.5 234.5L-119.5 233L-120 231.5L-120.5 230.5L-121 229.5L-122 228.5L-123 228L-124 227.5L-130.5 223.5L-131.5 222.5L-132.5 222L-134 221.5L-135 221L-136.5 221L-148.5 220L-165.5 220L-176 221.5L-183.5 222.5L-209 228L-260 239L-263 240L-366.5 262L-368 268.5L-397.5 249L-397.5 248.5L-398 248.5L-398 248L-397.5 247.5L-397.5 247L-397 247L-319 230L-239.5 213L-239 212.5L-195 203.5L-187 201.5L-179 200.5L-171 199.5L-162.5 199L-159 199L-154.5 199L-146 199L-138 200L-130 201L-121.5 202L-113.5 203.5L-113 204L-112 204.5L-111 204.5L-110.5 205L-110 205.5L-109 206L-108.5 207L-108 207.5L-107.5 208L-107 209L-106.5 209.5L-106.5 210.5L-106 211.5L-106 213L-105.5 214L-104.5 217L-103.5 219.5L-102 222L-100 224.5L-98.5 227L-96.5 229L-94 231L-92 232.5L-89.5 234L-87 235.5L-84 236.5L-81.5 237.5L-79.5 237.5L-79 238L-78.5 238L-75.5 238L-73 238.5L-71.5 238.5L-6 281.5L-12.5 292ZM-6 281.5L-71.5 238.5L-68.5 238L-65 237.5L-62 236.5L-59 235.5L-56 234L-55.5 233.5L-54.5 233L-54 233L-53 233L-52 232.5L-51.5 232.5L-50.5 232.5L-49.5 233L-49 233L-48 233L-47 233.5L-46.5 234L-45.5 234.5L-1 263.5L1 271.5L-6 281.5ZM-97.5 253L-96.5 253.5L-92 255.5L-91.5 256L-88.5 257L-85 258L-82.5 258.5L-79.5 258.5L-77 258.5L-67 258.5L-13.5 293.5L-14.5 294.5L-29.5 317.5L-49 347.5L-54.5 356L-79.5 394L-105.5 433.5L-113 435L-129 425L-185.5 387.5L-97.5 253ZM-38 559L-32 549.5L-20.5 532.5L-13 530.5L14 548L15.5 549.5L23.5 554.5L40.5 565.5L41 567.5L42 573.5L24.5 600L23.5 599.5L-7 579.5L-27.5 611L-54 593.5L-55.5 585.5L-44 567.5L-38 559ZM79 -36.5L86.5 -41L89.5 -36L82 -31.5L79 -36.5ZM-48.5 90L-49 90L-49.5 85.5L-50 84L-50.5 82.5L-50.5 80.5L-52.5 70L-53 67.5L-55 58L-55.5 54.5L-56 52L-56.5 50.5L-35.5 46L-29.5 44.5L-14.5 41L-13.5 45L-12.5 49L-10 60.5L-8.5 67.5L-7.5 70.5L-7 73L-7 74L-6.5 76L-5.5 80.5L-6.5 80.5L-7 81L-8 81L-10.5 81.5L-11 82L-13.5 82.5L-16 83L-16.5 83L-17 83L-17.5 83L-19 83.5L-20 84L-21 84L-21.5 84L-22 84L-23 84.5L-24 84.5L-25 85L-26 85L-27 85.5L-27.5 85.5L-28 85.5L-29 86L-30.5 86L-31 86L-31.5 86.5L-33.5 87L-34 87L-34.5 87L-35 87L-36 87.5L-36.5 87.5L-37.5 87.5L-38.5 88L-39 88L-41 88.5L-42 88.5L-44 89L-44.5 89.5L-46.5 89.5L-48.5 90ZM-2.5 104L-1.5 103.5L-1 104.5L0.5 112L7 142.5L6 142.5L-36 152.5L-41.5 125.5L-43.5 115L-43.5 114L-43.5 113L-43 113L-2.5 104ZM-48.5 90L-46.5 89.5L-44.5 89.5L-44 89L-42 88.5L-41 88.5L-39 88L-38.5 88L-37.5 87.5L-36.5 87.5L-36 87.5L-35 87L-34.5 87L-34 87L-33.5 87L-31.5 86.5L-31 86L-30.5 86L-29 86L-28 85.5L-27.5 85.5L-27 85.5L-26 85L-25 85L-24 84.5L-23 84.5L-22 84L-21.5 84L-21 84L-20 84L-19 83.5L-17.5 83L-17 83L-16.5 83L-16 83L-13.5 82.5L-11 82L-10.5 81.5L-8 81L-7 81L-6.5 80.5L-5.5 80.5L-1.5 103.5L-2.5 104L-43 113L-43.5 113L-49 90L-48.5 90ZM61.5 63.5L62.5 67L62 67L7 79L6.5 79L6 76L-2.5 39L-2 39L9.5 36.5L13.5 35.5L25.5 32.5L36 30.5L41 29L46 28L47 28L48 28L49 28L50 28.5L50.5 28.5L51.5 29L52 29.5L53 30L53.5 31L54 31.5L54.5 33L61.5 63.5ZM66.5 85.5L67 88.5L68.5 95L69 98L69.5 100L72.5 113L73 114.5L73 115L73.5 117.5L75.5 127L60.5 130.5L59 131L56.5 131.5L56 131.5L54.5 132L41 134.5L39.5 135L37 135.5L36.5 136L35 136L20 139.5L18 130L17 127L17 125.5L14 112L13.5 110.5L13 107.5L11.5 101L10.5 98L11 98L26 94.5L28 94L30.5 93.5L32.5 93L44.5 90.5L46.5 90L49 89.5L51 89L66 85.5L66.5 85.5ZM11 98L10.5 98L6.5 79L7 79L62 67L62.5 67L66.5 85.5L66 85.5L51 89L49 89.5L46.5 90L44.5 90.5L32.5 93L30.5 93.5L28 94L26 94.5L11 98ZM1.5 -38.5L0 -46L-0.5 -48L-2 -53L5 -54.5L10.5 -56L17.5 -58L18.5 -53L20.5 -46L21 -43.5L22.5 -38.5L15.5 -37L10 -35.5L3 -33.5L1.5 -38.5ZM3 -33.5L10 -35.5L11 -30.5L13.5 -21L15 -16L8 -14L2.5 -12.5L-4.5 -11L-6 -16L-8 -25L-9.5 -30.5L-3 -32L3 -33.5ZM-4.5 -11L2.5 -12.5L3.5 -7.5L6 1.5L7 5.5L7.5 6.5L3.5 7.5L0.5 8.5L-5.5 10L-12 11.5L-13.5 6.5L-15.5 -2.5L-17 -7.5L-10.5 -9.5L-4.5 -11ZM7.5 6.5L32.5 0L33.5 0L37 -1L39 7L32.5 8.5L32 9L30 9.5L27.5 10L27 10L19.5 12L17.5 12.5L15 13L12.5 14L5.5 16L3.5 7.5L7.5 6.5ZM18.5 -58L17.5 -58L10.5 -56L5 -54.5L-2 -53L-1 -49L-0.5 -48L0 -46L1.5 -38.5L2 -38L3 -33.5L-3 -32L-6.5 -31L-9.5 -30.5L-8 -25L-6 -16L-4.5 -11L-10.5 -9.5L-17 -7.5L-28.5 -54.5L-5.5 -59L16.5 -63L18.5 -58ZM-38.5 -15L-37 -8.5L-36 -5.5L-36 -5L-35 -1.5L-36 -1.5L-42 0L-43 -3L-43 -4L-43.5 -6.5L-44 -6.5L-45.5 -13.5L-38.5 -15ZM-24.5 -18.5L-22 -10.5L-20 -5.5L-23 -4.5L-27 -3.5L-35 -1.5L-36 -5L-36 -5.5L-37 -8.5L-38.5 -15L-27.5 -18L-24.5 -18.5ZM-40 -37.5L-38 -38L-37 -31.5L-36 -24L-36.5 -24L-43.5 -22L-47.5 -21L-51 -20.5L-52 -24L-53.5 -30.5L-54.5 -34L-47.5 -35.5L-47 -36L-40 -37.5ZM-38 -38L-40 -37.5L-40.5 -37.5L-47 -36L-47.5 -35.5L-54.5 -34L-79.5 -28L-88.5 -25.5L-96 -23.5L-109 -20.5L-114.5 -19L-117.5 -18.5L-119 -18L-121 -17.5L-123 -17L-124 -17L-124.5 -20.5L-123.5 -20.5L-124.5 -26.5L-125.5 -31L-126.5 -37L-108 -40.5L-101.5 -41.5L-92.5 -43L-90 -43.5L-83.5 -44.5L-77.5 -46L-75 -46L-65.5 -48L-59 -49L-53 -50L-47.5 -51L-42 -52L-38 -38ZM-33 -2L-30 -3L-29.5 0L-29 1.5L-26.5 11L-32.5 12.5L-47.5 16L-48 16L-49 13L-50.5 7.5L-50.5 7L-50.5 6.5L-51.5 2.5L-49 2L-47.5 1.5L-42 0L-36 -1.5L-35 -1.5L-33 -2ZM-29.5 0L-30 -3L-27 -3.5L-23 -4.5L-20 -5.5L-15.5 8L-26.5 11L-29 1.5L-29.5 0ZM19 357.5L-12 337L0.5 317.5L5 310.5L13 308.5L27 317.5L39.5 326L19 357.5ZM50.5 378L19 357.5L39.5 326L66.5 343.5L68 351.5L50.5 378ZM25 406.5L-1.5 389L19 357.5L50.5 378L33 404.5L25 406.5ZM-1.5 389L-28 371.5L-29.5 363.5L-12 337L19 357.5L-1.5 389ZM-49.5 394L-29.5 363.5L-28 371.5L-1.5 389L25 406.5L29.5 409L32 411L55.5 426L82 443.5L109 461L109.5 461L116.5 459.5L109.5 470.5L97 490L95 482L68.5 464.5L42 447L29.5 439L11.5 427L-13.5 411L-15 409.5L-41.5 392.5L-49.5 394ZM5 310.5L15.5 294.5L21.5 285L29.5 283.5L46.5 294.5L81.5 317.5L83 318.5L84 325.5L84.5 326.5L84 326.5L68 351.5L66.5 343.5L39.5 326L27 317.5L13 308.5L5 310.5ZM89 365L105.5 340L113 338.5L159 368.5L159.5 369L160.5 369.5L161 370L161.5 370.5L162 371.5L162 372L162.5 372.5L162.5 373.5L163 374L163 375L163 376L163 376.5L163 379L163 382L163 384.5L163.5 385L163.5 386L163 387L163 387.5L163 388.5L162.5 389L162.5 390L162 390.5L151.5 406L150 398.5L123.5 381L96.5 363.5L89 365ZM-67 420.5L-49.5 394L-41.5 392.5L-15 409.5L-13.5 411L11.5 427L13 435L-4.5 461.5L-21.5 488.5L-29.5 490L-56 472.5L-79.5 457L-83 455L-84.5 447L-79.5 439.5L-67 420.5ZM71.5 391.5L89 365L96.5 363.5L123.5 381L150 398.5L151.5 406L134 433L116.5 459.5L109.5 461L109 461L82 443.5L55.5 426L54 418.5L71.5 391.5ZM16.5 475.5L34 448.5L42 447L68.5 464.5L86 476L95 482L97 490L79.5 516.5L62 543L54 544.5L27.5 527.5L1 510L1 509.5L-1 502L16.5 475.5ZM72 67.5L63 27.5L63 27L63.5 26.5L63.5 26L64 26L64 25.5L64.5 25.5L67 25L67.5 24.5L68.5 25L69.5 27L92.5 67.5L116.5 110.5L117 111.5L117 112.5L117 114L117 114.5L117 115L117 115.5L116.5 116L116.5 117L115.5 117.5L115 118.5L112.5 119.5L107.5 122L105 123L102.5 124L99.5 125.5L97 126L94.5 127L91 128L90.5 128.5L89.5 128.5L89 128L88.5 128L88 128L87 127.5L86.5 127L86 126.5L85.5 126L85.5 125.5L85 125L84.5 124.5L72 67.5ZM96.5 55L95 52.5L86 36.5L85 34L78 22L77.5 21.5L77.5 20.5L77 20L77 19.5L77 19L77 18.5L77 17.5L77 17L77.5 16.5L77.5 16L77.5 15.5L78 15L78.5 14.5L78.5 14L79 13.5L79.5 13L80 12.5L80.5 12.5L81 12L83.5 11L96.5 3.5L99 2L112 -5.5L114.5 -6.5L124.5 -12L134.5 6.5L136 9L144.5 24.5L146 27.5L145 28L136.5 32.5L134 34L121 41.5L118.5 43L105 50L102.5 51.5L96.5 55ZM106.5 73.5L105 71L111 67.5L121 62L123 61L124.5 63.5L126.5 67.5L128 69.5L131.5 67.5L133.5 66.5L134 67.5L137.5 73.5L139.5 72.5L144 80.5L146.5 84.5L146.5 85L151 92.5L151.5 93.5L151 94L148.5 95L147 96L145 97L144 97.5L136.5 102L126 108L123 102.5L119.5 96L116 90.5L112 83L106.5 73.5ZM154 43.5L155 43L156 45.5L163.5 59L165 61.5L175.5 80L174.5 80.5L151.5 93.5L151 92.5L146.5 85L146.5 84.5L144 80.5L139.5 72.5L137.5 73.5L134 67.5L133.5 66.5L131.5 67.5L128 69.5L126.5 67.5L124.5 63.5L123 61L139.5 51.5L148 47L154 43.5ZM103.5 67.5L96.5 55L102.5 51.5L105 50L118.5 43L121 41.5L134 34L136.5 32.5L145 28L146 27.5L155 43L154 43.5L148.5 46.5L148 47L146 48L139.5 51.5L132.5 55.5L130 57L123 61L121 62L111 67.5L105 71L103.5 67.5ZM152.5 564.5L121 544L127.5 534L138.5 517L146.5 515.5L173 533L172.5 534L152.5 564.5ZM157.5 567.5L152.5 564.5L172.5 534L173 533L175 534L182.5 539.5L199.5 550.5L201.5 558.5L195.5 567.5L184 585L182.5 584L157.5 567.5ZM132 596L105.5 578.5L103.5 570.5L105.5 567.5L121 544L152.5 564.5L150.5 567.5L132 596ZM279.5 21L255 -23.5L258 -28L233 -73L273.5 -95.5L280.5 -93.5L288 -81L295.5 -69L303.5 -57L312.5 -45.5L321.5 -34L331 -23.5L341 -13L279.5 21ZM193 122.5L179.5 98L233.5 67.5L281.5 40.5L282 40.5L282.5 40L283 39.5L283.5 39L284 38.5L284.5 38L284.5 37L285 36.5L285 36L285.5 35L285.5 34.5L285.5 34L285.5 33L285.5 32.5L285.5 32L285 31L285 30.5L284.5 30L279.5 21L341 -13L351 -3L362 7L372.5 16L384 25L388 45.5L380.5 57L370 49.5L360 42L350.5 34.5L307 58.5L290.5 67.5L193 122.5ZM312 67.5L307 58.5L350.5 34.5L360 42L370 49.5L380.5 57L373.5 67.5L340.5 118L312 67.5ZM217.5 162.5L193 122.5L290.5 67.5L307 58.5L312 67.5L340.5 118L297.5 184L294 184.5L290.5 185.5L286.5 186L283 186.5L279.5 186.5L276 186.5L272.5 186.5L268.5 186.5L265 186L261.5 185.5L258 185L254.5 184L251 183L247.5 182L244 180.5L241 179L237.5 177.5L234.5 175.5L231.5 174L228.5 172L225.5 169.5L222.5 167.5L220 165L217.5 162.5ZM217.5 162.5L220 165L222.5 167.5L225.5 169.5L228.5 172L231.5 174L234.5 175.5L237.5 177.5L241 179L244 180.5L247.5 182L251 183L254.5 184L258 185L261.5 185.5L265 186L268.5 186.5L272.5 186.5L276 186.5L279.5 186.5L283 186.5L286.5 186L290.5 185.5L294 184.5L297.5 184L263 236L217.5 162.5ZM225.5 293.5L218 276L209.5 255L177 198L172 192.5L148.5 167.5L123 140L117.5 132L120.5 131L121.5 130.5L123.5 129L126.5 127.5L179.5 98L193 122.5L217.5 162.5L263 236L225.5 293.5ZM204.5 317.5L192 300.5L189.5 294.5L181.5 275L179 269.5L149.5 218L119 185L97.5 162L92.5 155L90.5 152L85 142.5L90 141.5L91.5 141.5L95.5 140L97 139.5L100.5 138.5L103 138L106 137L108 136.5L111 135L112.5 134.5L116.5 132.5L117 132.5L117.5 132L123 140L148.5 167.5L172 192.5L177 198L209.5 255L218 276L225.5 293.5L224.5 294.5L209.5 317.5L207 321.5L204.5 317.5ZM63.5 176.5L48 151L85 142.5L90.5 152L92.5 155L97.5 162L119 185L149.5 218L179 269.5L181.5 275L189.5 294.5L192 300.5L204.5 317.5L207 321.5L194 341L193.5 342L193 342.5L192.5 343L192 343.5L191.5 344L190.5 344.5L190 344.5L189 345L186.5 346L184 346.5L182 348L181 348L180.5 348.5L179.5 348.5L179 349L178 349L177 349L176.5 349L175.5 348.5L175 348.5L174 348L173.5 348L172.5 347.5L161.5 340.5L148 317.5L134.5 294.5L63.5 176.5ZM127 317.5L92 294.5L-14.5 225L-21 195.5L63.5 176.5L134.5 294.5L148 317.5L161.5 340.5L127 317.5ZM-21 195.5L-26 173L-22 166.5L48 151L63.5 176.5L-21 195.5ZM155 16.5L146.5 1L145.5 -1L136 -18L145 -23.5L170.5 -38.5L189.5 -4.5L190 -3.5L155 16.5ZM193 47.5L194.5 48.5L195 49.5L197 52L199.5 55L201 57L205 63L200 66L198.5 67L197.5 67.5L197 68L196.5 68L194 69.5L187 73.5L184.5 69.5L183.5 67.5L183 66.5L181 63L180 61L179.5 60.5L179.5 60L179 60L178 57.5L177 55.5L176.5 54.5L175.5 53L178 51L180 50L181.5 49L184 48L184.5 48.5L189.5 45.5L193 47.5ZM212.5 37L213 38L214 39L214.5 40.5L216 43L217.5 46L219 48L221.5 53L222 54L220 55L215.5 57.5L208.5 61.5L205 63L201 57L199.5 55L197 52L195 49.5L194.5 48.5L197 45.5L202 38.5L202.5 38L203 37.5L204.5 36.5L205.5 36.5L208.5 34.5L209.5 34L210.5 33.5L211 34.5L211.5 35L212.5 37ZM193 47.5L189.5 45.5L184.5 48.5L184 48L181.5 49L180 50L178 51L175.5 53L173.5 49.5L167.5 39L202.5 19L210.5 33.5L209.5 34L208.5 34.5L205.5 36.5L204.5 36.5L203 37.5L202.5 38L202 38.5L197 45.5L194.5 48.5L193 47.5ZM167.5 39L155 16.5L190 -3.5L202.5 19L167.5 39ZM201.5 -51.5L200 -54L201 -54.5L203 -55.5L212 -60.5L213 -61L213.5 -61.5L214.5 -62L216.5 -63L217.5 -63.5L219.5 -60L220.5 -58L221 -57.5L222 -55L222.5 -54.5L223 -53.5L224 -52.5L228 -44.5L228.5 -44L229.5 -41.5L233 -35.5L234 -34L235 -32L235.5 -31L237 -28.5L238 -27L239.5 -24L237.5 -23L235.5 -22L225 -16L222.5 -15L222 -14.5L220.5 -17L217 -23L210.5 -35L205 -45L201.5 -51.5ZM222 -14.5L204.5 -5L182.5 -44.5L200 -54L201.5 -51.5L205 -45L210.5 -35L217 -23L220.5 -17L222 -14.5ZM235.5 -2L248 -9L268.5 27.5L233.5 47.5L218.5 21L213 10.5L235.5 -2ZM324 317.5L310.5 301.5L304 294.5L292.5 282.5L306 262L306.5 261L319.5 241L327.5 239.5L360.5 261L361.5 262L371.5 268.5L380.5 274.5L382 282.5L374 294.5L371.5 298.5L359 317.5L343.5 341L338 334.5L335.5 331.5L324 317.5ZM411 421L403 411.5L387.5 393.5L360.5 361L373 342L389 317.5L403 296L409.5 294.5L411 294.5L411.5 294.5L420.5 300.5L439.5 313L446.5 317.5L464 329.5L466 337L462.5 342L439.5 377.5L420.5 406.5L411 421ZM563.5 394L576.5 403L586.5 409.5L604.5 421L631.5 439L633 446.5L597.5 501L586.5 517.5L576.5 533L554 567.5L548.5 576L528 580L513 570.5L511.5 567.5L506.5 559.5L498 544.5L482.5 517L563.5 394ZM420.5 501.5L418 498.5L412 491.5L399 475.5L398 474.5L393.5 471L351.5 441L343.5 435L338 428L334.5 423.5L325.5 411.5L319 403L313.5 396L313 395.5L294 374.5L282 361L277 355L259 333.5L260.5 331.5L269.5 317.5L284.5 294.5L292.5 282.5L304 294.5L310.5 301.5L324 317.5L335.5 331.5L338 334.5L343.5 341L360.5 361L387.5 393.5L403 411.5L411 421L418 429.5L420.5 432.5L427.5 441L455 473.5L467.5 491.5L469.5 494L473.5 501L498 544.5L506.5 559.5L511.5 567.5L513 570.5L508.5 567.5L498 560.5L435.5 520L423 504.5L420.5 501.5ZM296 428.5L287.5 417L282.5 411.5L270 397.5L247.5 372L240 362.5L241 361L259 333.5L277 355L282 361L294 374.5L313 395.5L313.5 396L319 403L325.5 411.5L334.5 423.5L338 428L343.5 435L351.5 441L393.5 471L398 474.5L399 475.5L412 491.5L418 498.5L420.5 501.5L423 504.5L435.5 520L420.5 510L399 495.5L393.5 492L392.5 491.5L319 443L315 441L313.5 439.5L296 428.5ZM296 428.5L270.5 411.5L239 391L238 390.5L237.5 390L237 389L236.5 388.5L236 388L235.5 387L235.5 386.5L235 385.5L235 385L235 384L235 383.5L235 382.5L235 380L235 377.5L234.5 375L234.5 374L234.5 373L234.5 372.5L234.5 371.5L235 371L235 370L235.5 369.5L236 368.5L240 362.5L247.5 372L270 397.5L282.5 411.5L287.5 417L296 428.5ZM482.5 517L473.5 501L469.5 494L467.5 491.5L455 473.5L427.5 441L440.5 421L487 351L494.5 349L506.5 357L563.5 394L482.5 517ZM263 464.5L254 453.5L237.5 434L230.5 425.5L228.5 423L218 410.5L218.5 410.5L219 410.5L219.5 410.5L220 410.5L220 410L220.5 410.5L221 410.5L221.5 410.5L222 410.5L222.5 410.5L223 410.5L223.5 411L224 411L224.5 411.5L225 411.5L242.5 423L297 458.5L364.5 503L377 511L395 523L420.5 553.5L422.5 556.5L431 567.5L437.5 575.5L443 583L457 601.5L474 624L497 654.5L491.5 663L457 715.5L439.5 742L430 725L420.5 707.5L415.5 698.5L396 663L377 628.5L371.5 618.5L351.5 583L350 580L344 569L343 567.5L330 544L317.5 529L297.5 505.5L297 505L297 504.5L295.5 503L263 464.5ZM395 523L420.5 539.5L463 567.5L474 574.5L475.5 575.5L483 580.5L511.5 618.5L516.5 625L497 654.5L474 624L457 601.5L443 583L437.5 575.5L431 567.5L422.5 556.5L420.5 553.5L395 523ZM271.5 567.5L237.5 545.5L218 532.5L236 505.5L237.5 503L263 464.5L295.5 503L297 504.5L297 505L297.5 505.5L317.5 529L330 544L317.5 563.5L315 567.5L305 583L297 584.5L271.5 567.5ZM244 493L237.5 503L236 505.5L218 532.5L176.5 505.5L160 494.5L158.5 487L180.5 453.5L181.5 452L243 492.5L244 493ZM243 492.5L181.5 452L199 425.5L203.5 418L204 417.5L204.5 416.5L205 416L206 415.5L206.5 415L207 414.5L208 414.5L208.5 414L211 413.5L213.5 412.5L216 411L216.5 411L217.5 410.5L218 410.5L228.5 423L230.5 425.5L237.5 434L254 453.5L263 464.5L244 493L243 492.5ZM297.5 -182.5L295.5 -187.5L292 -201L289.5 -214.5L287 -228.5L285.5 -242L284 -256L283.5 -270L283.5 -284L284.5 -298L285.5 -311.5L293 -315L312 -302.5L311.5 -288L311 -274L311.5 -259.5L312.5 -245.5L314.5 -231L315 -227L316.5 -223L318 -219L319.5 -215L321.5 -211.5L324 -208L327 -205L330 -202L333 -199L336.5 -197L358.5 -182.5L395 -158.5L420.5 -141.5L425.5 -138.5L452 -121L479 -103.5L486.5 -105L431.5 -21.5L420.5 -19L411 -17.5L400 -26L389.5 -35.5L379.5 -45L370 -55L360.5 -65.5L352 -76L343.5 -87.5L336 -99L328.5 -111L321.5 -123L315.5 -135.5L309.5 -148L304.5 -161L300 -174L297.5 -182.5ZM449.5 152L443 121L463.5 89.5L522 128L524 129L522.5 137L522 137L498.5 142L449.5 152ZM407.5 161L411.5 160L418.5 158.5L420.5 158.5L449.5 152L498.5 142L522 137L522.5 137L524 129L574 162L575.5 170L542.5 220L538 213L518 217.5L497 222L392.5 244L391 251.5L341 218.5L339.5 211L372 161L376.5 167.5L407.5 161ZM398 256L391 251.5L392.5 244L497 222L518 217.5L538 213L542.5 220L497.5 288.5L486 307L478 308.5L436.5 281L398 256ZM426.5 78L429 74L437 72.5L441 75L463.5 89.5L443 121L449.5 152L445.5 153L424.5 157.5L421 158L420.5 158.5L418.5 158.5L411.5 160L407.5 161L376.5 167.5L372 161L391 132L393 129L402 115L404 112L411.5 100.5L413 98L415 95L420.5 87L426.5 78ZM558.5 67.5L557.5 60.5L564 50.5L576.5 58.5L590.5 67.5L627 91.5L620 102L612 103.5L576.5 80L559 68.5L558.5 67.5ZM557 16L540 5L548 -7L518.5 -26L511 -14.5L494 -25.5L508.5 -47.5L516.5 -49L569.5 -14L571.5 -6.5L557 16ZM543 36.5L536.5 47L528.5 48.5L475.5 13.5L473.5 6L480.5 -4.5L543 36.5ZM543 36.5L480.5 -4.5L494 -25.5L511 -14.5L518.5 -26L548 -7L540 5L557 16L543 36.5ZM561.5 363L535 345.5L539.5 339L553.5 317.5L555.5 314.5L560.5 317.5L576.5 328L585.5 334L587 335L585.5 336.5L584 339L576.5 350.5L569.5 361.5L561.5 363ZM524 294L541.5 267L549.5 265.5L576 283L576.5 283.5L585.5 289.5L594 294.5L602.5 300.5L604.5 308L598 317.5L587 335L585.5 334L576.5 328L560.5 317.5L555.5 314.5L553.5 317.5L539.5 339L535 345.5L524.5 339L508.5 328L508 326.5L506.5 320.5L508.5 317.5L523.5 294.5L524 294Z"/>
+<path class="p-edificio" d="M-111 400.5L-91 370L-89.5 371L-84 363L-81.5 365L-79.5 362L-83.5 359L-73.5 343L-67.5 347L-64.5 342.5L-70.5 338.5L-51 309.5L-37.5 318.5L-56.5 347.5L-61.5 344.5L-64.5 349L-59.5 352L-70 368L-70.5 367.5L-78 378.5L-77.5 379L-87.5 394.5L-88 394L-98 409.5L-99 409L-106 420.5L-109.5 418L-110.5 419L-116 415L-114.5 413.5L-123 408L-123.5 409L-139 399.5L-139.5 400.5L-143.5 398L-142.5 397L-165 382L-166 383L-169.5 381L-162.5 370L-157.5 373.5L-155 369.5L-113 396.5L-114.5 398.5L-111 400.5ZM-55 585L-50 577L-44 568L-44 567.5L-38.5 559.5L-38 559L-33.5 552L-32 549.5L-29 545.5L-25.5 540L-21.5 533.5L-19 535L-16.5 531.5L-13 530.5L-5 536L-8 540.5L-7.5 541L-9.5 544.5L-10.5 544L-11.5 546L-11 546L-12.5 549L-13.5 548.5L-15 551L-16.5 553L-15.5 553.5L-17.5 556.5L-18 556L-19.5 558L-19 558.5L-20.5 561L-21.5 560.5L-26 568L-25.5 568L-27.5 571.5L-28 571L-29 573L-28.5 573.5L-31 576.5L-31.5 576L-37.5 585.5L-37 586L-39 589L-39.5 588.5L-41 590.5L-40 591L-42.5 594.5L-43 594L-46 598.5L-54 593.5L-54.5 590L-55.5 585.5L-55 585ZM-28 556.5L-31 560.5L-29 562L-27.5 560L-26 557.5L-28 556.5ZM-21 550L-18 545.5L-21 543.5L-24 548L-21 550ZM-2.5 549L-2 548.5L0 545.5L1 543.5L3 541L5.5 543L12.5 547.5L14 548L15.5 549.5L17.5 551L23.5 554.5L24.5 555.5L32 560L39.5 565L40.5 565.5L41 567.5L41 569.5L42 573.5L37 581L32.5 578L32 579L28.5 577L29 576L27 575L26.5 575.5L23.5 573.5L24 572.5L17 568L16.5 568.5L13.5 567L14 566L12 565L11.5 565.5L9 564L9 563L4.5 560L4 560.5L1.5 559L2 558L0 557L-0.5 557.5L-3.5 556L-3 555L-5.5 553.5L-2.5 549ZM79 -36.5L86.5 -41L89.5 -36L82 -31.5L79 -36.5ZM-44.5 48L-43 47.5L-39.5 46.5L-36.5 46L-35.5 46L-34 45.5L-31 45L-30 44.5L-29.5 44.5L-29 44.5L-26 43.5L-20 42.5L-17.5 41.5L-14.5 41L-13.5 45L-12.5 49L-10 60.5L-10 61.5L-9 64L-9 65L-8.5 67.5L-8.5 68L-8 69.5L-7.5 70.5L-7.5 72L-7 73L-7 74L-6.5 76L-6.5 76.5L-5.5 80.5L-6.5 80.5L-7 81L-8 81L-10.5 81.5L-11 82L-13.5 82.5L-16 83L-16.5 83L-17 83L-17.5 83L-19 83.5L-20 84L-21 84L-21.5 84L-22 84L-23 84.5L-24 84.5L-25 85L-26 85L-27 85.5L-27.5 85.5L-28 85.5L-29 86L-30.5 86L-31 86L-31.5 86.5L-33.5 87L-34 87L-34.5 87L-35 87L-36 87.5L-36.5 87.5L-37.5 87.5L-38.5 88L-39 88L-41 88.5L-42 88.5L-44 89L-44.5 89.5L-46.5 89.5L-48.5 90L-49 90L-49.5 86.5L-49.5 85.5L-50 84L-50.5 82.5L-50.5 81.5L-50.5 80.5L-51 79L-51 77.5L-52 75L-52 73.5L-52.5 70.5L-52.5 70L-52.5 69.5L-53 67.5L-53 67L-53.5 65.5L-54 63L-54 61.5L-54.5 59L-55 58L-55 57.5L-55.5 54.5L-56 52L-56.5 50.5L-54.5 50L-52 49.5L-45.5 48L-44.5 48ZM-43.5 61.5L-42.5 61.5L-42 63L-43 63L-41 72.5L-40 72L-40 74L-40.5 74L-40 77L-38.5 76.5L-38.5 77.5L-35.5 77L-31.5 76L-21 74L-20 73.5L-20 73L-18.5 72.5L-19 69.5L-20 69.5L-20.5 68L-19.5 67.5L-20.5 63.5L-21.5 58.5L-22.5 59L-22.5 57.5L-22 57L-22.5 54L-24 54.5L-24.5 53.5L-25 53.5L-33.5 55.5L-34.5 55.5L-35 55.5L-41.5 57L-43 57.5L-42.5 58.5L-44 59L-43.5 61.5ZM-11 106L-2.5 104L-1.5 103.5L-1 104.5L0.5 112L2 118L4 128.5L7 142.5L6 142.5L-3 144.5L-36 152.5L-40 132.5L-40.5 131L-41.5 125.5L-43.5 115L-43.5 114L-43.5 113L-43 113L-11 106ZM-30 128.5L-29.5 130L-28 137L-27.5 136.5L-27 139L-26 138.5L-25.5 140L-24 140L-24 140.5L-8.5 137L-9 136L-7 136L-7.5 134.5L-6.5 134.5L-7 132.5L-6 132L-9 120L-9.5 120L-10 119L-10.5 117L-11.5 117L-11.5 116.5L-11.5 116L-13 116.5L-13 115.5L-28.5 119L-28 120L-29.5 120L-29.5 121.5L-30.5 121.5L-30 124L-31 124.5L-30 128L-30 128.5ZM8.5 36.5L9.5 36.5L12.5 35.5L13.5 35.5L25 33L25.5 32.5L31 31.5L36 30.5L38 30L41 29L42 29L46 28L47 28L48 28L49 28L50 28.5L50.5 28.5L51.5 29L52 29.5L53 30L53.5 31L54 31.5L54.5 32.5L54.5 33L55.5 37L57.5 45L58 48.5L59 52.5L60.5 60L61.5 63.5L61.5 64L62.5 67L62 67L50.5 69.5L50 70L47 70.5L46.5 70.5L22 76L18.5 76.5L7 79L6.5 79L6 76.5L6 76L5.5 76L5 72.5L3.5 66L2.5 61.5L1.5 58L1.5 57.5L1 54L0 50L-2.5 39L-2 39L8.5 36.5ZM24 95L26 94.5L27 94.5L28 94L30.5 93.5L32.5 93L44.5 90.5L46.5 90L49 89.5L50 89.5L51 89L53 88.5L66 85.5L66.5 85.5L67 88.5L68.5 95L69 98L69.5 99L69.5 100L70 102.5L72 110.5L72.5 113L72.5 114L73 114.5L73 115L73.5 117.5L74.5 121L75.5 127L72.5 128L60.5 130.5L59 131L56.5 131.5L56 131.5L54.5 132L48.5 133L44.5 134L41 134.5L40 135L39.5 135L37 135.5L36.5 136L35 136L23.5 139L20 139.5L18.5 133.5L18 130L17 127L17 126L17 125.5L16 122.5L14.5 115L14 112L13.5 110.5L13 107.5L11.5 101L10.5 98L11 98L24 95ZM23.5 110.5L27.5 126L27.5 127.5L63.5 119.5L63.5 118L60 102.5L59 97.5L55 98.5L54.5 98.5L50 99.5L48.5 100L33 103.5L31.5 103.5L27 104.5L26 105L22.5 105.5L23.5 110.5ZM18.5 -53L20 -46L21 -43.5L22.5 -38.5L15.5 -37L14.5 -40.5L9 -39L10 -35.5L3 -33.5L1.5 -38.5L2 -38.5L0 -46L-0.5 -48L-2 -53L5 -54.5L6 -51L11.5 -52.5L10.5 -56L17.5 -58L18.5 -53ZM11 -30.5L13.5 -21L15 -16L8 -14L7 -18L1.5 -16.5L2.5 -12.5L-4.5 -11L-6 -16L-5.5 -16L-8 -25.5L-8 -25L-9.5 -30.5L-3 -32L-2 -28.5L2.5 -29.5L4 -30L3 -33.5L10 -35.5L11 -30.5ZM3.5 -7.5L6 1.5L7 5.5L7.5 6.5L3.5 7.5L0.5 8.5L-0.5 4.5L-6.5 6.5L-5.5 10L-12 11.5L-13.5 6.5L-13 6.5L-15.5 -2.5L-17 -7.5L-10.5 -9.5L-9.5 -6L-3.5 -7.5L-4.5 -11L2.5 -12.5L3.5 -7.5ZM30 9.5L27.5 10L27 10L19.5 12L17.5 12.5L15 13L12.5 14L5.5 16L3.5 7.5L7.5 6.5L32.5 0L33.5 0L37 -1L39 7L32.5 8.5L32 9L30 9.5ZM-27 -3.5L-35 -1.5L-36 -5L-36 -5.5L-37 -8.5L-38.5 -15L-27.5 -18L-26.5 -14.5L-28 -14L-27 -10.5L-35.5 -8.5L-34.5 -5.5L-28 -7.5L-27 -3.5ZM-23 -4.5L-23.5 -6L-24 -6L-25 -10L-22 -10.5L-20 -5.5L-23 -4.5ZM-52 -31L-49 -31.5L-48 -32L-48.5 -34L-47 -34L-47.5 -35.5L-47 -36L-42 -37L-40 -37.5L-38 -38L-37.5 -37L-37.5 -35L-37 -31.5L-36 -27L-36 -25.5L-36 -24L-36.5 -24L-40 -23L-42 -22.5L-43.5 -22L-44.5 -22L-45 -22L-46.5 -21.5L-47.5 -21L-48.5 -21L-50 -20.5L-51 -20.5L-52 -24L-53 -29.5L-53.5 -30.5L-52 -31ZM-118 -38.5L-108 -40.5L-101.5 -41.5L-92.5 -43L-90 -43.5L-83.5 -44.5L-77.5 -46L-75.5 -46L-75 -46L-71.5 -47L-65.5 -48L-65 -48L-59 -49L-53 -50L-47.5 -51L-42 -52L-41 -49L-40 -46.5L-38 -38L-40 -37.5L-40.5 -37.5L-41 -37.5L-42.5 -37L-47 -36L-47.5 -35.5L-48.5 -35.5L-49 -35.5L-49.5 -38L-49 -38L-49.5 -38.5L-49.5 -40L-51.5 -40L-51.5 -39.5L-67 -36.5L-76.5 -35L-89 -32.5L-96.5 -31.5L-106 -29.5L-112 -28.5L-112 -29L-114 -29L-113.5 -27L-113 -25L-114 -24.5L-113.5 -23L-112.5 -23L-105.5 -25L-104.5 -21.5L-109 -20.5L-113 -19.5L-114.5 -19L-117.5 -18.5L-119 -18L-121 -17.5L-123 -17L-124 -17L-124.5 -20.5L-123.5 -20.5L-124 -24L-124.5 -26.5L-125.5 -31L-126.5 -37L-118 -38.5ZM-33 -2L-30 -3L-29.5 0L-29 1.5L-26.5 11L-27.5 11L-29.5 11.5L-32.5 12.5L-40.5 14L-42.5 14.5L-47.5 16L-48 16L-49 13L-50.5 7.5L-40.5 5L-41.5 0L-36 -1.5L-35 -1.5L-33 -2ZM-1 319.5L0 318L0.5 317.5L0.5 317L2 315.5L5 310.5L13 308.5L17 311L27 317.5L39.5 326L38 329L34 335L33 336L31 334.5L26.5 331.5L22.5 329L18 326L13.5 323.5L12 322L10.5 324L10.5 324.5L9 326L8 328.5L0.5 339L-0.5 341L-2 343.5L-3.5 342.5L-9 339L-9.5 338.5L-12 337L-1 319.5ZM22 341L20.5 343.5L14 339.5L16 337L22 341ZM37 330L38.5 327.5L41.5 329.5L42.5 328L47 330.5L45.5 332L48 334L49.5 332.5L52.5 334.5L55.5 336.5L58.5 338.5L59.5 339L62 341L63.5 341.5L64 342L64.5 342.5L65 343.5L65.5 344L66 344.5L66.5 345.5L67 346L67 347L67 347.5L67.5 348L67.5 348.5L67.5 349.5L67.5 350L67.5 351L67 352L67 352.5L64 353L63 356L65 356L62 360.5L59 360.5L58 363.5L60 363.5L58 366.5L55.5 366L54.5 369L56 369.5L54.5 372L52.5 375L50.5 378L46.5 375.5L40.5 371.5L42 369.5L39 368L41 364.5L48 354.5L49 353L49 352.5L49 352L49 351.5L49 351L49 350.5L48.5 350L48 350L48 349.5L33 340L35 337L33 336L37 330ZM0 386.5L0.5 386L3.5 381.5L5 379L7.5 380L9 377.5L28 390L30 387.5L27.5 386L36.5 372L39 373.5L40.5 371.5L43.5 373.5L45 374.5L48 376.5L50.5 378L44.5 387L39 395L34.5 402L33.5 404L32.5 403L31 405L28.5 403.5L27 405.5L26 405L25 406.5L18.5 402L16.5 400.5L9.5 396L-1.5 389L0 386.5ZM-21.5 351.5L-21 350.5L-20 349L-20 348.5L-18.5 346.5L-17 344.5L-17 344L-15.5 341.5L-12 337L-9.5 338.5L-3 343L-5 346.5L-4.5 347L-5.5 348.5L-6.5 348.5L-7.5 350L-7 350.5L-8.5 353L-9 352.5L-10 354L-10.5 354.5L-10 355L-11 357L-11.5 356.5L-14 360L-17.5 357.5L-19.5 361L-19.5 361.5L-19 362L-19.5 362.5L-17.5 364L-18 365L-17.5 365L-16 366L-15.5 365L-13.5 366.5L-14 367L-12 368.5L-9 370.5L-8.5 370L-6.5 371L-7 372L-5 373L-4.5 372.5L-3 373.5L-2 374L-2.5 375L-0.5 376L0 375L1.5 376.5L1 377L4.5 379.5L0.5 386L-1.5 389L-9 384L-11 382.5L-18.5 378L-24 374L-26.5 372.5L-23.5 368L-29 364.5L-28.5 364L-29.5 363.5L-21.5 351.5ZM-83.5 446L-83.5 446.5L-82 444L-82 443.5L-79.5 439.5L-73 430L-71.5 428L-71.5 427.5L-67 420.5L-62.5 413.5L-62 413.5L-60.5 411.5L-61 411L-59 408.5L-52 397.5L-51.5 397.5L-50 395.5L-50 395L-49 394L-47.5 393.5L-44 392.5L-42 392.5L-38.5 395L-38.5 394.5L-24.5 403.5L-25 404L-22.5 405.5L-22.5 405L-15 409.5L-13.5 411L-8 414.5L-8.5 415L-6 416.5L-5.5 416L8 425L11.5 427.5L12 429.5L13 433L13 434.5L12 436L10.5 438L11 438.5L10.5 439L4 449.5L2 452L1.5 452L0 454L0.5 454.5L0 455L-1.5 457.5L-2 458.5L-4.5 461.5L-7 465.5L-9 468.5L-9 469L-9.5 468.5L-11 470.5L-10.5 471L-10.5 471.5L-19 484.5L-19.5 485L-20 484.5L-21.5 487L-21 487L-21.5 488.5L-22 488.5L-23.5 488.5L-27.5 489.5L-29 490L-29.5 490L-33 487.5L-42 481.5L-46.5 479L-47 478.5L-46.5 478L-48.5 477L-49 477L-56 472.5L-63.5 467.5L-63 467.5L-65.5 466L-65.5 466.5L-70 463.5L-79.5 457.5L-79.5 457L-83 455L-83 454.5L-83.5 453L-84 449L-84.5 447.5L-84.5 447L-83.5 446ZM-70 449.5L-69 450.5L-68.5 449.5L-66.5 451L-67 451.5L-66 452L-65.5 451.5L-63.5 453L-64 453.5L-62 454.5L-62.5 455L-60 457L-57 458.5L-54.5 460.5L-54 460L-52 461L-52 460.5L-50 462L-50.5 462.5L-49.5 463L-49 462.5L-47 463.5L-47.5 464.5L-45.5 465.5L-46 466L-43.5 467.5L-41 469L-40.5 469.5L-38 471.5L-37.5 471L-35.5 472L-35 471.5L-33.5 472.5L-34 473L-32.5 474L-32.5 473.5L-30.5 474.5L-31 475L-29.5 476L-29 475.5L-28.5 476L-28 475L-27.5 475.5L-27 475.5L-26.5 474L-27 474L-26 472L-25 472.5L-24.5 471.5L-25 471L-24 469L-23.5 469.5L-22 467.5L-21.5 468L-20 465.5L-19.5 464.5L-18 462.5L-16.5 460L-17 459.5L-15.5 457.5L-16 457L-15 455.5L-14.5 456L-13.5 454.5L-14 454.5L-13 452.5L-12.5 453L-11 451L-10.5 451L-9 449L-7 446L-5.5 443.5L-6 443L-4.5 441L-5 440.5L-4 439L-3.5 439L-2.5 438L-3.5 437.5L-2 436L-1.5 436.5L-0.5 435L-1 434.5L-1 434L-1.5 433.5L-1 432.5L-3 431.5L-3.5 432L-5.5 431L-5 430L-6 429.5L-6.5 430L-8.5 429L-8 428.5L-9.5 427.5L-9 427L-11.5 425.5L-14 423.5L-16.5 422L-17 422L-19 421L-19.5 421.5L-21.5 420.5L-21 420L-22 419L-22.5 419.5L-24 418.5L-24 418L-26 416.5L-25.5 416L-28 414.5L-30 413L-31 412.5L-33.5 411L-33.5 411.5L-35.5 410L-36 410.5L-38 409.5L-37.5 409L-38.5 408L-39 409L-41 407.5L-40.5 407L-42 406L-42 407L-43 406.5L-43.5 407L-44 406.5L-45 408L-44 408.5L-45.5 410L-46 409.5L-47 411L-46 411L-47.5 413L-48 412.5L-49 414.5L-49.5 414L-51.5 417L-52 418L-53 419.5L-55 422L-54.5 422.5L-56 424.5L-55 425L-56.5 426.5L-57 426.5L-57.5 427L-57.5 427.5L-57 428L-58 429.5L-59 429L-60 431L-60.5 431L-62.5 433.5L-64 436L-66 439L-65.5 439L-66.5 441L-66 441.5L-67 443.5L-68 443L-68.5 444L-68 444.5L-69 446L-69.5 446L-70.5 447L-70 447.5L-70.5 448.5L-69.5 449L-70 449.5ZM-28 435L-17.5 442L-21.5 448L-32 441L-28 435ZM-24.5 429.5L-22.5 426.5L-18.5 429L-20.5 432L-24.5 429.5ZM57.5 413L71.5 391.5L73 389L74 388L77.5 382.5L78 382L84 372L89 365L96.5 363.5L102 367L123.5 381L135 388.5L150 398.5L151.5 406L150.5 407.5L146.5 413.5L134 433L132.5 435.5L130 439.5L116.5 459.5L109.5 461L109 461L107.5 460L101.5 456L97 453.5L93.5 451L82 443.5L61 429.5L55.5 426L54 418.5L57.5 413ZM67 420L69 421.5L69.5 420.5L75 424L77.5 425.5L77.5 426L88 432.5L90 434L95.5 437L95.5 437.5L100.5 440.5L103 442L108 445.5L107.5 446.5L109.5 448L110.5 448L112 446L111 445.5L114.5 440.5L116 438L116.5 437.5L123 427.5L124.5 425L131.5 414.5L133 412L136.5 407L137.5 407.5L139 405.5L139 404.5L136.5 403L136 404L131 400.5L128.5 399L128 398.5L118.5 392.5L118 392L115.5 390.5L105 383.5L103 382L97.5 378.5L98 377.5L97 377L96.5 377.5L95 376.5L93.5 378.5L94.5 379L91 384.5L89.5 386.5L89.5 387L88 389L84 395L83 397L82.5 397L81 399.5L74 410L72.5 412.5L72.5 413L69 417.5L68 417L67 419.5L67 420ZM1.5 506.5L2 505L3 504L4 504.5L5 503.5L4 502.5L4.5 502L5.5 500.5L6.5 501L9 497.5L14 500.5L17 502.5L21.5 505.5L28.5 510L30 511L33 513L34 513.5L38.5 516.5L45.5 521L47 522L50 524L50.5 524.5L54.5 527L57 523L58 522L65 511.5L65.5 510L69 504.5L71.5 501.5L73.5 498L75 496L77 493L77.5 492L79 489.5L78 489L75 486.5L68 482L66.5 481L63 479L62.5 478.5L57.5 475.5L57.5 475L50.5 471L49 469.5L46 468L45.5 467L42.5 465.5L41.5 465L39.5 468.5L39 468.5L35 475.5L33.5 477L31.5 480L31.5 480.5L28 485.5L23.5 492.5L22.5 494L20.5 497L20 498L15.5 495.5L13.5 494L11.5 492.5L12 491.5L10.5 490.5L14.5 484.5L12 483L11.5 483L16.5 475.5L29.5 455.5L34 448.5L35.5 449.5L36 448.5L37 449L39.5 451L40.5 451.5L40 452.5L47 457L45 460L44.5 460.5L48 463L49.5 460.5L50.5 459L48.5 457.5L51.5 453.5L54.5 455L60 459L65.5 462.5L68.5 464.5L86 476L85.5 476L83 480L81 479L80 481L79.5 481.5L78.5 483L82 485.5L82.5 484.5L84.5 481.5L89.5 485L91.5 486L92 485L96 488L95.5 489L97 490L92.5 497L79.5 516.5L77.5 519.5L63.5 540.5L63 541.5L58 538.5L57 540.5L58 541.5L56.5 543.5L55.5 543L54.5 544.5L54 544.5L46.5 539.5L41.5 536.5L36 533L30.5 529L27.5 527.5L8.5 515L1 510L1 509.5L2 508L0.5 507.5L1.5 506.5ZM16.5 511.5L17 510.5L17 510L17.5 509L14.5 507L14 507L11.5 511L15.5 513L16.5 511.5ZM22.5 480.5L24 481.5L24.5 482L27 478L26.5 478L24.5 477L24.5 476.5L23 475.5L20.5 479L22.5 480.5ZM32.5 523.5L33 522.5L34.5 520L31.5 518L29 521.5L28.5 522L32 524.5L32.5 523.5ZM33.5 463L35.5 464.5L37.5 462L38 461L35.5 459L34 458.5L31.5 462L33.5 463ZM49 535.5L52 531.5L51.5 531.5L48.5 529L47.5 530.5L47 531L46.5 531.5L46 533L45.5 533L49 535.5ZM65 528L64 527L63 526.5L61.5 525.5L59 529.5L59 530L63 532.5L65.5 528.5L65 528ZM65 474L66 472.5L66.5 472L67.5 470.5L67.5 470L64 467.5L64 468L63 469.5L62.5 470.5L61.5 471.5L61.5 472L65 474ZM70.5 512L72 513L73 513.5L74 514.5L74.5 514.5L77 511L76.5 511L75 510L74.5 509.5L73 508.5L70.5 512ZM83 496L83.5 496L84 496.5L85.5 497.5L86 497.5L88 494L87 493L84 491.5L83.5 492.5L82 495L83 496ZM81 12L83.5 11L96.5 3.5L99 2L103 0L112 -5.5L114.5 -6.5L124.5 -12L130.5 -1L134.5 6.5L136 9L136 9.5L138.5 13L144.5 24.5L146 27.5L145 28L136.5 32.5L134 34L128.5 37.5L128 37.5L121 41.5L118.5 43L118 43L114.5 45L111 47L105 50L102.5 51.5L96.5 55L95 52.5L87.5 39L86 36.5L85 34L78 22L77.5 21.5L77.5 20.5L77 20L77 19.5L77 19L77 18.5L77 17.5L77 17L77.5 16.5L77.5 16L77.5 15.5L78 15L78.5 14.5L78.5 14L79 13.5L79.5 13L80 12.5L80.5 12.5L81 12ZM89.5 21.5L93.5 29L95 32L96 34L99 39.5L100.5 41.5L102.5 40L109.5 36.5L113 34.5L116.5 32.5L123.5 28.5L132 24L132.5 23.5L131.5 21.5L129.5 18L128 15L127 14L126 11.5L121.5 3.5L122 3.5L121 1.5L119.5 2L117 3.5L109.5 7.5L105 10L104 11L101.5 12L96.5 15L88 19.5L89.5 21.5ZM118 13.5L119 15.5L117 23.5L115 25L113 24L112 22.5L114 14L116 13L118 13.5ZM124.5 63.5L126.5 67.5L128 69.5L126 71L121.5 73L121 73.5L120 74L119 74.5L119.5 76L120 76.5L121 78.5L122 80.5L123.5 83L124.5 84.5L125 85.5L125.5 86.5L129 93L129.5 94L130.5 93.5L131.5 93L138 89.5L140 88.5L142 87.5L143.5 86.5L146.5 85L151 92.5L151.5 93.5L151 94L148.5 95L147 96L145 97L144 97.5L136.5 102L126 108L123 102.5L119.5 96L116 90.5L112 83L106.5 73.5L105 71L111 67.5L121 62L123 61L124.5 63.5ZM130 57L132.5 55.5L133 55.5L137 53L139.5 51.5L146 48L148 47L148.5 46.5L154 43.5L155 43L156 45.5L160 53L163.5 59L165 61.5L166.5 64L175.5 80L174.5 80.5L167.5 84.5L166 85.5L165 86L160 88.5L151.5 93.5L151 92.5L150 91L149.5 90L147.5 86.5L146.5 85L158 78.5L160.5 77L162 76L160.5 73.5L158 69L156.5 67L156.5 66.5L155 64L152 58.5L151 56.5L151 57L150.5 57L147.5 58.5L142 62L138 64L134.5 66L133.5 66.5L131.5 67.5L128 69.5L126.5 67.5L126 66L124.5 63.5L123 61L130 57ZM123.5 540.5L124 539L125 539.5L126 538.5L125 538L125.5 537L127 535L127.5 534L128 533.5L131 529L134 524.5L135 523L136.5 520.5L137 520L137.5 518.5L138.5 517L146.5 515.5L152 519L152 519.5L151.5 520L153 521L153.5 520L158 523L162.5 526L163 526.5L162 527L163.5 528L164 527L166.5 528.5L167 529L168.5 530L173 533L172.5 534L171.5 535.5L170 538L167 542L166.5 543L164 541.5L164.5 540.5L164 540L160.5 538L160.5 537.5L159 536.5L158.5 536.5L152 532L148 529.5L145.5 528L144.5 528L144.5 528.5L136 541L135.5 541.5L134.5 543L134.5 543.5L132 547.5L133 548L131 550.5L123.5 545.5L121 544L123.5 540.5ZM170 537.5L172.5 534L173 533L175 534L178 536L182.5 539.5L199 550L196 554L198 555.5L197 557L200.5 559.5L195.5 567.5L184 585L183 584.5L182.5 584L174 578.5L188 557L182 553L179.5 551.5L171.5 546.5L166.5 543L170 537.5ZM109.5 581L105.5 578.5L105 577L104 572.5L103.5 570.5L104 570L104.5 569.5L105 568.5L105.5 568L105.5 567.5L107 565.5L111 559L114.5 554L115.5 552.5L116 552L116 551.5L116.5 550.5L117 550.5L117.5 549.5L118 548.5L120 545.5L121 544L121.5 544L122.5 545L124.5 546L127 547.5L131 550.5L129.5 552.5L130 553L129.5 553.5L128.5 555L127.5 556.5L127 557L127 557.5L125.5 559.5L123 563L122.5 564L121.5 565.5L121.5 566L120.5 567.5L119.5 568.5L118.5 570.5L117.5 570L117 571L117.5 571.5L119 572.5L122 574.5L123 575.5L123.5 575.5L124 575.5L125 576.5L130 580L132 581L132 581.5L132.5 581.5L133 581.5L134 582.5L134.5 583L136 583.5L136.5 584L138.5 585.5L136 590L134 592.5L133.5 593.5L133 594.5L131.5 593.5L125 589L123 588L122 589.5L116 585.5L114 584L115 582.5L110.5 579.5L110 580L109.5 581ZM6 195L16 193L18 200L19 200L19.5 201.5L23 201L30 233L39.5 233L40 200.5L40 199L40 195.5L48 195.5L57.5 195.5L57 203L58.5 203L58.5 206.5L62 206.5L62 233L72 233.5L67.5 226L80.5 217.5L92 238L104.5 260L110.5 270L106.5 272.5L105.5 273L105 273.5L105.5 274.5L108 273L111 278.5L101.5 284.5L96 275L92 268L88.5 261.5L82.5 252L82 251L83 250L82.5 248.5L81 249.5L80.5 249.5L80.5 250.5L68.5 250.5L66 246L64 246L64 241.5L36.5 241.5L36.5 246L36.5 246.5L28.5 246.5L28.5 247.5L24 247.5L24 246.5L23 246.5L22.5 246L17.5 246L17.5 245.5L16 240L12.5 225.5L6.5 227L-0.5 196.5L6 195ZM148 -25L159 -31.5L160.5 -32.5L161 -33L165 -35L167.5 -36.5L170.5 -38.5L172 -36L176 -29L177 -27L183.5 -15L184.5 -13L185 -12L189 -6L189.5 -4.5L190 -3.5L186.5 -1.5L184.5 -0.5L180.5 2L180 2L178.5 3L166.5 10L165 10.5L164.5 11L160.5 13.5L158.5 14.5L155 16.5L154 14.5L153 12.5L150 7L148.5 5L147.5 3L146.5 1L145.5 -1L143.5 -4.5L142 -6.5L141 -8.5L137 -16L136 -18L139.5 -20L141.5 -21.5L145 -23.5L145.5 -23.5L147.5 -25L148 -25ZM152 -9.5L156 -2L157 -1L159 3L160 2L175 -6.5L176.5 -7.5L172.5 -14L167 -24.5L165.5 -24L150.5 -15L149.5 -14.5L152 -9.5ZM178 51L180 50L181.5 49L184 48L184.5 48.5L189 56.5L191 60L195.5 57.5L199.5 55L201 57L205 63L200 66L198.5 67L197.5 67.5L197 68L196.5 68L194 69.5L187 73.5L184.5 69.5L183.5 67.5L183 66.5L181 63L180 61L179.5 60.5L179.5 60L179 60L178 57.5L177 55.5L176.5 54.5L175.5 53L178 51ZM207.5 51L208.5 50.5L204 42L203 40.5L202 38.5L202.5 38L203 37.5L204.5 36.5L205.5 36.5L208.5 34.5L209.5 34L210.5 33.5L211 34.5L211.5 35L212.5 37L213 38L214 39L214.5 40.5L216 43L217.5 46L219 48L221.5 53L222 54L220 55L215.5 57.5L208.5 61.5L205 63L204.5 62L203.5 60.5L201 57L199.5 55L207.5 51ZM169.5 38L170 37.5L172.5 36.5L175 35L176 34.5L177 33.5L177.5 33.5L180 32L181 33.5L190.5 28L189.5 26.5L192.5 24.5L193 24.5L194 24L195 23.5L197.5 22L199.5 20.5L200.5 20L202.5 19L205.5 24.5L206.5 26L207 27L208 28.5L209 30.5L210 33L207.5 34L203.5 36.5L201.5 37.5L201.5 38L199.5 33.5L198.5 32.5L194.5 35L193.5 35.5L185.5 40L185 40.5L181 42.5L182 44.5L183.5 47.5L183.5 48L181.5 49L180 50L178 51L175.5 53L175 52.5L175 52L173.5 50L173.5 49.5L172.5 47.5L172 46.5L171 45L167.5 39L169.5 38ZM204.5 -56L205 -56.5L212 -60.5L213 -61L213.5 -61.5L214.5 -62L216.5 -63L217.5 -63.5L219.5 -60L220.5 -58L221 -57.5L222 -55L222.5 -55L222.5 -54.5L223 -53.5L224 -52.5L228 -44.5L228.5 -44L229.5 -41.5L233 -35.5L234 -34L234 -33.5L235 -32L235.5 -31L237 -28.5L238 -27L239.5 -24L237.5 -23L235.5 -22L233 -20.5L227 -17.5L225 -16L222.5 -15L222 -14.5L220.5 -17L217 -23L215.5 -26L219 -28L220 -26L220.5 -25L226 -28L225.5 -28.5L221 -36L215 -48L214 -49.5L208.5 -46.5L205 -45L201.5 -51.5L200 -54L201 -54.5L203 -55.5L204.5 -56ZM201.5 -51L205 -45L198 -41L197 -40.5L196 -40L198 -37.5L202 -29.5L207 -21L208.5 -18.5L210 -19L210.5 -19L210 -19.5L214 -21.5L217 -23L220.5 -17L222 -14.5L217 -11.5L213 -9.5L204.5 -5L193.5 -24.5L191 -28.5L182.5 -44.5L200 -54L201.5 -51.5L201.5 -51ZM208.5 -31.5L212 -24.5L211.5 -24.5L208.5 -22.5L204.5 -29.5L208.5 -31.5ZM318.5 242.5L319.5 241L321 242L322 242.5L323 241L323.5 240.5L326 242L327.5 239.5L337.5 246L339.5 247.5L360.5 261L361.5 262L371.5 268.5L380.5 274.5L379 277L381.5 278.5L381 279L380 281L380.5 281.5L382 282.5L374 294.5L371.5 298.5L362 313L361 312L359 314.5L351.5 310L353.5 307L352 306L355 302L353.5 301L357 296L357.5 296.5L359 294.5L358 294L359.5 292.5L360 293L365 285L366 286L368.5 281.5L366 280L361.5 277L362 276.5L358 273.5L357.5 274.5L349.5 269.5L349 270L347.5 269L348 268L346 267L345.5 268L344 266.5L344.5 266L336.5 261L337 260L333 257.5L332.5 258L330.5 257L328 255L325.5 253.5L323 257.5L323.5 258L319.5 264L320.5 264.5L319.5 266L318.5 265.5L317.5 267.5L318 268L315 273L313.5 272.5L311.5 275.5L311 276.5L309.5 275.5L307.5 278.5L300 273.5L302 271L300.5 270L306 262L306.5 261L318.5 242.5ZM317 290.5L318 289.5L322 294L321 294.5L322.5 296.5L323.5 296L325 297.5L324 298L339 316L340 315.5L341.5 317L340.5 318L342 319.5L343 319L346.5 323.5L345.5 324.5L349 328.5L347.5 329.5L349.5 332L343 337.5L341 335L339.5 336L338 334.5L335.5 331.5L331.5 326.5L324 317.5L310.5 301.5L304 294.5L305.5 293.5L303.5 291L310.5 285L312.5 287.5L313.5 286.5L317 290.5ZM367 353.5L366 353L373 342L389 317.5L396.5 306L407 313L401.5 321L402.5 321.5L401.5 323.5L400.5 325L399.5 324.5L398 327L399 327.5L398 329L397 328.5L386.5 344L387.5 345L386 346.5L385.5 346L384 348L385 348.5L383.5 350.5L382.5 352L381.5 351.5L376 359.5L379 362.5L379.5 362L381 363.5L380.5 364L382 366L382.5 365.5L384 367L384 367.5L385.5 369L384.5 369.5L391 377L397 384.5L397.5 384L399 385.5L400.5 387L400 387.5L401.5 389.5L402 389L403.5 390.5L403 391L409 399L408 400L410 402.5L409 403L410.5 405L405 410L403.5 408L402.5 409L400 406.5L399 407L397.5 405.5L387.5 393.5L381 385.5L364 365.5L361 362L367 353.5ZM409.5 296.5L410.5 295.5L413 297.5L414 296L415.5 297.5L420.5 300.5L437.5 312L439.5 313L446.5 317.5L461.5 327.5L460.5 328.5L463.5 330.5L462.5 331.5L465 332.5L461 339L458.5 337.5L458 338.5L455.5 337L455 337L454.5 338L451.5 336L446 332.5L445.5 333.5L444 332.5L444.5 331.5L442.5 330.5L442 331L440 330L438 328.5L439 327.5L430.5 322.5L422.5 317L422 318L420 316.5L420 317L418.5 315.5L419 315L416.5 313.5L416 314L414.5 313L415 312L410 308.5L409 308L407 306.5L407.5 305.5L405 304L404.5 304L405.5 302.5L403.5 301.5L407.5 295L409.5 296.5ZM417.5 411L411 421L408.5 418L415 408.5L417.5 411ZM417 394L415.5 393L417.5 390.5L416.5 389.5L422 381.5L421 380.5L422 379L423.5 377L424.5 375L426 373L427 374L437.5 357.5L436.5 357L437.5 355L439 353.5L439.5 354L441 351.5L440.5 351L441.5 349.5L442.5 350L449 340L453 343L459.5 347L457 351L439.5 377.5L428.5 394.5L427 396.5L425.5 395.5L424 398L423 397.5L421.5 400L417.5 397L415.5 396L417 394ZM473.5 462.5L475.5 463.5L500.5 480L490.5 495L464 477.5L462.5 479.5L458.5 474L468.5 459L473.5 462.5ZM484 443L481 441L478 439L482 433L498 408.5L501.5 403L511.5 387.5L493 375L487.5 371.5L481 367L491 352L522 372.5L527.5 376L548 389.5L542 399L540.5 401.5L543.5 403.5L519.5 441L517.5 443.5L509 437.5L491 465L476 455L484 443ZM510.5 434.5L534 398L528.5 394.5L516.5 412.5L513 418.5L504.5 431L510.5 434.5ZM202.5 440L207.5 436L209.5 434.5L220 426L223.5 430L239 449L245 456L248.5 460L245.5 462.5L239.5 467.5L238 469L237.5 469L235.5 470.5L235 471.5L231 474.5L227 470L220 461.5L219 462.5L208 449.5L202 442.5L201 441.5L202.5 440ZM454.5 139L454.5 138.5L454 138L488 131L488.5 131.5L488.5 132.5L493.5 131.5L494 133.5L496 133L499 132L503 131.5L503.5 131.5L503 129L502.5 126.5L500.5 125.5L499.5 127L498 126L495 124L494.5 125L489 121.5L484 118L477 113.5L477 114L466.5 107L466.5 106.5L463 104L463.5 104L457 99.5L459 97L459 96.5L462 92L463.5 89.5L464 90L468.5 93L469 93L471 95L471.5 95L474.5 97L474 97.5L473.5 98L478 101L482 103.5L482.5 103L483 102.5L486 104.5L488.5 106L489 106.5L491.5 108L491 109L491 109.5L496.5 113L497 112.5L497.5 112L499.5 113L502 115L504.5 116.5L505 117L504.5 117.5L504 118L507.5 120.5L508.5 119L513.5 122.5L512 124.5L514 124L514 125.5L516 125.5L516.5 127L518 127L518.5 128.5L520 128.5L521 128L522 133.5L521 134L521.5 135.5L519.5 136L520 137.5L516.5 138.5L501 141.5L500.5 140L495.5 141.5L492.5 142L492.5 142.5L493 143L492 143.5L489.5 144L488.5 144L486.5 144.5L486 144L486 143L478 145L478 145.5L478 146L476 146.5L475.5 147L473 147.5L472.5 147.5L470 148L470 147L469.5 146.5L461 148.5L461 149L461.5 150L459 150.5L458.5 150.5L455.5 151L455 151L450 152L449.5 152L449 150L447 140.5L454.5 139ZM450.5 231.5L455.5 230.5L461.5 229.5L467 228L468.5 228L473 227L485.5 224.5L491.5 223L497 222L503 220.5L518 217.5L530 215L538 213L542.5 220L538 226.5L531.5 237L527 243.5L523 249.5L523 250L520.5 253.5L520 255L519.5 255L519.5 255.5L516.5 259.5L516.5 260L513 265L507.5 273.5L504 278.5L504 279L501 283.5L500 285L498 288.5L497.5 288.5L493.5 295L491 299L487.5 304.5L486 307L484 307L482.5 307.5L481.5 307.5L480 308L478 308.5L476 307L475.5 307L470.5 303.5L466 300.5L460 296.5L459.5 296.5L454.5 293L450 290L445 286.5L436.5 281L431 277.5L426.5 275L426.5 274.5L421 271.5L415 267L408.5 263L398 256L391 251.5L392.5 244L400.5 242L413 239.5L428 236.5L434 235L439.5 234L445.5 232.5L450.5 231.5ZM411 252L420.5 258.5L421.5 257L425.5 260L426 259L443.5 270.5L443 271L451.5 276.5L452 276L469 287L468.5 288L473 290.5L478 294L477 295L478.5 296L479 296L480 296L480.5 295.5L481.5 294L480.5 293.5L483.5 288.5L486 284L485.5 283.5L487.5 281L495 269.5L497 266.5L497.5 267L503 258.5L502.5 258L513.5 241L514.5 241.5L517 237L518.5 238L524.5 228.5L525 228L524 227L523.5 227L512.5 229.5L513 231L508 232L508 232.5L488 237L488 236L478 238L478 239L458 243L458 242.5L453 243.5L448 244.5L448 245L428 249.5L428 248.5L423 249.5L422.5 248L411.5 250.5L411 250.5L410.5 252L411 252ZM472 273L474.5 270L477.5 272L475 275L472 273ZM484.5 254L490.5 244.5L497 248.5L491 258L484.5 254ZM393.5 133.5L395.5 131L393 129.5L393.5 129L393 129L396 124.5L397 123L402 115L402.5 115L403.5 113.5L405.5 115L406.5 114L404.5 112.5L404.5 112L404 112L407 108L407.5 107L408 106L411.5 100.5L413 98L413.5 98.5L416 100L417.5 97L415.5 95.5L415 95L418 91L419 89L420.5 87L426.5 78L429 74.5L429 74L432 73.5L434 73L437 72.5L441 75L444.5 77L452 82L453.5 83L455 84L463.5 89.5L462 92L460 95L457 100L454.5 98L454 99L451.5 97L451 97.5L449.5 96.5L449 96.5L446.5 95L444.5 93.5L445 93L442 91L442.5 90L436 86L436 85L435 85.5L435.5 86.5L431.5 92.5L432 92.5L430 95.5L430.5 96L429.5 98L428 100.5L426.5 102.5L426 102L424 105L423.5 104.5L420.5 109.5L421 109.5L419 112.5L419.5 113L418.5 115L416.5 117.5L415.5 119.5L414.5 119L413 122L412 121.5L409 126L409.5 126.5L408 129.5L408.5 130L407 132L405.5 134L404.5 136.5L403.5 136L401.5 139L401 138.5L397 145L397.5 145.5L400 149L400.5 150L407.5 148.5L407.5 148L411 147.5L410.5 146.5L413 146L416 145.5L418.5 145L418.5 146L422 145L422 145.5L427.5 144.5L427.5 144L431 143L431 142.5L433.5 142L436 141L436.5 141L438.5 141L438.5 141.5L441.5 141L442 141.5L447 140.5L449 149.5L445 150L445.5 152.5L445.5 153L444 153.5L442.5 153.5L440 154L436 155L433.5 155.5L424.5 157.5L424.5 157L424 154.5L420.5 155L421 158L420.5 158.5L418.5 158.5L416 159L415 159.5L414 159.5L411.5 160L407.5 161L395.5 163.5L395 162L394.5 162.5L393 161L392.5 161L390 157L386.5 152L384 148L384.5 148L383.5 146.5L384 145.5L382.5 144.5L391 132L391.5 132L393.5 133.5ZM557.5 60L558 59L560.5 56L564 50.5L571 55L576.5 58.5L578 59.5L590 67.5L590.5 67.5L592 68.5L597 72L599 73L613 82.5L619.5 87L627 91.5L623 97.5L621.5 96L619.5 99.5L621 100.5L620 102L615 103L612 103.5L611 102.5L607.5 100.5L605.5 99L602 97L590 89L586.5 86.5L584.5 85.5L581 83L576.5 80L569 75L565.5 73L564 71.5L563.5 71.5L560.5 69.5L559 68.5L558.5 67.5L558.5 66.5L557.5 60.5L557.5 60ZM500.5 -35L508.5 -47.5L516.5 -49L539.5 -34L539 -33L541 -32L541.5 -32.5L557.5 -22L563 -18.5L562 -17.5L565 -15.5L565.5 -17L569.5 -14L571.5 -6.5L562.5 7L562.5 7.5L559.5 5.5L559.5 6L562 8L557 16L541 5.5L543.5 1.5L542.5 1L548 -7L518.5 -26L513.5 -18.5L507 -17L494 -25.5L500.5 -35ZM543 36.5L536.5 47L528.5 48.5L527 47.5L525 46.5L505.5 33.5L503.5 32.5L500 30L498 28.5L478.5 16L477 14.5L475.5 13.5L473.5 6L480.5 -4.5L486.5 -0.5L488.5 1L508 13.5L509.5 15L513.5 17L515.5 18.5L535 31.5L537 32.5L543 36.5ZM542 344L547 337L553 340.5L553.5 341L556 343L556.5 343L562 347L562.5 346.5L563 346L566 341.5L567 339.5L569.5 336L572.5 331.5L584 339L581 343.5L579 347L576.5 350.5L572.5 357L569.5 361.5L568.5 361.5L566 360L561.5 357L557.5 354.5L554.5 358.5L544.5 352L539.5 348.5L542 344ZM553 319L555.5 315L559.5 317.5L557 321.5L553 319ZM510.5 315L510.5 314.5L517 305L517 304.5L521 299L521 298.5L523.5 294.5L524 294L527.5 289L527.5 288.5L531 283L531.5 283L537.5 273L538 273L541.5 267L549.5 265.5L553 268L555 269L565 276L571 279.5L571 280L576 283L576.5 283.5L581 286L581 286.5L585.5 289.5L587 290L594 294.5L596.5 296.5L597 296.5L602.5 300.5L604.5 308L600.5 314L598 317.5L597.5 319L587 335L585.5 334L577 328.5L580 323L580.5 323.5L584.5 318L584 317.5L590 308.5L590 308L590 306.5L589.5 306L588.5 305.5L580 300L580.5 299.5L575 296L574.5 296.5L564.5 289.5L565 288.5L559.5 285L558.5 286L550 280.5L549.5 280L549 279.5L547.5 280L547 280.5L541 289.5L540 289L536.5 294.5L537.5 295L531 305.5L530 305L526 310.5L527 311L521 320L520.5 321L521 322L522 323L525.5 325L530.5 328.5L536.5 332.5L541.5 335.5L539.5 339L535 345.5L524.5 339L519 335.5L514 332L508.5 328.5L508.5 328L508 326.5L506.5 320.5L508.5 317.5L510.5 315ZM557 312L564.5 317L563 319L555.5 314L557 312Z"/>
+<g class="rotulos"><text class="r c1" transform="translate(225 265) rotate(-58)" text-anchor="middle" dy="0.35em">Avenida de la Gavia</text><text class="r c2" transform="translate(330 430) rotate(31)" text-anchor="middle" dy="0.35em">Avenida del Cerro Milano</text><text class="r c2" transform="translate(400 120) rotate(33)" text-anchor="middle" dy="0.35em">Avenida del Ensanche de Vallecas</text><text class="r c3" transform="translate(150 100) rotate(-25)" text-anchor="middle" dy="0.35em">Avenida de la Villa de Vallecas</text><text class="r c3" transform="translate(92 386) rotate(-13)" text-anchor="middle" dy="0.35em">Canencia de la Sierra</text></g>
+<g class="cota" transform="translate(291.5 252.2) rotate(-48.8)"><line class="cota-l" x1="-230.1" y1="0" x2="228.1" y2="0" pathLength="1"/></g>
+<g class="metro" transform="translate(449.0 72.5)"><rect x="-9" y="-9" width="18" height="18" rx="3"/><text text-anchor="middle" dy="0.36em">M</text></g>
+<g class="portal" transform="translate(134.0 432.0)"><circle class="onda" r="11"/><circle class="aro" r="11"/></g>
+<g class="et-metro" transform="translate(435.0 56.5)"><text text-anchor="end">Metro La Gavia</text></g>
+<g class="et-cota" transform="translate(317.5 266.2)"><text text-anchor="middle"><tspan data-cifra>480</tspan> m</text></g>
+<g id="norte"><path d="M0 -12L5 4L0 1L-5 4Z"/><text y="18" text-anchor="middle">N</text></g>
+<g id="escala"><line x1="0" y1="0" x2="50" y2="0"/><line x1="0" y1="-3" x2="0" y2="3"/><line x1="50" y1="-3" x2="50" y2="3"/><text x="25" y="-6" text-anchor="middle">50 m</text></g>
+</svg>
+<!-- plano: fin -->
+        <figcaption>Plano orientativo, dibujado sobre el Catastro.</figcaption>
+      </figure>
+      <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Fisioterapia%20La%20Gavia%2C%20Avenida%20de%20la%20Gavia%2070%2C%2028051%20Madrid" target="_blank" rel="noopener"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-googlemaps"/></svg>Abrir en Google Maps<span class="vh"> (se abre en una pestaña nueva)</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sim envuelve">
+  <span>Fisioterapia La Gavia, Ensanche de Vallecas</span>
+  <span><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
+</footer>
+
+<p class="aviso" role="status" aria-live="polite"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-train-front-tunnel" viewBox="0 0 24 24"><path d="M2 22V12a10 10 0 1 1 20 0v10" /> <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" /> <path d="M10 15h.01" /> <path d="M14 15h.01" /> <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" /> <path d="m9 19-2 3" /> <path d="m15 19 2 3" /></symbol><symbol id="i-googlemaps" viewBox="0 0 24 24"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /></symbol></svg>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('incrustada');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!quieto) document.documentElement.classList.add('vivo');
+(() => {
+  const $ = s => document.querySelector(s);
+  const aviso = $('.aviso'); let t;
+  const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4800); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
+
+  // la foto de la persona (IA): si no ha llegado, la pared de su recepción; si llega, el rótulo lo dice
+  const fp = $('#foto-persona');
+  const sinPersona = () => { fp.onerror = null; fp.src = 'img/pared.jpg'; fp.width = 1400; fp.height = 799; fp.alt = 'El trazo granate pintado en la pared de la recepción de la clínica.'; };
+  fp.addEventListener('error', sinPersona);
+  fp.addEventListener('load', () => { if (fp.src.includes('consulta')) $('#rotulo').textContent = 'Simulación de Covalente para Fisioterapia La Gavia. Fotos creadas con IA.'; });
+  if (fp.complete && fp.naturalWidth === 0) sinPersona();
+
+  // a qué viene: los tres hilos del trazo, con quién lo trata (su página de especialidades) y su tarifa publicada
+  const M = [
+    {n:'Fisioterapia', q:[['Masaje terapéutico y punción seca','El equipo'],['Osteopatía y ATM','Luz'],['Suelo pélvico','Annabel'],['Deportiva y respiratoria','Sergio']],
+     b:[[1,50],[5,225],[10,425]], u:'sesión'},
+    {n:'Pilates e hipopresivos', q:[['Pilates suelo','Annabel'],['Pilates mat','Luz'],['Hipopresivos','El equipo']],
+     b:[[1,40],[2,65]], u:'mes', dias:true},
+    {n:'Drenaje y presoterapia', q:[['Drenaje linfático manual','Luz'],['Tratamiento neurológico','Luz'],['Masaje anticelulítico','El equipo']],
+     b:[[1,55],[5,250],[10,470]], u:'sesión'}
+  ];
+  const hilos = [...document.querySelectorAll('.trazo .hilo')], trazo = $('#trazo');
+  const ondas = ['M0 7C9 1 15 1 22 7S29 13 34 7','M0 7C8 13 15 13 22 7S29 1 34 7','M0 9C10 9 14 3 22 3S30 9 34 9'];
+  const mot = $('#motivos');
+  mot.innerHTML = M.map((m, k) => `<button type="button" aria-pressed="false" data-k="${k}"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="${ondas[k]}"/></svg>${m.n}</button>`).join('');
+  const fmt = v => (Math.round(v * 100) / 100).toLocaleString('es-ES', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}) + ' €';
+  let actual = 0, nb = 0;
+  const cuenta = (el, de, a) => {
+    if (quieto || de === a) { el.textContent = fmt(a); return; }
+    const t0 = performance.now(), d = 520;
+    const paso = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(k < 1 ? Math.round(de + (a - de) * e) : a); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
+  let ultimo = 50;
+  const ponBono = j => {
+    nb = j; const m = M[actual], [n, p] = m.b[j];
+    $('#bono-elige').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === j)));
+    const tot = m.dias ? 2 : 10;
+    $('#hilo-bono').innerHTML = Array.from({length: tot}, (_, i) => `<i class="${i < n ? 'si' : ''}"></i>`).join('');
+    const unidad = m.dias ? p : p / n;
+    cuenta($('#precio-b'), ultimo, unidad); ultimo = unidad;
+    $('#precio-t').textContent = m.dias ? (n === 1 ? 'al mes, un día a la semana' : 'al mes, dos días a la semana') : (n === 1 ? 'la sesión' : `la sesión, en el bono de ${n} (${fmt(p)})`);
+  };
+  const elige = k => {
+    actual = k; const m = M[k];
+    mot.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+    trazo.classList.add('eligiendo'); hilos.forEach((h, i) => h.classList.toggle('si', i === k));
+    $('#quien').innerHTML = m.q.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+    $('#bono-elige').innerHTML = m.b.map(([n], j) => `<button type="button" aria-pressed="false">${m.dias ? (n === 1 ? 'Un día a la semana' : 'Dos días') : (n === 1 ? 'Una sesión' : 'Bono de ' + n)}</button>`).join('');
+    $('#bono-elige').querySelectorAll('button').forEach((b, j) => b.addEventListener('click', () => ponBono(j)));
+    ponBono(0);
+  };
+  mot.addEventListener('click', e => { const b = e.target.closest('button'); if (b) elige(+b.dataset.k); });
+  elige(0);
+  // el trazo se dibuja al entrar (arcos y después los tres hilos), y el primero queda elegido
+  if (!quieto) requestAnimationFrame(() => requestAnimationFrame(() => trazo.classList.add('dibujado')));
+
+  // la semana: elegir el día y la franja; el mensaje de WhatsApp lleva el motivo, el día y la franja
+  const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], CORTO = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const ABRE = [[540,840],[960,1260]];
+  const madrid = () => { try {
+      const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
+      const g = k => p.find(x => x.type === k).value; return {dia: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), m: +g('hour') * 60 + +g('minute')};
+    } catch (x) { const d = new Date(); return {dia: (d.getDay() + 6) % 7, m: d.getHours() * 60 + d.getMinutes()}; } };
+  const ya = madrid(), sem = $('#semana');
+  sem.innerHTML = DIAS.map((d, i) => `<div class="dia${i === ya.dia ? ' hoy' : ''}${i > 4 ? ' finde' : ''}"><h3><abbr title="${d}" style="text-decoration:none">${CORTO[i]}</abbr></h3>` +
+    (i < 5 ? `<button class="franja" type="button" aria-pressed="false" data-d="${i}" data-f="0" aria-label="${d} por la mañana, de 9:00 a 14:00">9:00<span class="a"> a</span><br>14:00<small>mañana</small></button><button class="franja" type="button" aria-pressed="false" data-d="${i}" data-f="1" aria-label="${d} por la tarde, de 16:00 a 21:00">16:00<span class="a"> a</span><br>21:00<small>tarde</small></button>`
+      : '<span class="cerrado">Cerrado</span>') + '</div>').join('');
+  const fr = [...sem.querySelectorAll('.franja')]; let franja = null;
+  fr.forEach(b => b.addEventListener('click', () => {
+    fr.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    franja = DIAS[+b.dataset.d].toLowerCase() + (b.dataset.f === '0' ? ' por la mañana' : ' por la tarde');
+    $('#pedir-t').textContent = `${M[actual].n}, el ${franja}.`;
+  }));
+  $('#pedir').addEventListener('click', () => avisa(franja
+    ? `En su web, esto abriría WhatsApp con el mensaje escrito: Hola, quería cita de ${M[actual].n.toLowerCase()} el ${franja}. La clínica le confirma la hora.`
+    : 'Primero toque una franja de la semana. En su web, el mensaje de WhatsApp saldría con lo que eligió arriba, el día y la franja.'));
+  (() => { const e = $('#estado'), s = e.querySelector('span'), hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    const hoy = ya.dia < 5 ? ABRE : [];
+    const tr = hoy.find(([a, b]) => ya.m >= a && ya.m < b);
+    if (tr) { e.classList.add('abierto'); s.textContent = `Abierto ahora. Cierra a las ${hm(tr[1])}`; return; }
+    const NOM = ['el lunes','el martes','el miércoles','el jueves','el viernes'];
+    const sig = hoy.find(([a]) => a > ya.m);
+    if (sig) { s.textContent = `Cerrado ahora. Abre hoy a las ${hm(sig[0])}`; return; }
+    const d = ya.dia >= 4 ? 0 : ya.dia + 1; s.textContent = `Cerrado ahora. Abre ${d === ya.dia + 1 ? 'mañana' : NOM[d]} a las 9:00`; })();
+  const pon = () => sem.classList.add('puesta');
+  if ('IntersectionObserver' in window && !quieto) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); fr.forEach((b, k) => b.style.transitionDelay = (k * 45) + 'ms,' + (k * 45) + 'ms,0ms'); pon(); } }, {threshold: .3}); io.observe(sem); } else pon();
+
+  // el plano: la cota se tiende del metro a la puerta y la puerta late
+  const plano = $('#plano');
+  if (plano) {
+    const ajusta = () => { const movil = innerWidth <= 860, v = (movil ? plano.dataset.movil : plano.dataset.ancho).split(' ').map(Number);
+      plano.setAttribute('viewBox', v.join(' ')); plano.style.aspectRatio = v[2] + ' / ' + v[3];
+      $('#norte').setAttribute('transform', `translate(${v[0] + v[2] - 24} ${v[1] + 28})`); $('#escala').setAttribute('transform', `translate(${v[0] + 20} ${v[1] + v[3] - 18})`); };
+    ajusta(); addEventListener('resize', ajusta);
+    const cota = plano.querySelector('.cota-l'), onda = plano.querySelector('.portal .onda');
+    const tiende = () => { if (quieto) return; cota.style.transformBox = 'fill-box'; cota.style.transformOrigin = '0 50%'; cota.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 900, easing: 'cubic-bezier(.16,1,.3,1)'}).onfinish = () => onda.classList.add('late'); };
+    if ('IntersectionObserver' in window && !quieto) { const io2 = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io2.disconnect(); tiende(); } }, {threshold: .4}); io2.observe(plano); }
+  }
+})();
+</script>
+<script src="../../comun/contar-cifras.js" defer></script>
+</body>
+</html>
