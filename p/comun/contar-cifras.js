@@ -1,5 +1,5 @@
 // Cifras que se cuentan hasta llegar a su número (Covalente, Dirección, 9/12/2026).
-// Gabriela, 9/12: «que los números se animen, que se cuenten hasta llegar a la cifra, así en todas».
+// la Dirección, 9/12: «que los números se animen, que se cuenten hasta llegar a la cifra, así en todas».
 //
 // Uso: <span class="cifra" data-cifra>1.936</span>, <b data-cifra>98 %</b>, <span data-cifra>+25</span>, <span data-cifra>4,9</span>.
 // - El HTML lleva SIEMPRE la cifra final: sin JavaScript, con movimiento reducido o en una captura sin desplazar, se lee el número bueno.

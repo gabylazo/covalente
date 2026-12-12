@@ -15,7 +15,7 @@
      Tercera vuelta: la portada la mandan las fotos; entrada orquestada (el símbolo, la foto que se abre desde la cruz, las fotos pequeñas, el aviso y la vuelta del reloj);
      Cuarta pasada (8/12): el horario en placa, con el estado primero; las campañas, en listado fino. Cómo llegar: plano a escala con la cartografía
      del Catastro (INSPIRE, CC BY 4.0; ../mapa/dibujar-plano.py); el que se hizo antes con el callejero de datos.madrid.es se quitó (su descarga no estaba permitida). Solo transform, opacity, clip-path y stroke-dashoffset.
-     Cuarta vuelta (9/12, Gabriela: «el horario no se entiende y está escondido; en cómo llegar hay muchos datos que atormentan»; «los relojes no me encantan»): fuera el reloj de 24 horas;
+     Cuarta vuelta (9/12, la Dirección: «el horario no se entiende y está escondido; en cómo llegar hay muchos datos que atormentan»; «los relojes no me encantan»): fuera el reloj de 24 horas;
      el horario, en una sección propia después de la portada: la semana en siete columnas, la clínica en franjas rosas con sus horas y la asistencia por teléfono en verde claro, con hoy marcado.
      Cómo llegar: el plano, la dirección y la parada de autobús más cercana a la puerta (datos abiertos del CRTM), con sus metros medidos en el plano. Cifras que se cuentan: ../../comun/contar-cifras.js.
      Con movimiento reducido, todo quieto en su estado final. Los botones de llamar, escribir o pedir cita no llaman ni escriben a nadie: dicen lo que harían en su web. -->
@@ -159,7 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .norte path{fill:var(--noche)}
 .plano .norte text,.plano .escala text{font:600 12px var(--sans);fill:var(--noche)}
 .plano .escala path{fill:none;stroke:var(--noche);stroke-width:1.3}
-/* plano más pequeño (Gabriela, 8/12): 500 px a 1440, encuadrado en la colonia y con los rótulos subidos para que pasen de 11 px */
+/* plano más pequeño (la Dirección, 8/12): 500 px a 1440, encuadrado en la colonia y con los rótulos subidos para que pasen de 11 px */
 .plano .rotulos text{font-size:11px}.plano .rotulos .mayor{font-size:13.5px}
 .plano .parada circle{fill:var(--hondo)}
 .plano .parada use{color:#FBF5F2}
@@ -167,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .r-parada{font:700 12px var(--sans);fill:var(--hondo);paint-order:stroke;stroke:#FDF9F7;stroke-width:3px;stroke-linejoin:round}
 .parada-l{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:17px;color:var(--noche)}
 .parada-l .ico{color:var(--hondo)}
-/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (Gabriela, 9/12); el plano sigue siendo nuestro */
+/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12); el plano sigue siendo nuestro */
 .gmaps{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:18px;padding:0 20px;border-radius:3px;background:linear-gradient(#FFFFFF,#F8ECE8);color:var(--noche);font:600 17px/1.1 var(--sans);text-decoration:none;
   box-shadow:0 1px 0 #fff inset,0 2px 0 var(--rosa),0 12px 22px -14px rgb(23 26 33/.5);transition:transform 120ms var(--entra)}
 .gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}

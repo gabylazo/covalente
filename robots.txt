@@ -1,4 +1,4 @@
-# covalente.eu, robots (Covalente, 10/12/2026). Decisión de Gabriela: abiertos los buscadores y los robots que citan
+# covalente.eu, robots (Covalente, 10/12/2026). Decisión de la Dirección: abiertos los buscadores y los robots que citan
 # (Google, Bing, ChatGPT search, Claude, Perplexity, Apple); cerrados los que solo recogen textos para entrenar IA.
 User-agent: GPTBot
 User-agent: ClaudeBot
