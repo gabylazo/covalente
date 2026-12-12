@@ -56,6 +56,7 @@
   }), { threshold: 0.4 });
   datos.forEach((d, el) => {
     el.textContent = d.pre + fmt(d.desde, d.dec, d.miles) + d.suf;
+    el.setAttribute('aria-label', d.txt);   // 12/12: mientras espera a cero, el lector de pantalla oye la cifra de verdad
     io.observe(el);
   });
 })();
