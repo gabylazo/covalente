@@ -18,20 +18,37 @@
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Tapicería Artesanal Marchal (b_tapiceriamarchal.wixsite.com), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md.
      Lo de Covalente, en ../comun/. Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/: la M del capitoné, en Gilda Display y Work Sans, OFL).
-     Foto de IA prevista: sim/img/taller.jpg (prompt en prompts/foto-1.txt). Cuando llegue, añadir al rótulo la frase: Foto del taller creada con IA. Y descomentar la línea de IA del pie. -->
+     Foto de IA prevista: sim/img/taller.jpg (prompt en prompts/foto-1.txt). Cuando llegue, el rótulo y el pie dicen solos que está creada con IA (el script del final). 12/12/2026: marca nueva (marca/hacer-marca.py; las tres propuestas, en marca/opciones.html) y fotos mejoradas con FLUX 3 klein (retoque-ia/). -->
 <style>
+@font-face{font-family:"Josefin Sans";src:url("sim/fuentes/JosefinSans-wght.woff2") format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("sim/fuentes/FiraSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 .ico.lleno{fill:currentColor;stroke:none}
-.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%%,460px);height:auto;justify-self:center}
-.kit .piezas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.5fr);gap:16px;align-items:end}
-.kit .piezas img{width:100%%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
-.kit .piezas .app{border-radius:22%%}
-.kit .texto{display:grid;gap:var(--e3)}
-.paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--e2)}
-.paleta li{min-height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:19px;font-weight:700;line-height:1.25}
+.kit{margin-top:var(--e6);display:grid;gap:var(--e5)}
+.kit .lamina{padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px);display:grid;gap:clamp(32px,4vw,56px);background:#EFE8DC}
+.kit .logo-grande{width:min(100%,620px);height:auto;justify-self:center}
+.kit .piezas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.42fr);gap:clamp(16px,2.4vw,32px);align-items:end}
+.kit .piezas img{width:100%;height:auto;display:block;box-shadow:0 22px 40px -26px rgb(34 26 30/.6),0 3px 8px -5px rgb(34 26 30/.35)}
+.kit .piezas .app{border-radius:22%}
+.kit .versiones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.kit .versiones figure{display:grid;place-items:center;align-content:center;min-height:200px;padding:28px 12px;color:#221A1E;min-width:0}
+.kit .versiones figure.oscura{color:#EFE8DC}
+.kit .versiones img{width:auto;max-width:100%;height:auto;max-height:110px}
+.kit .versiones figcaption{grid-row:2;margin-top:16px;font-size:16px;color:inherit}
+.kit .versiones .fav{display:flex;align-items:end;justify-content:center;flex-wrap:wrap;gap:10px;max-width:100%}
+.kit .versiones .fav img{flex:none}
+.kit .texto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--e4) clamp(32px,5vw,80px);align-items:start}
+.kit .texto .d{font-size:18px}
+.paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:var(--e2)}
+.paleta li{min-height:104px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:17px;font-weight:700;line-height:1.25}
 .paleta b{font-weight:700}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%%}}
+.letras{margin-top:var(--e3);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.letras li{padding:18px 20px;background:#EFE8DC;color:#221A1E;display:grid;gap:6px}
+.letras .muestra{font-size:44px;line-height:1}
+.letras .muestra.jos{font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.08em}
+.letras .muestra.fira{font-family:"Fira Sans",sans-serif}
+.letras span:last-child{font-size:16px}
+@media (max-width:900px){.kit .texto{grid-template-columns:1fr}.kit .versiones{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%}.letras{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -75,7 +92,7 @@
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Tapicería Artesanal Marchal. Se puede tocar.</span>
+      <span>Simulación de Covalente para Tapicería Artesanal Marchal. Se puede tocar. Las fotos de su web están mejoradas con IA y su sofá con otras telas está recreado con IA.<span class="ia-taller" hidden> La foto del taller está creada con IA.</span></span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -88,15 +105,27 @@
     </div>
 
     <div class="kit">
-      <div class="lamina" style="background:#F1ECE3">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Marchal: un panel acolchado en el que los pliegues y los cinco botones de un capitoné dibujan la M; al lado, Marchal y Tapicería artesanal." width="487" height="120">
-        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de visita en lino con el logo, el teléfono y la dirección, y un canto berenjena." width="850" height="550" loading="lazy"><img src="marca/pieza-etiqueta.svg" alt="La etiqueta de tela berenjena que va cosida bajo cada mueble: Hecho a mano en Julián Romea, Madrid." width="700" height="300" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: la M del capitoné en lino sobre berenjena." width="512" height="512" loading="lazy"></div>
+      <div class="lamina">
+        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Marchal: dos muestras de tela cortadas con tijeras de picos, una berenjena delante y otra color yute detrás, y al lado MARCHAL en mayúsculas con Tapicería artesanal en Chamberí debajo." width="551" height="120">
+        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de visita en lino con el logo, el teléfono y la dirección, y el canto derecho en berenjena cortado con tijeras de picos." width="850" height="550" loading="lazy"><img src="marca/pieza-etiqueta.svg" alt="La etiqueta de tela berenjena que va cosida bajo cada mueble, con el símbolo y Hecho a mano en Julián Romea, Madrid." width="760" height="300" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: las dos muestras de tela, en lino y yute, sobre berenjena." width="512" height="512" loading="lazy"></div>
+      </div>
+      <div class="versiones" aria-label="Versiones de la marca">
+        <figure style="background:#EFE8DC"><img src="marca/logo-apilado.svg" alt="Versión apilada: el símbolo encima del nombre." width="362" height="240" loading="lazy"><figcaption>Apilada</figcaption></figure>
+        <figure style="background:#4A2D4F;color:#EFE8DC" class="oscura"><img src="marca/logo-claro-corto.svg" alt="Versión clara sobre berenjena, sin el lema." width="551" height="120" loading="lazy"><figcaption>Sobre berenjena</figcaption></figure>
+        <figure style="background:#FFFFFF"><img src="marca/logo-negro.svg" alt="Versión en una sola tinta negra." width="551" height="120" loading="lazy"><figcaption>Una tinta</figcaption></figure>
+        <figure style="background:#EFE8DC"><span class="fav"><img src="marca/pieza-perfil.svg" alt="Foto de perfil redonda con el símbolo." width="72" height="72" style="width:72px;height:72px" loading="lazy"><img src="marca/favicon.svg" alt="Icono de la pestaña, a 32 px." width="32" height="32" style="width:32px;height:32px" loading="lazy"><img src="marca/favicon.svg" alt="Icono de la pestaña, a 16 px." width="16" height="16" style="width:16px;height:16px" loading="lazy"></span><figcaption>Perfil y pestaña</figcaption></figure>
       </div>
       <div class="texto">
-        <p class="antetitulo">Su marca nueva</p>
-        <h3 class="t3">La M, cosida como un capitoné</h3>
-        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#F1ECE3;color:#2A221D;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Lino</b>#F1ECE3</li><li style="background:#2A221D;color:#F1ECE3"><b>Hilo</b>#2A221D</li><li style="background:#6A4C7A;color:#FFFFFF"><b>Berenjena</b>#6A4C7A</li><li style="background:#DCD2C2;color:#2A221D"><b>Crudo</b>#DCD2C2</li></ul>
-        <p style="font-size:16px">Letras: Gilda Display y Work Sans, de licencia libre.</p>
+        <div>
+          <p class="antetitulo">Su marca nueva</p>
+          <h3 class="t3" style="margin-top:8px">Dos muestras de tela: la de hoy y la nueva</h3>
+          <p class="d j" style="margin-top:16px">Cortadas con tijeras de picos, como las de su muestrario. Es lo que hace un retapizado: su mueble de siempre, con otra tela.</p>
+        </div>
+        <div>
+          <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#DACDBC;color:#221A1E"><b>Lino crudo</b>#DACDBC</li><li style="background:#EFE8DC;color:#221A1E;box-shadow:inset 0 0 0 1px #D3C7B5"><b>Lino</b>#EFE8DC</li><li style="background:#221A1E;color:#EFE8DC"><b>Hilo</b>#221A1E</li><li style="background:#4A2D4F;color:#FFFFFF"><b>Berenjena</b>#4A2D4F</li><li style="background:#B8925F;color:#221A1E"><b>Yute</b>#B8925F</li></ul>
+          <ul class="letras" aria-label="Las letras de la marca"><li><span class="muestra jos" aria-hidden="true">MARCHAL</span><span>Josefin Sans, para el nombre y los títulos</span></li><li><span class="muestra fira" aria-hidden="true">Aa 915</span><span>Fira Sans, para los textos</span></li></ul>
+          <p style="font-size:16px;margin-top:12px">Las dos, de licencia libre.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -149,13 +178,15 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Tapicería Artesanal Marchal</p>
-      <!-- cuando llegue la foto de IA: <p>La foto de la simulación está creada con IA.</p> -->
+      <p>Las fotos de la simulación son las de su web, mejoradas con IA; su sofá con otras telas está recreado con IA a partir de la foto del suyo.<span class="ia-taller" hidden> La foto del taller está creada con IA.</span></p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
 </footer>
 
 <script src="../comun/comun.js"></script>
+<script>/* cuando la Dirección deje la foto del taller (sim/img/taller.jpg, creada con IA), el rótulo y el pie lo dicen solos */
+(() => { const i = new Image(); i.onload = () => document.querySelectorAll('.ia-taller').forEach(e => e.hidden = false); i.src = 'sim/img/taller.jpg'; })();</script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>
 </html>

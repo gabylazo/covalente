@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Clínica Rodmar (b_clinicarodmar.es), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md.
      Lo de Covalente, en ../comun/. Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py); es Página web, así que se respeta su logotipo de hoy (redibujado en marca/).
-     Foto de IA prevista: sim/img/fisio.jpg (prompt en prompts/foto-1.txt). Cuando llegue, añadir al rótulo la frase: Foto de fisioterapia creada con IA. Y descomentar la línea de IA del pie. -->
+     Foto de IA prevista: sim/img/fisio.jpg (prompt en prompts/foto-1.txt), que se dice sola en el rótulo y en el pie cuando llega. Cuando llegue, añadir al rótulo la frase: La fisioterapeuta y la paciente están creadas con IA. Y descomentar la línea de IA del pie. -->
 <style>
 .ico.lleno{fill:currentColor;stroke:none}
 </style>
@@ -56,15 +56,15 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">Lo que le enseñaríamos</p>
-      <h2 class="t2" id="t-sim">Su clínica, en el primer segundo</h2>
+      <h2 class="t2" id="t-sim">Recupera el movimiento</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Clínica Rodmar, en el móvil" width="320" height="700"></iframe></div>
-      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>La pisada, en su plataforma</b></li><li><span class="n" aria-hidden="true">2</span><b>Qué le duele y qué le toca</b></li><li><span class="n" aria-hidden="true">3</span><b>Su franja de confianza, a la vista</b></li></ol>
+      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Un titular corto, en letra alta</b></li><li><span class="n" aria-hidden="true">2</span><b>Lo que cuesta, en columnas que crecen</b></li><li><span class="n" aria-hidden="true">3</span><b>Su clínica, en una foto de lado a lado</b></li></ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Clínica Rodmar. Se puede tocar.</span>
+      <span>Simulación de Covalente para Clínica Rodmar. Se puede tocar. Fotos de su web mejoradas con IA.<span class="ia" hidden></span></span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -126,7 +126,8 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Clínica Rodmar</p>
-      <!-- cuando llegue la foto de IA: <p>La foto de la simulación está creada con IA.</p> -->
+      <p>Las fotos de su web que se ven en la simulación están mejoradas con IA.</p>
+      <p class="ia" hidden></p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
@@ -134,5 +135,10 @@
 
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
+<script>
+// la foto de IA con personas de la simulación (sim/img/fisio.jpg): si ha llegado, se dice en el rótulo y en el pie; si no, no
+(() => { const i = new Image(); i.onload = () => { document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = ' La fisioterapeuta y la paciente están creadas con IA.'; e.hidden = false; });
+  document.querySelectorAll('.pie .ia').forEach(e => { e.textContent = 'La fisioterapeuta y la paciente de la simulación están creadas con IA.'; e.hidden = false; }); }; i.src = 'sim/img/fisio.jpg'; })();
+</script>
 </body>
 </html>
