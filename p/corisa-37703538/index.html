@@ -83,19 +83,19 @@ html.vivo .dc:not(.mira) .logo.ele{opacity:0;transform:translateY(10px)}
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">La simulación</p>
-      <h2 class="t2" id="t-sim">Antes de empezar, por escrito</h2>
+      <h2 class="t2" id="t-sim">Dos opciones y su respuesta</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Dentalcorisa, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>Cada tratamiento, en su hoja</b></li>
-        <li><span class="n" aria-hidden="true">2</span><b>Su póliza, a la vista</b></li>
-        <li><span class="n" aria-hidden="true">3</span><b>La primera visita, en dos toques</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Tres dudas, en A o B</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Su póliza, antes y después</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>La primera visita, a un toque</b></li>
       </ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Dentalcorisa. Se puede tocar.</span>
+      <span id="rotulo-sim">Simulación de Covalente para Dentalcorisa. Se puede tocar.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -196,14 +196,24 @@ html.vivo .dc:not(.mira) .logo.ele{opacity:0;transform:translateY(10px)}
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Dentalcorisa</p>
-      <!-- Cuando llegue sim/img/foto-1.jpg (IA, prompt en prompts/foto-1.txt), añadir aquí: <p>Las fotos de la simulación están creadas con IA.</p>
-           y «Fotos creadas con IA.» al rótulo de arriba y a la franja de la simulación. Hoy todas las fotos son de su web. -->
+      <!-- Las personas de la simulación (sim/img/foto-1.jpg y sim/img/recepcion.jpg) son de IA y las hace la Dirección con Gemini.
+           En cuanto está cualquiera de las dos, esta línea aparece sola y el rótulo de arriba lo dice (lo hace el código del final); la franja de la simulación, también.
+           Su web no tiene fotos que podamos usar: las de Wix responden 403 a los agentes. -->
+      <p id="pie-ia" hidden>En la simulación, las personas están creadas con IA.</p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
 </footer>
 
 <script src="../comun/comun.js"></script>
+<script>
+// las personas de IA de la simulación: si ya están, el rótulo y el pie lo dicen
+(() => {
+  const di = () => { const p = document.getElementById('pie-ia'), r = document.getElementById('rotulo-sim');
+    if (!p.hidden) return; p.hidden = false; r.textContent = 'Simulación de Covalente para Dentalcorisa. Se puede tocar. Las personas están creadas con IA.'; };
+  ['sim/img/foto-1.jpg', 'sim/img/recepcion.jpg'].forEach(s => { const i = new Image(); i.onload = di; i.src = s; });
+})();
+</script>
 <script src="../comun/contar-cifras.js" defer></script>
 <script>
 // la marca: el logotipo sube y aparece cuando la lámina entra en pantalla

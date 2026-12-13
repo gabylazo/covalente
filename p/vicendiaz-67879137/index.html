@@ -16,27 +16,29 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Belleza Integral 10 (b_vicendiaz.com), Covalente, Diseño, 10/12/2026 (tanda 2).
-     Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Vicen Díaz: la simulación (sim/index.html) y el Kit de marca (marca/, hacer-marca.py), con Montaga y Mukta (OFL).
+<!-- Página privada para Belleza Integral 10 (b_vicendiaz.com), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño del 12/12/2026 (la de antes, en casos/versiones-anteriores/vicendiaz-antes-rediseno-2026-12-12/).
+     Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Vicen Díaz: la simulación (sim/index.html) y el Kit de marca
+     (marca/, hacer-marca.py): Diez varillas, con Libre Caslon Display y Afacad (OFL). Las tres marcas propuestas, en marca/opciones.html (de trabajo, no se enlaza).
      Servicio: Kit + web (69 €), extras Ficha en Google Maps, 6 plantillas y Tarjeta.
-     Fotos: hoy, solo de su web. Cuando llegue la novia de IA (sim/img/novia.jpg), descomentar la línea de IA del pie y añadir Fotos creadas con IA. al rótulo. -->
+     Fotos: de su web y, para las personas, tres de Gemini (sim/img/novia.jpg, prueba.jpg y piel.jpg) que hace la Dirección. El rótulo y el pie ya dicen lo de la IA.
+     Las fotos de su web no llevan retoque de IA (FLUX inventaba muebles; ver LEEME): si un día se pone una retocada, añadir al rótulo y al pie que están mejoradas con IA. -->
 <style>
 /* solo de esta página: el cronómetro de su portada de hoy */
 .crono{display:flex;align-items:baseline;gap:10px;margin-top:4px}
 .crono b{font:400 clamp(56px,7vw,84px)/.9 var(--titulo);color:var(--verde);font-variant-numeric:tabular-nums}
 .crono span{color:var(--gris)}
 .ico.lleno{fill:currentColor;stroke:none}
-/* el Kit de Vicen Díaz: el 10 como integral */
-@font-face{font-family:"Montaga";src:url("sim/fuentes/Montaga.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Mukta";src:url("sim/fuentes/Mukta-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+/* el Kit de Vicen Díaz: diez varillas */
+@font-face{font-family:"Libre Caslon Display";src:url("sim/fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Afacad";src:url("sim/fuentes/Afacad-500.woff2") format("woff2");font-weight:500;font-display:swap}
 .kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{background:#F6F1EE;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%,400px);height:auto;justify-self:center}
+.kit .lamina{background:#F3F4F2;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
+.kit .logo-grande{width:min(100%,360px);height:auto;justify-self:center}
 .kit .piezas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
-.tarjeta{aspect-ratio:85/55;background:#26201F;color:#D9C6BE;padding:18px 20px;display:grid;align-content:space-between;border-radius:4px;box-shadow:0 18px 36px -22px rgb(38 32 31/.7);font:400 16px/1.35 "Mukta",sans-serif}
-.post{aspect-ratio:1;background:#6B4A5C;color:#F6F1EE;display:grid;place-items:center;align-content:center;gap:4px;padding:14px;text-align:center;box-shadow:0 18px 36px -22px rgb(38 32 31/.7);font:400 17px/1.15 "Montaga",serif}
-.post img{width:62%;height:auto}
-.tarjeta img{height:52px;width:auto}
+.tarjeta{aspect-ratio:85/55;background:#1E2329;color:#C3D1DE;padding:18px 20px;display:grid;align-content:space-between;border-radius:4px;box-shadow:0 18px 36px -22px rgb(30 35 41/.7);font:500 16px/1.35 "Afacad",sans-serif;letter-spacing:.04em}
+.post{aspect-ratio:1;background:#355F78;color:#F3F4F2;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;text-align:center;box-shadow:0 18px 36px -22px rgb(30 35 41/.7);font:400 19px/1.15 "Libre Caslon Display",serif}
+.post img{width:58%;height:auto}
+.tarjeta img{height:50px;width:auto}
 .kit .texto{display:grid;gap:var(--e3)}
 .kit .texto p{color:var(--suave)}
 .kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
@@ -86,19 +88,19 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">La simulación</p>
-      <h2 class="t2" id="t-sim">Su boda, contada paso a paso</h2>
+      <h2 class="t2" id="t-sim">Su web, como una portada de revista</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Belleza Integral 10, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>De la prueba al día después</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Deslice: del pelo suelto al recogido</b></li>
         <li><span class="n" aria-hidden="true">2</span><b>La cuenta atrás, con su fecha</b></li>
-        <li><span class="n" aria-hidden="true">3</span><b>La semana, de un vistazo</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>De la cabeza a los pies</b></li>
       </ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Belleza Integral 10. Se puede tocar.</span>
+      <span>Simulación de Covalente para Belleza Integral 10. Se puede tocar. Las personas están creadas con IA.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -112,31 +114,31 @@
 
     <div class="kit">
       <div class="lamina">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Vicen Díaz: el 10 escrito con el signo de la integral en ébano y un anillo fino en ciruela; debajo, Vicen Díaz y belleza integral." width="384" height="326">
+        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Vicen Díaz: un abanico de novia de diez pliegues sobre dos varillas que se juntan en el clavillo; debajo, Vicen Díaz y belleza integral." width="437" height="292">
         <div class="piezas">
-          <div class="tarjeta" role="img" aria-label="Tarjeta de visita de Vicen Díaz: el logo en claro sobre ébano y la calle de La Bañeza 39.">
-            <img src="marca/logo-horizontal-claro.svg" alt="" width="430" height="160">
+          <div class="tarjeta" role="img" aria-label="Tarjeta de visita de Vicen Díaz: el logo en claro sobre tinta y la calle de La Bañeza 39.">
+            <img src="marca/logo-horizontal-claro.svg" alt="" width="526" height="120">
             <span class="pie-t">La Bañeza 39</span>
           </div>
-          <div class="post" role="img" aria-label="Plantilla de Instagram: el símbolo grande en claro sobre ciruela y la frase Radiante en el día más importante."><img src="marca/simbolo-claro.svg" alt="" width="200" height="200"><span>Radiante en el día más importante</span></div>
+          <div class="post" role="img" aria-label="Plantilla de Instagram: el abanico en claro sobre azul y la frase Radiante en el día más importante."><img src="marca/simbolo-negativo.svg" alt="" width="200" height="200"><span>Radiante en el día más importante</span></div>
         </div>
       </div>
       <div class="texto">
         <p class="antetitulo">El Kit de marca</p>
-        <h3 class="t3">El 10, escrito como una integral</h3>
-        <p class="j">La integral hace de 1; el anillo, de 0.</p>
+        <h3 class="t3">Diez varillas</h3>
+        <p class="j">Un abanico de novia: la V de Vicen lo sujeta, la D de Díaz es su país y sus diez pliegues son el 10 de Belleza Integral 10. La tilde de Díaz es uno de esos pliegues.</p>
         <div class="kit-fila">
-          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app: el símbolo en claro sobre ciruela" width="96" height="96"><figcaption>Icono</figcaption></figure>
+          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app: el abanico en claro sobre azul" width="96" height="96"><figcaption>Icono</figcaption></figure>
           <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de Vicen Díaz" width="32" height="32"><figcaption>Pestaña</figcaption></figure>
         </div>
         <ul class="paleta" aria-label="Los colores de la marca">
-          <li style="background:#F6F1EE;color:#26201F;box-shadow:inset 0 0 0 1px #DCCFC8"><b>Nácar</b>#F6F1EE</li>
-          <li style="background:#26201F;color:#F6F1EE"><b>Ébano</b>#26201F</li>
-          <li style="background:#6B4A5C;color:#F6F1EE"><b>Ciruela</b>#6B4A5C</li>
-          <li style="background:#D9C6BE;color:#26201F"><b>Polvo de arroz</b>#D9C6BE</li>
-          <li style="background:#7A6A60;color:#F6F1EE"><b>Visón</b>#7A6A60</li>
+          <li style="background:#F3F4F2;color:#1E2329;box-shadow:inset 0 0 0 1px #D3D8DA"><b>Blanco velo</b>#F3F4F2</li>
+          <li style="background:#1E2329;color:#F3F4F2"><b>Tinta</b>#1E2329</li>
+          <li style="background:#355F78;color:#F3F4F2"><b>Azul novia</b>#355F78</li>
+          <li style="background:#C3D1DE;color:#1E2329"><b>Azul velo</b>#C3D1DE</li>
+          <li style="background:#E7DED2;color:#1E2329"><b>Arena</b>#E7DED2</li>
         </ul>
-        <p style="font-size:16px">Letras: Montaga y Mukta, de licencia libre.</p>
+        <p style="font-size:16px">Letras: Libre Caslon y Afacad, de licencia libre.</p>
       </div>
     </div>
   </div>
@@ -204,7 +206,7 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Belleza Integral 10</p>
-      <!-- Cuando llegue sim/img/novia.jpg (IA): <p>Las fotos de la simulación están creadas con IA.</p> y, en el rótulo de arriba, Fotos creadas con IA. -->
+      <p>En la simulación, las personas están creadas con IA.</p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>

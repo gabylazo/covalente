@@ -17,21 +17,21 @@
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Medicina y Nutrición (b_medicinaynutricion.es), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md.
-     Lo de Covalente, en ../comun/. Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/: la M que sostiene el cuenco, en Gelasio y Public Sans, OFL).
-     Foto de IA prevista: sim/img/paciente.jpg (prompt en prompts/foto-1.txt). Cuando llegue, añadir al rótulo la frase: Foto de la paciente creada con IA. Y descomentar la línea de IA del pie. -->
+     Lo de Covalente, en ../comun/. Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/: Las cuatro semanas, los cuatro puntos de las íes en mandarina, en Frank Ruhl Libre y Public Sans, OFL; las tres opciones, en marca/opciones.html).
+     Foto de IA prevista: sim/img/paciente.jpg (prompt en prompts/foto-1.txt), que se dice sola en el rótulo y en el pie cuando llega. Cuando llegue, añadir al rótulo la frase: La paciente está creada con IA. Y descomentar la línea de IA del pie. -->
 <style>
 .ico.lleno{fill:currentColor;stroke:none}
 .kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
 .kit .lamina{padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%%,460px);height:auto;justify-self:center}
+.kit .logo-grande{width:min(100%,460px);height:auto;justify-self:center}
 .kit .piezas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.5fr);gap:16px;align-items:end}
-.kit .piezas img{width:100%%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
-.kit .piezas .app{border-radius:22%%}
+.kit .piezas img{width:100%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
+.kit .piezas .app{border-radius:22%}
 .kit .texto{display:grid;gap:var(--e3)}
 .paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--e2)}
 .paleta li{min-height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:19px;font-weight:700;line-height:1.25}
 .paleta b{font-weight:700}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%%}}
+@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%}}
 </style>
 </head>
 <body>
@@ -71,11 +71,11 @@
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Medicina y Nutrición, en el móvil" width="320" height="700"></iframe></div>
-      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Su hora, elegida en el horario</b></li><li><span class="n" aria-hidden="true">2</span><b>Las cuatro primeras semanas, de un vistazo</b></li><li><span class="n" aria-hidden="true">3</span><b>Letra grande, que se lee sin ampliar</b></li></ol>
+      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>La agenda de la semana, a toda anchura</b></li><li><span class="n" aria-hidden="true">2</span><b>Las cuatro primeras citas, de un toque</b></li><li><span class="n" aria-hidden="true">3</span><b>Lo de hoy y cómo llegar, como en una tienda</b></li></ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Medicina y Nutrición. Se puede tocar.</span>
+      <span>Simulación de Covalente para Medicina y Nutrición. Se puede tocar. Fotos de su web mejoradas con IA.<span class="ia" hidden></span></span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -88,15 +88,15 @@
     </div>
 
     <div class="kit">
-      <div class="lamina" style="background:#F5F3EC">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Medicina y Nutrición: una M cuyo valle es un cuenco con un punto aceite; al lado, Medicina y Nutrición y Consulta del Dr. Rueda." width="612" height="112">
-        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de citas con el logo y las cuatro primeras semanas para apuntar la hora." width="850" height="550" loading="lazy"><img src="marca/pieza-plan.svg" alt="Hoja del plan de la semana, con la cabecera oscura y la marca." width="600" height="800" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: la M del cuenco en porcelana sobre tinta." width="512" height="512" loading="lazy"></div>
+      <div class="lamina" style="background:#F4F3F0">
+        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Medicina y Nutrición: el nombre en una letra de peso, con los cuatro puntos de las íes en cuadrados mandarina, y debajo, Dr. Francisco Rueda." width="588" height="124">
+        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de citas con la marca y las cuatro primeras semanas, la primera en mandarina." width="850" height="550" loading="lazy"><img src="marca/pieza-placa.svg" alt="Placa del portal: el monograma MN y el nombre en blanco sobre tinta." width="600" height="800" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: M y N con un asta compartida, en blanco sobre tinta." width="512" height="512" loading="lazy"></div>
       </div>
       <div class="texto">
         <p class="antetitulo">Su marca nueva</p>
-        <h3 class="t3">Treinta años de consulta, en una M</h3>
-        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#F5F3EC;color:#22251F;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Porcelana</b>#F5F3EC</li><li style="background:#22251F;color:#F5F3EC"><b>Tinta</b>#22251F</li><li style="background:#7D8B4A;color:#FFFFFF"><b>Aceite</b>#7D8B4A</li><li style="background:#E4E7D6;color:#22251F"><b>Hoja</b>#E4E7D6</li></ul>
-        <p style="font-size:16px">Letras: Gelasio y Public Sans, de licencia libre.</p>
+        <h3 class="t3">Cuatro semanas, en cuatro puntos</h3>
+        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#FFFFFF;color:#1C2230;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Papel</b>#FFFFFF</li><li style="background:#1C2230;color:#FFFFFF"><b>Tinta</b>#1C2230</li><li style="background:#EE6B2A;color:#1C2230"><b>Mandarina</b>#EE6B2A</li><li style="background:#F4F3F0;color:#1C2230"><b>Gris</b>#F4F3F0</li></ul>
+        <p style="font-size:16px">Letras: Frank Ruhl Libre y Public Sans, de licencia libre.</p>
       </div>
     </div>
   </div>
@@ -149,7 +149,8 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Medicina y Nutrición</p>
-      <!-- cuando llegue la foto de IA: <p>La foto de la simulación está creada con IA.</p> -->
+      <p>Las fotos de su web que se ven en la simulación están mejoradas con IA.</p>
+      <p class="ia" hidden></p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
@@ -157,5 +158,10 @@
 
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
+<script>
+// la foto de IA con personas de la simulación (sim/img/paciente.jpg): si ha llegado, se dice en el rótulo y en el pie; si no, no
+(() => { const i = new Image(); i.onload = () => { document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = ' La paciente está creada con IA.'; e.hidden = false; });
+  document.querySelectorAll('.pie .ia').forEach(e => { e.textContent = 'La paciente de la simulación está creada con IA.'; e.hidden = false; }); }; i.src = 'sim/img/paciente.jpg'; })();
+</script>
 </body>
 </html>

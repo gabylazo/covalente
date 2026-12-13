@@ -16,17 +16,41 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Fisioterapia La Gavia (c364_fisioterapialagavia.com), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md.
-     Lo de Covalente, en ../comun/. Lo de La Gavia: la simulación (sim/index.html; el plano lo mete plano/hacer-plano.py). Solo Página web: su marca se conserva. -->
+<!-- Página privada para Fisioterapia La Gavia (c364_fisioterapialagavia.com), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño del 12/12/2026
+     (la versión anterior, en casos/versiones-anteriores/lagavia-antes-rediseno-2026-12-12/). Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md.
+     Lo de Covalente, en ../comun/. Lo de La Gavia: la simulación (sim/index.html; el plano lo mete plano/hacer-plano.py y el logo marca/hacer-marca.py)
+     y la marca nueva (marca/, la opción 1 de marca/opciones.html). Ahora Kit + web (69 €). -->
 <style>
 /* solo de esta página */
 .ico.lleno{fill:currentColor;stroke:none}
-.su-marca{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--e4) clamp(40px,6vw,96px);align-items:center}
-.su-marca .pared{background:#F3F0E7;padding:clamp(24px,4vw,48px);display:grid;place-items:center}
-.su-marca .pared img{width:min(100%,420px);height:auto}
-.su-marca .texto{display:grid;gap:var(--e2)}
-.su-marca .texto p{color:var(--suave)}
-@media (max-width:760px){.su-marca{grid-template-columns:1fr}}
+/* el Kit de marca de La Gavia: la fi de su pared, con sus letras y sus colores */
+@font-face{font-family:"Abhaya Libre";src:url("sim/fuentes/AbhayaLibre-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Average Sans";src:url("sim/fuentes/AverageSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.lamina.gavia{background:#F4F0E8;display:grid;justify-items:center;gap:28px}
+.gavia .logo{width:clamp(180px,24vw,300px);height:auto}
+.gavia .de-pared{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:16px;align-items:end}
+.gavia .de-pared figure{display:grid;gap:8px;justify-items:center;font:400 16px/1.3 "Average Sans",sans-serif;color:#5E5D7A}
+.gavia .de-pared img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#ECE6DA}
+.gavia .de-pared .fi{object-fit:contain;padding:18px 26px}
+html.vivo .gavia:not(.mira) .logo{opacity:0;transform:translateY(10px)}
+.gavia .logo{transition:opacity 700ms cubic-bezier(.16,1,.3,1),transform 700ms cubic-bezier(.16,1,.3,1)}
+.kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
+.kit-fila figure{display:grid;gap:8px;font-size:16px;color:var(--suave)}
+.kit-fila .app{width:96px;height:96px;border-radius:20px}
+.kit-fila .fav{width:32px;height:32px}
+.kit-fila .perfil{width:96px;height:96px;border-radius:50%;background:#F4F0E8;display:grid;place-items:center}
+.kit-fila .perfil img{width:46px;height:auto}
+.paleta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.paleta li{min-height:84px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.3}
+.bono{width:260px;aspect-ratio:85/55;background:#fff;color:#262230;padding:14px 16px;display:grid;align-content:space-between;border-radius:4px;box-shadow:0 14px 30px -18px #000;font:400 16px/1.25 "Average Sans",sans-serif}
+.bono .l{display:flex;align-items:center;gap:8px;font:500 20px/1 "Abhaya Libre",serif}
+.bono .l img{width:16px;height:auto}
+.bono ol{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.bono ol li{width:24px;height:24px;border-radius:50%;border:1.2px solid #8B8AA6;display:grid;place-items:center}
+.bono ol li.si{background:#7B2233;border-color:#7B2233}
+.bono ol li.si img{width:9px;height:auto}
+@media (max-width:600px){.paleta{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html.vivo .gavia .logo{opacity:1!important;transform:none!important;transition:none}}
 </style>
 </head>
 <body>
@@ -39,7 +63,7 @@
   <div class="cab-centro">
     <h1>Para Fisioterapia La Gavia, <em>de Covalente</em></h1>
     <hr class="filete-oro">
-    <p class="frase">Su web, hoy y mañana.</p>
+    <p class="frase">Su marca y su web, hoy y mañana.</p>
   </div>
   <p class="cab-abajo">Covalente, barrio de las Letras. Diciembre de 2026.</p>
 </header>
@@ -66,19 +90,19 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">Lo que le enseñaríamos</p>
-      <h2 class="t2" id="t-sim">Su trazo, hecho camino</h2>
+      <h2 class="t2" id="t-sim">El hilo de su pared, hecho eje</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Fisioterapia La Gavia, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>El trazo de su pared se dibuja al entrar</b></li>
-        <li><span class="n" aria-hidden="true">2</span><b>Cada hilo, un motivo, quién lo trata y su tarifa</b></li>
-        <li><span class="n" aria-hidden="true">3</span><b>La franja de la semana, por WhatsApp</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Arriba, el eje: toque dónde lo nota y sale quién le trata y su tarifa</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Su primera visita, en una caja que gira paso a paso</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Su franja de la semana, por WhatsApp</b></li>
       </ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Fisioterapia La Gavia. Se puede tocar.</span>
+      <span>Simulación de Covalente para Fisioterapia La Gavia. Las fotos de su web, mejoradas con IA. Personas creadas con IA. Se puede tocar.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -90,12 +114,33 @@
       </div>
     </div>
 
-    <div class="su-marca">
-      <div class="pared"><img src="sim/img/pared.jpg" alt="El trazo granate pintado en la pared de su recepción." width="1400" height="799" loading="lazy"></div>
+    <div class="apunte">
+      <div class="lamina gavia" id="lamina">
+        <img class="logo" src="marca/logo-apilado.svg" alt="La marca nueva de Fisioterapia La Gavia: una fi granate con peso, un óvalo grueso a los lados cruzado por un asta en S, sobre La Gavia y fisioterapia." width="194" height="196">
+        <div class="de-pared">
+          <figure><img src="sim/img/pared-vertical.jpg" alt="Los hilos y los arcos del trazo granate de la pared de su recepción." width="896" height="1120" loading="lazy"><figcaption>Su pared</figcaption></figure>
+          <figure><img class="fi" src="marca/simbolo.svg" alt="La fi nueva: el óvalo y el asta, con peso." width="120" height="168" loading="lazy"><figcaption>Su marca</figcaption></figure>
+        </div>
+      </div>
       <div class="texto">
-        <p class="antetitulo">Su marca, tal cual</p>
-        <h3 class="t3">El trazo de su recepción se queda</h3>
-        <p class="j">La web se hace a su alrededor, con su granate.</p>
+        <p class="antetitulo">El Kit de marca</p>
+        <h3 class="t3">Su pared ya tenía una fi</h3>
+        <p class="j">La fi es la letra de physis, de donde viene fisio. La de su recepción se dibuja como una letra, con peso: el óvalo, grueso a los lados, y el asta que lo cruza.</p>
+        <div class="kit-fila">
+          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app: la fi marfil sobre granate." width="96" height="96"><figcaption>Icono</figcaption></figure>
+          <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de la pestaña." width="32" height="32"><figcaption>Pestaña</figcaption></figure>
+          <figure><span class="perfil"><img src="marca/simbolo.svg" alt="La fi en el círculo del perfil." width="120" height="168"></span><figcaption>Perfil</figcaption></figure>
+        </div>
+        <ul class="paleta" aria-label="Los colores de la marca">
+          <li style="background:#7B2233;color:#F4F0E8"><b>Granate de su pared</b>#7B2233</li>
+          <li style="background:#F4F0E8;color:#262230"><b>Marfil</b>#F4F0E8</li>
+          <li style="background:#8B8AA6;color:#1C1A24"><b>Lila del mostrador</b>#8B8AA6</li>
+          <li style="background:#262230;color:#F4F0E8"><b>Tinta</b>#262230</li>
+        </ul>
+        <div class="kit-fila">
+          <figure><div class="bono"><span class="l"><img src="marca/simbolo.svg" alt="" width="120" height="168">La Gavia</span><span>Bono de 5 sesiones</span><ol aria-label="Dos de cinco sesiones marcadas"><li class="si"><img src="marca/simbolo-claro.svg" alt="" width="120" height="168"></li><li class="si"><img src="marca/simbolo-claro.svg" alt="" width="120" height="168"></li><li></li><li></li><li></li></ol></div><figcaption>Tarjeta del bono</figcaption></figure>
+        </div>
+        <p style="font-size:16px">Letras: Abhaya Libre y Average Sans.</p>
       </div>
     </div>
   </div>
@@ -104,28 +149,30 @@
 <section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
   <div class="ancho">
     <p class="antetitulo">Lo que le proponemos</p>
-    <h2 class="t2" id="t-propuesta" style="margin-top:12px">Su web, a medida</h2>
+    <h2 class="t2" id="t-propuesta" style="margin-top:12px">Marca y web, a juego</h2>
     <div class="trato">
       <div class="precio">
-        <p class="nombre">Página web</p>
-        <p class="cifra"><span data-cifra>39&nbsp;€</span><small>(+ IVA)</small></p>
-        <p class="otros">Otros estudios <s data-cifra>400&nbsp;€</s></p>
+        <p class="nombre">Kit + web</p>
+        <p class="cifra"><span data-cifra>69&nbsp;€</span><small>(+ IVA)</small></p>
+        <p class="otros">Otros estudios <s data-cifra>1.080&nbsp;€</s></p>
         <p class="navidad">Marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>
         <ul class="condiciones">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>La mitad al confirmar el encargo y la otra mitad cuando dé el visto bueno al diseño final.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Cambios todas las veces que quiera, hasta que le guste.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Todo listo en 5 a 7 días laborables desde el primer pago, con sus datos y sus fotos.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Todo listo en 10 a 15 días laborables desde el primer pago y sus respuestas.</span></li>
         </ul>
       </div>
       <div class="incluye">
         <h3>Lo que incluye</h3>
         <ul>
+          <li><b>Su fi, con su icono</b></li>
+          <li><b>Colores y letras</b></li>
+          <li><b>Guía de marca en PDF</b></li>
+          <li><b><data value="6" data-cifra>6</data> plantillas de Instagram</b></li>
           <li><b>Su web a medida, para el móvil</b></li>
-          <li><b>Su marca y sus fotos, tal cual</b></li>
-          <li><b>Sus tarifas y su horario, claros</b></li>
-          <li><b>Conexión segura y alojamiento gratis</b></li>
+          <li><b>Cita por WhatsApp</b></li>
+          <li><b>Tarifas, horario y plano, a la vista</b></li>
           <li><b>Preparada para Google</b></li>
-          <li><b>Botón de WhatsApp</b></li>
           <li><b>Todo es suyo, por escrito</b></li>
         </ul>
       </div>
@@ -135,7 +182,7 @@
       <h3>Si quiere sumar</h3>
       <ul>
         <li><b>Ficha en Google Maps</b><span class="d">La verificación la hace usted.</span><span class="pr"><span data-cifra>19&nbsp;€</span><small>(+ IVA)</small></span></li>
-        <li><b>Mantenimiento</b><span class="d">Cuatro cambios pequeños al mes, sin permanencia.</span><span class="pr"><span data-cifra>12&nbsp;€</span>/mes<small>(+ IVA)</small></span></li>
+        <li><b>Mantenimiento</b><span class="d"><span data-cifra>4</span> cambios pequeños al mes, sin permanencia.</span><span class="pr"><span data-cifra>12&nbsp;€</span>/mes<small>(+ IVA)</small></span></li>
       </ul>
       <p class="nota j">Otros estudios: la mitad de los estudios de Madrid y en línea que hemos mirado cobra eso o más (precios públicos, octubre de 2026). <a href="https://covalente.eu/legal.html#comparaciones">Cómo lo hemos medido</a>.</p>
     </div>
@@ -159,13 +206,20 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Fisioterapia La Gavia</p>
-      <!-- Cuando llegue sim/img/consulta.jpg (IA, prompts/foto-1.txt), descomentar la línea de abajo y añadir «Fotos creadas con IA.» al rótulo de la simulación de arriba. -->
-      <!-- <p>Las fotos de la simulación están creadas con IA.</p> -->
+      <p>Las fotos de su web que salen en la simulación están mejoradas con IA.</p>
+      <!-- Cuando lleguen las fotos de personas de sim/img/ (sesion.jpg, consulta.jpg y pilates.jpg; IA, sus prompts en casos/prompts/paginas/lagavia-57580392/),
+           descomentar la línea de abajo y añadir «Personas creadas con IA.» al rótulo de la simulación de arriba. El rótulo de la simulación cambia solo. -->
+      <p>Las personas de la simulación están creadas con IA.</p>   <!-- 13/12: consulta.jpg ya está; sesion.jpg y pilates.jpg, a las 15:30 -->
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
 </footer>
 
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vivo');
+(() => { const l = document.getElementById('lamina'); if (!l || !('IntersectionObserver' in window)) { if (l) l.classList.add('mira'); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); l.classList.add('mira'); } }, {threshold: .35}); io.observe(l); })();
+</script>
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>

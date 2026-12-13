@@ -15,28 +15,37 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sim/fuentes/InriaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sim/fuentes/LibreCaslonDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Pastelería Jaranda (b_pasteleriacafeteriajaranda.es), Covalente, Diseño, 10/12/2026 (tanda 2).
-     Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Jaranda: la simulación (sim/index.html) y el Kit de marca (marca/, hacer-marca.py), con Coustard y Chivo (OFL).
-     Servicio: Kit + web (69 €), extras Carta, Ficha en Google Maps y Tarjeta. Sin fotos de IA: el pie no lleva la línea de IA. -->
+     Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Jaranda: la simulación (sim/index.html) y el Kit de marca (marca/, hacer-marca.py).
+     Segunda vuelta, 12/12/2026: marca nueva (Las tres greñas, en Libre Caslon Text Bold, OFL; las tres opciones en marca/opciones.html),
+     fotos de su web mejoradas con FLUX 3 klein (retoque-ia/) y la simulación rehecha: centrada, con el año en dulces a toda anchura
+     (técnica del slider de Rina Grim: cambia la foto, el nombre enorme y el color de fondo) y las fotos en mosaico de revista. La del 10/12, en casos/versiones-anteriores/jaranda-antes-rehacer-2026-12-12/.
+     Servicio: Kit + web (69 €), extras Carta, Ficha en Google Maps y Tarjeta. Las fotos de su web están mejoradas con IA: el pie lo dice. -->
 <style>
 /* solo de esta página: el cronómetro de su portada de hoy */
 .crono{display:flex;align-items:baseline;gap:10px;margin-top:4px}
 .crono b{font:400 clamp(56px,7vw,84px)/.9 var(--titulo);color:var(--verde);font-variant-numeric:tabular-nums}
 .crono span{color:var(--gris)}
 .ico.lleno{fill:currentColor;stroke:none}
-/* el Kit de Jaranda: la blonda */
-@font-face{font-family:"Chivo";src:url("sim/fuentes/Chivo.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* el Kit de Jaranda: las tres greñas */
+@font-face{font-family:"Inria Sans";src:url("sim/fuentes/InriaSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Caslon Display";src:url("sim/fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
 .kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{background:#F7F2E8;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%,400px);height:auto;justify-self:center}
+.kit .lamina{background:#F7F2E8;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(28px,4vw,48px)}
+.kit .logo-grande{width:min(100%,460px);height:auto;justify-self:center}
 .kit .piezas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:24px;align-items:center}
-.tarjeta{aspect-ratio:85/55;background:#2A1C15;color:#E9D3A6;padding:16px 18px;display:grid;align-content:space-between;border-radius:6px;box-shadow:0 18px 36px -22px rgb(42 28 21/.7);font:600 16px/1.2 "Chivo",sans-serif}
-.tarjeta img{height:34px;width:auto}
-.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:260px}
-.sellos i{aspect-ratio:1;border-radius:50%;border:1.5px dashed #E8B96A}
-.sellos i.s{background:#8A4F14;border:1.5px solid #E8B96A}
+.tarjeta{aspect-ratio:85/55;background:#2A1C15;color:#E9D3A6;padding:18px 20px;display:grid;align-content:space-between;border-radius:6px;box-shadow:0 18px 36px -22px rgb(42 28 21/.7);font:400 16px/1.2 "Inria Sans",sans-serif}
+.tarjeta img{height:30px;width:auto}
+.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:240px}
+.sellos i{aspect-ratio:1;border-radius:50%;border:1px solid #E8B96A}
+.sellos i.s{background:#E8B96A}
 .pegatina{border-radius:50%;overflow:hidden;box-shadow:0 18px 36px -22px rgb(42 28 21/.7)}
+.versiones{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.versiones span{display:grid;place-items:center;padding:22px 18px}
+.versiones img{width:min(100%,200px);height:auto}
 .kit .texto{display:grid;gap:var(--e3)}
 .kit .texto p{color:var(--suave)}
 .kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
@@ -46,7 +55,10 @@
 .paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .paleta li{min-height:92px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.25}
 .paleta b{font-weight:600}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr}.pegatina{width:50%}}
+.letras{display:grid;gap:4px;padding-top:var(--e2);border-top:1px solid var(--linea)}
+.letras .muestra-t{font:400 40px/1.1 "Libre Caslon Display",Georgia,serif;color:var(--negro)}
+.letras .muestra-f{font:400 18px/1.4 "Inria Sans",sans-serif}
+@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr}.pegatina{width:50%}.versiones{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -91,14 +103,14 @@
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Pastelería Jaranda, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>El dulce que toca, con su cuenta atrás</b></li>
-        <li><span class="n" aria-hidden="true">2</span><b>El año de Madrid, en dulces</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>El año de Madrid en dulces, cada fiesta con su color</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>El dulce que toca, con su cuenta atrás</b></li>
         <li><span class="n" aria-hidden="true">3</span><b>Su tarta, encargada en dos toques</b></li>
       </ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Pastelería Jaranda. Se puede tocar.</span>
+      <span>Simulación de Covalente para Pastelería Jaranda, con las fotos de su web mejoradas con IA. Se puede tocar.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -111,23 +123,29 @@
     </div>
 
     <div class="kit">
-      <div class="lamina">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Jaranda: la blonda, el papel calado de las tartas, con su festón y su anillo de puntos en caramelo y la J en el centro; debajo, Jaranda y pastelería y panadería, obrador propio." width="506" height="356">
-        <div class="piezas">
-          <div class="tarjeta" role="img" aria-label="Tarjeta de fidelidad de Jaranda: el logo en claro sobre cacao y diez blondas pequeñas para sellar.">
-            <img src="marca/logo-horizontal-claro.svg" alt="" width="520" height="160">
-            <span class="sellos" aria-hidden="true"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i></span>
-            <span class="pie-t">Tarjeta de cliente</span>
+      <div>
+        <div class="lamina">
+          <img class="logo-grande" src="marca/logo.svg" alt="Logo de Jaranda: JARANDA en letra de imprenta con peso; las tres A llevan en vez de la raya un corte en caramelo, como la greña de la barra; debajo, pastelería y panadería, obrador propio." width="606" height="181">
+          <div class="piezas">
+            <div class="tarjeta" role="img" aria-label="Tarjeta de cliente de Jaranda: el logo en claro sobre cacao y diez círculos para sellar.">
+              <img src="marca/logo-horizontal-claro.svg" alt="" width="602" height="130">
+              <span class="sellos" aria-hidden="true"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i></span>
+              <span>Tarjeta de cliente</span>
+            </div>
+            <div class="pegatina" role="img" aria-label="Pegatina redonda para cerrar la caja: JA en harina sobre cacao, con la greña en caramelo."><img src="marca/icono-app.svg" alt="" width="512" height="512"></div>
           </div>
-          <div class="pegatina" role="img" aria-label="Pegatina redonda para la caja de pasteles: la blonda en harina sobre caramelo."><img src="marca/icono-app.svg" alt="" width="512" height="512"></div>
+        </div>
+        <div class="versiones">
+          <span style="background:#EFE7D8"><img src="marca/logo-horizontal.svg" alt="El logo en horizontal, sobre harina" width="602" height="130"></span>
+          <span style="background:#2A1C15"><img src="marca/logo-horizontal-claro.svg" alt="El logo en horizontal, en claro sobre cacao" width="602" height="130"></span>
         </div>
       </div>
       <div class="texto">
         <p class="antetitulo">El Kit de marca</p>
-        <h3 class="t3">La blonda de cada tarta</h3>
-        <p class="j">El papel calado de cada tarta, con la J.</p>
+        <h3 class="t3">Las tres greñas</h3>
+        <p class="j">La barra entra al horno con sus tres cortes, y Jaranda tiene tres A. Cada A lleva el suyo en vez de la raya.</p>
         <div class="kit-fila">
-          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app de Jaranda: la blonda en harina sobre caramelo" width="96" height="96"><figcaption>Icono</figcaption></figure>
+          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de Jaranda: JA en harina sobre cacao, con la greña en caramelo" width="96" height="96"><figcaption>Icono</figcaption></figure>
           <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de Jaranda" width="32" height="32"><figcaption>Pestaña</figcaption></figure>
         </div>
         <ul class="paleta" aria-label="Los colores de la marca">
@@ -137,7 +155,11 @@
           <li style="background:#E9D3A6;color:#2A1C15"><b>Hojaldre</b>#E9D3A6</li>
           <li style="background:#6E4A33;color:#F7F2E8"><b>Corteza</b>#6E4A33</li>
         </ul>
-        <p style="font-size:16px">Letras: Coustard y Chivo, de licencia libre.</p>
+        <div class="letras">
+          <p class="muestra-t" aria-hidden="true">Del obrador</p>
+          <p class="muestra-f" aria-hidden="true">Pan recién hecho, todos los días</p>
+          <p style="font-size:16px">Letras: Libre Caslon Text para el nombre, Libre Caslon Display para los títulos e Inria Sans para los textos, de licencia libre.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -205,6 +227,7 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Pastelería Jaranda</p>
+      <p>Las fotos de su web en la simulación están mejoradas con IA.</p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>

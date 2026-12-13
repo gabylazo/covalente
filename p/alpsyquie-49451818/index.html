@@ -16,22 +16,24 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Alpsyquie Psicología Madrid (b_alpsicologamadrid.es), Covalente, Diseño, 10/12/2026 (tanda 2). Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md.
-     Lo de Covalente, en ../comun/. Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/: su psi, conservada y afinada, en Quattrocento y Quattrocento Sans, OFL).
+<!-- Página privada para Alpsyquie Psicología Madrid (b_alpsicologamadrid.es), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño de la simulación
+     y marca nueva, 12/12/2026. Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md. Desde el 12/12 esta página se edita a mano: no se vuelve a
+     pasar herramientas/hacer-paginas.py para Alpsyquie (borraría el Kit nuevo). Lo de Covalente, en ../comun/. Lo del negocio: la simulación
+     (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/hacer-marca.py, «Los dos caminos», en Ysabeau, OFL).
      Foto de IA prevista: sim/img/consulta.jpg (prompt en prompts/foto-1.txt). Cuando llegue, añadir al rótulo la frase: Foto creada con IA. Y descomentar la línea de IA del pie. -->
 <style>
 .ico.lleno{fill:currentColor;stroke:none}
 .kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
 .kit .lamina{padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%%,460px);height:auto;justify-self:center}
+.kit .logo-grande{width:min(100%,460px);height:auto;justify-self:center}
 .kit .piezas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.5fr);gap:16px;align-items:end}
-.kit .piezas img{width:100%%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
-.kit .piezas .app{border-radius:22%%}
+.kit .piezas img{width:100%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
+.kit .piezas .app{border-radius:22%}
 .kit .texto{display:grid;gap:var(--e3)}
 .paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--e2)}
 .paleta li{min-height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:19px;font-weight:700;line-height:1.25}
 .paleta b{font-weight:700}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%%}}
+@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%}}
 </style>
 </head>
 <body>
@@ -71,11 +73,11 @@
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Alpsyquie Psicología Madrid, en el móvil" width="320" height="700"></iframe></div>
-      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>La primera sesión, por lo que le trae</b></li><li><span class="n" aria-hidden="true">2</span><b>En Cea Bermúdez o por videollamada</b></li><li><span class="n" aria-hidden="true">3</span><b>Una página serena, que no salta</b></li></ol>
+      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Tres frases suyas, al bajar</b></li><li><span class="n" aria-hidden="true">2</span><b>Dos caminos que se encuentran</b></li><li><span class="n" aria-hidden="true">3</span><b>Lo que le trae, y su tarifa</b></li></ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Alpsyquie Psicología Madrid. Se puede tocar.</span>
+      <span>Simulación de Covalente para Alpsyquie Psicología Madrid. Se puede tocar. La foto está creada con IA.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -88,15 +90,16 @@
     </div>
 
     <div class="kit">
-      <div class="lamina" style="background:#F6F1EA">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Alpsyquie: alpsquie en minúsculas con su psi en lugar de la y, los brazos en melocotón; debajo, Psicología, Madrid." width="295" height="110">
-        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de cita en arena, con la psi y huecos para el día y la hora." width="850" height="550" loading="lazy"><img src="marca/pieza-instagram.svg" alt="Publicación de Instagram: No hace falta estar en una situación límite para dar el paso, junto a la psi." width="1080" height="1350" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: la psi con los brazos melocotón sobre pizarra." width="512" height="512" loading="lazy"></div>
+      <div class="lamina" style="background:#F3EEE7">
+        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Alpsyquie: dos trazos, uno azul noche y otro melocotón, que bajan desde cada lado, se encuentran y siguen juntos formando una Y; al lado, alpsyquie, psicología en Chamberí." width="498" height="136">
+        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de cita en lino, con el símbolo de los dos caminos y huecos para el día, la hora y la psicóloga." width="850" height="550" loading="lazy"><img src="marca/pieza-instagram.svg" alt="Publicación de Instagram en azul noche: los dos caminos y la frase No hace falta estar en una situación límite para dar el paso." width="1080" height="1350" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: los dos caminos en lino y melocotón sobre azul noche." width="512" height="512" loading="lazy"></div>
       </div>
       <div class="texto">
         <p class="antetitulo">Su marca nueva</p>
-        <h3 class="t3">Su psi, más serena</h3>
-        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#F6F1EA;color:#23303A;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Arena</b>#F6F1EA</li><li style="background:#23303A;color:#F6F1EA"><b>Pizarra</b>#23303A</li><li style="background:#D9946A;color:#23303A"><b>Melocotón</b>#D9946A</li><li style="background:#4A7BA6;color:#FFFFFF"><b>Azul psi</b>#4A7BA6</li></ul>
-        <p style="font-size:16px">Letras: Quattrocento y Quattrocento Sans, de licencia libre.</p>
+        <h3 class="t3">Dos caminos que se encuentran</h3>
+        <p class="j" style="font-size:18px">Uno baja de cada lado, se encuentran y siguen juntos. Juntos dibujan la Y que su web escribe en mayúscula.</p>
+        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#183236;color:#F3EEE7"><b>Noche</b>#183236</li><li style="background:#F3EEE7;color:#183236;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Lino</b>#F3EEE7</li><li style="background:#DE916A;color:#183236"><b>Melocotón</b>#DE916A</li><li style="background:#27494C;color:#F3EEE7"><b>Tarde</b>#27494C</li></ul>
+        <p style="font-size:16px">Letras: Ysabeau y Ysabeau Office, de licencia libre.</p>
       </div>
     </div>
   </div>
@@ -149,7 +152,7 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Alpsyquie Psicología Madrid</p>
-      <!-- cuando llegue la foto de IA: <p>La foto de la simulación está creada con IA.</p> -->
+      <p>La foto de la simulación está creada con IA.</p>   <!-- 13/12: sim/img/consulta.jpg, de Gemini -->
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>

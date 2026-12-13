@@ -1,0 +1,58 @@
+{
+ "_leeme": "Qué foto usa cada tela y cada trabajo (rutas desde la carpeta de Marchal). Las que aún señalan a retoque-ia/originales/ esperan a FLUX.",
+ "muestra": [
+  0.5,
+  0.6,
+  0.14
+ ],
+ "sofa": [
+  {
+   "id": "hoy",
+   "foto": "retoque-ia/salida/sofa-hoy.png"
+  },
+  {
+   "id": "frambuesa",
+   "foto": "retoque-ia/salida/sofa-frambuesa.png"
+  },
+  {
+   "id": "azul",
+   "foto": "retoque-ia/salida/sofa-azul.png"
+  },
+  {
+   "id": "rosas",
+   "foto": "retoque-ia/salida/sofa2-rosas.png"
+  },
+  {
+   "id": "flor",
+   "foto": "retoque-ia/salida/sofa3-flor.png"
+  },
+  {
+   "id": "toile",
+   "foto": "retoque-ia/salida/sofa3-toile.png"
+  },
+  {
+   "id": "chenilla",
+   "foto": "retoque-ia/salida/sofa-chenilla.png"
+  }
+ ],
+ "trabajos": {
+  "chester": "retoque-ia/salida/retoque-chester.png",
+  "orejero": "retoque-ia/salida/retoque-orejero.png",
+  "toile": "retoque-ia/salida/retoque-toile.png",
+  "frambuesa": "retoque-ia/salida/retoque-frambuesa-tono.png",
+  "rosas": "retoque-ia/salida/retoque-rosas.png",
+  "sillon": "retoque-ia/salida/retoque-sillon.png",
+  "cojines": "retoque-ia/salida/retoque2-cojines.png",
+  "escaparate": "retoque-ia/originales/escaparate.jpg"
+ },
+ "_descartadas": {
+  "retoque-escaparate": "FLUX cambió las letras del rótulo y el teléfono (TE: S1 S5E 3L 0L) y el cartel de ABIERTO: se queda la original hasta la foto del taller.",
+  "retoque-cojines": "el cartelito rojo de la silla salió con letras inventadas: se repite sin el cartel (retoque2-cojines).",
+  "sofa-rosas": "la forma del sofá se movió y el vivo granate dibujaba ángulos falsos en los brazos: se repite sobre la foto limpia de FLUX, con el vivo en la misma tela (sofa2-rosas).",
+  "sofa-toile": "la toile salió con escenas de personas en el estampado (FLUX no se usa para personas): se repite con motivos vegetales (sofa3-toile).",
+  "sofa-flor": "salió un damasco rosa, no la flor teja de su orejero: se repite (sofa2-flor y sofa3-flor).",
+  "sofa2-toile": "manchas blancas y huecos en el estampado (12/12, 21:1x): vale sofa3-toile, con pájaros y ramas y sin personas.",
+  "sofa2-flor": "manchas blancas y huecos en el estampado (12/12, 21:1x): vale sofa3-flor.",
+  "sofa-ancho-frambuesa": "prueba panorámica que ya no hace falta: FLUX abrió el encuadre solo."
+ }
+}
