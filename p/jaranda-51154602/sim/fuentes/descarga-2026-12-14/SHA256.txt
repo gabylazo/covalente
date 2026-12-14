@@ -1,0 +1,4 @@
+a51fd6c3c517feb9924b98139c2e902a7317caee52c22a2ec9682973969562bf  damion-Damion-Regular.ttf
+00f1105796291a2fdda117a0fc7f25d8e68f8010cdbb34a411f60b3bd57717ac  mulish-Mulish[wght].ttf
+077e6299711fddca973f9d43455949018459c2d29c6e790666d41017ee1a27d5  taviraj-Taviraj-Regular.ttf
+7f4780e18a823b464421ac2da16b190ce3cf6177e78145a1005228efddbe622c  taviraj-Taviraj-SemiBold.ttf

@@ -15,50 +15,100 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="sim/fuentes/InriaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="sim/fuentes/LibreCaslonDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Pastelería Jaranda (b_pasteleriacafeteriajaranda.es), Covalente, Diseño, 10/12/2026 (tanda 2).
      Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Jaranda: la simulación (sim/index.html) y el Kit de marca (marca/, hacer-marca.py).
      Segunda vuelta, 12/12/2026: marca nueva (Las tres greñas, en Libre Caslon Text Bold, OFL; las tres opciones en marca/opciones.html),
      fotos de su web mejoradas con FLUX 3 klein (retoque-ia/) y la simulación rehecha: centrada, con el año en dulces a toda anchura
      (técnica del slider de Rina Grim: cambia la foto, el nombre enorme y el color de fondo) y las fotos en mosaico de revista. La del 10/12, en casos/versiones-anteriores/jaranda-antes-rehacer-2026-12-12/.
-     Servicio: Kit + web (69 €), extras Carta, Ficha en Google Maps y Tarjeta. Las fotos de su web están mejoradas con IA: el pie lo dice. -->
+     Tercera vuelta, 14/12/2026: simulación rehecha entera (todo visto desde arriba; la tarta con su placa que se escribe es el momento), marca
+     la J enrollada (marca/nueva-2026-12-13/, Taviraj) y el Kit como presentación viva por capítulos (T18; la monta hacer-presentacion.py).
+     La de antes, en casos/versiones-anteriores/jaranda-antes-rehacer-2026-12-14/.
+     Servicio: Kit + web (69 €), extras Carta, Ficha en Google Maps y Tarjeta. Las fotos de su web están mejoradas con IA y la tarta es de IA: el pie lo dice. -->
 <style>
 /* solo de esta página: el cronómetro de su portada de hoy */
 .crono{display:flex;align-items:baseline;gap:10px;margin-top:4px}
 .crono b{font:400 clamp(56px,7vw,84px)/.9 var(--titulo);color:var(--verde);font-variant-numeric:tabular-nums}
 .crono span{color:var(--gris)}
 .ico.lleno{fill:currentColor;stroke:none}
-/* el Kit de Jaranda: las tres greñas */
-@font-face{font-family:"Inria Sans";src:url("sim/fuentes/InriaSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Libre Caslon Display";src:url("sim/fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
-.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{background:#F7F2E8;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(28px,4vw,48px)}
-.kit .logo-grande{width:min(100%,460px);height:auto;justify-self:center}
-.kit .piezas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:24px;align-items:center}
-.tarjeta{aspect-ratio:85/55;background:#2A1C15;color:#E9D3A6;padding:18px 20px;display:grid;align-content:space-between;border-radius:6px;box-shadow:0 18px 36px -22px rgb(42 28 21/.7);font:400 16px/1.2 "Inria Sans",sans-serif}
-.tarjeta img{height:30px;width:auto}
-.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:240px}
-.sellos i{aspect-ratio:1;border-radius:50%;border:1px solid #E8B96A}
-.sellos i.s{background:#E8B96A}
-.pegatina{border-radius:50%;overflow:hidden;box-shadow:0 18px 36px -22px rgb(42 28 21/.7)}
-.versiones{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.versiones span{display:grid;place-items:center;padding:22px 18px}
-.versiones img{width:min(100%,200px);height:auto}
-.kit .texto{display:grid;gap:var(--e3)}
-.kit .texto p{color:var(--suave)}
-.kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
-.kit-fila figure{display:grid;gap:8px;font-size:16px;color:var(--suave)}
-.kit-fila .app{width:96px;height:96px;border-radius:22%}
-.kit-fila .fav{width:32px;height:32px}
-.paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.paleta li{min-height:92px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.25}
-.paleta b{font-weight:600}
-.letras{display:grid;gap:4px;padding-top:var(--e2);border-top:1px solid var(--linea)}
-.letras .muestra-t{font:400 40px/1.1 "Libre Caslon Display",Georgia,serif;color:var(--negro)}
-.letras .muestra-f{font:400 18px/1.4 "Inria Sans",sans-serif}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr}.pegatina{width:50%}.versiones{grid-template-columns:1fr}}
+/* la marca, como presentación viva por capítulos (T18 del catálogo, 14/12): fondo cacao con un halo caramelo; cada capítulo, una pantalla */
+@font-face{font-family:"Taviraj";src:url("sim/fuentes/Taviraj-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Taviraj";src:url("sim/fuentes/Taviraj-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Taviraj";src:url("sim/fuentes/Taviraj-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Mulish";src:url("sim/fuentes/Mulish.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Damion";src:url("sim/fuentes/Damion.woff2") format("woff2");font-weight:400;font-display:swap}
+.presenta{position:relative;background:#2A1C15;color:#F7F2E8;padding-block:var(--e6) var(--e5);overflow:hidden;isolation:isolate}
+.presenta::before{content:"";position:absolute;z-index:-1;left:50%;top:22%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgb(232 185 106/.30),rgb(138 79 20/.12) 55%,transparent);filter:blur(30px)}
+.presenta .antetitulo{color:#E8B96A}
+.presenta .t2{color:#F7F2E8}
+.cap{min-height:min(92vh,880px);display:grid;grid-template-rows:auto 1fr;padding-block:var(--e5) var(--e4);border-top:1px solid rgb(233 211 166/.16)}
+.cap:first-of-type{border-top:0}
+.cap-cab{display:grid;gap:10px;align-content:start}
+.cap-cab h3{font:400 16px/1.3 var(--f);letter-spacing:.01em;color:#E8B96A}
+.cap-cab p{font:600 clamp(26px,3vw,40px)/1.15 "Taviraj",Georgia,serif;max-width:26ch;text-wrap:balance;color:#F7F2E8}
+.pieza-c{display:grid;place-items:center;padding:var(--e4) var(--lado) 0}
+.logo-c{width:min(100%,720px);height:auto}
+.hoja-c{width:min(100%,860px);margin:0;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -40px #000}
+.lamina-c{display:block;width:100%;height:auto}
+.tamanos{gap:var(--e4)}
+.respeto{position:relative;margin:0;width:min(86%,560px);padding:clamp(22px,3.4vw,38px)}
+.respeto img{width:100%;height:auto;display:block}
+.respeto .caja{position:absolute;inset:0;border:1px dashed rgb(232 185 106/.85)}
+.minimos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:var(--e3) var(--e5);list-style:none;padding:0;margin:0}
+.minimos li{display:grid;justify-items:center;gap:10px;font-size:16px;color:#E9D3A6}
+.minimos img{display:block;height:auto}
+.minimos .fav{width:16px;height:16px;image-rendering:pixelated}
+.paleta-c{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);width:min(100%,1000px);list-style:none;padding:0;margin:0;align-items:end}
+.paleta-c li{display:grid;gap:4px;font-size:16px;line-height:1.25;color:#E9D3A6}
+.paleta-c .barra{display:block;height:clamp(180px,26vw,320px);background:var(--c);border-radius:2px;box-shadow:inset 0 0 0 1px rgb(247 242 232/.14);transform-origin:50% 100%}
+.paleta-c b{font:600 18px/1.2 "Taviraj",Georgia,serif;color:#F7F2E8;margin-top:8px}
+.paleta-c small{font-size:15px;color:#C9B591}
+.letras-c{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);width:min(100%,1080px);margin-inline:auto;align-items:end}
+.letras-c .aa{display:grid;justify-items:center;gap:8px;margin:0}
+.letras-c .aa>span:first-child{font-size:clamp(84px,11vw,150px);line-height:1;color:#F7F2E8}
+.t-black{font-family:"Taviraj",serif;font-weight:900}
+.t-it{font-family:"Taviraj",serif;font-style:italic}
+.t-mu{font-family:"Mulish",sans-serif;font-weight:600}
+.t-da{font-family:"Damion",cursive;color:#E8B96A!important}
+.letras-c .nom{font-size:16px;color:#E9D3A6}
+.letras-c .lic{grid-column:1/-1;text-align:center;font-size:16px;color:#C9B591;margin:var(--e2) 0 0}
+.sitio{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"tarta perfil" "tarta pest";gap:var(--e3) var(--e4);width:min(100%,1080px);margin-inline:auto;align-items:center}
+.sitio figure{margin:0;display:grid;gap:10px}
+.sitio figcaption{font-size:16px;color:#E9D3A6}
+.s-tarta{grid-area:tarta;position:relative}
+.s-tarta img{width:100%;height:auto;border-radius:50%;display:block}
+.s-placa{position:absolute;left:32.2%;top:30.6%;width:35.6%;height:auto;aspect-ratio:600/512;overflow:visible;pointer-events:none}
+.s-placa text{font-family:"Damion",cursive;fill:#3B1F12}
+.s-perfil{grid-area:perfil}.s-pest{grid-area:pest}
+.s-red{display:flex;align-items:center;gap:18px;background:#F7F2E8;color:#2A1C15;padding:22px;border-radius:6px}
+.s-red img{width:88px;height:88px;border-radius:50%;flex:none}
+.s-red b{display:block;font:600 22px/1.2 "Taviraj",serif}
+.s-red span span{font-size:16px;color:#6E4A33}
+.s-tab{display:flex;align-items:center;gap:12px;background:#F7F2E8;color:#2A1C15;padding:14px 18px;border-radius:10px 10px 0 0;font-size:16px;box-shadow:0 -1px 0 #DCCFB8 inset}
+.s-tab img{width:16px;height:16px}
+/* al entrar cada capítulo */
+.vivo .cap .pieza-c>*{opacity:0;transform:translateY(16px);transition:opacity 700ms cubic-bezier(.16,1,.3,1),transform 700ms cubic-bezier(.16,1,.3,1)}
+.vivo .cap.ve .pieza-c>*{opacity:1;transform:none}
+.vivo .cap .pieza-c>.logo-c{clip-path:inset(0 100% 0 0);opacity:1;transform:none;transition:clip-path 1100ms cubic-bezier(.65,0,.35,1) 150ms}
+.vivo .cap.ve .logo-c{clip-path:inset(0 0 0 0)}
+.vivo .lamina-c .guia{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 900ms cubic-bezier(.16,1,.3,1) 300ms}
+.vivo .lamina-c .trazo{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0!important;transition:stroke-dashoffset 1600ms cubic-bezier(.65,0,.35,1) 500ms,fill-opacity 600ms 1900ms}
+.vivo .cap.ve .lamina-c .guia,.vivo .cap.ve .lamina-c .trazo{stroke-dashoffset:0}
+.vivo .cap.ve .lamina-c .trazo{fill-opacity:.12!important}
+.vivo .respeto .caja{opacity:0;transform:scale(1.06);transition:opacity 500ms 600ms,transform 700ms cubic-bezier(.16,1,.3,1) 600ms}
+.vivo .cap.ve .respeto .caja{opacity:1;transform:none}
+.vivo .paleta-c .barra{transform:scaleY(0);transition:transform 800ms cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 80ms + 200ms)}
+.vivo .cap.ve .paleta-c .barra{transform:none}
+.vivo .s-manga{clip-path:inset(0 100% 0 0);transition:clip-path 1300ms cubic-bezier(.45,.05,.55,.95) 700ms}
+.vivo .cap.ve .s-manga{clip-path:inset(0 0 0 0)}
+@media (max-width:760px){
+  .cap{min-height:0}
+  .paleta-c{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--e3)}
+  .paleta-c .barra{height:120px}
+  .letras-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sitio{grid-template-columns:1fr;grid-template-areas:"tarta" "perfil" "pest"}
+}
+@media (prefers-reduced-motion:reduce){.vivo .cap *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -98,19 +148,19 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">La simulación</p>
-      <h2 class="t2" id="t-sim">Lo que toca hoy, del obrador</h2>
+      <h2 class="t2" id="t-sim">Su tarta, con su nombre</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Pastelería Jaranda, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>El año de Madrid en dulces, cada fiesta con su color</b></li>
-        <li><span class="n" aria-hidden="true">2</span><b>El dulce que toca, con su cuenta atrás</b></li>
-        <li><span class="n" aria-hidden="true">3</span><b>Su tarta, encargada en dos toques</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Lo que se escribe sale en chocolate sobre la placa de la tarta</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>El encargo, escrito para WhatsApp: para cuántos, qué día y en qué tienda</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>La bandeja del obrador, con el dulce que toca y sus días</b></li>
       </ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Pastelería Jaranda, con las fotos de su web mejoradas con IA. Se puede tocar.</span>
+      <span>Simulación de Covalente para Pastelería Jaranda, con las fotos de su web mejoradas con IA y la tarta de la portada creada con IA. Se puede tocar.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -122,48 +172,68 @@
       </div>
     </div>
 
-    <div class="kit">
-      <div>
-        <div class="lamina">
-          <img class="logo-grande" src="marca/logo.svg" alt="Logo de Jaranda: JARANDA en letra de imprenta con peso; las tres A llevan en vez de la raya un corte en caramelo, como la greña de la barra; debajo, pastelería y panadería, obrador propio." width="606" height="181">
-          <div class="piezas">
-            <div class="tarjeta" role="img" aria-label="Tarjeta de cliente de Jaranda: el logo en claro sobre cacao y diez círculos para sellar.">
-              <img src="marca/logo-horizontal-claro.svg" alt="" width="602" height="130">
-              <span class="sellos" aria-hidden="true"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i></span>
-              <span>Tarjeta de cliente</span>
-            </div>
-            <div class="pegatina" role="img" aria-label="Pegatina redonda para cerrar la caja: JA en harina sobre cacao, con la greña en caramelo."><img src="marca/icono-app.svg" alt="" width="512" height="512"></div>
-          </div>
-        </div>
-        <div class="versiones">
-          <span style="background:#EFE7D8"><img src="marca/logo-horizontal.svg" alt="El logo en horizontal, sobre harina" width="602" height="130"></span>
-          <span style="background:#2A1C15"><img src="marca/logo-horizontal-claro.svg" alt="El logo en horizontal, en claro sobre cacao" width="602" height="130"></span>
-        </div>
-      </div>
-      <div class="texto">
-        <p class="antetitulo">El Kit de marca</p>
-        <h3 class="t3">Las tres greñas</h3>
-        <p class="j">La barra entra al horno con sus tres cortes, y Jaranda tiene tres A. Cada A lleva el suyo en vez de la raya.</p>
-        <div class="kit-fila">
-          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de Jaranda: JA en harina sobre cacao, con la greña en caramelo" width="96" height="96"><figcaption>Icono</figcaption></figure>
-          <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de Jaranda" width="32" height="32"><figcaption>Pestaña</figcaption></figure>
-        </div>
-        <ul class="paleta" aria-label="Los colores de la marca">
-          <li style="background:#F7F2E8;color:#2A1C15;box-shadow:inset 0 0 0 1px #DCCFB8"><b>Harina</b>#F7F2E8</li>
-          <li style="background:#2A1C15;color:#F7F2E8"><b>Cacao</b>#2A1C15</li>
-          <li style="background:#8A4F14;color:#F7F2E8"><b>Caramelo</b>#8A4F14</li>
-          <li style="background:#E9D3A6;color:#2A1C15"><b>Hojaldre</b>#E9D3A6</li>
-          <li style="background:#6E4A33;color:#F7F2E8"><b>Corteza</b>#6E4A33</li>
-        </ul>
-        <div class="letras">
-          <p class="muestra-t" aria-hidden="true">Del obrador</p>
-          <p class="muestra-f" aria-hidden="true">Pan recién hecho, todos los días</p>
-          <p style="font-size:16px">Letras: Libre Caslon Text para el nombre, Libre Caslon Display para los títulos e Inria Sans para los textos, de licencia libre.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
+
+<!-- presentacion: inicio -->
+<section class="presenta" id="marca" aria-labelledby="t-marca">
+  <div class="ancho presenta-cab">
+    <p class="antetitulo">El Kit de marca</p>
+    <h2 class="t2" id="t-marca">La J enrollada</h2>
+  </div>
+
+  <article class="cap" aria-labelledby="c1">
+    <header class="ancho cap-cab"><h3 id="c1">El logotipo</h3><p>La J de Jaranda acaba como la masa de una caracola: enrollada.</p></header>
+    <div class="pieza-c"><img class="logo-c" src="marca/nueva-2026-12-13/logo-claro.svg" alt="Logo de Jaranda: el nombre en una romana con peso; la J acaba en un gancho enrollado dos vueltas, como una caracola, y debajo, obrador de pastelería y panadería" width="843" height="267"></div>
+  </article>
+
+  <article class="cap" aria-labelledby="c2">
+    <header class="ancho cap-cab"><h3 id="c2">La construcción</h3><p>El asta y el remate son los de la letra. El gancho son elipses de dos centros, con el mismo aire en toda la vuelta.</p></header>
+    <div class="pieza-c"><figure class="hoja-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945.6 709.6" class="lamina-c" role="img" aria-label="Lámina de construcción de la J: el asta y el remate de la letra, y el gancho enrollado en dos vueltas con elipses de dos centros, entre la línea base, la altura de la x y la mayúscula"><rect width="945.6" height="709.6" rx="0" fill="#F7F2E8"/><path class="trazo" pathLength="1" d="M380.4 394.76V140.4Q380.4 108.4 337.2 108.4H311.6V70H615.6V108.4H590Q546.8 108.4 546.8 140.4V394.76C546.8 529.98 440.07 639.6 308.4 639.6C176.73 639.6 70 529.98 70 394.76C70 311.71 135.54 244.4 216.4 244.4C297.26 244.4 362.8 311.71 362.8 394.76C362.8 455.56 314.81 504.85 255.6 504.85C196.39 504.85 148.4 455.56 148.4 394.76C148.4 356.19 178.84 324.92 216.4 324.92C253.96 324.92 284.4 356.19 284.4 394.76C284.4 411.55 270.79 425.16 254 425.16C237.21 425.16 223.6 411.55 223.6 394.76C223.6 390.67 220.38 387.36 216.4 387.36C212.42 387.36 209.2 390.67 209.2 394.76C209.2 421.08 229.97 442.41 255.6 442.41C281.23 442.41 302 421.08 302 394.76C302 346.2 263.68 306.84 216.4 306.84C169.12 306.84 130.8 346.2 130.8 394.76C130.8 465.55 186.67 522.93 255.6 522.93C324.53 522.93 380.4 465.55 380.4 394.76Z" fill="#2A1C15" fill-opacity=".12" stroke="#2A1C15" stroke-width="1"/><line class="guia" pathLength="1" x1="38" y1="630" x2="647.6" y2="630" stroke="#8A4F14" stroke-width="1" stroke-dasharray="4 4"/><text x="657.6" y="634" font-family="Mulish, sans-serif" font-size="13" fill="#6E4A33">línea base</text><line class="guia" pathLength="1" x1="38" y1="254" x2="647.6" y2="254" stroke="#8A4F14" stroke-width="1" stroke-dasharray="4 4"/><text x="657.6" y="258" font-family="Mulish, sans-serif" font-size="13" fill="#6E4A33">altura de la x (470)</text><line class="guia" pathLength="1" x1="38" y1="70" x2="647.6" y2="70" stroke="#8A4F14" stroke-width="1" stroke-dasharray="4 4"/><text x="657.6" y="74" font-family="Mulish, sans-serif" font-size="13" fill="#6E4A33">mayúscula (700)</text><line class="guia" pathLength="1" x1="38" y1="394.76" x2="647.6" y2="394.76" stroke="#8A4F14" stroke-width="1" stroke-dasharray="4 4"/><text x="657.6" y="398.76" font-family="Mulish, sans-serif" font-size="13" fill="#6E4A33">centro de la espiral</text><ellipse cx="308.4" cy="394.76" rx="238.4" ry="244.84" fill="none" stroke="#8A4F14" stroke-width=".8" stroke-opacity=".55"/><circle cx="308.4" cy="394.76" r="3" fill="#8A4F14"/><ellipse cx="255.6" cy="394.76" rx="124.8" ry="128.17" fill="none" stroke="#6E4A33" stroke-width=".8" stroke-opacity=".55"/><circle cx="255.6" cy="394.76" r="3" fill="#6E4A33"/><ellipse cx="216.4" cy="394.76" rx="146.4" ry="150.36" fill="none" stroke="#8A4F14" stroke-width=".8" stroke-opacity=".55"/><circle cx="216.4" cy="394.76" r="3" fill="#8A4F14"/><ellipse cx="216.4" cy="394.76" rx="85.6" ry="87.91" fill="none" stroke="#6E4A33" stroke-width=".8" stroke-opacity=".55"/><circle cx="216.4" cy="394.76" r="3" fill="#6E4A33"/><ellipse cx="255.6" cy="394.76" rx="107.2" ry="110.1" fill="none" stroke="#8A4F14" stroke-width=".8" stroke-opacity=".55"/><circle cx="255.6" cy="394.76" r="3" fill="#8A4F14"/><ellipse cx="255.6" cy="394.76" rx="46.4" ry="47.65" fill="none" stroke="#6E4A33" stroke-width=".8" stroke-opacity=".55"/><circle cx="255.6" cy="394.76" r="3" fill="#6E4A33"/><ellipse cx="216.4" cy="394.76" rx="68" ry="69.84" fill="none" stroke="#8A4F14" stroke-width=".8" stroke-opacity=".55"/><circle cx="216.4" cy="394.76" r="3" fill="#8A4F14"/><ellipse cx="216.4" cy="394.76" rx="7.2" ry="7.39" fill="none" stroke="#6E4A33" stroke-width=".8" stroke-opacity=".55"/><circle cx="216.4" cy="394.76" r="3" fill="#6E4A33"/><text x="70" y="685.6" font-family="Mulish, sans-serif" font-size="13" fill="#6E4A33">Banda 76, hueco 22 (unidades de 1000). Medias elipses de proporción 1.03; las de abajo y las de arriba con su centro.</text></svg>
+</figure></div>
+  </article>
+
+  <article class="cap" aria-labelledby="c3">
+    <header class="ancho cap-cab"><h3 id="c3">El aire y los tamaños</h3><p>Alrededor, la altura de la x libre. Por debajo de 120 px, la J sola.</p></header>
+    <div class="pieza-c tamanos">
+      <figure class="respeto"><img src="marca/nueva-2026-12-13/logo-horizontal-claro.svg" alt="El logo en horizontal con su zona de respeto marcada alrededor" width="843" height="197"><span class="caja" aria-hidden="true"></span></figure>
+      <ul class="minimos">
+        <li><img src="marca/nueva-2026-12-13/logo-horizontal-claro.svg" alt="" width="120" height="28"><span>120 px</span></li>
+        <li><img src="marca/nueva-2026-12-13/simbolo-claro.svg" alt="" width="48" height="48"><span>La J, 48 px</span></li>
+        <li><img class="fav" src="marca/nueva-2026-12-13/favicon.svg" alt="" width="16" height="16"><span>Pestaña, 16 px</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="cap" aria-labelledby="c4">
+    <header class="ancho cap-cab"><h3 id="c4">Los colores</h3><p>Los del obrador: harina, cacao y caramelo, con el hojaldre y la corteza de apoyo.</p></header>
+    <div class="pieza-c"><ul class="paleta-c" aria-label="Los colores de la marca, con sus códigos"><li style="--c:#F7F2E8;--t:#2A1C15;--i:0"><span class="barra" aria-hidden="true"></span><b>Harina</b><span>#F7F2E8</span><small>fondo</small></li><li style="--c:#2A1C15;--t:#F7F2E8;--i:1"><span class="barra" aria-hidden="true"></span><b>Cacao</b><span>#2A1C15</span><small>la marca</small></li><li style="--c:#8A4F14;--t:#F7F2E8;--i:2"><span class="barra" aria-hidden="true"></span><b>Caramelo</b><span>#8A4F14</span><small>acento</small></li><li style="--c:#E8B96A;--t:#2A1C15;--i:3"><span class="barra" aria-hidden="true"></span><b>Caramelo claro</b><span>#E8B96A</span><small>sobre oscuro</small></li><li style="--c:#E9D3A6;--t:#2A1C15;--i:4"><span class="barra" aria-hidden="true"></span><b>Hojaldre</b><span>#E9D3A6</span><small>apoyo</small></li><li style="--c:#6E4A33;--t:#F7F2E8;--i:5"><span class="barra" aria-hidden="true"></span><b>Corteza</b><span>#6E4A33</span><small>la línea de oficio</small></li></ul></div>
+  </article>
+
+  <article class="cap" aria-labelledby="c5">
+    <header class="ancho cap-cab"><h3 id="c5">Las letras</h3><p>Taviraj para el nombre y los títulos; Mulish para leer; Damion, para lo que se escribe en la placa.</p></header>
+    <div class="pieza-c letras-c">
+      <p class="aa"><span class="t-black" aria-hidden="true">Aa</span><span class="nom">Taviraj Black</span></p>
+      <p class="aa"><span class="t-it" aria-hidden="true">Aa</span><span class="nom">Taviraj cursiva</span></p>
+      <p class="aa"><span class="t-mu" aria-hidden="true">Aa</span><span class="nom">Mulish</span></p>
+      <p class="aa"><span class="t-da" aria-hidden="true">Aa</span><span class="nom">Damion</span></p>
+      <p class="lic">Las cuatro, de licencia libre (SIL Open Font License).</p>
+    </div>
+  </article>
+
+  <article class="cap" aria-labelledby="c6">
+    <header class="ancho cap-cab"><h3 id="c6">En su sitio</h3><p>En la placa de la tarta, en el perfil y en la pestaña.</p></header>
+    <div class="pieza-c sitio">
+      <figure class="s-tarta"><img src="sim/img/tarta-placa-flux-800.jpg" alt="Una tarta de chocolate con frambuesas vista desde arriba, con Jaranda escrito en chocolate en su placa" width="800" height="800" loading="lazy">
+        <svg class="s-placa" viewBox="0 0 600 512" aria-hidden="true" focusable="false"><defs><filter id="manga-p" x="-8%" y="-40%" width="116%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".85" specularExponent="26" lighting-color="#FFF6EC" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="brillo"/><feOffset in="SourceAlpha" dx="2" dy="3" result="o"/><feGaussianBlur in="o" stdDeviation="2" result="ob"/><feFlood flood-color="#2A1206" flood-opacity=".32"/><feComposite in2="ob" operator="in" result="sombra"/><feMerge><feMergeNode in="sombra"/><feMergeNode in="SourceGraphic"/><feMergeNode in="brillo"/></feMerge></filter></defs>
+          <g class="s-manga" filter="url(#manga-p)"><text x="300" y="256" text-anchor="middle" dominant-baseline="central" font-size="118">Jaranda</text></g></svg>
+        <figcaption>La placa</figcaption></figure>
+      <figure class="s-perfil"><span class="s-red"><img src="marca/nueva-2026-12-13/icono-app.svg" alt="El icono de Jaranda, la J en harina sobre cacao, como foto de perfil" width="512" height="512" loading="lazy"><span><b>Jaranda</b><span>Pastelería y panadería con obrador propio</span></span></span><figcaption>El perfil</figcaption></figure>
+      <figure class="s-pest"><span class="s-tab"><img src="marca/nueva-2026-12-13/favicon.svg" alt="" width="16" height="16"><span>Jaranda, pastelería y panadería</span></span><figcaption>La pestaña</figcaption></figure>
+    </div>
+  </article>
+</section>
+<!-- presentacion: fin -->
 
 <section class="bloque" id="propuesta" aria-labelledby="t-propuesta">
   <div class="ancho">
@@ -227,13 +297,19 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Pastelería Jaranda</p>
-      <p>Las fotos de su web en la simulación están mejoradas con IA.</p>
+      <p>Las fotos de su web en la simulación están mejoradas con IA; la tarta de la portada está creada con IA.</p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
 </footer>
 
 <!--ICONOS:coins,refresh-cw,calendar,whatsapp,mail,globe--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol></svg><!--/ICONOS-->
+<script>
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('vivo');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); io.unobserve(e.target); } }), {threshold: .3});
+  document.querySelectorAll('.cap').forEach(c => io.observe(c)); })();
+</script>
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>

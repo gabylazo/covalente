@@ -62,8 +62,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* lo de hoy */
 .hoy{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 48px;align-items:end;padding-block:clamp(28px,5vw,64px) clamp(24px,3vw,36px)}
-.hoy h1{font-size:clamp(50px,7.6vw,112px);line-height:.94;letter-spacing:-.025em}
-.hoy .sub{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--suave);max-width:44ch}
+.hoy h1{font-size:clamp(50px,5.3vw,80px);line-height:.94;letter-spacing:-.025em}
+.hoy .sub{margin-top:16px;font-size:clamp(18px,1.5vw,21px);color:var(--suave)}
 .ahora{display:grid;gap:14px;justify-items:start;padding-bottom:10px}
 .estado{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;line-height:1.3}
 .estado .cuadro{background:var(--apagado)}
@@ -129,6 +129,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes crece{from{clip-path:inset(0 0 100% 0 round 4px);opacity:.4}to{clip-path:inset(0 0 0 0 round 4px);opacity:1}}
 .vivo .cita.cae{animation:cae .55s var(--sale) both}
 @keyframes cae{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+/* 14/12: la tira de fotos de la portada, de alturas iguales y anchos distintos */
+.tira{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-bottom:clamp(20px,2.4vw,32px)}
+.tira li{height:clamp(170px,17vw,250px);overflow:hidden;border-radius:4px;background:var(--gris2)}
+.tira img{width:100%;height:100%;object-fit:cover}
+.tira .t1 img{object-position:50% 30%}
+.vivo .tira li{animation:tira .7s var(--sale) both;animation-delay:calc(var(--n) * 70ms)}
+.tira li:nth-child(1){--n:0}.tira li:nth-child(2){--n:1}.tira li:nth-child(3){--n:2}.tira li:nth-child(4){--n:3}.tira li:nth-child(5){--n:4}
+@keyframes tira{from{clip-path:inset(100% 0 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+.pliega{margin-top:28px;border-top:1px solid var(--linea);max-width:820px}
+.pliega summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600;list-style:none}
+.pliega summary::-webkit-details-marker{display:none}
+.pliega summary::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--sale);margin-right:4px}
+.pliega[open] summary::before{transform:rotate(45deg)}
+.pliega ul{display:grid;gap:10px;padding:4px 0 8px 23px;color:var(--suave)}
+.pliega li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.pliega b{color:var(--tinta)}
 
 /* el método */
 .bloque{padding-block:clamp(64px,8vw,128px)}
@@ -249,6 +266,9 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
   .modo .por{display:none}
   .modo .porm{display:inline}
   .fotos{grid-template-columns:1fr}
+  .tira{grid-template-columns:1.1fr 1fr;grid-template-rows:150px 120px 130px;gap:8px}
+  .tira li{height:auto}
+  .tira .t1{grid-row:1 / span 2}
   .lista-dietas{grid-template-columns:1fr 1fr}
   .fotos.sola .comida img{aspect-ratio:7/5}
   .fotos .paciente{margin-top:0}
@@ -258,7 +278,7 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
 </head>
 <body>
 <header>
-  <p class="rotulo" id="rotulo">Simulación de Covalente para Medicina y Nutrición. Fotos de su web mejoradas con IA.</p>
+  <p class="rotulo" id="rotulo">Simulación de Covalente para Medicina y Nutrición. Fotos creadas con IA o de su web mejoradas con IA.</p>
   <div class="cab envuelve">
     <a class="marca" href="#arriba" aria-label="Medicina y Nutrición, inicio"><img src="../marca/logo-linea.svg" alt="Medicina y Nutrición" width="584" height="66"></a>
     <nav aria-label="Secciones"><a href="#agenda">Agenda</a><a href="#metodo">Método</a><a href="#llegar">Cómo llegar</a></nav>
@@ -270,7 +290,7 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
 <section class="hoy envuelve" aria-labelledby="t-hoy">
   <div>
     <h1 id="t-hoy">Su hora, cada semana.</h1>
-    <p class="sub j">Nutrición con un médico, el <span class="nombre">Dr. Francisco Rueda</span>. Más de <span data-cifra>30</span> años y más de <span data-cifra>10.000</span> pacientes.</p>
+    <p class="sub j"><span class="nombre">Dr. Francisco Rueda</span>, médico. Más de <span data-cifra>30</span> años y <span data-cifra>10.000</span> pacientes.</p>
   </div>
   <div class="ahora">
     <p class="estado" id="estado"><i class="cuadro" aria-hidden="true"></i><span>De lunes a jueves, mañana y tarde.</span></p>
@@ -281,6 +301,14 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
     </div>
   </div>
 </section>
+
+<ul class="tira envuelve" aria-label="La consulta en fotos">
+  <li class="t1"><img id="foto" src="img/paciente.jpg" alt="Una paciente de unos cincuenta años sonríe en la consulta mientras repasa su plan de la semana con el médico." width="1200" height="1500" fetchpriority="high"></li>
+  <li class="t2"><img src="img/comida.jpg" alt="Desayunos de su web vistos desde arriba: un cuenco de yogur con frutos rojos y melocotón, un plato de fruta, un café, aguacates y tulipanes sobre una mesa blanca." width="1400" height="1008"></li>
+  <li class="t3"><img id="foto-t3" src="img/escritorio.jpg" alt="Un vaso de agua con limón, una manzana, una libreta y dos plumas sobre un escritorio de madera oscura, junto al ventanal con visillos." width="1024" height="1280"></li>
+  <li class="t4"><img src="img/plato.jpg" alt="Un plato de comida mediterránea visto desde arriba: pescado a la plancha, ensalada de tomate y pepino, lentejas y pan integral." width="1024" height="1024"></li>
+  <li class="t5"><img src="img/verduras.jpg" alt="Verdura y fruta de temporada sobre una encimera de mármol: espárragos, tomates, naranjas, brócoli, garbanzos, espinacas y aceite de oliva." width="1400" height="933"></li>
+</ul>
 
 <section class="envuelve" id="agenda" aria-labelledby="t-agenda">
   <div class="agenda">
@@ -297,12 +325,12 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
     <p class="vh">Horario de la consulta: de lunes a jueves, de 10:00 a 14:00 y de 15:30 a 20:00. Viernes, sábado y domingo, cerrado.</p>
     <div class="rejilla" id="rejilla" role="group" aria-label="Horario de la semana: elija una franja"></div>
     <div class="cuatro">
-      <h3 id="t-cuatro">Sus cuatro primeras semanas, a la misma hora</h3>
+      <h3 id="t-cuatro">Sus cuatro primeras semanas</h3>
       <ol class="citas" id="citas" aria-live="polite" aria-labelledby="t-cuatro"></ol>
     </div>
     <div class="pedir">
       <button type="button" class="principal" id="pedir"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg><span>Pedir la primera cita</span></button>
-      <small class="j">La hora exacta se la confirma la consulta. Traiga una analítica de los últimos <span data-cifra>3</span> meses.</small>
+      <small>La consulta le confirma la hora.</small>
     </div>
   </div>
 </section>
@@ -310,23 +338,30 @@ footer{background:var(--tinta);color:var(--papel);padding-block:48px 28px;margin
 <section class="bloque envuelve" id="metodo" aria-labelledby="t-metodo">
   <h2 id="t-metodo">De la primera visita al alta</h2>
   <ol class="fases">
-    <li class="fase"><span class="cuando">Semana 1</span><span class="que">Primera consulta</span><span class="pr"><span data-cifra>50</span>&nbsp;€</span><span class="d j">Historia clínica, el método y la dieta de la primera semana.</span></li>
-    <li class="fase"><span class="cuando">Cada semana</span><span class="que">Revisión</span><span class="pr"><span data-cifra>40</span>&nbsp;€</span><span class="d j">Peso y la dieta de la semana siguiente.</span></li>
-    <li class="fase"><span class="cuando">Después</span><span class="que">Mantenimiento</span><span class="pr"><span data-cifra>15</span>&nbsp;días</span><span class="d j">O cada mes, hasta el alta.</span></li>
+    <li class="fase"><span class="cuando">Semana 1</span><span class="que">Primera consulta</span><span class="pr"><span data-cifra>50</span>&nbsp;€</span></li>
+    <li class="fase"><span class="cuando">Cada semana</span><span class="que">Revisión</span><span class="pr"><span data-cifra>40</span>&nbsp;€</span></li>
+    <li class="fase"><span class="cuando">Después</span><span class="que">Mantenimiento</span><span class="pr"><span data-cifra>15</span>&nbsp;días</span><span class="d">O cada mes. Al final, el alta</span></li>
   </ol>
   <ul class="datos-metodo">
     <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Tiempo de consulta sin límite</span></li>
     <li><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span>Analítica cada <span data-cifra>3</span>&nbsp;meses</span></li>
   </ul>
+  <details class="pliega">
+    <summary>Qué se hace en cada consulta</summary>
+    <ul>
+      <li><b>Primera consulta.</b> Historia clínica, el método, la dieta de la primera semana y la reserva de las cuatro primeras semanas. Traiga una analítica de los últimos <span data-cifra>3</span>&nbsp;meses.</li>
+      <li><b>Revisión.</b> El peso y la dieta de la semana siguiente.</li>
+      <li><b>Mantenimiento.</b> Cada 15 días o cada mes y, al final, el alta.</li>
+    </ul>
+  </details>
 </section>
 
 <section class="bloque dietas" aria-labelledby="t-dietas">
   <div class="envuelve">
     <h2 id="t-dietas">Una dieta para cada persona</h2>
     <ul class="lista-dietas"><li>Pérdida de peso</li><li>Vegetariana y vegana</li><li>Rendimiento deportivo</li><li>Trastornos digestivos</li><li>Enfermedades crónicas</li><li>Intolerancias</li></ul>
-    <div class="fotos sola" id="fotos">
-      <figure class="comida"><img src="img/comida.jpg" alt="Desayunos de su web vistos desde arriba: un cuenco de yogur con frutos rojos y melocotón, un plato de fruta, un café, aguacates y tulipanes sobre una mesa blanca." width="1400" height="1008" loading="lazy"><figcaption>La dieta, semana a semana.</figcaption></figure>
-      <figure class="paciente"><img id="foto" src="img/paciente.jpg" alt="Una paciente de unos cincuenta años sonríe en la consulta mientras repasa su plan de la semana con el médico." width="1200" height="1500"><figcaption>En consulta, cada semana.</figcaption></figure>
+    <div class="fotos sola">
+      <figure class="comida"><img src="img/semana.jpg" alt="Tarteras de cristal con la comida de la semana sobre la encimera: arroz con verduras, pollo con judías verdes y quinoa con salmón y aguacate." width="1400" height="933" loading="lazy"><figcaption>La dieta, semana a semana.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -409,9 +444,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
   // la foto de la paciente (IA, la hace la Dirección): si ha llegado, se enseña y el rótulo lo dice; si no, su hueco no sale
-  const ft = document.getElementById('foto'), fotos = document.getElementById('fotos');
-  const llega = () => { fotos.classList.remove('sola'); document.getElementById('rotulo').textContent = 'Simulación de Covalente para Medicina y Nutrición. Fotos de su web mejoradas con IA; la paciente está creada con IA.'; };
-  ft.addEventListener('load', llega); if (ft.complete && ft.naturalWidth) llega();
+  // 14/12: la tira de arriba (su comida y su consulta, mejoradas con IA; la paciente y las otras tres, creadas con IA). Si llega la foto de
+  // la revisión (Gemini, prompts/revision.txt), sustituye al escritorio en el tercer hueco.
+  const r = new Image(); r.onload = () => { const t3 = document.getElementById('foto-t3'); t3.src = r.src; t3.width = 1200; t3.height = 1500;
+    t3.alt = 'Una paciente sonríe subida a la báscula de columna de la consulta mientras el médico, de espaldas, apunta su peso.'; }; r.src = 'img/revision.jpg';
 
 
   // horario de su web: de lunes a jueves, de 10:00 a 14:00 y de 15:30 a 20:00
@@ -423,7 +459,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const cero = new Date(ahora); cero.setHours(0, 0, 0, 0);
   const DS = Array.from({length: 7}, (_, i) => { const d = new Date(cero); d.setDate(cero.getDate() + i); const w = (d.getDay() + 6) % 7; return {d, w, abre: w < 4}; });
   const fin = DS[6].d;
-  document.getElementById('semana-txt').textContent = 'Del ' + DS[0].d.getDate() + (DS[0].d.getMonth() !== fin.getMonth() ? ' de ' + MESL[DS[0].d.getMonth()] : '') + ' al ' + fin.getDate() + ' de ' + MESL[fin.getMonth()] + ': elija mañana o tarde.';
+  document.getElementById('semana-txt').textContent = 'Mañana o tarde, del ' + DS[0].d.getDate() + (DS[0].d.getMonth() !== fin.getMonth() ? ' de ' + MESL[DS[0].d.getMonth()] : '') + ' al ' + fin.getDate() + ' de ' + MESL[fin.getMonth()] + '.';
 
   const rej = document.getElementById('rejilla');
   rej.style.gridTemplateColumns = 'var(--eje) ' + DS.map(x => x.abre ? 'minmax(0,1fr)' : 'var(--cerr)').join(' ');
@@ -446,7 +482,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   // lo de hoy, como en la ficha de una tienda: abierto o cerrado, y hasta cuándo
   const est = document.getElementById('estado'), ab = hoy < 4 && FR.find(([a, b]) => hh >= a && hh < b);
   let txt; const nom = DIAS[hoy][1];
-  if (ab) { txt = 'Hoy, ' + nom + ': abierto hasta las ' + fmt(ab[1]) + '.'; est.classList.add('abierto'); }
+  if (ab) { txt = 'Hoy, ' + nom + ': abierto. Cierra a las ' + fmt(ab[1]) + '.'; est.classList.add('abierto'); }
   else { const sig = hoy < 4 && FR.find(([a]) => a > hh); if (sig) txt = 'Hoy, ' + nom + ': abre a las ' + fmt(sig[0]) + '.';
     else { let n = 1; while ((hoy + n) % 7 > 3) n++; const j = (hoy + n) % 7; txt = 'Hoy, ' + nom + ': cerrado. Abre ' + (n === 1 ? 'mañana' : 'el ' + DIAS[j][1]) + ' a las 10:00.'; } }
   est.querySelector('span').textContent = txt;
@@ -462,8 +498,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     for (let s = 0; s < 4; s++) {
       const g = new Date(f); g.setDate(f.getDate() + 7 * s);
       const li = document.createElement('li'); li.className = 'cita' + (mover && !quieto ? ' cae' : ''); li.style.animationDelay = ((espera || 0) + s * 120) + 'ms';
-      li.innerHTML = '<span class="s"><i class="cuadro" aria-hidden="true"></i>Semana ' + (s + 1) + '</span><span class="f">' + DIAS[w][1] + ' ' + g.getDate() + ' ' + MESES[g.getMonth()] + ', ' + FR[k2][2] + '</span><span class="q">' + (s ? 'Revisión' : 'Primera consulta') + ' <b>' + (s ? '40' : '50') + '&nbsp;€</b></span>' +
-        '<span class="m"><svg class="ic" aria-hidden="true"><use href="#i-' + (modo === 'online' ? 'video' : 'map-pin') + '"/></svg>' + (modo === 'online' ? 'Por videollamada' : 'En Castellana') + '</span>';
+      li.innerHTML = '<span class="s"><i class="cuadro" aria-hidden="true"></i>Semana ' + (s + 1) + '</span><span class="f">' + DIAS[w][1] + ' ' + g.getDate() + ' ' + MESES[g.getMonth()] + ', ' + FR[k2][2] + '</span><span class="q">' + (s ? 'Revisión' : 'Primera consulta') + ' <b>' + (s ? '40' : '50') + '&nbsp;€</b></span>';
       citas.appendChild(li); }
   };
   rej.addEventListener('click', e => { const b = e.target.closest('.fr'); if (b && !b.disabled) pinta(+b.dataset.i, +b.dataset.k, true); });

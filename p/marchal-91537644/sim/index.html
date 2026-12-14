@@ -135,7 +135,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* horario */
 .horario{padding-block:clamp(64px,8vw,112px) clamp(32px,4vw,56px)}
 .horario-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
-.horario h2,.llegar h2{font-size:clamp(38px,4.4vw,62px);font-weight:300}
+.horario h2{font-size:clamp(38px,4.4vw,62px);font-weight:300}
+/* 14/12: «muy grande lo de cómo llegar»; título, plano y datos, a medida */
+.llegar h2{font-size:clamp(28px,2.8vw,40px);font-weight:300}
 .estado{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
 .estado i{width:12px;height:12px;border-radius:50%;background:var(--suave);flex:none}
 .estado.abierto i{background:var(--ber);box-shadow:0 0 0 4px #DCCFE0}
@@ -149,9 +151,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cerrado{position:absolute;inset:0;display:grid;place-items:center;color:var(--suave);font-size:16px;writing-mode:vertical-rl;transform:rotate(180deg)}
 
 /* cómo llegar */
-.llegar{padding-block:clamp(32px,4vw,56px) clamp(72px,8vw,120px)}
-.llegar-in{margin-top:36px;display:grid;justify-items:center;gap:28px}
-.plano-svg{width:min(100%,760px);height:auto;display:block;border-radius:3px}
+.llegar{padding-block:clamp(32px,4vw,56px) clamp(56px,6vw,88px)}
+.llegar-in{margin-top:28px;display:grid;justify-items:center;gap:20px}
+.plano-svg{width:min(100%,480px);height:auto;display:block;border-radius:3px}
 .plano-svg .fondo{fill:#C9BAA6}
 .plano-svg .manzanas{fill:var(--lino);stroke:var(--lino);stroke-width:1.4}
 .plano-svg .calle{font:500 12px var(--f);fill:#6A5E60}
@@ -167,10 +169,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano-svg .escala path{stroke:var(--hilo);fill:none;stroke-width:1.4}
 .plano-svg .escala text,.plano-svg .norte text{font:500 12px var(--f);fill:var(--hilo)}
 .plano-svg .norte path{fill:var(--hilo)}
-.datos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 44px;font-size:18px;max-width:1000px}
-.datos li{display:flex;gap:12px;align-items:flex-start;max-width:30ch}
-.datos .ic{margin-top:4px}
-.plano-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:min(100%,760px);font-size:16px;color:var(--suave)}
+.datos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;font-size:16px;max-width:860px}
+.datos li{display:flex;gap:10px;align-items:flex-start;max-width:32ch}
+.datos .ic{margin-top:2px}
+.datos .tel{font-size:16px}
+.plano-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:min(100%,480px);font-size:15px;color:var(--suave)}
 .gmaps{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--hilo)}
 
 footer{padding-block:48px 28px}

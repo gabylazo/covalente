@@ -5,499 +5,473 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jaranda, simulación de Covalente</title>
-<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/LibreCaslonDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/InriaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/InriaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Simulación de la web nueva de Pastelería Jaranda (Ensanche de Vallecas). Covalente, 12/12/2026: segunda vuelta, tras ver la Dirección
-     la del 10/12 («mayor calidad con las fotos y además más organizado el diseño, tiene mucho ruido visual, y necesito que las marcas
-     sean más originales») y con lo que añadió por la tarde: estructura distinta de las otras nueve (composición centrada, el año en
-     dulces a toda anchura y fotos en mosaico de revista) y la técnica del slider de Rina Grim (n.º 01 de sus referencias): al pasar
-     de un dulce al siguiente cambian la foto grande, el nombre enorme de detrás y el color de fondo de la sección.
-     La del 10/12 está en casos/versiones-anteriores/jaranda-antes-rehacer-2026-12-12/.
-     Marca: Las tres greñas (../marca/, hacer-marca.py): JARANDA en Libre Caslon Text Bold, con el corte de la barra en las tres A.
-     Letras de la web: Libre Caslon Display (títulos) e Inria Sans (textos), SIL OFL 1.1, en fuentes/.
-     Colores: harina #F7F2E8, cacao #2A1C15, caramelo #8A4F14 (claro, #E8B96A, sobre oscuro), hojaldre #E9D3A6, corteza #6E4A33; y un
-     fondo hondo por fiesta, sacado de su dulce (granate del roscón, miel de la torrija, verde de la pradera, ciruela del chocolate de
-     los huesos y azul de noche de noviembre).
-     Movimiento: GSAP 3.12.5 con ScrollTrigger en js/ (bajados de cdnjs el 12/12, SHA-512 comprobado con el de cdnjs). Con movimiento
-     reducido, todo queda quieto en su sitio.
-     Fotos: las de su web (pasteleriacafeteriajaranda.es, robots.txt abierto, leída el 10/12/2026), mejoradas con FLUX 3 klein en el
-     Mac mini (retoque-ia/, con sus originales); las que FLUX cambiaba se quedan como en su web. Sin personas.
-     Precios: los de su carta en PDF, como precios de muestra. Horario: el de su web (Pedrosa del Príncipe, de lunes a domingo, de 9:00
-     a 21:00, continuo); Talamanca del Jarama no tiene horario en su web. Los botones no llaman ni escriben a nadie. -->
+<meta name="theme-color" content="#2A1C15">
+<link rel="icon" href="../marca/nueva-2026-12-13/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/Taviraj-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Mulish.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Damion.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Simulación de la web nueva de Pastelería Jaranda (Ensanche de Vallecas). Covalente, Diseño, tercera vuelta, 14/12/2026: rehecha entera
+     («no me gusta nada de nada» de la del 12/12, que está en casos/versiones-anteriores/jaranda-antes-rehacer-2026-12-14/).
+     Estructura, distinta de la de antes y de las otras nueve de la tanda: todo visto desde arriba, como el mostrador. La portada es la tarta,
+     cenital y a sangre sobre cacao, con la placa de chocolate en el centro; el título en una esquina y el encargo en la otra. Después, la
+     bandeja del obrador (sus productos en círculos, como piezas sobre la bandeja), la cafetería en una franja y las dos tiendas.
+     El momento: escribir la placa. Lo que se teclea se escribe en chocolate sobre la placa, como lo escribe el pastelero con la manga, y el
+     encargo de la tarta (para cuántos, qué día y en qué tienda) sale escrito para WhatsApp con lo que pone la placa. Sus tartas ya llevan
+     placa (las de su web dicen JARANDA).
+     Marca: la J enrollada (../marca/nueva-2026-12-13/, Taviraj Black, de la Dirección el 13/12). Letras de la web: Taviraj SemiBold (títulos)
+     y cursiva, Mulish (textos) y Damion (lo que se escribe en la placa), SIL OFL 1.1, en fuentes/ con su licencia.
+     Colores de la marca: harina #F7F2E8, cacao #2A1C15, caramelo #8A4F14 (claro #E8B96A sobre oscuro), hojaldre #E9D3A6, corteza #6E4A33.
+     Fotos: las de su web (pasteleriacafeteriajaranda.es, robots.txt abierto, leída el 10/12/2026), mejoradas con FLUX el 12/12 (../retoque-ia/);
+     la tarta de la portada (img/tarta-placa.jpg) y la pastelera (img/obrador.jpg) son de IA: si no están, la página usa lo que haya y el
+     rótulo lo dice solo. Textos y datos: solo de su web (productos, ocasiones especiales, tiendas, teléfonos, correo, horario de Pedrosa del
+     Príncipe y tres precios de su PDF como precios de muestra). Talamanca del Jarama no tiene horario en su web: no se pone.
+     Los botones no llaman ni escriben a nadie: un aviso dice lo que harían en su web. -->
 <style>
-@font-face{font-family:"Libre Caslon Display";src:url("fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inria Sans";src:url("fuentes/InriaSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inria Sans";src:url("fuentes/InriaSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-:root{--harina:#F7F2E8;--harina-2:#EFE7D8;--cacao:#2A1C15;--caramelo:#8A4F14;--car-c:#E8B96A;--hojaldre:#E9D3A6;--corteza:#6E4A33;--gris:#665A50;--linea:#DDD1BD;
-  --fondo:#5C2A1E;--t:"Libre Caslon Display",Georgia,serif;--f:"Inria Sans",system-ui,sans-serif;--lado:clamp(16px,5vw,96px);
-  --sale:cubic-bezier(.23,1,.32,1);--mueve:cubic-bezier(.77,0,.175,1)}
+@font-face{font-family:"Taviraj";src:url("fuentes/Taviraj-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Taviraj";src:url("fuentes/Taviraj-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Mulish";src:url("fuentes/Mulish.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Damion";src:url("fuentes/Damion.woff2") format("woff2");font-weight:400;font-display:block}
+:root{--harina:#F7F2E8;--harina-2:#EEE5D4;--cacao:#2A1C15;--cacao-2:#3A2A21;--caramelo:#8A4F14;--car-c:#E8B96A;--hojaldre:#E9D3A6;--corteza:#6E4A33;--gris:#665A50;--linea:#DCCFB8;
+  --t:"Taviraj",Georgia,serif;--f:"Mulish",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--sale:cubic-bezier(.16,1,.3,1);--entra:cubic-bezier(.7,0,.84,0)}
 *{box-sizing:border-box}
-html{background:var(--harina);-webkit-text-size-adjust:100%}
+html{background:var(--harina);-webkit-text-size-adjust:100%;scroll-behavior:smooth;accent-color:var(--caramelo)}
 html.incrustada{scrollbar-width:none}
 html.incrustada::-webkit-scrollbar{display:none}
-body{margin:0;background:var(--harina);color:var(--cacao);font:400 18px/1.55 var(--f)}
-::selection{background:var(--hojaldre);color:var(--cacao)}
+::selection{background:var(--car-c);color:var(--cacao)}
+body{margin:0;background:var(--harina);color:var(--cacao);font:400 18px/1.55 var(--f);font-variant-numeric:lining-nums}
 p,h1,h2,h3,ul,ol,figure,fieldset{margin:0}
 ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
-a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--t);font-weight:600;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:3px}
 .envuelve{padding-inline:var(--lado)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.lleno{fill:currentColor;stroke:none}
 
-/* arriba */
-.rotulo{margin:0;padding:8px var(--lado);background:var(--cacao);color:var(--harina);font-size:16px;line-height:1.4}
-.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+/* cabecera, sobre cacao: la portada empieza ya aquí */
+.rotulo{margin:0;padding:8px var(--lado);background:#1E140F;color:var(--hojaldre);font-size:16px;line-height:1.4}
+html.incrustada .rotulo{display:none}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px;background:var(--cacao);color:var(--harina)}
 .marca{display:inline-flex;align-items:center;min-height:44px}
-.marca img{height:40px;width:auto}
+.marca img{height:52px;width:auto}
 .cab nav{display:flex;gap:32px}
-.cab nav a{font-size:18px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--gris);transition:color 160ms ease}
-.cab nav a:hover{color:var(--cacao)}
+.cab nav a{font-size:17px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--hojaldre);transition:color 140ms var(--sale)}
+.cab nav a:hover{color:var(--harina)}
 .contactos{display:flex;gap:4px;align-items:center}
-.icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-size:18px}
+.icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-weight:600;font-size:17px;color:var(--harina)}
+.icono-b:hover{color:var(--car-c)}
 
-/* la portada: el título en el centro */
-.portada{padding-block:clamp(20px,2.4vw,32px) clamp(20px,2.2vw,30px);display:grid;gap:14px;justify-items:center;text-align:center}
-.portada h1{font-size:clamp(48px,6.6vw,88px);line-height:1}
-.portada .sub{font-size:20px;color:var(--gris)}
-.estado{display:inline-flex;align-items:center;gap:12px;font-size:18px;margin-top:4px}
-.estado i{width:10px;height:10px;border-radius:50%;background:#B9AC98;flex:none}
-.estado.abierto i{background:#4F7A3A;box-shadow:0 0 0 4px rgb(79 122 58/.16)}
+/* ── la portada: la tarta, vista desde arriba, con su placa ── */
+.portada{position:relative;background:var(--cacao);color:var(--harina);overflow:hidden;min-height:clamp(640px,calc(100svh - 118px),920px)}
+.portada::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 46%,#4A3328 0%,var(--cacao) 62%);pointer-events:none}
+.tarta{position:absolute;z-index:1;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-55.8%,-53.2%);--d:min(calc(100svh - 150px),900px,100vw)}
+.tarta img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%);mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%)}
+/* la placa: donde está en la foto (se mide en ella; la de IA la trae en el centro) */
+.placa{position:absolute;left:var(--px,32.2%);top:var(--py,30.6%);width:var(--pw,35.6%);height:var(--ph,30.3%);overflow:visible;pointer-events:none}
+.placa text{font-family:"Damion",cursive;fill:#3B1F12}
+.placa .manga{clip-path:inset(0 0 0 0)}
+html.vivo .placa .manga.escribe{animation:manga var(--dur,1100ms) cubic-bezier(.45,.05,.55,.95) both}
+@keyframes manga{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.esquina{position:absolute;z-index:2}
+.titulo{left:var(--lado);top:clamp(36px,7vh,72px);max-width:min(340px,26vw)}
+.titulo h1{font-size:clamp(44px,4.4vw,68px);color:var(--harina)}
+.titulo h1 em{display:block;font-style:normal;color:var(--car-c)}
+.titulo p{margin-top:16px;font-size:18px;color:var(--hojaldre);max-width:24ch}
+.pedido{right:var(--lado);bottom:clamp(28px,5vh,56px);width:min(340px,26vw);display:grid;gap:18px;padding:22px 22px 24px;background:rgb(30 20 15/.86);border-radius:4px;box-shadow:0 30px 60px -30px #000;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pedido label.escribir{display:grid;gap:6px;font-size:15px;font-weight:700;color:var(--car-c)}
+.pedido input[type="text"]{width:100%;min-height:48px;padding:6px 2px 4px;border:0;border-bottom:1.5px solid var(--hojaldre);background:transparent;color:var(--harina);font:400 30px/1.1 "Damion",cursive;border-radius:0}
+.pedido input[type="text"]:focus-visible{outline:2px solid var(--car-c);outline-offset:4px}
+.pedido input[type="text"]::placeholder{color:#B9A68C}
+.grupo legend{padding:0;margin-bottom:6px;font-size:15px;font-weight:700;color:var(--car-c)}
+.opc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
+.opc.dos{grid-template-columns:1fr}
+.opc label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:16px;cursor:pointer;color:var(--harina);white-space:nowrap}
+.opc input{appearance:none;-webkit-appearance:none;margin:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--hojaldre);display:grid;place-items:center;flex:none}
+.opc input::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--car-c);transform:scale(0);transition:transform 160ms var(--sale)}
+.opc input:checked{border-color:var(--car-c)}
+.opc input:checked::after{transform:scale(1)}
+.opc input:focus-visible{outline:2px solid var(--car-c);outline-offset:3px}
+.encargar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:3px;font:700 18px/1.1 var(--f);color:var(--cacao);
+  background:linear-gradient(#F0C982,#DDA955);box-shadow:0 1px 0 rgb(255 255 255/.45) inset,0 2px 0 #9C6B25,0 14px 26px -14px #000;transition:transform 110ms var(--sale),box-shadow 110ms var(--sale)}
+.encargar:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(255 255 255/.4) inset,0 0 0 #9C6B25,0 8px 16px -12px #000}
+.pedido .encargar{width:100%}
 
-/* el año en dulces: a toda anchura, con el color de cada fiesta */
-.ano{position:relative;background:var(--fondo);color:var(--harina);padding-block:clamp(26px,2.8vw,40px) clamp(48px,5vw,80px);overflow:hidden;transition:background-color 900ms var(--mueve)}
-.ano-t{font-size:clamp(30px,2.6vw,36px);text-align:center}
-.tira{position:relative;height:96px;margin-top:14px}
-.tira .eje{position:absolute;left:0;right:0;top:36px;height:1px;background:rgb(247 242 232/.55)}
-.hito{position:absolute;top:0;height:60px;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);color:var(--harina)}
-.hito.izq{transform:none;align-items:flex-start;margin-left:-7px}
-.hito.der{transform:translateX(-100%);align-items:flex-end;margin-left:7px}
-.hito b{font:700 18px/1.2 var(--f);white-space:nowrap;transition:color 160ms ease}
-.hito i{width:14px;height:14px;border-radius:50%;background:var(--fondo);border:1.5px solid var(--harina);transition:background-color 900ms var(--mueve),border-color 160ms ease,transform 260ms var(--sale)}
-@media (hover:hover) and (pointer:fine){.hito:hover i{transform:scale(1.25)}}
-.hito[aria-pressed="true"] i{background:var(--car-c);border-color:var(--car-c);transform:scale(1.3)}
-.hito[aria-pressed="true"] b{color:var(--car-c)}
-.meses{position:absolute;left:0;right:0;top:50px;display:grid;grid-template-columns:repeat(12,1fr);font-size:16px;color:#EFE4D2}
-.meses span{padding-left:2px}
-.hoy-m{position:absolute;top:28px;height:66px;width:1.5px;background:var(--car-c);transform:translateX(var(--x,0px))}
-.hoy-m span{position:absolute;top:46px;left:8px;font-size:16px;font-weight:700;color:var(--car-c);white-space:nowrap}
+/* ── del obrador: la bandeja ── */
+.obrador{padding-block:clamp(72px,9vw,128px) clamp(56px,7vw,96px)}
+.obrador-cab{display:grid;justify-items:center;text-align:center;gap:10px}
+.obrador-cab h2{font-size:clamp(40px,4.4vw,64px)}
+.obrador-cab p{font:italic 400 clamp(22px,2vw,28px)/1.2 var(--t);color:var(--corteza)}
+.bandeja{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px clamp(20px,2.6vw,40px);max-width:1240px;margin:clamp(40px,5vw,64px) auto 0}
+.pieza{position:relative;width:var(--w);display:grid;justify-items:center;gap:10px;text-align:center}
+.pieza.g{--w:clamp(220px,21vw,300px)}.pieza.m{--w:clamp(180px,16vw,230px)}.pieza.p{--w:clamp(150px,13vw,190px)}
+.pieza:nth-child(even){margin-top:clamp(24px,3.4vw,52px)}
+.pieza button{display:grid;justify-items:center;gap:10px;width:100%;border-radius:50%;text-align:center}
+.pieza .redonda{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--harina-2);box-shadow:0 22px 40px -26px rgb(42 28 21/.75);transition:transform 260ms var(--sale),box-shadow 260ms var(--sale)}
+.pieza .redonda img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transform:scale(1.04);transition:transform 600ms var(--sale)}
+.pieza .nombre{font:600 clamp(17px,1.4vw,20px)/1.2 var(--t);color:var(--cacao)}
+.pieza .fiesta{display:block;font:700 14px/1.2 var(--f);color:var(--caramelo);margin-top:2px}
+.pieza button:hover .redonda{transform:translateY(-4px);box-shadow:0 30px 44px -26px rgb(42 28 21/.8)}
+.pieza button:hover .redonda img{transform:scale(1.09)}
+.pieza button[aria-pressed="true"] .redonda{box-shadow:0 0 0 3px var(--harina),0 0 0 6px var(--caramelo),0 30px 44px -26px rgb(42 28 21/.8)}
+.pieza button:focus-visible{outline:none}
+.pieza button:focus-visible .redonda{outline:2px solid var(--caramelo);outline-offset:8px}
+.ahora{position:absolute;z-index:2;top:2%;right:-2%;display:grid;place-items:center;width:clamp(64px,6vw,84px);aspect-ratio:1;border-radius:50%;background:var(--caramelo);color:var(--harina);font:700 14px/1.1 var(--f);text-align:center;box-shadow:0 10px 20px -12px #000}
+html.vivo .bandeja:not(.puesta) .pieza{opacity:0;transform:translateY(18px) scale(.97)}
+html.vivo .pieza{transition:opacity 700ms var(--sale),transform 700ms var(--sale);transition-delay:calc(var(--k) * 70ms)}
+.ficha{max-width:640px;margin:clamp(28px,3vw,40px) auto 0;display:grid;justify-items:center;gap:8px;text-align:center;min-height:9.5em}
+.ficha h3{font-size:clamp(30px,2.6vw,38px)}
+.ficha p{font-size:18px;color:var(--gris)}
+.ficha .faltan{display:flex;align-items:baseline;gap:8px;color:var(--caramelo)}
+.ficha .faltan b{font:600 clamp(40px,3.6vw,52px)/1 var(--t);font-variant-numeric:tabular-nums}
+.ficha .faltan span{font-size:17px;font-weight:700}
+.ficha .encargar{margin-top:6px}
+html.vivo .ficha>*{transition:opacity 200ms var(--sale),transform 200ms var(--sale)}
+.ficha.cambia>*{opacity:0;transform:translateY(5px)}
 
-.toca{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center;margin-top:clamp(16px,2vw,28px)}
-.gigante{position:absolute;left:0;right:0;top:50%;display:flex;justify-content:center;font:400 clamp(120px,16vw,260px)/.9 var(--t);margin-top:-.45em;color:rgb(247 242 232/.13);white-space:nowrap;pointer-events:none;user-select:none}
-.gigante span{display:block}
-.toca figure{position:relative;grid-column:2;aspect-ratio:3/2;overflow:hidden;background:rgb(0 0 0/.15);box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
-.toca figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.toca figure .tipo{position:absolute;inset:0;display:grid;place-content:center;gap:12px;padding:32px;text-align:center;font:400 clamp(36px,3.4vw,48px)/1.05 var(--t);color:var(--harina);background:#2C3A4A;background:color-mix(in srgb,var(--fondo),#F7F2E8 7%);box-shadow:inset 0 0 0 1px rgb(247 242 232/.35)}
-.toca figure .tipo small{font:400 18px/1.4 var(--f);color:var(--hojaldre)}
-.que{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(0px,1.6vw,24px);display:grid;gap:10px;justify-items:start;position:relative}
-.que h3{font-size:clamp(36px,3.4vw,48px)}
-.fiesta{font-size:18px;color:var(--hojaldre)}
-.faltan{font-size:18px;color:var(--hojaldre);margin-top:4px}
-.faltan b{font:400 48px/1 var(--t);color:var(--harina);font-variant-numeric:tabular-nums;margin-right:8px;display:inline-block;vertical-align:-6px}
-.pedir{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:2px;text-decoration:none;font:700 18px/1.1 var(--f);color:var(--harina);
-  background:linear-gradient(#3A281F,#2A1C15);box-shadow:0 1px 0 rgb(255 255 255/.14) inset,0 2px 0 #120B08,0 14px 24px -16px rgb(42 28 21/.9);transition:transform 160ms var(--sale)}
-.pedir:active{transform:scale(.97)}
-.ano .pedir{margin-top:14px;color:var(--cacao);background:linear-gradient(#FBF7EF,#EADFCB);box-shadow:0 1px 0 rgb(255 255 255/.6) inset,0 2px 0 rgb(0 0 0/.35),0 14px 24px -16px #000}
-.pasar{grid-column:3;grid-row:1;display:grid;gap:12px;justify-items:end;position:relative;text-align:right}
-.pasar .luego{font-size:16px;color:var(--hojaldre)}
-.pasar .luego b{display:block;font:400 30px/1.1 var(--t);color:var(--harina)}
-.botones{display:flex;gap:8px;margin-top:6px}
-.paso{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:2px;font-weight:700;font-size:16px;color:var(--harina);background:rgb(255 255 255/.09);box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 2px 0 rgb(0 0 0/.3);transition:background-color 160ms ease,transform 160ms var(--sale)}
-@media (hover:hover) and (pointer:fine){.paso:hover{background:rgb(255 255 255/.16)}}
-.paso:active{transform:scale(.97)}
+/* ── la cafetería: una franja ── */
+.cafe{background:var(--car-c);color:var(--cacao);padding-block:clamp(40px,5vw,64px)}
+.cafe-in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:16px clamp(28px,5vw,72px);text-align:center}
+.cafe h2{font-size:clamp(30px,2.8vw,40px)}
+.carta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(24px,4vw,56px)}
+.carta li{display:grid;gap:2px}
+.carta b{font:600 clamp(32px,3vw,44px)/1 var(--t);font-variant-numeric:tabular-nums}
+.carta span{font-size:16px;font-weight:600}
+.cafe .nota{width:100%;font-size:16px;color:#5A3A1E}
 
-/* el obrador, en mosaico de revista */
-.sec{padding-block:clamp(80px,10vw,140px) 0}
-.sec h2{font-size:clamp(40px,4.4vw,60px)}
-.centro{text-align:center}
-.centro > p{color:var(--gris);margin-top:14px;font-size:20px}
-.mos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);grid-template-rows:repeat(5,clamp(96px,8.2vw,124px));gap:16px;
-  grid-template-areas:"pan nap txt" "pan nap txt" "pan nap txt" "pan tar tar" "pan tar tar"}
-.mos figure{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
-.mos figure > .foto{flex:1;min-height:0;overflow:hidden;background:var(--harina-2)}
-.mos figure > .foto img{width:100%;height:100%;object-fit:cover}
-.mos figcaption{font-size:16px;color:var(--gris)}
-.m-pan{grid-area:pan}.m-nap{grid-area:nap}.m-tar{grid-area:tar}
-.mos .m-tar .foto{display:grid;place-items:center;background:#EAE1D0}
-.mos .m-tar .foto img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
-.encargo h2{font-size:clamp(40px,4.4vw,60px)}
-.m-txt{grid-area:txt;display:grid;align-content:start;gap:14px;padding-left:clamp(0px,1vw,12px)}
-.m-txt h2{font-size:clamp(36px,3vw,48px)}
-.m-txt p{color:var(--gris);font-size:18px}
-.panes{display:grid;border-top:1px solid var(--cacao)}
-.panes li{padding:8px 0;border-bottom:1px solid var(--linea);font:400 24px/1.2 var(--t)}
-
-/* el encargo, en una columna centrada */
-.encargo{background:var(--harina-2);padding-block:clamp(72px,8vw,112px);margin-top:clamp(80px,10vw,140px)}
-.enc{max-width:820px;margin-inline:auto}
-.elige{display:grid;gap:24px;margin-top:36px}
-.elige fieldset{border:0;padding:0;min-width:0;text-align:center}
-.elige legend{font-size:18px;font-weight:700;padding:0;margin:0 auto 6px}
-.opciones{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
-.opciones label{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;font-size:18px;cursor:pointer}
-.opciones input{appearance:none;-webkit-appearance:none;margin:0;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--cacao);background:var(--harina);display:grid;place-items:center;flex:none;cursor:pointer}
-.opciones input::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--caramelo);transform:scale(.4);opacity:0;transition:transform 160ms var(--sale),opacity 160ms ease}
-.opciones input:checked{border-color:var(--caramelo)}
-.opciones input:checked::after{transform:scale(1);opacity:1}
-.resumen{font:400 clamp(24px,2.2vw,30px)/1.25 var(--t);padding-top:24px;border-top:1px solid var(--linea);text-align:center;text-wrap:balance}
-.enviar{text-align:center}
-
-/* la cafetería, una fila */
-.carta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--cacao)}
-.carta li{display:grid;justify-items:center;gap:8px;padding:24px 16px;text-align:center}
-.carta li+li{border-left:1px solid var(--linea)}
-.carta b{font-weight:400;font-size:18px}
-.carta span{font:400 36px/1 var(--t);color:var(--caramelo);font-variant-numeric:tabular-nums;white-space:nowrap}
-.nota{font-size:16px;color:var(--gris);margin-top:8px;text-align:center}
-
-/* las tiendas: las dos y el plano, en tres columnas */
-.tiendas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,440px);gap:40px clamp(28px,4vw,64px);align-items:start;margin-top:40px;text-align:left}
-.tienda{padding:20px 0 8px;border-top:1px solid var(--cacao)}
-.tienda h3{font-size:30px;display:flex;align-items:center;gap:12px}
-.tienda h3 i{width:10px;height:10px;border-radius:50%;background:var(--caramelo);flex:none}
-.tienda .datos{display:grid;gap:0;margin-top:10px}
-.tienda .datos p,.tienda .datos button{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:18px;text-decoration:none}
-.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px;max-width:400px}
-.semana li{display:grid;gap:6px;text-align:center}
-.semana abbr{text-decoration:none;font-weight:700;font-size:16px}
-.semana .barra{position:relative;height:96px;border:1px solid var(--linea);background:var(--harina)}
-.semana .abre{position:absolute;left:3px;right:3px;top:calc((9 - 7) / 16 * 100%);bottom:calc((23 - 21) / 16 * 100%);background:var(--hojaldre);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0;font-size:16px;line-height:1}
-.semana .hoy .abre{background:var(--caramelo);color:var(--harina)}
-.semana .ahora{position:absolute;left:0;right:0;height:2px;background:var(--cacao)}
-.semana .hoy abbr{color:var(--caramelo)}
-.horas{margin-top:12px;font-size:18px}
+/* ── las dos tiendas ── */
+.tiendas{padding-block:0 clamp(72px,9vw,120px)}
+.vitrina{width:100%;aspect-ratio:21/8;max-height:560px;overflow:hidden;background:var(--harina-2)}
+.vitrina img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.tiendas-cab{text-align:center;margin-top:clamp(48px,6vw,80px)}
+.tiendas-cab h2{font-size:clamp(40px,4.4vw,60px)}
+.estado{display:inline-flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:18px;font-weight:700;text-align:left;max-width:min(100%,560px)}
+.estado i{width:12px;height:12px;border-radius:50%;background:#B7A894;flex:none;margin-top:.42em}
+.estado.abierto i{background:#4F7A3A;box-shadow:0 0 0 5px rgb(79 122 58/.18)}
+.plano{width:min(100%,520px);margin:clamp(28px,3vw,40px) auto 0}
 .plano svg{display:block;width:100%;height:auto;background:#EFE6D4;border:1px solid var(--linea)}
-.plano figcaption{font-size:16px;color:var(--gris);margin-top:8px}
+.plano figcaption{font-size:16px;color:var(--gris);margin-top:8px;text-align:center}
 .plano .av{fill:none;stroke:#FFFDF8;stroke-width:46;stroke-linecap:round}
 .plano .av-b{fill:none;stroke:#DCCFB6;stroke-width:58;stroke-linecap:round}
 .plano text{font-family:var(--f);font-size:40px;font-weight:700;fill:#5A4A3E}
-.plano .nom{font-family:var(--t);font-weight:400;font-size:50px;fill:var(--cacao);paint-order:stroke;stroke:#EFE6D4;stroke-width:10px;stroke-linejoin:round}
-.plano .linea{fill:none;stroke:var(--caramelo);stroke-width:7;stroke-linecap:round}
-.gmaps{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-weight:700;font-size:18px;text-decoration:none}
+.plano .nom{font-family:var(--t);font-weight:600;font-size:50px;fill:var(--cacao);paint-order:stroke;stroke:#EFE6D4;stroke-width:10px;stroke-linejoin:round}
+.plano .linea{fill:none;stroke:var(--caramelo);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+html.vivo .plano .linea{stroke-dashoffset:1;transition:stroke-dashoffset 1400ms var(--sale)}
+html.vivo .plano.ve .linea{stroke-dashoffset:0}
+.dos-tiendas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);max-width:960px;margin:clamp(32px,4vw,48px) auto 0}
+.tienda{display:grid;gap:8px;align-content:start;padding-top:18px;border-top:2px solid var(--cacao)}
+.tienda h3{font-size:clamp(26px,2.2vw,32px)}
+.tienda .horas{font-weight:700}
+.tienda p,.tienda button{display:flex;align-items:center;gap:10px;min-height:40px;font-size:18px}
+.tienda .ic{color:var(--caramelo)}
+.tienda button:hover{color:var(--caramelo)}
+.gmaps{display:flex;justify-content:center;margin-top:24px}
+.gmaps a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:18px;text-decoration:none}
+.gmaps a:hover{color:var(--caramelo)}
 
-.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:32px;margin-top:clamp(80px,10vw,140px);background:var(--cacao);color:var(--hojaldre);font-size:16px}
-.pie-sim img{height:32px;width:auto}
+/* pie */
+.pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;padding-block:32px;background:var(--cacao);color:var(--hojaldre);font-size:16px}
+.pie-sim img{height:52px;width:auto}
 .pie-sim .redes{display:flex;gap:6px}
 .pie-sim .redes button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--harina)}
-.pie-sim .legal button{display:inline-flex;align-items:center;min-height:44px;color:var(--harina);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-size:16px}
-.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(92vw,520px);padding:14px 18px;background:var(--cacao);color:var(--harina);font-size:16px;line-height:1.4;
-  box-shadow:0 18px 40px -20px #000;opacity:0;pointer-events:none;transition:opacity 220ms ease,transform 220ms var(--sale);z-index:20}
+.pie-sim .legal button{display:inline-flex;align-items:center;min-height:28px;color:var(--harina);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pie-sim :focus-visible{outline-color:var(--car-c)}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(92vw,560px);padding:14px 18px;background:var(--cacao);color:var(--harina);font-size:16px;line-height:1.45;
+  box-shadow:0 18px 40px -20px #000;opacity:0;pointer-events:none;transition:opacity 220ms var(--sale),transform 220ms var(--sale);z-index:20;border-radius:3px}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1100px){
-  .toca{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .toca figure{grid-column:1/-1;grid-row:1}
-  .que{grid-column:1;grid-row:2}
-  .pasar{grid-column:2;grid-row:2}
-  .tiendas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .plano-col{grid-column:1/-1;max-width:520px}
+/* entrada de la portada, una sola y con su orden: la tarta, el título, la placa que se escribe y el encargo */
+html.vivo .tarta{animation:posa 1000ms var(--sale) both}
+html.vivo .titulo{animation:sube 700ms var(--sale) 250ms both}
+html.vivo .pedido{animation:sube 700ms var(--sale) 450ms both}
+@keyframes posa{from{opacity:0;transform:translate(-55.8%,-53.2%) scale(.96)}to{opacity:1;transform:translate(-55.8%,-53.2%) scale(1)}}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:1180px){
+  .titulo{max-width:30vw}
+  .pedido{width:min(320px,30vw)}
 }
-@media (max-width:900px){
+@media (max-width:980px){
   .cab nav{display:none}
   .icono-b span{display:none}
-  .marca img{height:30px}
-  .cab{min-height:68px}
-  .tira{height:auto;margin-top:12px}
-  .tira .eje,.meses,.hoy-m{display:none}
-  .hito,.hito.izq,.hito.der{position:static;transform:none;margin:0;height:auto;min-height:48px;flex-direction:row;align-items:center;gap:14px;width:100%;border-bottom:1px solid rgb(247 242 232/.25)}
-  .hito i{order:-1}
-  .hito b{white-space:normal}
-  .hito .cuando{margin-left:auto;color:#EFE4D2;font-size:16px}
-  .toca{grid-template-columns:1fr;gap:22px}
-  .toca figure,.que,.pasar{grid-column:1}
-  .toca figure{grid-row:1}.que{grid-row:2}.pasar{grid-row:3}
-  .que{justify-items:center;text-align:center;padding-top:0}
-  .pasar{justify-items:center;text-align:center}
-  .pasar .luego{display:none}
-  .gigante{display:none}
-  .mos{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:"txt txt" "pan nap" "tar tar"}
-  .mos figure > .foto{flex:none;aspect-ratio:4/5}
-  .mos .m-tar > .foto{aspect-ratio:600/311}
-  .mos .m-tar .foto img{height:auto;width:100%}
-  .carta{grid-template-columns:1fr}
-  .carta li+li{border-left:0;border-top:1px solid var(--linea)}
-  .carta li{padding:16px 0}
-  .tiendas{grid-template-columns:1fr}
-  .plano text{font-size:66px}.plano .nom{font-size:74px}
-  .plano .solo-ancho{display:none}
-  .semana .abre span{display:none}
-  .semana .barra{height:72px}
+  .marca img{height:44px}
+  .portada{min-height:0;display:flex;flex-direction:column;padding-bottom:28px}
+  .esquina{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .titulo{order:1;max-width:none;padding:32px var(--lado) 4px}
+  .titulo h1{font-size:clamp(40px,10vw,56px)}
+  .titulo h1 em{display:inline}
+  .tarta{order:2;position:relative;left:auto;top:auto;transform:translate(-5.8%,-3.2%);--d:min(100vw,640px);margin:0 auto}
+  html.vivo .tarta{animation-name:posa-m}
+  .pedido{order:3;width:auto;margin:0 var(--lado);background:#1E140F}
+  .opc.dias{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bandeja{aspect-ratio:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--lado));padding:8px var(--lado) 16px;scrollbar-width:none}
+  .bandeja::-webkit-scrollbar{display:none}
+  .bandeja{flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start}
+  .pieza,.pieza.g,.pieza.m,.pieza.p{width:auto;flex:0 0 62%;scroll-snap-align:center;margin-top:0}
+  .pieza:nth-child(even){margin-top:0}
+  .ahora{top:2%;right:2%}
+  .dos-tiendas{grid-template-columns:1fr}
+  .vitrina{aspect-ratio:4/3}
 }
-@media (min-width:901px){.hito .cuando{display:none}}
-@media (max-width:600px){
-  .portada h1{font-size:48px}
-  .portada .sub{font-size:18px}
+@keyframes posa-m{from{opacity:0;transform:translate(-5.8%,-3.2%) scale(.96)}to{opacity:1;transform:translate(-5.8%,-3.2%)}}
+@media (max-width:520px){
+  .opc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pieza{flex-basis:72%}
+  .cafe-in{flex-direction:column;align-items:center}
 }
-/* con movimiento reducido: nada se desplaza ni crece; el cambio de color de la sección y los fundidos se quedan, porque explican el cambio */
-@media (prefers-reduced-motion:reduce){.hito i,.pedir,.paso,.aviso,.opciones input::after{transition-property:background-color,border-color,color,opacity!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important;transition-delay:0ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 <header>
-<p class="rotulo">Simulación de Covalente para Pastelería Jaranda. Las fotos son las de su web, mejoradas con IA.</p>
+<p class="rotulo" id="rotulo">Simulación de Covalente para Pastelería Jaranda. Fotos de su web mejoradas con IA.</p>
 <div class="cab envuelve">
-  <a class="marca" href="#arriba" aria-label="Jaranda, al principio"><img src="../marca/logo-horizontal.svg" alt="Jaranda" width="602" height="130"></a>
+  <a class="marca" href="#arriba" aria-label="Jaranda, al principio"><img src="../marca/nueva-2026-12-13/logo-horizontal-claro.svg" alt="" width="843" height="197"></a>
   <nav aria-label="Secciones">
-    <a href="#ano">El año en dulces</a>
-    <a href="#pan">El pan</a>
-    <a href="#encargos">Encargos</a>
+    <a href="#tarta">Su tarta</a>
+    <a href="#obrador">Del obrador</a>
     <a href="#tiendas">Las tiendas</a>
   </nav>
   <div class="contactos">
-    <button class="icono-b" type="button" aria-label="WhatsApp" data-aviso="En su web, este botón abre WhatsApp con el mensaje empezado."><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></button>
-    <button class="icono-b" type="button" aria-label="Llamar al 91 332 92 39" data-aviso="En su web, este número se pulsa y llama al 91 332 92 39."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>91 332 92 39</span></button>
+    <button class="icono-b" type="button" aria-label="WhatsApp" data-aviso="En su web, este botón abre WhatsApp con el mensaje empezado."><svg class="ic lleno" aria-hidden="true"><use href="#i-whatsapp"/></svg></button>
+    <button class="icono-b" type="button" aria-label="Llamar al 91 332 92 39" data-aviso="En su web, este número se pulsa y llama al 91 332 92 39."><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>91 332 92 39</span></button>
   </div>
 </div>
 </header>
 
 <main id="arriba">
-<section class="portada envuelve" aria-labelledby="t-portada">
-  <h1 id="t-portada">Del obrador, cada día</h1>
-  <p class="sub">Pastelería, panadería y cafetería en el Ensanche de Vallecas</p>
-  <p class="estado" id="estado" aria-live="polite"><i aria-hidden="true"></i><span>Abierto todos los días, de 9:00 a 21:00</span></p>
+<section class="portada" id="tarta" aria-labelledby="t-portada">
+  <figure class="tarta" id="tarta-f">
+    <img id="tarta-img" src="img/tarta-placa-flux.jpg" srcset="img/tarta-placa-flux-800.jpg 800w, img/tarta-placa-flux.jpg 1600w" sizes="(max-width: 980px) 100vw, 900px" alt="Una tarta de chocolate con frambuesas vista desde arriba, con una placa de chocolate blanco en el centro" width="1600" height="1600" fetchpriority="high">
+    <svg class="placa" id="placa" viewBox="0 0 600 512" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="manga-f" x="-8%" y="-40%" width="116%" height="180%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="5" specularConstant=".85" specularExponent="26" lighting-color="#FFF6EC" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="brillo"/>
+          <feOffset in="SourceAlpha" dx="2" dy="3" result="o"/><feGaussianBlur in="o" stdDeviation="2" result="ob"/>
+          <feFlood flood-color="#2A1206" flood-opacity=".32"/><feComposite in2="ob" operator="in" result="sombra"/>
+          <feMerge><feMergeNode in="sombra"/><feMergeNode in="SourceGraphic"/><feMergeNode in="brillo"/></feMerge>
+        </filter>
+      </defs>
+      <g class="manga" id="manga" filter="url(#manga-f)"><text id="placa-t" x="300" y="256" text-anchor="middle" dominant-baseline="central" font-size="104"><tspan x="300" dy="0">Felicidades</tspan></text></g>
+    </svg>
+  </figure>
+  <div class="esquina titulo">
+    <h1 id="t-portada">Su tarta, <em>con su nombre</em></h1>
+    <p>Del obrador de Jaranda, por encargo. Escriba la placa y elija para cuándo.</p>
+  </div>
+  <form class="esquina pedido" id="pedido" onsubmit="return false" aria-label="Encargar la tarta">
+    <label class="escribir" for="placa-in">Lo que pone la placa<input type="text" id="placa-in" value="Felicidades" maxlength="22" autocomplete="off" spellcheck="false" placeholder="Felicidades, Lucía"></label>
+    <fieldset class="grupo"><legend>Para cuántos</legend><div class="opc" id="para">
+      <label><input type="radio" name="para" value="6">6</label><label><input type="radio" name="para" value="8" checked>8</label><label><input type="radio" name="para" value="10">10</label>
+      <label><input type="radio" name="para" value="12">12</label><label><input type="radio" name="para" value="16">16</label><label><input type="radio" name="para" value="20">20</label></div></fieldset>
+    <fieldset class="grupo"><legend>Para qué día</legend><div class="opc dias" id="dias"></div></fieldset>
+    <fieldset class="grupo"><legend>En qué tienda</legend><div class="opc dos" id="tienda">
+      <label><input type="radio" name="tienda" value="Pedrosa del Príncipe" checked>Pedrosa del Príncipe</label>
+      <label><input type="radio" name="tienda" value="Talamanca del Jarama">Talamanca del Jarama</label></div></fieldset>
+    <button class="encargar" type="button" id="encargar"><svg class="ic lleno" aria-hidden="true"><use href="#i-whatsapp"/></svg>Encargar por WhatsApp</button>
+  </form>
 </section>
 
-<section class="ano" id="ano" aria-labelledby="t-ano">
+<section class="obrador envuelve" id="obrador" aria-labelledby="t-obrador">
+  <div class="obrador-cab">
+    <h2 id="t-obrador">Del obrador, cada día</h2>
+    <p>Jaranda prepara y usted degusta.</p>
+  </div>
+  <ul class="bandeja" id="bandeja" aria-label="Lo que sale del obrador"></ul>
+  <div class="ficha" id="ficha" aria-live="polite"></div>
+</section>
+
+<section class="cafe envuelve" aria-labelledby="t-cafe">
+  <div class="cafe-in">
+    <h2 id="t-cafe">La cafetería</h2>
+    <ul class="carta">
+      <li><b data-cifra>1,70&nbsp;€</b><span>Café con leche</span></li>
+      <li><b data-cifra>1,50&nbsp;€</b><span>Croissant</span></li>
+      <li><b data-cifra>3,75&nbsp;€</b><span>Porción de tarta de queso</span></li>
+    </ul>
+    <p class="nota">Precios de muestra, de su carta.</p>
+  </div>
+</section>
+
+<section class="tiendas" id="tiendas" aria-labelledby="t-tiendas">
+  <figure class="vitrina"><img src="img/vitrina.jpg" alt="La vitrina de Jaranda llena de pasteles, pastas y bombones en sus bandejas" width="1200" height="694" loading="lazy"></figure>
   <div class="envuelve">
-    <h2 class="ano-t" id="t-ano">El año en dulces</h2>
-    <div class="tira" id="tira" role="group" aria-label="Las fiestas de Madrid y su dulce">
-      <span class="eje" aria-hidden="true"></span>
-      <div class="meses" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
-      <span class="hoy-m" id="hoy-m" aria-hidden="true"><span>Hoy</span></span>
+    <div class="tiendas-cab">
+      <h2 id="t-tiendas">Las dos tiendas</h2>
+      <p class="estado" id="estado" aria-live="polite"><i aria-hidden="true"></i><span>Pedrosa del Príncipe abre todos los días</span></p>
     </div>
-    <article class="toca" id="toca" aria-labelledby="toca-n">
-      <p class="gigante" aria-hidden="true"><span id="toca-g">Roscón de Reyes</span></p>
-      <figure id="toca-f"><img src="img/roscon.jpg" alt="Un roscón de Reyes entero sobre una mesa clara, con almendra, azúcar y fruta escarchada" width="1200" height="756"></figure>
-      <div class="que" aria-live="polite">
-        <h3 id="toca-n">Roscón de Reyes</h3>
-        <p class="fiesta" id="toca-fi">Para Reyes, el 6 de enero</p>
-        <p class="faltan"><b id="toca-d">27</b><span id="toca-dt">días</span></p>
-        <button class="pedir" type="button" id="toca-b">Encargarlo</button>
-      </div>
-      <div class="pasar">
-        <p class="luego">Después<b id="toca-luego">Torrijas</b></p>
-        <div class="botones">
-          <button class="paso" type="button" id="antes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-left"/></svg>Anterior</button>
-          <button class="paso" type="button" id="despues">Siguiente<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="sec envuelve" id="pan" aria-labelledby="t-pan">
-  <div class="mos">
-    <figure class="m-pan"><span class="foto"><img src="img/pan.jpg" alt="Barras y hogazas de pan con la corteza tostada y harina por encima" width="960" height="1200" loading="lazy"></span><figcaption>Barras y hogazas</figcaption></figure>
-    <figure class="m-nap"><span class="foto"><img src="img/napolitanas.jpg" alt="Caracolas y napolitanas recién hechas en su bandeja" width="960" height="1200" loading="lazy"></span><figcaption>Bollería del día</figcaption></figure>
-    <div class="m-txt">
-      <h2 id="t-pan">El pan de hoy</h2>
-      <p>Recién hecho cada mañana, en su obrador.</p>
-      <ul class="panes"><li>De semillas</li><li>Sin sal</li><li>Integral</li><li>De centeno</li><li>Gallego</li></ul>
-    </div>
-    <figure class="m-tar"><span class="foto"><img src="img/tartas.jpg" alt="Cinco tartas del obrador: de chocolate, de frutos rojos en forma de corazón, un vasito, una pequeña de chocolate y una individual de naranja, con su placa de Jaranda" width="600" height="311" loading="lazy"></span><figcaption>Tartas, pastas de té y pasteles</figcaption></figure>
-  </div>
-</section>
-
-<section class="encargo" id="encargos" aria-labelledby="t-enc">
-  <div class="enc envuelve centro">
-    <h2 id="t-enc">Su tarta, por encargo</h2>
-    <form class="elige" id="elige" onsubmit="return false">
-      <fieldset><legend>Día de recogida</legend><div class="opciones" id="dias"></div></fieldset>
-      <fieldset><legend>Tienda</legend><div class="opciones" id="tienda">
-        <label><input type="radio" name="tienda" value="Pedrosa del Príncipe" checked>Pedrosa del Príncipe</label>
-        <label><input type="radio" name="tienda" value="Talamanca del Jarama">Talamanca del Jarama</label></div></fieldset>
-      <fieldset><legend>Para cuántos</legend><div class="opciones" id="raciones">
-        <label><input type="radio" name="raciones" value="6">6</label><label><input type="radio" name="raciones" value="8" checked>8</label><label><input type="radio" name="raciones" value="10">10</label><label><input type="radio" name="raciones" value="12">12</label><label><input type="radio" name="raciones" value="más de 12">Más de 12</label></div></fieldset>
-      <p class="resumen" id="resumen" aria-live="polite">Una tarta para 8, para recoger mañana en Pedrosa del Príncipe.</p>
-      <p class="enviar"><button class="pedir" type="button" id="encargar"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir la tarta</button></p>
-    </form>
-  </div>
-</section>
-
-<section class="sec envuelve centro" aria-labelledby="t-cafe">
-  <h2 id="t-cafe">La cafetería</h2>
-  <ul class="carta">
-    <li><b>Café con leche</b><span>1,70&nbsp;€</span></li>
-    <li><b>Croissant</b><span>1,50&nbsp;€</span></li>
-    <li><b>Porción de tarta de queso</b><span>3,75&nbsp;€</span></li>
-  </ul>
-  <p class="nota">Precios de muestra.</p>
-</section>
-
-<section class="sec envuelve centro" id="tiendas" aria-labelledby="t-tiendas">
-  <h2 id="t-tiendas">Las tiendas</h2>
-  <div class="tiendas">
-    <div class="tienda">
-      <h3><i aria-hidden="true"></i>Pedrosa del Príncipe 1</h3>
-      <ul class="semana" id="semana" aria-hidden="true"></ul>
-      <p class="horas">De 9:00 a 21:00, los siete días, sin cerrar a mediodía.</p>
-      <div class="datos">
-        <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-train-front-tunnel"/></svg>Metro La Gavia, línea 1, a unos 550 m</p>
-        <button type="button" data-aviso="En su web, este número se pulsa y llama al 91 332 92 39."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>91 332 92 39</button>
-      </div>
-    </div>
-    <div class="tienda">
-      <h3><i aria-hidden="true"></i>Talamanca del Jarama 26</h3>
-      <div class="datos">
-        <button type="button" data-aviso="En su web, este número se pulsa y llama al 911 70 09 92."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>911 70 09 92</button>
-        <button type="button" data-aviso="En su web, este botón abre un correo a pasteleriasjaranda@gmail.com."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>pasteleriasjaranda@gmail.com</button>
-      </div>
-    </div>
-    <div class="plano-col">
-      <figure class="plano" id="plano-f">
+    <figure class="plano" id="plano-f">
 <svg viewBox="-1080 -520 1340 1140" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo de situación: la tienda de Pedrosa del Príncipe 1 queda a unos 550 metros al oeste del metro La Gavia, y la de Talamanca del Jarama 26, más al suroeste. Entre las dos y el metro pasan la avenida del Ensanche de Vallecas y la avenida de la Gavia.</title>
 <line class="av-b" x1="1406" y1="1191" x2="-1566" y2="-1485"/><line class="av-b" x1="-1198" y1="1512" x2="1038" y2="-1803"/>
 <line class="av" x1="1406" y1="1191" x2="-1566" y2="-1485"/><line class="av" x1="-1198" y1="1512" x2="1038" y2="-1803"/>
 <text transform="translate(-325 -368) rotate(42)" text-anchor="middle" dy=".35em">Av. del Ensanche</text>
-<text class="solo-ancho" transform="translate(-370 283) rotate(-56)" text-anchor="middle" dy=".35em">Avenida de la Gavia</text>
+<text transform="translate(-370 283) rotate(-56)" text-anchor="middle" dy=".35em">Avenida de la Gavia</text>
 <path class="linea" pathLength="1" d="M0,0 L-538,-155"/>
 <g class="metro"><circle cx="0" cy="0" r="34" fill="#2A1C15"/><g transform="translate(-24 -24) scale(2)" fill="none" stroke="#F7F2E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-train-front-tunnel" width="24" height="24"/></g>
 <text x="-48" y="82" text-anchor="end">La Gavia</text></g>
-<g class="tiendap"><circle cx="-538" cy="-155" r="64" fill="#2A1C15"/><image href="../marca/icono-app.svg" x="-582" y="-199" width="88" height="88"/><text class="nom" x="-538" y="-244" text-anchor="middle">Pedrosa</text></g>
-<g class="tiendap t2"><circle cx="-857" cy="479" r="64" fill="#2A1C15"/><image href="../marca/icono-app.svg" x="-901" y="435" width="88" height="88"/><text class="nom" x="-857" y="390" text-anchor="middle">Talamanca</text></g>
+<g class="tiendap"><circle cx="-538" cy="-155" r="64" fill="#2A1C15"/><image href="../marca/nueva-2026-12-13/icono-app.svg" x="-582" y="-199" width="88" height="88"/><text class="nom" x="-538" y="-244" text-anchor="middle">Pedrosa</text></g>
+<g class="tiendap"><circle cx="-857" cy="479" r="64" fill="#2A1C15"/><image href="../marca/nueva-2026-12-13/icono-app.svg" x="-901" y="435" width="88" height="88"/><text class="nom" x="-857" y="390" text-anchor="middle">Talamanca</text></g>
 <g transform="translate(-1040 -440)"><line x1="0" y1="0" x2="200" y2="0" stroke="#5A4A3E" stroke-width="5"/><line x1="0" y1="-14" x2="0" y2="14" stroke="#5A4A3E" stroke-width="5"/><line x1="200" y1="-14" x2="200" y2="14" stroke="#5A4A3E" stroke-width="5"/><text x="100" y="-24" text-anchor="middle">200 m</text></g>
 <g transform="translate(190 -440)"><path d="M-16,14 L0,-26 L16,14" fill="none" stroke="#5A4A3E" stroke-width="5"/><text x="0" y="60" text-anchor="middle">N</text></g>
 </svg>
-        <figcaption>Plano orientativo de situación.</figcaption>
-      </figure>
-      <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Pasteler%C3%ADa%20Jaranda%2C%20Calle%20Pedrosa%20del%20Pr%C3%ADncipe%201%2C%20Madrid" target="_blank" rel="noopener" aria-label="Abrir en Google Maps: Pastelería Jaranda (se abre en una pestaña nueva)"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-googlemaps"/></svg><span>Abrir en Google Maps</span></a>
+      <figcaption>Plano orientativo de situación.</figcaption>
+    </figure>
+    <div class="dos-tiendas">
+      <div class="tienda">
+        <h3>Pedrosa del Príncipe 1</h3>
+        <p class="horas">Los siete días, de 9:00 a 21:00, sin cerrar a mediodía.</p>
+        <p><svg class="ic" aria-hidden="true"><use href="#i-train-front-tunnel"/></svg>Metro La Gavia, línea 1, a unos 550 m</p>
+        <button type="button" data-aviso="En su web, este número se pulsa y llama al 91 332 92 39."><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>91 332 92 39</button>
+      </div>
+      <div class="tienda">
+        <h3>Talamanca del Jarama 26</h3>
+        <button type="button" data-aviso="En su web, este número se pulsa y llama al 911 70 09 92."><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>911 70 09 92</button>
+        <button type="button" data-aviso="En su web, este botón abre un correo a pasteleriasjaranda@gmail.com."><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>pasteleriasjaranda@gmail.com</button>
+      </div>
     </div>
+    <p class="gmaps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pasteler%C3%ADa%20Jaranda%2C%20Calle%20Pedrosa%20del%20Pr%C3%ADncipe%201%2C%20Madrid" target="_blank" rel="noopener"><svg class="ic lleno" aria-hidden="true"><use href="#i-googlemaps"/></svg><span>Abrir en Google Maps</span></a></p>
   </div>
 </section>
 </main>
 
 <footer class="pie-sim envuelve">
-  <img src="../marca/logo-horizontal-claro.svg" alt="Jaranda" width="602" height="130">
+  <img src="../marca/nueva-2026-12-13/logo-horizontal-claro.svg" alt="Jaranda" width="843" height="197">
   <span class="redes">
-    <button type="button" data-aviso="En su web, este botón abre su Instagram." aria-label="Instagram"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></button>
-    <button type="button" data-aviso="En su web, este botón abre su página de Facebook." aria-label="Facebook"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg></button>
+    <button type="button" data-aviso="En su web, este botón abre su Instagram." aria-label="Instagram"><svg class="ic lleno" aria-hidden="true"><use href="#i-instagram"/></svg></button>
+    <button type="button" data-aviso="En su web, este botón abre su página de Facebook." aria-label="Facebook"><svg class="ic lleno" aria-hidden="true"><use href="#i-facebook"/></svg></button>
   </span>
   <span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
 </footer>
 
 <p class="aviso" role="status" aria-live="polite"></p>
-<!--ICONOS:phone,mail,whatsapp,instagram,facebook,googlemaps,train-front-tunnel,chevron-left,chevron-right--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol><symbol id="i-googlemaps" viewBox="0 0 24 24"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol><symbol id="i-train-front-tunnel" viewBox="0 0 24 24"><path d="M2 22V12a10 10 0 1 1 20 0v10" /> <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" /> <path d="M10 15h.01" /> <path d="M14 15h.01" /> <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" /> <path d="m9 19-2 3" /> <path d="m15 19 2 3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol></svg><!--/ICONOS-->
+<!--ICONOS:phone,mail,whatsapp,instagram,facebook,googlemaps,train-front-tunnel--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol><symbol id="i-googlemaps" viewBox="0 0 24 24"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol><symbol id="i-train-front-tunnel" viewBox="0 0 24 24"><path d="M2 22V12a10 10 0 1 1 20 0v10" /> <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" /> <path d="M10 15h.01" /> <path d="M14 15h.01" /> <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" /> <path d="m9 19-2 3" /> <path d="m15 19 2 3" /></symbol></svg><!--/ICONOS-->
 
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
 <script>
 if (window.self !== window.top) document.documentElement.classList.add('incrustada');
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver || !window.gsap || /quieto/.test(location.search);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || /quieto/.test(location.search);
+if (!quieto) document.documentElement.classList.add('vivo');
 (() => {
-  const aviso = document.querySelector('.aviso'); let t;
-  const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
+  const $ = s => document.querySelector(s);
+  const aviso = $('.aviso'); let t;
+  const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 6000); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la fecha de Madrid
-  const hoy = (() => { try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'}).formatToParts(new Date());
-    const g = k => +p.find(x => x.type === k).value; const w = p.find(x => x.type === 'weekday').value;
-    return {a: g('year'), m: g('month') - 1, d: g('day'), min: g('hour') * 60 + g('minute'), dia: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(w)}; }
-    catch (x) { const d = new Date(); return {a: d.getFullYear(), m: d.getMonth(), d: d.getDate(), min: d.getHours() * 60 + d.getMinutes(), dia: (d.getDay() + 6) % 7}; } })();
+  // la fecha y la hora de Madrid
+  const hoy = (() => { try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
+    const g = k => +p.find(x => x.type === k).value; return {a: g('year'), m: g('month') - 1, d: g('day'), min: g('hour') * 60 + g('minute')}; }
+    catch (x) { const d = new Date(); return {a: d.getFullYear(), m: d.getMonth(), d: d.getDate(), min: d.getHours() * 60 + d.getMinutes()}; } })();
   const H = Date.UTC(hoy.a, hoy.m, hoy.d);
   const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const NOM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
-  // abierto o cerrado: Pedrosa del Príncipe, todos los días de 9:00 a 21:00
-  const est = document.getElementById('estado');
-  if (hoy.min >= 540 && hoy.min < 1260) { est.classList.add('abierto'); est.querySelector('span').textContent = 'Abierto ahora. Cierra a las 21:00'; }
-  else est.querySelector('span').textContent = `Cerrado ahora. Abre ${hoy.min < 540 ? 'hoy' : 'mañana'} a las 9:00`;
+  // el rótulo dice lo que es de IA, solo cuando carga
+  const rot = $('#rotulo'), ia = {tarta: false, persona: false};
+  const rotula = () => { let x = 'Simulación de Covalente para Pastelería Jaranda. Fotos de su web mejoradas con IA'; const c = [];
+    if (ia.tarta) c.push('la tarta'); if (ia.persona) c.push('la pastelera'); rot.textContent = x + (c.length ? `; ${c.join(' y ')}, ${c.length > 1 ? 'creadas' : 'creada'} con IA.` : '.'); };
 
-  // el domingo de Pascua (cálculo gregoriano), para la Semana Santa
+  // ── la placa: lo que se escribe sale en chocolate, como con la manga ──
+  const placa = $('#placa'), manga = $('#manga'), pt = $('#placa-t'), inp = $('#placa-in');
+  // en una línea si cabe; si no, en dos (cortada por el espacio más cerca del medio), y siempre dentro del óvalo de la placa
+  const lineas = s => { if (s.length <= 12 || !s.includes(' ')) return [s];
+    let mejor = -1; [...s].forEach((c, i) => { if (c === ' ' && (mejor < 0 || Math.abs(i - s.length / 2) < Math.abs(mejor - s.length / 2))) mejor = i; });
+    return [s.slice(0, mejor), s.slice(mejor + 1)]; };
+  const pon = texto => {
+    const ls = lineas(texto), fs = ls.length > 1 ? 92 : 112, alto = fs * 1.02;
+    pt.setAttribute('font-size', fs);
+    pt.innerHTML = ls.map((l, i) => `<tspan x="300" y="${(256 + (i - (ls.length - 1) / 2) * alto).toFixed(1)}"></tspan>`).join('');
+    [...pt.children].forEach((ts, i) => ts.textContent = ls[i]);
+    // que quepa: el óvalo es más estrecho arriba y abajo
+    let w = 0; try { w = Math.max(...[...pt.children].map(ts => ts.getComputedTextLength())); } catch (x) {}
+    const max = ls.length > 1 ? 470 : 520; if (w > max) pt.setAttribute('font-size', Math.max(44, Math.floor(fs * max / w)));
+  };
+  const escribe = (texto, anima) => {
+    const s = texto.trim().replace(/\s+/g, ' ') || 'Felicidades'; pon(s);
+    if (!anima || quieto) return;
+    manga.style.setProperty('--dur', Math.min(1700, 420 + s.length * 65) + 'ms');
+    manga.classList.remove('escribe'); void manga.getBoundingClientRect(); manga.classList.add('escribe');
+  };
+  let tTec; inp.addEventListener('input', () => { escribe(inp.value, false); clearTimeout(tTec); });
+  inp.addEventListener('change', () => escribe(inp.value, true));
+  // la foto de la tarta, de FLUX (la placa medida en ella el 14/12: 32,2 %, 30,6 %, 35,6 % x 30,3 %); cuando llegue la de Gemini, se mide y se cambia
+  const tImg = $('#tarta-img'), tf = $('#tarta-f');
+  tImg.addEventListener('error', () => { tf.hidden = true; });
+  const tLista = () => { ia.tarta = true; rotula(); };
+  tImg.addEventListener('load', tLista); if (tImg.complete && tImg.naturalWidth) tLista();
+  (document.fonts ? document.fonts.load('96px Damion') : Promise.resolve()).then(() => { escribe(inp.value, !quieto); }).catch(() => escribe(inp.value, false));
+
+  // el encargo: los días que se pueden pedir (desde mañana) y el mensaje
+  const DIAS = [1, 2, 3, 4, 5, 6].map(k => { const u = H + k * 864e5, d = new Date(u); return {v: `el ${NOM[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`,
+    r: k === 1 ? 'Mañana' : `${NOM[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()}`}; });
+  DIAS[0].v = 'mañana';
+  $('#dias').innerHTML = DIAS.map((d, i) => `<label><input type="radio" name="dia" value="${d.v}"${i === 1 ? ' checked' : ''}>${d.r.charAt(0).toUpperCase() + d.r.slice(1)}</label>`).join('');
+  const val = n => document.querySelector(`input[name="${n}"]:checked`).value;
+  $('#encargar').addEventListener('click', () => { escribe(inp.value, true);
+    const placaTx = [...pt.children].map(ts => ts.textContent).join(' ');
+    avisa(`En su web, esto abriría WhatsApp con el encargo escrito: Hola, quería encargar una tarta para ${val('para')} personas, para recoger ${val('dia')} en ${val('tienda')}. En la placa: “${placaTx}”.`); });
+
+  // ── del obrador: la bandeja ──
   const pascua = a => { const b = a % 19, c = Math.floor(a / 100), d = a % 100, e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25), h = Math.floor((c - g + 1) / 3),
     i = (19 * b + c - e - h + 15) % 30, k = Math.floor(d / 4), l = d % 4, m = (32 + 2 * f + 2 * k - i - l) % 7, n = Math.floor((b + 11 * i + 22 * m) / 451),
     mes = Math.floor((i + m - 7 * n + 114) / 31) - 1, dia = ((i + m - 7 * n + 114) % 31) + 1; return [mes, dia]; };
-
-  // las fiestas de Madrid, lo que Jaranda hace para cada una (su web, Ocasiones especiales) y el color de su dulce
-  const F = [
-    {id: 'reyes', f: 'Reyes', n: 'Roscón de Reyes', fecha: a => [0, 6], foto: 'img/roscon.jpg', w: 1200, h: 756, alt: 'Un roscón de Reyes entero sobre una mesa clara, con almendra, azúcar y fruta escarchada', lado: 'izq', fondo: '#5C2A1E'},
-    {id: 'santa', f: 'Semana Santa', n: 'Torrijas', fecha: a => { const [m, d] = pascua(a); const x = new Date(Date.UTC(a, m, d - 3)); return [x.getUTCMonth(), x.getUTCDate()]; }, foto: 'img/torrija.jpg', w: 1200, h: 827, alt: 'Una torrija dorada y caramelizada en un plato blanco', fondo: '#6A4019'},
-    {id: 'isidro', f: 'San Isidro', n: 'Rosquillas tontas y listas', fecha: a => [4, 15], foto: 'img/rosquillas-listas.jpg', w: 1200, h: 827, alt: 'Rosquillas listas, cubiertas de almendra', fondo: '#3B4A2C'},
-    {id: 'santos', f: 'Todos los Santos', n: 'Buñuelos de santo', fecha: a => [10, 1], foto: 'img/bunuelos.jpg', w: 1200, h: 827, alt: 'Una bandeja de huesos de santo y otra de buñuelos de viento', lado: 'der', fondo: '#3C2A35'},
-    {id: 'almudena', f: 'La Almudena', n: 'Roscón de la Almudena', fecha: a => [10, 9], lado: 'izq', fondo: '#22303F'}
+  const juevesSanto = a => { const [m, d] = pascua(a); const x = new Date(Date.UTC(a, m, d - 3)); return [x.getUTCMonth(), x.getUTCDate()]; };
+  // sitio en la bandeja (ordenador): izquierda, arriba y ancho, en % de la bandeja
+  const P = [
+    {id: 'roscon', n: 'Roscón de Reyes', q: 'Para Reyes, por encargo.', f: 'Reyes', fecha: a => [0, 6], img: 'roscon.jpg', w: 1200, h: 756, op: '50% 50%', alt: 'Un roscón de Reyes entero, con almendra, azúcar y fruta escarchada', s: 'g'},
+    {id: 'pan', n: 'Pan', q: 'Recién hecho cada día: de semillas, sin sal, integral, de centeno y gallego.', img: 'pan.jpg', w: 960, h: 1200, op: '50% 60%', alt: 'Barras y hogazas de pan con la corteza tostada y harina por encima', s: 'm'},
+    {id: 'obrador', n: 'Del obrador', q: 'Cada mañana, del horno a la vitrina.', img: 'obrador.jpg', w: 1600, h: 2000, op: '50% 22%', alt: 'Una pastelera sonríe en el obrador con una bandeja de napolitanas recién hechas', persona: true, s: 'g'},
+    {id: 'bolleria', n: 'Bollería', q: 'Napolitanas y caracolas del obrador.', img: 'napolitanas.jpg', w: 960, h: 1200, op: '50% 40%', alt: 'Caracolas y napolitanas recién hechas en su bandeja', s: 'm'},
+    {id: 'tartas', n: 'Tartas', q: 'Tartas personalizadas, por encargo, con su placa.', img: 'tartas.jpg', w: 600, h: 311, op: '50% 50%', alt: 'Tartas del obrador: de chocolate, de frutos rojos en forma de corazón y una individual de naranja, con su placa de Jaranda', s: 'p'},
+    {id: 'pasteles', n: 'Pastas y pasteles', q: 'Pastas de té y pasteles, en la vitrina.', img: 'tarta-naranja.jpg', w: 657, h: 562, op: '50% 50%', alt: 'El corte de un pastel de naranja, con su capa de crema y el bizcocho', s: 'p'},
+    {id: 'torrija', n: 'Torrijas', q: 'Para Semana Santa.', f: 'Jueves Santo', fecha: juevesSanto, img: 'torrija.jpg', w: 1200, h: 827, op: '50% 55%', alt: 'Una torrija dorada y caramelizada en un plato blanco', s: 'p'},
+    {id: 'rosquillas', n: 'Rosquillas listas y tontas', q: 'Para San Isidro.', f: 'San Isidro', fecha: a => [4, 15], img: 'rosquillas-listas.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Rosquillas listas, cubiertas de almendra', s: 'p'},
+    {id: 'bunuelos', n: 'Buñuelos y huesos de santo', q: 'Para Todos los Santos.', f: 'Todos los Santos', fecha: a => [10, 1], img: 'bunuelos.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Una bandeja de huesos de santo y otra de buñuelos de viento', s: 'p'}
   ];
-  const cuando = x => { let [m, d] = x.fecha(hoy.a); let a = hoy.a; let u = Date.UTC(a, m, d); if (u < H) { a++; [m, d] = x.fecha(a); u = Date.UTC(a, m, d); } return {m, d, dias: Math.round((u - H) / 864e5)}; };
-  F.forEach(x => Object.assign(x, cuando(x)));
-  const tira = document.getElementById('tira'), hoyM = document.getElementById('hoy-m');
-  const pos = (m, d) => ((m + (d - 1) / 31) / 12 * 100);
-  tira.insertAdjacentHTML('beforeend', F.map(x => `<button class="hito${x.lado ? ' ' + x.lado : ''}" type="button" aria-pressed="false" data-id="${x.id}" style="left:${pos(...x.fecha(hoy.a)).toFixed(2)}%"><b>${x.f}</b><i aria-hidden="true"></i><span class="cuando">${x.d} de ${MES[x.m]}</span><span class="vh">: ${x.n}</span></button>`).join(''));
-  const hitos = [...tira.querySelectorAll('.hito')];
-
-  // el slider: al pasar de un dulce a otro cambian la foto, el nombre enorme de detrás y el color de la sección (técnica de Rina Grim)
-  const ano = document.getElementById('ano'), fig = document.getElementById('toca-f'), gig = document.getElementById('toca-g'), que = document.querySelector('.que');
-  const nD = document.getElementById('toca-d');
-  const sube = fin => { if (quieto) { nD.textContent = fin; return; } const o = {v: 0}; gsap.to(o, {v: fin, duration: .9, ease: 'power3.out', onUpdate: () => nD.textContent = Math.round(o.v)}); };
-  let actual = -1;
-  const pinta = (i, dir) => {
-    const x = F[i];
-    hitos.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === x.id)));
-    const ponTexto = () => {
-      gig.textContent = x.n;
-      document.getElementById('toca-n').textContent = x.n;
-      document.getElementById('toca-fi').textContent = `Para ${x.f}, el ${x.d} de ${MES[x.m]}`;
-      document.getElementById('toca-dt').textContent = x.dias === 1 ? 'día' : 'días';
-      document.getElementById('toca-luego').textContent = F[(i + 1) % F.length].n;
-    };
-    let nueva; if (x.foto) nueva = Object.assign(new Image(), {src: x.foto, alt: x.alt, width: x.w, height: x.h}); else { nueva = Object.assign(document.createElement('span'), {className: 'tipo'}); nueva.append(x.n, Object.assign(document.createElement('small'), {textContent: 'Aquí irá la foto de su roscón: su web todavía no la tiene.'})); }
-    ano.style.setProperty('--fondo', x.fondo);
-    if (quieto || actual < 0) { fig.replaceChildren(nueva); ponTexto(); sube(x.dias); actual = i; return; }
-    // el contenido cambia al momento; lo de GSAP es solo cómo se ve el cambio
-    ponTexto(); sube(x.dias); fig.appendChild(nueva);
-    const tl = gsap.timeline({defaults: {ease: 'expo.out'}});
-    tl.fromTo(nueva, {clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)', scale: 1.06}, {clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: .9, onComplete: () => fig.replaceChildren(nueva)})
-      .fromTo([gig, que], {xPercent: 6 * dir, opacity: 0, filter: 'blur(6px)'}, {xPercent: 0, opacity: 1, filter: 'blur(0px)', duration: .8, stagger: .06}, 0);
-    // si el navegador no pinta (pestaña de fondo, ahorro de energía), se termina igual
-    setTimeout(() => { if (tl.progress() < 1) tl.progress(1); }, 1400);
-    actual = i;
+  P.forEach(p => { if (!p.fecha) return; let a = hoy.a, [m, d] = p.fecha(a), u = Date.UTC(a, m, d); if (u < H) { a++; [m, d] = p.fecha(a); u = Date.UTC(a, m, d); } Object.assign(p, {m, d, dias: Math.round((u - H) / 864e5)}); });
+  const prox = P.filter(p => p.fecha).sort((a, b) => a.dias - b.dias)[0];
+  const bandeja = $('#bandeja');
+  bandeja.innerHTML = P.map((p, k) => `<li class="pieza ${p.s}" data-id="${p.id}" style="--k:${k};--op:${p.op}">
+    ${p === prox ? `<span class="ahora" aria-hidden="true">Ahora</span>` : ''}
+    <button type="button" aria-pressed="false"><span class="redonda"><img src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy"></span>
+    <span class="nombre">${p.n}${p.f ? `<span class="fiesta">${p.f}, ${p.d} de ${MES[p.m]}</span>` : ''}</span></button></li>`).join('');
+  const piezas = [...bandeja.querySelectorAll('.pieza')], ficha = $('#ficha');
+  // la foto de la pastelera es de IA: si no está, su pieza no sale
+  const oImg = bandeja.querySelector('[data-id="obrador"] img');
+  oImg.addEventListener('load', () => { ia.persona = true; rotula(); });
+  oImg.addEventListener('error', () => { oImg.closest('.pieza').remove(); });
+  let sel = null;
+  const pinta = p => {
+    const tx = `<h3>${p.n}</h3><p>${p.q}</p>` + (p.fecha ? `<p class="faltan"><b>${p.dias}</b><span>${p.dias === 1 ? 'día' : 'días'} para ${p.f}, el ${p.d} de ${MES[p.m]}</span></p><button class="encargar" type="button" data-encargo="${p.id}">Encargarlo</button>` : '');
+    if (quieto || !sel) { ficha.innerHTML = tx; } else { ficha.classList.add('cambia'); setTimeout(() => { ficha.innerHTML = tx; ficha.classList.remove('cambia'); }, 160); }
+    sel = p; piezas.forEach(li => li.querySelector('button').setAttribute('aria-pressed', String(li.dataset.id === p.id)));
   };
-  const ir = (i, dir) => { if (i !== actual) pinta((i + F.length) % F.length, dir); };
-  tira.addEventListener('click', e => { const b = e.target.closest('.hito'); if (b) { const i = F.findIndex(y => y.id === b.dataset.id); ir(i, i >= actual ? 1 : -1); } });
-  document.getElementById('despues').addEventListener('click', () => ir(actual + 1, 1));
-  document.getElementById('antes').addEventListener('click', () => ir(actual - 1, -1));
-  document.getElementById('toca-b').addEventListener('click', () => { const x = F[actual]; avisa(`En su web, esto abriría WhatsApp con el encargo escrito: ${x.n.toLowerCase()} para el ${x.d} de ${MES[x.m]}.`); });
-  const proxima = F.indexOf(F.slice().sort((a, b) => a.dias - b.dias)[0]);
-  pinta(proxima, 1);
+  bandeja.addEventListener('click', e => { const li = e.target.closest('.pieza'); if (li) pinta(P.find(p => p.id === li.dataset.id)); });
+  ficha.addEventListener('click', e => { const b = e.target.closest('[data-encargo]'); if (!b) return; const p = P.find(x => x.id === b.dataset.encargo);
+    avisa(`En su web, esto abriría WhatsApp con el encargo escrito: Hola, quería encargar ${p.id === 'roscon' ? 'un roscón de Reyes' : p.n.toLowerCase()} para ${p.f}, el ${p.d} de ${MES[p.m]}.`); });
+  pinta(prox);
+  if (!quieto && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bandeja.classList.add('puesta'); } }, {threshold: .2}); io.observe(bandeja); }
+  else bandeja.classList.add('puesta');
 
-  // al llegar: la marca de Hoy recorre el año hasta su día y las fiestas salen una a una
-  const xHoy = () => pos(hoy.m, hoy.d) / 100 * tira.clientWidth;
-  const colocaHoy = () => hoyM.style.setProperty('--x', xHoy() + 'px');
-  colocaHoy(); addEventListener('resize', colocaHoy);
-  if (!quieto) {
-    gsap.registerPlugin(ScrollTrigger);
-    const h = {p: 0};
-    gsap.timeline({delay: .2})
-      .to(h, {p: 1, duration: 1.4, ease: 'expo.out', onUpdate: () => hoyM.style.setProperty('--x', (xHoy() * h.p) + 'px')})
-      .from(hitos, {opacity: 0, y: 8, duration: .5, stagger: .09, ease: 'power3.out'}, '-=1.0');
-    // el mosaico entra como se abre una revista: cada foto se descubre de abajo arriba al llegar
-    gsap.utils.toArray('.mos .foto').forEach((f, k) => gsap.fromTo(f, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out', delay: (k % 2) * .1,
-      scrollTrigger: {trigger: f, start: 'top 85%', once: true}}));
-    // el nombre enorme se desliza despacio mientras se baja por el año en dulces
-    gsap.fromTo('.gigante', {x: 60}, {x: -60, ease: 'none', scrollTrigger: {trigger: '#ano', start: 'top bottom', end: 'bottom top', scrub: true}});
-    // la línea del metro a Pedrosa se dibuja al llegar al plano
-    const lin = document.querySelector('.plano .linea');
-    gsap.fromTo(lin, {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: '#plano-f', start: 'top 75%', once: true}});
-    gsap.from('.plano .tiendap', {y: -30, opacity: 0, duration: .7, stagger: .18, ease: 'back.out(1.6)', scrollTrigger: {trigger: '#plano-f', start: 'top 75%', once: true}});
-  }
-
-  // encargo de tarta: día, tienda y para cuántos
-  const NOM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  document.getElementById('dias').innerHTML = [1,2,3,4,5,6].map(k => { const d = new Date(H + k * 864e5); const n = k === 1 ? 'mañana' : `el ${NOM[d.getUTCDay()]} ${d.getUTCDate()}`;
-    const r = k === 1 ? 'Mañana' : `${NOM[d.getUTCDay()].charAt(0).toUpperCase() + NOM[d.getUTCDay()].slice(1)} ${d.getUTCDate()}`;
-    return `<label><input type="radio" name="dia" value="${n}"${k === 1 ? ' checked' : ''}>${r}</label>`; }).join('');
-  const form = document.getElementById('elige'), res = document.getElementById('resumen');
-  const escribe = () => { const v = n => form.querySelector(`input[name="${n}"]:checked`).value; res.textContent = `Una tarta para ${v('raciones')}, para recoger ${v('dia')} en ${v('tienda')}.`; };
-  form.addEventListener('change', escribe); escribe();
-  document.getElementById('encargar').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con el encargo escrito: ${res.textContent.charAt(0).toLowerCase() + res.textContent.slice(1)}`));
-
-  // la semana de Pedrosa del Príncipe: siete columnas, abierto de 9:00 a 21:00, hoy marcado y la hora de ahora
-  const L = [['L','Lunes'],['M','Martes'],['X','Miércoles'],['J','Jueves'],['V','Viernes'],['S','Sábado'],['D','Domingo']];
-  document.getElementById('semana').innerHTML = L.map(([l, n], i) => `<li class="${i === hoy.dia ? 'hoy' : ''}"><abbr title="${n}">${l}</abbr><span class="barra"><span class="abre"><span>9:00</span><span>21:00</span></span>${i === hoy.dia && hoy.min >= 420 && hoy.min <= 1380 ? `<span class="ahora" style="top:${((hoy.min - 420) / 960 * 100).toFixed(1)}%"></span>` : ''}</span></li>`).join('');
+  // ── las tiendas: abierto o cerrado en Pedrosa del Príncipe (todos los días, de 9:00 a 21:00) y el camino del metro ──
+  const est = $('#estado');
+  if (hoy.min >= 540 && hoy.min < 1260) { est.classList.add('abierto'); est.querySelector('span').textContent = 'Pedrosa del Príncipe, abierto ahora. Cierra a las 21:00'; }
+  else est.querySelector('span').textContent = `Pedrosa del Príncipe, cerrado ahora. Abre ${hoy.min < 540 ? 'hoy' : 'mañana'} a las 9:00`;
+  const pl = $('#plano-f');
+  if (!quieto && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); pl.classList.add('ve'); } }, {threshold: .4}); io.observe(pl); }
+  else pl.classList.add('ve');
+  rotula();
 })();
 </script>
+<script src="../../comun/contar-cifras.js" defer></script>
 </body>
 </html>

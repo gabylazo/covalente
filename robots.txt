@@ -11,6 +11,14 @@ User-agent: cohere-training-data-crawler
 User-agent: Diffbot
 Disallow: /
 
+# No entrenar: la señal común (14/12; Anthropic ya la lee; Microsoft, Google y OpenAI, en 2027)
+User-agent: __usage_ai-training
+Disallow: /
+
+# Google-Extended, siempre con su nombre (sin él, la señal común lo cerraría): abierto, para salir en la app Gemini (14/12)
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 

@@ -71,7 +71,7 @@
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Medicina y Nutrición, en el móvil" width="320" height="700"></iframe></div>
-      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>La agenda de la semana, a toda anchura</b></li><li><span class="n" aria-hidden="true">2</span><b>Las cuatro primeras citas, de un toque</b></li><li><span class="n" aria-hidden="true">3</span><b>Lo de hoy y cómo llegar, como en una tienda</b></li></ol>
+      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Su consulta y su comida, en fotos, nada más llegar</b></li><li><span class="n" aria-hidden="true">2</span><b>La agenda de la semana, a toda anchura</b></li><li><span class="n" aria-hidden="true">3</span><b>Las cuatro primeras citas, de un toque</b></li></ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
@@ -160,8 +160,8 @@
 <script src="../comun/contar-cifras.js" defer></script>
 <script>
 // la foto de IA con personas de la simulación (sim/img/paciente.jpg): si ha llegado, se dice en el rótulo y en el pie; si no, no
-(() => { const i = new Image(); i.onload = () => { document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = ' La paciente está creada con IA.'; e.hidden = false; });
-  document.querySelectorAll('.pie .ia').forEach(e => { e.textContent = 'La paciente de la simulación está creada con IA.'; e.hidden = false; }); }; i.src = 'sim/img/paciente.jpg'; })();
+(() => { const i = new Image(); i.onload = () => { document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = ' Las demás fotos, con la paciente, están creadas con IA.'; e.hidden = false; });
+  document.querySelectorAll('.pie .ia').forEach(e => { e.textContent = 'Las demás fotos de la simulación, con la paciente, están creadas con IA.'; e.hidden = false; }); }; i.src = 'sim/img/paciente.jpg'; })();
 </script>
 </body>
 </html>

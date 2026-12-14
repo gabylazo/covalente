@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .estado.abierto i{background:var(--cian)}
 .lado .botones{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .cruza{grid-column:2/-1;margin-right:calc(var(--lado) * -1);position:relative}
-.cruza img{width:100%;height:clamp(280px,40vw,600px);object-fit:cover;object-position:50% 46%;border-radius:4px 0 0 4px}
+.cruza img{width:100%;height:clamp(280px,40vw,600px);object-fit:cover;object-position:50% 62%;border-radius:4px 0 0 4px}
 .cruza figcaption{position:absolute;right:calc(var(--lado) + 4px);bottom:14px;background:rgb(14 26 43/.72);color:#fff;font-size:16px;padding:6px 12px;border-radius:3px}
 /* lo que cuesta: columnas que crecen con sus datos */
 .bloque{padding-block:clamp(56px,7vw,112px)}
@@ -249,7 +249,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
       <button class="fino" type="button" data-aviso="En su web, este botón abre WhatsApp con el 633 20 74 36 y el mensaje empezado."><svg class="ic lleno" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</button>
     </div>
   </div>
-  <figure class="cruza"><img src="img/sala.jpg" alt="Una sala de tratamiento de la clínica: camilla azul, el equipo de electroterapia, la mesa y la pared turquesa." width="1536" height="1024" fetchpriority="high"><figcaption>Sala de tratamiento</figcaption></figure>
+  <figure class="cruza"><img src="img/sala-fisio.jpg" alt="Una sala de fisioterapia: la camilla azul con su hueco para la cara, las gomas elásticas colgadas en la pared turquesa y los rodillos de espuma." width="1664" height="928" fetchpriority="high"><figcaption>Sala de fisioterapia</figcaption></figure>
 </section>
 
 <section class="bloque tarifas envuelve r12" id="tarifas" aria-labelledby="t-tarifas">
@@ -292,7 +292,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
   <h2 id="t-clinica">La clínica</h2>
   <div class="tira" id="tira">
     <figure class="fisio"><img id="foto-fisio" src="img/fisio.jpg" alt="Una fisioterapeuta sonriente trata el hombro de una paciente adulta, también sonriente, en una camilla azul." width="1200" height="1500"><figcaption>Fisioterapia</figcaption></figure>
-    <figure class="an"><img src="img/podologia.jpg" alt="El gabinete de podología: el sillón blanco, la lámpara de brazo, el carro con el instrumental y la pared turquesa." width="1536" height="1024" loading="lazy"><figcaption>Podología</figcaption></figure>
+    <figure class="an"><img src="img/material.jpg" alt="Material de fisioterapia sobre la camilla azul: rollos de vendaje neuromuscular, una toalla, rodillos de espuma y una goma elástica." width="1400" height="933" loading="lazy"><figcaption>El material</figcaption></figure>
     <figure class="al"><img src="img/recepcion.jpg" alt="El mostrador de recepción, con el logotipo de Clínica Rodmar y la pared turquesa." width="1024" height="1536" loading="lazy"><figcaption>Recepción</figcaption></figure>
     <figure class="al"><img src="img/espera.jpg" alt="La sala de espera, con sillas grises, una mesita y la pared turquesa." width="1024" height="1536" loading="lazy"><figcaption>Sala de espera</figcaption></figure>
   </div>
@@ -378,9 +378,11 @@ if (!quieto) document.documentElement.classList.add('vivo');
 
   // la foto de IA con personas (la hace la Dirección): si ha llegado, entra en la tira y el rótulo lo dice; si no, su hueco no sale
   // MEJORADAS: true cuando las fotos de su web de img/ sean las mejoradas con IA (FLUX); el rótulo lo dice solo
-  const MEJORADAS = true;   // 12/12, 21:1x: sala, podología y espera de FLUX; la recepción, la original (FLUX cambió las letras del diploma)
+  const MEJORADAS = true;   // 12/12, 21:1x: la espera, de FLUX; la recepción, la original (FLUX cambió las letras del diploma)
+  // 14/12: fuera la sala con el sillón reclinado y la podología (ella: "tienes puesta foto de dentista y es fisioterapia"); la sala de
+  // fisioterapia y el material, creados con IA (FLUX, sin personas)
   const rotula = personas => { document.getElementById('rotulo').textContent = 'Simulación de Covalente para Clínica Rodmar.' +
-    (MEJORADAS ? ' Fotos de su web mejoradas con IA' + (personas ? '; la fisioterapeuta y la paciente están creadas con IA.' : '.') : (personas ? ' La fisioterapeuta y la paciente están creadas con IA.' : '')); };
+    (MEJORADAS ? ' Fotos creadas con IA o de su web mejoradas con IA.' : ''); };
   rotula(false);
   const ft = document.getElementById('foto-fisio');
   const llega = () => { document.getElementById('tira').classList.add('con-fisio');
