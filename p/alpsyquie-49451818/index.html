@@ -16,24 +16,64 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Alpsyquie Psicología Madrid (b_alpsicologamadrid.es), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño de la simulación
-     y marca nueva, 12/12/2026. Modelo: ../easybit-54022093/ y ../COMO-SE-HACE.md. Desde el 12/12 esta página se edita a mano: no se vuelve a
-     pasar herramientas/hacer-paginas.py para Alpsyquie (borraría el Kit nuevo). Lo de Covalente, en ../comun/. Lo del negocio: la simulación
-     (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/hacer-marca.py, «Los dos caminos», en Ysabeau, OFL).
-     Foto de IA prevista: sim/img/consulta.jpg (prompt en prompts/foto-1.txt). Cuando llegue, añadir al rótulo la frase: Foto creada con IA. Y descomentar la línea de IA del pie. -->
+<!-- Página privada para Alpsyquie Psicología Madrid (b_alpsicologamadrid.es), Covalente, Diseño, 10/12/2026 (tanda 2). Rehecha desde cero
+     el 14/12/2026 (ella: "nada de nada, es horrible desde la marca hasta la web"): marca nueva A, "Lo de dentro" (marca/hacer-marca.py y
+     marca/piezas.py; las tres opciones en marca/opciones.html) y simulación nueva (sim/plantilla.html, sim/hacer-piezas.py y sim/montar.py).
+     Esta página se edita a mano: no se vuelve a pasar herramientas/hacer-paginas.py para Alpsyquie. La marca va contada como una presentación
+     viva por capítulos (técnica T18 del catálogo de la coordinación, 14/12), con la paleta en bloques y tres adjetivos (T16). -->
 <style>
 .ico.lleno{fill:currentColor;stroke:none}
-.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%,460px);height:auto;justify-self:center}
-.kit .piezas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.5fr);gap:16px;align-items:end}
-.kit .piezas img{width:100%;height:auto;display:block;box-shadow:0 18px 36px -24px rgb(28 26 30/.55)}
-.kit .piezas .app{border-radius:22%}
-.kit .texto{display:grid;gap:var(--e3)}
-.paleta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--e2)}
-.paleta li{min-height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:19px;font-weight:700;line-height:1.25}
-.paleta b{font-weight:700}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr 1fr}.kit .piezas .app{width:60%}}
+@font-face{font-family:"Epilogue";src:url("sim/fuentes/Epilogue-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Yrsa";src:url("sim/fuentes/Yrsa-Italic-wght.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+/* la marca, como una presentación viva por capítulos (T18) */
+.marca-viva{background:#F7F5F9;color:#27244A}
+.cap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--e4) clamp(40px,6vw,96px);align-items:center;padding-block:var(--e5);border-top:1px solid #D9D3DD}
+.cap:first-of-type{border-top:0}
+.cap .et{font:500 16px/1.3 "Epilogue",system-ui,sans-serif;color:#55526E;margin-bottom:10px}
+.cap h3{font:650 clamp(28px,3vw,40px)/1.08 "Epilogue",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.cap h3 em{font:500 italic 1.08em "Yrsa",Georgia,serif;letter-spacing:0}
+.cap p.j{margin-top:14px;font-size:18px;max-width:40ch}
+.pieza{border-radius:8px;overflow:hidden}
+.pieza img{width:100%;height:auto;display:block}
+.antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.antes-despues figure{margin:0}
+.antes-despues .caja{aspect-ratio:16/10;display:grid;place-items:center;border-radius:8px;overflow:hidden;background:#fff}
+.antes-despues .caja img{width:100%;height:100%;object-fit:cover}
+.antes-despues .caja.nueva{background:#F7F5F9;box-shadow:inset 0 0 0 1px #D9D3DD;padding:10%}
+.antes-despues .caja.nueva img{object-fit:contain}
+.antes-despues figcaption{margin-top:10px;font-size:16px;color:#55526E}
+.idea{position:relative;background:#27244A;border-radius:8px;padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px);overflow:hidden}
+.idea::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-10%;top:-30%;border-radius:50%;background:radial-gradient(circle,#F0A06A 0%,rgb(217 143 166/.55) 45%,rgb(143 136 207/0) 70%);filter:blur(40px);opacity:.55}
+.idea img{position:relative;width:100%;height:auto}
+.versiones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.versiones > div{border-radius:8px;display:grid;place-items:center;padding:22px;min-height:120px}
+.versiones .claro{background:#fff;box-shadow:inset 0 0 0 1px #D9D3DD}
+.versiones .osc{background:#27244A}
+.versiones .lila{background:#E6E2EF}
+.versiones img{width:100%;height:auto}
+.versiones .peq{display:flex;gap:18px;align-items:center;justify-content:center}
+.versiones .peq img{width:72px;height:72px;flex:none}
+.versiones .peq img.f32{width:32px;height:32px}
+.versiones .peq img.f16{width:16px;height:16px}
+.paleta-viva{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden}
+.paleta-viva li{min-height:clamp(130px,14vw,190px);padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.paleta-viva b{font:650 clamp(20px,1.8vw,26px)/1.1 "Epilogue",system-ui,sans-serif}
+.paleta-viva code{font:500 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.paleta-viva span{font:500 italic 19px/1.25 "Yrsa",Georgia,serif}
+.letras-viva{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.letras-viva div{background:#fff;box-shadow:inset 0 0 0 1px #D9D3DD;border-radius:8px;padding:clamp(20px,3vw,36px)}
+.letras-viva .aa{font-size:clamp(72px,9vw,128px);line-height:1;color:#27244A;margin:0}
+.letras-viva .g{font-family:"Epilogue",system-ui,sans-serif;font-weight:650;letter-spacing:-.03em}
+.letras-viva .y{font-family:"Yrsa",Georgia,serif;font-style:italic;font-weight:500}
+.letras-viva p{margin-top:10px;font-size:16px;color:#55526E}
+.puesta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.95fr);gap:16px;align-items:end}
+.puesta img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 22px 40px -26px rgb(39 36 74/.6)}
+.cap .anima{opacity:1}
+html.js-viva .cap .anima{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+html.js-viva .cap.ve .anima{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js-viva .cap .anima{opacity:1;transform:none;transition:none}}
+@media (max-width:860px){.cap{grid-template-columns:1fr}.versiones{grid-template-columns:1fr 1fr}.puesta{grid-template-columns:1fr 1fr}.puesta .ig{grid-column:1 / -1;width:70%;justify-self:center}}
+@media (max-width:520px){.antes-despues,.letras-viva{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -69,15 +109,15 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">Lo que le enseñaríamos</p>
-      <h2 class="t2" id="t-sim">Un espacio para usted</h2>
+      <h2 class="t2" id="t-sim">Lo de dentro</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Alpsyquie Psicología Madrid, en el móvil" width="320" height="700"></iframe></div>
-      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Tres frases suyas, al bajar</b></li><li><span class="n" aria-hidden="true">2</span><b>Dos caminos que se encuentran</b></li><li><span class="n" aria-hidden="true">3</span><b>Lo que le trae, y su tarifa</b></li></ol>
+      <ol class="momento"><li><span class="n" aria-hidden="true">1</span><b>Su nombre, con una foto en cada hueco</b></li><li><span class="n" aria-hidden="true">2</span><b>Al bajar, se entra en la consulta</b></li><li><span class="n" aria-hidden="true">3</span><b>Lo que le trae, con quién y cuánto</b></li></ol>
     </div>
     <div class="rotulo">
       <span class="linea-oro" aria-hidden="true"></span>
-      <span>Simulación de Covalente para Alpsyquie Psicología Madrid. Se puede tocar. La foto está creada con IA.</span>
+      <span>Simulación de Covalente para Alpsyquie Psicología Madrid. Se puede tocar. Las fotos están creadas con IA.</span>
       <a class="abrir-sim" href="sim/index.html"><span>Abrir a pantalla completa</span></a>
     </div>
 
@@ -89,17 +129,61 @@
       </div>
     </div>
 
-    <div class="kit">
-      <div class="lamina" style="background:#F3EEE7">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Alpsyquie: dos trazos, uno azul noche y otro melocotón, que bajan desde cada lado, se encuentran y siguen juntos formando una Y; al lado, alpsyquie, psicología en Chamberí." width="498" height="136">
-        <div class="piezas"><img src="marca/pieza-tarjeta.svg" alt="Tarjeta de cita en lino, con el símbolo de los dos caminos y huecos para el día, la hora y la psicóloga." width="850" height="550" loading="lazy"><img src="marca/pieza-instagram.svg" alt="Publicación de Instagram en azul noche: los dos caminos y la frase No hace falta estar en una situación límite para dar el paso." width="1080" height="1350" loading="lazy"><img class="app" src="marca/icono-app.svg" alt="Icono de app: los dos caminos en lino y melocotón sobre azul noche." width="512" height="512" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="bloque marca-viva" id="marca" aria-labelledby="t-marca">
+  <div class="ancho">
+    <p class="antetitulo" style="color:#55526E">Su marca nueva</p>
+    <h2 class="t2" id="t-marca" style="margin-top:12px;color:#27244A">La luz, por dentro</h2>
+    <div class="cap">
+      <div><p class="et">Antes y después</p><h3>De un árbol cerebro <em>a una idea en las letras</em></h3></div>
+      <div class="antes-despues anima">
+        <figure><div class="caja"><img src="img/marca-hoy.jpg" alt="Su marca de hoy: ALPSYQUIE en azul, con la Y convertida en la letra griega psi, bajo un árbol con forma de cerebro en melocotón, sobre la foto de un atardecer." width="560" height="304" loading="lazy"></div><figcaption><b>Hoy.</b> Su nombre, con la psi en la Y y el árbol encima.</figcaption></figure>
+        <figure><div class="caja nueva"><img src="marca/logo.svg" alt="La marca nueva: alpsyquie en minúsculas, en una letra de peso, con una luz de color dentro de los huecos de la a, la p, la q y la e; debajo, psicología en cursiva." width="980" height="346" loading="lazy"></div><figcaption><b>Nueva.</b> Su nombre, y dentro de cada hueco, su luz.</figcaption></figure>
       </div>
-      <div class="texto">
-        <p class="antetitulo">Su marca nueva</p>
-        <h3 class="t3">Dos caminos que se encuentran</h3>
-        <p class="j" style="font-size:18px">Uno baja de cada lado, se encuentran y siguen juntos. Juntos dibujan la Y que su web escribe en mayúscula.</p>
-        <ul class="paleta" aria-label="Los colores de la marca"><li style="background:#183236;color:#F3EEE7"><b>Noche</b>#183236</li><li style="background:#F3EEE7;color:#183236;box-shadow:inset 0 0 0 1px #DAD5CB"><b>Lino</b>#F3EEE7</li><li style="background:#DE916A;color:#183236"><b>Melocotón</b>#DE916A</li><li style="background:#27494C;color:#F3EEE7"><b>Tarde</b>#27494C</li></ul>
-        <p style="font-size:16px">Letras: Ysabeau y Ysabeau Office, de licencia libre.</p>
+    </div>
+    <div class="cap">
+      <div><p class="et">La idea</p><h3>Lo de dentro <em>también se cuida</em></h3><p class="j">La psicología trabaja con lo que no se ve. En su nombre, lo de dentro de las letras se enciende: los huecos de la a, la p, la q y la e, con el color de un atardecer, de albaricoque a lavanda.</p></div>
+      <div class="idea anima"><img src="marca/logotipo-negativo.svg" alt="alpsyquie en blanco sobre índigo, con la luz de dentro de los huecos de las letras." width="980" height="238" loading="lazy"></div>
+    </div>
+    <div class="cap">
+      <div><p class="et">Construcción</p><h3>Un filo <em>entre la letra y su luz</em></h3><p class="j">Cada luz es el hueco de la letra, recortado con un filo fino. Alrededor, una altura de la x de aire, que nada invade.</p></div>
+      <div class="pieza anima"><img src="marca/construccion.svg" alt="Lámina de construcción: el logotipo con sus líneas de ascendente, altura de la x, línea base y descendente, los cuatro huecos marcados y la zona de respeto." width="1960" height="760" loading="lazy"></div>
+    </div>
+    <div class="cap">
+      <div><p class="et">Versiones</p><h3>En grande, <em>en pequeño y en una tinta</em></h3><p class="j">Por debajo de unos 48 px de letra, la luz llena el hueco entero. En la pestaña y en el perfil, al: las dos letras de su dominio.</p></div>
+      <div class="versiones anima">
+        <div class="claro"><img src="marca/logotipo.svg" alt="El logotipo en color sobre blanco." width="980" height="238" loading="lazy"></div>
+        <div class="osc"><img src="marca/logotipo-negativo.svg" alt="El logotipo en negativo, sobre índigo." width="980" height="238" loading="lazy"></div>
+        <div class="claro"><img src="marca/logo-una-tinta.svg" alt="El logotipo en una sola tinta, negra: el filo deja ver la luz como un hueco dentro de cada hueco." width="980" height="346" loading="lazy"></div>
+        <div class="lila"><img src="marca/logotipo-reducido.svg" alt="La versión reducida, para tamaños pequeños: la luz llena el hueco entero." width="980" height="238" loading="lazy"></div>
+        <div class="lila peq"><img src="marca/icono-app.svg" alt="Icono de app: al en blanco sobre índigo, con la luz dentro de la a." width="72" height="72" loading="lazy" style="border-radius:22%"><img src="marca/perfil.svg" alt="Foto de perfil en círculo: al en índigo sobre papel." width="72" height="72" loading="lazy"></div>
+        <div class="claro peq"><img class="f32" src="marca/favicon.svg" alt="La pestaña del navegador, a 32 píxeles." width="32" height="32" loading="lazy"><img class="f16" src="marca/favicon.svg" alt="La pestaña del navegador, a 16 píxeles." width="16" height="16" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div><p class="et">Color</p><h3>Dos tranquilos, <em>la tinta y un atardecer</em></h3><p class="j">El acento no es un color plano: va de albaricoque a lavanda, como la luz de su portada de hoy, sin el muelle.</p></div>
+      <ul class="paleta-viva anima" aria-label="Los colores de la marca">
+        <li style="background:#27244A;color:#F7F5F9"><b>Índigo</b><span>Honda, serena, seria</span><code>#27244A</code></li>
+        <li style="background:#F7F5F9;color:#27244A;box-shadow:inset 0 0 0 1px #D9D3DD"><b>Papel</b><span>Limpia, clara, discreta</span><code>#F7F5F9</code></li>
+        <li style="background:#E6E2EF;color:#27244A"><b>Bruma</b><span>Suave, abierta, tranquila</span><code>#E6E2EF</code></li>
+        <li style="background:linear-gradient(110deg,#F0A06A,#D98FA6 52%,#8F88CF);color:#27244A"><b>Atardecer</b><span>Viva, cercana, luminosa</span><code>#F0A06A, #D98FA6, #8F88CF</code></li>
+      </ul>
+    </div>
+    <div class="cap">
+      <div><p class="et">Letras</p><h3>Una con peso <em>y una cursiva que habla</em></h3></div>
+      <div class="letras-viva anima">
+        <div><p class="aa g" aria-hidden="true">Aa</p><p><b>Epilogue</b>, de Etcetera Type. El nombre, los títulos y los textos.</p></div>
+        <div><p class="aa y" aria-hidden="true">Aa</p><p><b>Yrsa cursiva</b>, de Rosetta. Psicología y las palabras que importan.</p></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div><p class="et">Puesta en su sitio</p><h3>La tarjeta, <em>la placa y su Instagram</em></h3></div>
+      <div class="puesta anima">
+        <img src="marca/pieza-tarjeta.svg" alt="Tarjeta de cita: el logotipo, Su próxima sesión, y líneas para el día, la hora y la psicóloga; abajo, una franja con el degradado." width="850" height="550" loading="lazy">
+        <img src="marca/pieza-placa.svg" alt="Placa del portal en índigo: alpsyquie en blanco con su luz, psicología y Con cita previa." width="600" height="800" loading="lazy">
+        <img class="ig" src="marca/pieza-instagram.svg" alt="Publicación de Instagram: No hace falta estar en una situación límite para dar el paso, con un halo de color y el logotipo abajo." width="1080" height="1350" loading="lazy">
       </div>
     </div>
   </div>
@@ -152,12 +236,18 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Alpsyquie Psicología Madrid</p>
-      <p>La foto de la simulación está creada con IA.</p>   <!-- 13/12: sim/img/consulta.jpg, de Gemini -->
+      <p>Las fotos de la simulación están creadas con IA.</p>   <!-- 14/12: consulta.jpg, de Gemini (13/12), y las demás, de FLUX -->
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>
 </footer>
 
+<script>
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-viva');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ve'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.cap').forEach(c => io.observe(c)); })();
+</script>
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>
