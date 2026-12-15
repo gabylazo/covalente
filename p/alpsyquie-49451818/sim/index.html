@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Alpsyquie Psicología Madrid, simulación de Covalente</title>
-<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marca/boceto-2026-12-15/monte/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/Epilogue-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Yrsa-Italic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Simulación de la web nueva de Alpsyquie Psicología Madrid (Cea Bermúdez 44, Chamberí, y online). Covalente, Diseño, 14/12/2026.
@@ -15,7 +15,9 @@
      un espacio para usted (fotos con la forma de los huecos), las cuatro psicólogas, lo que cuesta, cuándo y dónde, y ¿Hablamos?
      Letras: Epilogue (Etcetera Type) y Yrsa cursiva (Rosetta), SIL OFL 1.1, en fuentes/. Textos: de su web (alpsicologamadrid.es, leída el
      10/12 y el 12/12/2026 con el robots.txt abierto), de usted y en corto. Fotos: consulta.jpg (Gemini, 13/12) y las demás de FLUX, sin personas.
-     Los cambios, aquí; sim/index.html lo hace montar.py (y portada.svg y galeria.html, hacer-piezas.py). -->
+     Los cambios, aquí; sim/index.html lo hace montar.py (y portada.svg y galeria.html, hacer-piezas.py). 
+     15/12/2026: marca nueva, el monte (../marca/boceto-2026-12-15/), de la idea del boceto de partida que se eligió, con la paleta
+     y la letra de esta web. La portada (el nombre con fotos en los huecos) no cambia.-->
 <style>
 @font-face{font-family:"Epilogue";src:url("fuentes/Epilogue-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Yrsa";src:url("fuentes/Yrsa-Italic-wght.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
@@ -51,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .incrustada .rotulo{display:none}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
-.marca img{height:34px;width:auto}
+.marca img{height:46px;width:auto}
 .cab nav{display:flex;gap:2px;margin-left:auto}
 .cab nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:3px;transition:background-color .15s}
 .cab nav a:hover{background:var(--bruma)}
@@ -66,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 1. portada: el nombre enorme, con una foto en cada hueco de letra */
 .portada{position:relative}
 .escena{position:relative;min-height:calc(100svh - 112px);display:grid;align-content:center;gap:clamp(24px,3.4vw,48px);padding-block:clamp(24px,4vw,56px);overflow:hidden}
-.nombre-grande{width:min(100%,1320px);height:auto;margin-inline:auto;will-change:transform}
+.nombre-grande{width:min(100%,1320px);height:auto;margin-inline:auto}   /* 15/12: sin will-change; con él, el navegador ampliaba una imagen ya pintada y la foto del hueco se veía borrosa */
 .nombre-grande .letras{fill:var(--tinta)}
 .bajo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;max-width:1320px;width:100%;margin-inline:auto}
 .portada h1{font-size:clamp(30px,3.3vw,50px);font-weight:600;max-width:24ch}
@@ -179,7 +181,7 @@ input:focus-visible + .circ{outline:2px solid var(--tinta);outline-offset:3px}
 .contactos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px}
 footer{background:var(--tinta);color:var(--papel);padding-block:40px}
 footer .envuelve{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
-footer img{height:30px;width:auto}
+footer img{height:42px;width:auto}
 footer button{text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);max-width:min(520px,calc(100% - 32px));background:var(--tinta);color:var(--papel);padding:14px 18px;font-size:16px;line-height:1.4;
   opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--sale);box-shadow:0 14px 34px -16px rgb(0 0 0/.6);z-index:5;border-radius:4px}
@@ -197,7 +199,7 @@ footer button{text-decoration:underline;text-underline-offset:3px;min-height:44p
   .gf1{grid-column:1 / span 4}.gf2{grid-column:5 / span 2;align-self:end}.gf3{grid-column:1 / span 2}.gf4{grid-column:3 / span 2}.gf5{grid-column:1 / span 6}
 }
 @media (max-width:620px){
-  .marca img{height:26px}
+  .marca img{height:38px}
   .cab .tecla{padding:0 14px;min-height:44px;font-size:16px}
   .cab .tecla .ic{display:none}
   .escena{min-height:100svh;padding-block:28px 36px}
@@ -218,7 +220,7 @@ footer button{text-decoration:underline;text-underline-offset:3px;min-height:44p
 <header>
   <p class="rotulo" id="rotulo">Simulación de Covalente para Alpsyquie Psicología Madrid. Fotos creadas con IA.</p>
   <div class="cab envuelve">
-    <a class="marca" href="#arriba" aria-label="Alpsyquie Psicología, al principio"><img src="../marca/logotipo-reducido.svg" alt="alpsyquie" width="980" height="238"></a>
+    <a class="marca" href="#arriba" aria-label="Alpsyquie Psicología, al principio"><img src="../marca/boceto-2026-12-15/monte/logo-horizontal.svg" alt="Alpsyquie psicología" width="3939" height="1021"></a>
     <nav aria-label="Secciones"><a href="#trae">Qué le trae</a><a href="#equipo">Equipo</a><a href="#donde">Dónde</a></nav>
     <button class="tecla" type="button" data-aviso="En su web, aquí se pediría la primera sesión: por teléfono, por correo o con un formulario corto."><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg>Primera sesión</button>
   </div>
@@ -360,7 +362,7 @@ footer button{text-decoration:underline;text-underline-offset:3px;min-height:44p
 
 <footer>
   <div class="envuelve">
-    <img src="../marca/logotipo-reducido-negativo.svg" alt="alpsyquie" width="980" height="238">
+    <img src="../marca/boceto-2026-12-15/monte/logo-horizontal-negativo.svg" alt="Alpsyquie psicología" width="3939" height="1021">
     <span>Cea Bermúdez 44, Madrid</span>
     <button type="button" data-aviso="En su web, aquí estarían su aviso legal y su política de privacidad. La web nueva no usa cookies.">Aviso legal y privacidad</button>
   </div>
@@ -429,7 +431,7 @@ document.documentElement.classList.add(quieto ? 'quieto' : 'vivo');
     const S = H / (zh * k) * 1.12;   // el hueco llega a la altura de la pantalla: en el móvil la llena; en el ordenador, la tinta de la q queda a los lados
     tl = gsap.timeline({ scrollTrigger: { trigger: escena, start: 'top top', end: '+=140%', pin: true, scrub: .6, anticipatePin: 1 } });
     tl.to(bajo, { opacity: 0, y: -24, duration: .18, ease: 'none' }, 0)
-      .to(svg, { scale: S, x: W / 2 - cx, y: H / 2 - cy, transformOrigin: ox + 'px ' + oy + 'px', duration: 1, ease: 'power2.in' }, 0.05)
+      .to(svg, { scale: S, x: W / 2 - cx, y: H / 2 - cy, transformOrigin: ox + 'px ' + oy + 'px', force3D: false, duration: 1, ease: 'power2.in' }, 0.05)   // force3D:false: se vuelve a pintar a cada escala, nítido
       .to(encima, { opacity: 1, duration: .2, ease: 'none' }, .9);
   };
   const cargado = () => { monta(); ScrollTrigger.refresh(); };
