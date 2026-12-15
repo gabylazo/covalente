@@ -8,6 +8,9 @@
 <meta name="description" content="Simulación de Covalente de la web de Tapicería Artesanal Marchal, en Chamberí.">
 <meta name="theme-color" content="#DACDBC">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<!-- 15/12 (velocidad): la foto de la portada, precargada y la primera; la tela del primer cambio, detrás -->
+<link rel="preload" as="image" href="img/sofa/hoy-alta.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sofa/hoy-ancha.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" href="fuentes/JosefinSans-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Simulación de la web nueva de Tapicería Artesanal Marchal (Julián Romea 2, Centro Comercial Las Naciones, tienda 16, Chamberí).
@@ -242,7 +245,7 @@ footer{padding-block:48px 28px}
 <main id="arriba">
 <section class="portada" aria-labelledby="t-portada">
   <div class="escena" id="escena">
-    <div class="capas" id="capas"></div>
+    <div class="capas" id="capas"><picture class="capa ve" data-t="hoy"><source media="(max-width:900px)" srcset="img/sofa/hoy-alta.webp"><img src="img/sofa/hoy-ancha.webp" alt="Su sofá de dos plazas, tapizado en algodón rosa pálido de rayas finas, la tela que tiene en su foto." width="2400" height="1020" fetchpriority="high" decoding="async"></picture></div>
     <div class="filo" id="filo" aria-hidden="true"></div>
     <h1 class="titular" id="t-portada"><span>Su sofá,</span> <span>con otra tela.</span></h1>
   </div>
@@ -394,17 +397,26 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const capas = document.getElementById('capas'), caja = document.querySelector('.telas'), filo = document.getElementById('filo');
   const capaDe = {};
   TELAS.forEach((tl, i) => {
-    const c = document.createElement('picture'); c.className = 'capa' + (i ? '' : ' ve'); c.dataset.t = tl.id;
-    const src = 'img/sofa/' + tl.id;
-    c.innerHTML = '<source media="(max-width:900px)" ' + (i ? 'data-' : '') + 'srcset="' + src + '-alta.webp"><img ' + (i ? 'data-' : '') + 'src="' + src + '-ancha.webp" alt="Su sofá de dos plazas, ' + tl.d + '." width="2400" height="1020"' + (i ? '' : ' fetchpriority="high"') + '>';
-    capas.appendChild(c); capaDe[tl.id] = c;
+    let c = i ? null : capas.querySelector('.capa[data-t="' + tl.id + '"]');   // 15/12: la primera viene en el HTML
+    if (!c) {
+      c = document.createElement('picture'); c.className = 'capa'; c.dataset.t = tl.id;
+      const src = 'img/sofa/' + tl.id;
+      c.innerHTML = '<source media="(max-width:900px)" data-srcset="' + src + '-alta.webp"><img data-src="' + src + '-ancha.webp" alt="Su sofá de dos plazas, ' + tl.d + '." width="2400" height="1020" decoding="async">';
+      capas.appendChild(c);
+    }
+    capaDe[tl.id] = c;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tela'; b.dataset.t = tl.id; b.setAttribute('aria-pressed', i === 0);
-    b.innerHTML = '<span class="m" aria-hidden="true" style="background-image:url(img/sofa/' + tl.id + '-muestra.webp)"></span><span>' + tl.n + '</span>';
+    b.innerHTML = '<span class="m" aria-hidden="true" data-bg="img/sofa/' + tl.id + '-muestra.webp"></span><span>' + tl.n + '</span>';
     caja.appendChild(b);
   });
-  // las demás fotos, en cuanto la primera esté pintada
-  const carga = () => capas.querySelectorAll('[data-src],[data-srcset]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; el.removeAttribute('data-src'); el.removeAttribute('data-srcset'); });
-  if (document.readyState === 'complete') setTimeout(carga, 200); else addEventListener('load', () => setTimeout(carga, 200));
+  // 15/12 (velocidad): primero la foto de la portada; después, las muestras y la tela del primer cambio; el resto, al acabar de cargar
+  const cargaCapa = c => c.querySelectorAll('[data-src],[data-srcset]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; el.removeAttribute('data-src'); el.removeAttribute('data-srcset'); });
+  const carga = () => Object.values(capaDe).forEach(cargaCapa);
+  const lista = c => { const im = c.querySelector('img'); return (im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, {once: true}); im.addEventListener('error', r, {once: true}); })).then(() => im.decode ? im.decode().catch(() => {}) : 0); };
+  const primera = lista(capaDe[TELAS[0].id]);
+  primera.then(() => { caja.querySelectorAll('.m[data-bg]').forEach(m => { m.style.backgroundImage = 'url(' + m.dataset.bg + ')'; m.removeAttribute('data-bg'); }); cargaCapa(capaDe.frambuesa); });
+  const resto = () => (window.requestIdleCallback || setTimeout)(carga);
+  if (document.readyState === 'complete') resto(); else addEventListener('load', resto);
 
   let actual = 'hoy', anim = [], tocado = false;
   const nombre = document.getElementById('tela-nombre'), dicha = document.getElementById('tela-dicha');
@@ -415,7 +427,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const tl = TELAS.find(x => x.id === id);
     caja.querySelectorAll('.tela').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id));
     nombre.textContent = tl.n.toLowerCase(); dicha.textContent = 'Tela: ' + nombre.textContent;
-    carga();
+    cargaCapa(nueva);
+    lista(nueva).then(() => { if (actual === id) muestra(vieja, nueva, id, conMovimiento); });
+  };
+  const muestra = (vieja, nueva, id, conMovimiento) => {
     capas.appendChild(nueva); nueva.classList.add('ve');
     if (!conMovimiento || quieto) { Object.values(capaDe).forEach(c => { if (c !== nueva) c.classList.remove('ve'); }); return; }
     // la tela nueva se extiende sobre la de antes, de izquierda a derecha, con un filo de luz
@@ -430,7 +445,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     avisa('En su web, esto abriría WhatsApp con el mensaje empezado' + (actual === 'hoy' ? '' : ' y la tela ' + tl.n.toLowerCase()) + '. Usted manda la foto y las medidas del mueble.');
   });
   // al llegar, el sofá se retapiza una vez solo, para que se vea que las telas se tocan; con movimiento reducido, se queda como está
-  if (!quieto) setTimeout(() => { if (!tocado) pon('frambuesa', true); }, 1500);
+  if (!quieto) primera.then(() => setTimeout(() => { if (!tocado) pon('frambuesa', true); }, 1500));
 
   // la galería: flechas que avanzan un marco, y se apagan en los extremos
   const gal = document.getElementById('galeria'), atras = document.getElementById('atras'), adelante = document.getElementById('adelante');

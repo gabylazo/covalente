@@ -243,11 +243,11 @@ footer.oscuro{background:var(--verde-2)}
       <nav class="migas" aria-label="Migas de pan"><ol><li><a href="../">Inicio</a></li><li aria-current="page">Kit + web</li></ol></nav>
       <h1 id="t-h1">Logo y página web para tu negocio, a juego</h1>
       <p class="entrada j">Tu marca y tu web, diseñadas a la vez: el Kit de marca completo y la Página web, en un solo encargo. La web nace con tu marca nueva desde el primer día, y tus redes llevan los mismos colores y las mismas letras.</p>
-      <div class="cifra"><p class="precio">69 €</p><p class="iva">sin IVA</p><p class="plazo">Todo listo en 10-15 días laborables desde el primer pago y tus respuestas</p></div>
+      <div class="cifra"><p class="precio" data-fuente="kit_web.precio">69 €</p><p class="iva">sin IVA</p><p class="plazo">Todo listo en 10-15 días laborables desde el primer pago y tus respuestas</p></div>
       <div class="compara">
-          <p><span>Otros estudios</span> <s>1.080 €</s></p>
-          <span class="barra" aria-hidden="true" style="--p:6.4"><i></i></span>
-          <p class="dif">93&nbsp;% menos que otros estudios</p>
+          <p><span>Otros estudios</span> <s data-fuente="kit_web.otros">1.080 €</s></p>
+          <span class="barra" aria-hidden="true" data-fuente-barra="kit_web" style="--p:6.4"><i></i></span>
+          <p class="dif" data-fuente="kit_web.pct">93&nbsp;% menos que otros estudios</p>
           <a href="../legal.html#comparaciones">Cómo lo comparamos</a>
         </div>
       <div class="acciones">
@@ -269,8 +269,8 @@ footer.oscuro{background:var(--verde-2)}
   <div>
     <div>
       <div class="cabeza"><h2 id="t-cuenta">La cuenta</h2><p class="j">Lo mismo que el Kit de marca y la Página web por separado, en un solo encargo.</p></div>
-      <p class="cuenta"><span class="c"><b>49 €</b><small>Kit de marca</small></span><span class="op" aria-hidden="true">+</span><span class="sr"> más </span><span class="c"><b>39 €</b><small>Página web</small></span><span class="op" aria-hidden="true">=</span><span class="sr"> suman </span><span class="c"><b>88 €</b><small>por separado</small></span></p>
-      <p class="cuenta-fin"><b>69 €</b><span>el Kit + web: 19 € menos que por separado.</span></p>
+      <p class="cuenta"><span class="c"><b data-fuente="kit.precio">49 €</b><small>Kit de marca</small></span><span class="op" aria-hidden="true">+</span><span class="sr"> más </span><span class="c"><b data-fuente="web.precio">39 €</b><small>Página web</small></span><span class="op" aria-hidden="true">=</span><span class="sr"> suman </span><span class="c"><b data-fuente="kit_web.suma">88 €</b><small>por separado</small></span></p>
+      <p class="cuenta-fin"><b data-fuente="kit_web.precio">69 €</b><span data-fuente="kit_web.ahorro">el Kit + web: 19 € menos que por separado.</span></p>
     </div>
     <div>
       <h2 id="t-incluye" class="sub">Qué incluye</h2>
@@ -292,7 +292,7 @@ footer.oscuro{background:var(--verde-2)}
   <div class="lista-p">
     <details>
       <summary>¿Qué diferencia hay con pedirlos por separado?</summary>
-      <p class="j">Es lo mismo que el Kit de marca y la Página web juntos, por 69 € en lugar de 88 €: 19 € menos. Y la web se diseña con tu marca nueva desde el primer día.</p>
+      <p class="j">Es lo mismo que el Kit de marca y la Página web juntos, por <span data-fuente="kit_web.precio">69 €</span> en lugar de <span data-fuente="kit_web.suma">88 €</span>: <span data-fuente="kit_web.ahorro">19 €</span> menos. Y la web se diseña con tu marca nueva desde el primer día.</p>
     </details>
     <details>
       <summary>¿Cuánto tarda?</summary>
@@ -304,7 +304,7 @@ footer.oscuro{background:var(--verde-2)}
     </details>
     <details>
       <summary>¿Pago alguna cuota?</summary>
-      <p class="j">El alojamiento es gratis y va a tu nombre. Solo pagas el dominio: un .es o un .com cuesta unos <span style="white-space:nowrap">10-15 €</span> al año si lo pagas tú, o <span style="white-space:nowrap">19 €</span> si nos encargamos nosotros. Otras terminaciones o un nombre muy buscado cuestan más, y siempre depende de que esté libre.</p>
+      <p class="j">El alojamiento es gratis y va a tu nombre. Solo pagas el dominio: un .es o un .com cuesta unos <span style="white-space:nowrap" data-fuente="dominio_propio">10-15 €</span> al año si lo pagas tú, o <span style="white-space:nowrap" data-fuente="dominio.precio">19 €</span> si nos encargamos nosotros. Otras terminaciones o un nombre muy buscado cuestan más, y siempre depende de que esté libre.</p>
     </details>
     <details>
       <summary>¿Cuántas veces puedo pedir cambios?</summary>
@@ -324,7 +324,7 @@ footer.oscuro{background:var(--verde-2)}
 <section class="blanca" aria-labelledby="t-otros">
   <div class="caja seccion">
     <div class="cabeza"><h2 id="t-otros">Otros servicios</h2></div>
-    <ul class="otros"><li><a href="../kit-de-marca/"><span class="nom">Kit de marca</span><span class="pr">49 €</span><span class="lin">Logotipo, colores, letras y plantillas para tus redes.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../pagina-web/"><span class="nom">Página web</span><span class="pr">39 €</span><span class="lin">A medida, con tu dominio y tu botón de WhatsApp.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../extras/"><span class="nom">Extras</span><span class="pr" aria-hidden="true"></span><span class="lin">Tarjeta, carta, plantillas, ficha en Google Maps, mantenimiento y dominio.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li></ul>
+    <ul class="otros"><li><a href="../kit-de-marca/"><span class="nom">Kit de marca</span><span class="pr" data-fuente="kit.precio">49 €</span><span class="lin">Logotipo, colores, letras y plantillas para tus redes.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../pagina-web/"><span class="nom">Página web</span><span class="pr" data-fuente="web.precio">39 €</span><span class="lin">A medida, con tu dominio y tu botón de WhatsApp.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../extras/"><span class="nom">Extras</span><span class="pr" aria-hidden="true"></span><span class="lin">Tarjeta, carta, plantillas, ficha en Google Maps, mantenimiento y dominio.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li></ul>
   </div>
 </section>
 

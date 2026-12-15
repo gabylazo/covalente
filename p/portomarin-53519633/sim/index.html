@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Portomarín, simulación de Covalente</title>
+<link rel="preload" href="img/pulpo-corte.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fuentes/Rokkitt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/PontanoSans.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Simulación de la web nueva del Restaurante Portomarín (calle Valencia 4, Lavapiés). Covalente, Diseño, 10/12/2026 (tanda 2).
@@ -20,8 +21,13 @@
 <style>
 @font-face{font-family:"Rokkitt";src:url("fuentes/Rokkitt.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Pontano Sans";src:url("fuentes/PontanoSans.woff2") format("woff2");font-weight:300 700;font-display:swap}
+/* 15/12, velocidad: respaldos con las medidas de Rokkitt y Pontano Sans, para que el texto no salte al llegar las letras (CLS) */
+@font-face{font-family:"Rokkitt respaldo";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600 900;size-adjust:84.19%;ascent-override:97.04%;descent-override:38.01%;line-gap-override:0%}
+@font-face{font-family:"Rokkitt respaldo";src:local("Georgia");font-weight:100 599;size-adjust:94.14%;ascent-override:86.79%;descent-override:33.99%;line-gap-override:0%}
+@font-face{font-family:"Pontano respaldo";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:92.19%;ascent-override:107.25%;descent-override:31.73%;line-gap-override:0%}
+@font-face{font-family:"Pontano respaldo";src:local("Arial"),local("ArialMT");font-weight:100 599;size-adjust:92.15%;ascent-override:107.30%;descent-override:31.74%;line-gap-override:0%}
 :root{--loza:#F4F4EF;--loza-2:#E8E9E1;--pota:#1D2428;--pota-2:#283035;--cobre:#5E6420;--cobre-c:#C8C24F;--grelo:#5E6420;--sal:#E3E5DC;--gris:#5C6266;--rojo:#AF1918;
-  --t:"Rokkitt",Georgia,serif;--f:"Pontano Sans",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
+  --t:"Rokkitt","Rokkitt respaldo",Georgia,serif;--f:"Pontano Sans","Pontano respaldo",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);--entra:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html{background:var(--loza);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html.incrustada{scrollbar-width:none}
@@ -253,9 +259,9 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
     </div>
   </div>
   <figure class="escena" id="escena" aria-labelledby="escena-t">
-    <video id="corte" poster="img/pulpo-corte.jpg" muted playsinline preload="metadata" width="1920" height="1112" aria-hidden="true"><source src="img/pulpo-corte.mp4" type="video/mp4" media="(min-width:901px)"><source src="img/pulpo-corte-movil.mp4" type="video/mp4"></video>
+    <video id="corte" poster="img/pulpo-corte.webp" muted playsinline preload="metadata" width="1920" height="1112" aria-hidden="true"><source src="img/pulpo-corte.mp4" type="video/mp4" media="(min-width:901px)"><source src="img/pulpo-corte-movil.mp4" type="video/mp4"></video>
     <div class="cuadro">
-    <img class="plato" src="img/pulpo.jpg" alt="Una ración de pulpo a la gallega en su plato de madera: las rodajas alrededor de una patata cocida, con sal gruesa, pimentón y aceite." width="720" height="720">
+    <img class="plato" src="img/pulpo.webp" srcset="img/pulpo-720.webp 720w, img/pulpo.webp 1200w" sizes="(max-width: 900px) 100vw, 560px" fetchpriority="low" decoding="async" alt="Una ración de pulpo a la gallega en su plato de madera: las rodajas alrededor de una patata cocida, con sal gruesa, pimentón y aceite." width="720" height="720">
     <div class="marcas" aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="24" y1="50" x2="16" y2="40"/><circle cx="24" cy="50" r=".8"/><line x1="48" y1="44" x2="40" y2="60"/><circle cx="48" cy="44" r=".8"/><line x1="51" y1="27" x2="56" y2="13"/><circle cx="51" cy="27" r=".8"/><line x1="82" y1="47" x2="84" y2="34"/><circle cx="82" cy="47" r=".8"/><line x1="64" y1="66" x2="74" y2="76"/><circle cx="64" cy="66" r=".8"/></svg>
     </div>
@@ -276,22 +282,22 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
     <p class="nota">Precios de muestra, de su carta publicada.</p>
   </div>
   <ul class="platos">
-    <li class="grande"><figure><img src="img/pulpo-corte.jpg" alt="Las manos del cocinero cortan el pulpo a tijera sobre el plato de madera" width="1440" height="834" loading="lazy"></figure><p><b>Pulpo a la gallega</b><span>25&nbsp;€</span></p></li>
-    <li><figure><img src="img/tortilla.jpg" alt="Tortilla gallega entera en un plato de borde azul" width="720" height="719" loading="lazy"></figure><p><b>Tortilla gallega</b><span>13&nbsp;€</span></p></li>
-    <li><figure><img src="img/croquetas.jpg" alt="Croquetas caseras en un cuenco blanco y azul" width="720" height="720" loading="lazy"></figure><p><b>Croquetas de lacón con grelos</b><span>11,50&nbsp;€</span></p></li>
-    <li><figure><img src="img/padron.jpg" alt="Pimientos de Padrón fritos con sal gruesa" width="720" height="719" loading="lazy"></figure><p><b>Pimientos de Padrón</b><span>12&nbsp;€</span></p></li>
-    <li><figure><img src="img/empanada.jpg" alt="Un trozo de empanada casera" width="720" height="719" loading="lazy"></figure><p><b>Empanada casera</b><span>6&nbsp;€</span></p></li>
-    <li><figure><img src="img/quesos.jpg" alt="Tabla de quesos gallegos sobre madera" width="720" height="719" loading="lazy"></figure><p><b>Cinco quesos gallegos</b><span>17&nbsp;€</span></p></li>
-    <li><figure><img src="img/lacon.jpg" alt="Lacón con grelos, chorizo y cachelos" width="720" height="719" loading="lazy"></figure><p><b>Lacón con grelos</b><span>20,50&nbsp;€</span></p></li>
-    <li><figure><img src="img/raxo.jpg" alt="Raxo con patatas y pimientos de Padrón" width="720" height="720" loading="lazy"></figure><p><b>Raxo con patatas</b><span>15&nbsp;€</span></p></li>
-    <li><figure><img src="img/filloas.jpg" alt="Dos filloas rellenas con hilos de chocolate" width="720" height="720" loading="lazy"></figure><p><b>Filloas rellenas</b><span>6,50&nbsp;€</span></p></li>
+    <li class="grande"><figure><img src="img/pulpo-corte.webp" alt="Las manos del cocinero cortan el pulpo a tijera sobre el plato de madera" width="1440" height="834" loading="lazy"></figure><p><b>Pulpo a la gallega</b><span>25&nbsp;€</span></p></li>
+    <li><figure><img src="img/tortilla.webp" alt="Tortilla gallega entera en un plato de borde azul" width="720" height="719" loading="lazy"></figure><p><b>Tortilla gallega</b><span>13&nbsp;€</span></p></li>
+    <li><figure><img src="img/croquetas.webp" alt="Croquetas caseras en un cuenco blanco y azul" width="720" height="720" loading="lazy"></figure><p><b>Croquetas de lacón con grelos</b><span>11,50&nbsp;€</span></p></li>
+    <li><figure><img src="img/padron.webp" alt="Pimientos de Padrón fritos con sal gruesa" width="720" height="719" loading="lazy"></figure><p><b>Pimientos de Padrón</b><span>12&nbsp;€</span></p></li>
+    <li><figure><img src="img/empanada.webp" alt="Un trozo de empanada casera" width="720" height="719" loading="lazy"></figure><p><b>Empanada casera</b><span>6&nbsp;€</span></p></li>
+    <li><figure><img src="img/quesos.webp" alt="Tabla de quesos gallegos sobre madera" width="720" height="719" loading="lazy"></figure><p><b>Cinco quesos gallegos</b><span>17&nbsp;€</span></p></li>
+    <li><figure><img src="img/lacon.webp" alt="Lacón con grelos, chorizo y cachelos" width="720" height="719" loading="lazy"></figure><p><b>Lacón con grelos</b><span>20,50&nbsp;€</span></p></li>
+    <li><figure><img src="img/raxo.webp" alt="Raxo con patatas y pimientos de Padrón" width="720" height="720" loading="lazy"></figure><p><b>Raxo con patatas</b><span>15&nbsp;€</span></p></li>
+    <li><figure><img src="img/filloas.webp" alt="Dos filloas rellenas con hilos de chocolate" width="720" height="720" loading="lazy"></figure><p><b>Filloas rellenas</b><span>6,50&nbsp;€</span></p></li>
   </ul>
   <button class="suave mas" type="button" data-aviso="En su web, aquí se abriría la carta entera: raciones, carnes, pescados, postres y vinos."><span>Ver la carta entera</span></button>
 </section>
 
 <section class="sec banda" id="barra" aria-labelledby="t-barra">
   <div class="dos envuelve">
-    <figure><img src="img/sala.jpg" alt="La sala de Portomarín: paredes de madera clara con el nombre en letras metálicas, mesas altas y suelo de baldosa" width="1400" height="933" loading="lazy"></figure>
+    <figure><img src="img/sala.webp" alt="La sala de Portomarín: paredes de madera clara con el nombre en letras metálicas, mesas altas y suelo de baldosa" width="1400" height="933" loading="lazy"></figure>
     <div class="texto">
       <h2 id="t-barra">La barra</h2>
       <p class="lead j">Su caña o su copa de albariño, con tapas.</p>
@@ -312,13 +318,13 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
       <p class="menu"><b data-cifra>30&nbsp;€</b><span>Menú especial, con vino, postre y café.</span></p>
       <button class="suave" type="button" data-aviso="En su web, aquí se descargaría el menú de grupos."><span>Ver el menú de grupos</span></button>
     </div>
-    <figure><img src="img/mesa-larga.jpg" alt="Una mesa larga puesta para un grupo, con sillas verdes y un mural de un hórreo al fondo" width="600" height="900" loading="lazy" style="object-position:50% 70%"></figure>
+    <figure><img src="img/mesa-larga.webp" alt="Una mesa larga puesta para un grupo, con sillas verdes y un mural de un hórreo al fondo" width="600" height="900" loading="lazy" style="object-position:50% 70%"></figure>
   </div>
 </section>
 
 <section class="sec reservar" id="reservar" aria-labelledby="t-reservar">
   <div class="reserva envuelve">
-    <div class="res-izq"><h2 id="t-reservar">Su mesa, en dos toques</h2><figure class="ventana"><img src="img/ventana.jpg" alt="Una mesa para dos junto a la ventana, con copas y platos de borde azul" width="667" height="1000" loading="lazy"></figure></div>
+    <div class="res-izq"><h2 id="t-reservar">Su mesa, en dos toques</h2><figure class="ventana"><img src="img/ventana.webp" alt="Una mesa para dos junto a la ventana, con copas y platos de borde azul" width="667" height="1000" loading="lazy"></figure></div>
     <div class="elige">
       <fieldset><legend><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>Personas</legend>
         <div class="opciones" id="personas"><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false" data-v="más de 6">+6</button></div></fieldset>
@@ -417,8 +423,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
   v.addEventListener('ended', sirve);
   document.getElementById('otra').addEventListener('click', corta);
   if ('IntersectionObserver' in window && !quieto) {
+    // 15/12, velocidad: el vídeo empieza cuando su póster ya está pintado, para no quitarle ancho de banda a la primera imagen
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); corta(); } }, {threshold: .35});
-    io.observe(esc);
+    const poster = new Image(); let ya = false; const empieza = () => { if (!ya) { ya = true; io.observe(esc); } };
+    poster.onload = poster.onerror = empieza; poster.src = v.poster; setTimeout(empieza, 4000);
   } else sirve();
 
   // reservar: personas, día y comida o cena; el mensaje se escribe solo
