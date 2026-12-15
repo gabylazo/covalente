@@ -229,6 +229,9 @@ footer.oscuro{background:var(--verde-2)}
 .x-fila .accion{margin-top:14px}
 @media (min-width:900px){ .x-fila{grid-template-columns:minmax(0, 6fr) minmax(0, 5fr); gap:64px} .x-fila:nth-child(even) figure{order:2} }
 .credito{margin-top:56px; font-size:14px; color:var(--gris); max-width:62ch}
+
+.otros .pr .mes{display:block; margin-top:4px; font:600 13px/1.2 var(--f); letter-spacing:0; color:var(--gris); text-align:left}
+.ir small .mes{display:inline}
 </style>
 </head>
 <body>
@@ -236,7 +239,7 @@ footer.oscuro{background:var(--verde-2)}
 <header class="oscuro">
   <div class="caja cabecera">
     <a class="marca" href="../" aria-label="Covalente, inicio"><img src="../img/covalente-horizontal-oscuro.svg" alt="" width="851" height="134"></a>
-    <nav aria-label="Servicios"><a href="../kit-de-marca/">Kit de marca</a><a href="../pagina-web/">Página web</a><a href="../kit-y-web/">Kit + web</a><a href="../extras/" aria-current="page">Extras</a></nav>
+    <nav aria-label="Servicios"><a href="../kit-de-marca/">Kit de marca</a><a href="../pagina-web/">Página web</a><a href="../kit-y-web/">Kit + web</a><a href="../redes/">Redes</a><a href="../extras/" aria-current="page">Extras</a></nav>
     <a class="boton oro escribe" href="https://wa.me/34621357503?text=Hola%2C%20Covalente.%20Me%20interesa%20un%20extra%20para%20mi%20negocio."><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2 5.1 16.3A8.5 8.5 0 1 1 8 19Z"/><path d="M9.3 7.8c.3-.3.8-.3 1 .1l.9 1.7c.1.3.1.6-.2.8l-.6.6a6 6 0 0 0 2.7 2.7l.6-.6c.2-.3.5-.3.8-.2l1.7.9c.4.2.4.7.1 1l-.7.7c-.6.6-1.5.8-2.3.4a9.8 9.8 0 0 1-4.6-4.6c-.4-.8-.2-1.7.4-2.3Z"/></svg>Escríbenos</a>
   </div>
 </header>
@@ -355,7 +358,7 @@ footer.oscuro{background:var(--verde-2)}
 <section class="blanca" aria-labelledby="t-otros">
   <div class="caja seccion">
     <div class="cabeza"><h2 id="t-otros">Otros servicios</h2></div>
-    <ul class="otros"><li><a href="../kit-de-marca/"><span class="nom">Kit de marca</span><span class="pr" data-fuente="kit.precio">49 €</span><span class="lin">Logotipo, colores, letras y plantillas para tus redes.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../pagina-web/"><span class="nom">Página web</span><span class="pr" data-fuente="web.precio">39 €</span><span class="lin">A medida, con tu dominio y tu botón de WhatsApp.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../kit-y-web/"><span class="nom">Kit + web</span><span class="pr" data-fuente="kit_web.precio">69 €</span><span class="lin" data-fuente="kit_web.ahorro">Marca y web a juego, 19 € menos que por separado.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li></ul>
+    <ul class="otros"><li><a href="../kit-de-marca/"><span class="nom">Kit de marca</span><span class="pr" data-fuente="kit.precio">49 €</span><span class="lin">Logotipo, colores, letras y plantillas para tus redes.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../pagina-web/"><span class="nom">Página web</span><span class="pr" data-fuente="web.precio">39 €</span><span class="lin">A medida, con tu dominio y tu botón de WhatsApp.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../kit-y-web/"><span class="nom">Kit + web</span><span class="pr" data-fuente="kit_web.precio">69 €</span><span class="lin" data-fuente="kit_web.ahorro">Marca y web a juego, 19 € menos que por separado.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li><li><a href="../redes/"><span class="nom">Redes para tu negocio</span><span class="pr" data-fuente="redes.precio">190 €<small class="mes"> al mes</small></span><span class="lin">Cada mes, 4 reels con tu marca y tus fotos en Instagram y TikTok. Tú los apruebas y se publican solos.</span><span class="ver"><svg class="fino" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/><path d="M10 16l5-5M11.5 11H15v3.5"/></svg>Ver detalles</span></a></li></ul>
   </div>
 </section>
 
@@ -374,7 +377,7 @@ footer.oscuro{background:var(--verde-2)}
 <footer class="oscuro">
   <div class="caja pie">
     <img src="../img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134" loading="lazy">
-    <div><p class="servicios"><a href="../kit-de-marca/">Kit de marca</a><a href="../pagina-web/">Página web</a><a href="../kit-y-web/">Kit + web</a><a href="../extras/">Extras</a></p>
+    <div><p class="servicios"><a href="../kit-de-marca/">Kit de marca</a><a href="../pagina-web/">Página web</a><a href="../kit-y-web/">Kit + web</a><a href="../redes/">Redes</a><a href="../extras/">Extras</a></p>
     <p>Estudio de diseño en Madrid. Las personas y fotos de las muestras están creadas con IA.<br><a href="../catalogo/">Catálogo</a><span class="hueco" aria-hidden="true"></span><a href="../legal.html">Aviso legal y privacidad</a></p></div>
     <nav aria-label="Redes">
       <a href="https://www.instagram.com/covalenteestudio/" aria-label="Instagram de Covalente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>

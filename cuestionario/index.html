@@ -21,6 +21,31 @@
 @font-face{font-family:"Big Shoulders Display";src:url("fuentes/BigShouldersDisplay.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Italiana";src:url("fuentes/Italiana.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("fuentes/IMFellEnglish.woff2") format("woff2");font-weight:400;font-display:swap}
+
+/* 16/12 (Operaciones, con el visto de Diseño): Redes, lo que se paga cada mes, en una fila entera bajo los tres paquetes, como la
+   franja «Cada mes» de la portada: su lámina sobre el panel de Página web a la izquierda y el nombre, el precio y la línea a la derecha */
+.lam.p-redes{background:var(--campo)}
+@media (min-width:901px){
+  .paquete[data-s="redes"]{grid-column:1 / -1; flex-direction:row; align-items:center; gap:clamp(14px,2.2vw,32px)}
+  .paquete[data-s="redes"] .lam{flex:0 0 calc((100% - 2 * clamp(14px,2.2vw,32px)) / 3)}
+  .paquete[data-s="redes"] .cuerpo{padding:0 16px 0 0}
+}
+/* 16/12 (Operaciones, a revisar por Diseño): Redes para tu negocio. El reel extra y el perfil a punto en el visor; el perfil, el nuestro */
+.ex-reel .llena{object-position:50% 40%}
+.lam.ex-perfil{display:flex; align-items:center; justify-content:center}
+.ex-perfil .tel{display:flex; flex-direction:column; gap:7px; height:92%; aspect-ratio:9 / 15; padding:12px 10px; border:5px solid #121212; border-radius:20px; background:#fff; overflow:hidden; font:400 11px/1.3 Figtree, system-ui, sans-serif; color:#1A1A1A; text-align:left}
+.ex-perfil .c{display:flex; align-items:center; gap:8px}
+.ex-perfil .c > div{min-width:0}
+.ex-perfil .foto{display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:50%; background:#0F3B32}
+.ex-perfil .foto img{width:19px; height:19px}
+.ex-perfil .c b{display:block; font-size:11.5px}
+.ex-perfil .c span{color:#4F5A54}
+.ex-perfil .en{color:#0F3B32; font-weight:600}
+.ex-perfil .dest{display:flex; gap:9px}
+.ex-perfil .dest i{display:grid; justify-items:center; gap:3px; font-style:normal; font-size:9.5px; color:#4F5A54}
+.ex-perfil .dest i::before{content:""; width:28px; height:28px; border-radius:50%; border:1px solid #C9A35C; background:#F3ECDD}
+.ex-perfil .rej{display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; margin-top:6px}
+.ex-perfil .rej img{width:100%; aspect-ratio:4 / 5; object-fit:cover}
 </style>
 <link rel="stylesheet" href="expediente.css">
 <style>
@@ -625,8 +650,19 @@ const P = {
   negocio: {t:'texto', g:'Tu negocio', e:'A qué se dedica', q:'¿A qué se dedica tu negocio?', ayuda:'En una frase, como se lo contarías a alguien que entra por la puerta.', ph:'Ramos para el día y flores para bodas.'},
   tieneAlgo: {t:'varias', g:'Tu negocio', e:'Lo que ya tiene', q:'¿Qué tienes ya de tu marca?', ayuda:'La marca es tu logo, tus colores y tus letras. Elige todo lo que tengas.',
     op:a => [['logo','Logo'],['colores','Colores'],['instagram','Instagram'],['web','Web'],['nada','Nada todavía']].filter(o => o[0] !== 'web' || !['web', 'kitweb'].includes(a.servicio)), exclusiva:'nada',
-    extra:['conservar','¿Hay algo que quieras conservar? (opcional)','El color verde de la fachada'], nota:'Si tienes logo o fotos, nos los mandas luego por WhatsApp o por correo.'},
-  decide: {t:'una', g:'Para terminar', e:'Quién decide', q:'¿Quién decide al final?', ayuda:'Quién da el sí al diseño.', op:[['yo','Yo'],['varios','Lo decidimos entre varios']],
+    extra:['conservar','¿Hay algo que quieras conservar? (opcional)','El color verde de la fachada'], nota:a => a.servicio === 'redes' && (a.tieneAlgo || []).includes('nada') ? 'Te proponemos empezar por el Kit de marca, para que tus reels salgan con tu marca desde el principio.' : 'Si tienes logo o fotos, nos los mandas luego por WhatsApp o por correo.'},
+  /* Redes para tu negocio, plan Reels (16/12, Operaciones; preguntas de Community, servicio/05-ficha-publica.md) */
+  redesCuentas: {t:'campos', g:'Tus redes', q:'¿Cuáles son tus cuentas?', ayuda:'Escribe el @ de cada una.',
+    campos:[['redesIgCuenta','Tu Instagram (opcional)','@tunegocio',0,'Instagram'],['redesTtCuenta','Tu TikTok (opcional)','@tunegocio',0,'TikTok']],
+    nota:'Si aún no tienes alguna, te decimos cómo abrirla. Nunca te pediremos la contraseña.'},
+  redesIG: {t:'una', obliga:true, g:'Tus redes', e:'Instagram profesional', q:'¿Tu Instagram es profesional y está enlazado a la página de Facebook de tu negocio?',
+    ayuda:'Hace falta para que tus reels puedan llevar música. Si no lo está, te guiamos paso a paso.', op:[['si','Sí'],['no','No'],['nose','No lo sé']]},
+  redesTT: {t:'una', obliga:true, g:'Tus redes', e:'TikTok de empresa', q:'¿Tu TikTok es una cuenta de empresa?',
+    ayuda:'Las cuentas de empresa tienen música con licencia para negocios. Si no lo es, se cambia en un minuto y te decimos cómo.', op:[['si','Sí'],['no','No'],['nose','No lo sé'],['notengo','No tengo TikTok']]},
+  redesSuyo: {t:'campos', g:'Tu negocio', q:'Cuéntanos de tu negocio', ayuda:'De aquí sale la idea de tu primer reel.',
+    campos:[['redesPiden','¿Qué es lo que más te piden?','Los ramos de temporada',0,'Lo que más le piden'],['redesSolo','¿Qué pasa en tu negocio que solo pasa ahí? (opcional)','Envolvemos cada ramo delante del cliente',1,'Lo que solo pasa allí']]},
+  redesNunca: {t:'largo', g:'Para terminar', e:'Lo que no debe salir', q:'¿Hay algo que no quieras que salga nunca?', ayuda:'Es opcional.', ph:'La trastienda, mi cara…'},
+  decide: {t:'una', g:'Para terminar', e:'Quién decide', q:'¿Quién decide al final?', ayuda:'Quién da el sí al diseño.', op:[['yo','Yo'],['varios','Lo decidimos entre varios']], nota:a => a.servicio === 'redes' ? 'Cada mes le mandamos un enlace con los 4 reels. Sin su sí no se publica nada.' : '',
     siga:{varios:['quienes','¿Quiénes? Así se lo enseñamos a todos desde el principio.','']}, otraE:'Cuéntanos quién'},
   fecha: {t:'una', g:'Para terminar', e:'Fecha', q:'¿Hay alguna fecha que te importe?', ayuda:'Una apertura, una campaña o una feria.', op:[['no','No hay prisa'],['si','Sí, hay una fecha']],
     siga:{si:['cuando','¿Qué día, y qué pasa ese día?','El 12 de diciembre abrimos']}, otraE:'Cuéntanos tu caso'},
@@ -677,7 +713,7 @@ const P = {
     campos:[['zona','Calle o zona','Calle de Santa María, Madrid'],['horario','Horario','De martes a sábado, de 10 a 20']]},
   contactoWeb: {t:'varias', g:'Tu web', e:'Cómo le escriben', q:'¿Por dónde quieres que te escriban desde la web?', ayuda:'Elige todos los que uses.', op:[['whatsapp','WhatsApp'],['telefono','Teléfono'],['correo','Correo'],['instagram','Instagram']], otra:'Otro'},
   fotos: {t:'una', g:'Tu web', e:'Fotos', q:'¿Tienes fotos de tu negocio o de tu trabajo?', op:[['muchas','Sí, bastantes'],['algunas','Algunas'],['no','No tengo']],
-    nota:a => a.fotos === 'no' ? 'Lo hablamos antes de empezar: ninguna web sale sin fotos de verdad.' : 'Nos las mandas luego por WhatsApp o por correo.', otraE:'Cuéntanos tu caso'},
+    nota:a => a.servicio === 'redes' ? 'Tus reels llevan tus fotos de verdad. Te mandamos una guía para hacerlas con el móvil.' : a.fotos === 'no' ? 'Lo hablamos antes de empezar: ninguna web sale sin fotos de verdad.' : 'Nos las mandas luego por WhatsApp o por correo.', otraE:'Cuéntanos tu caso'},
   tipoWeb: {t:'campos', g:'Tu web', q:'¿Hay alguna web que te guste?', ayuda:'Es opcional. De lo que sea: una tienda, un restaurante o un hotel. Si no se te ocurre ninguna, sáltala.',
     campos:[['webSi','Pega el enlace o dinos el nombre','https://',0,'Una web que le gusta'],['webPorQue','¿Qué te gusta de ella?','Las fotos grandes y que se pide cita en un toque',0,'Qué le gusta de ella'],['webNo','¿Alguna que no te guste nada?','',0,'Una que no le gusta']]},
   trato: {t:'una', g:'Tu web', e:'Trato', q:'¿Cómo hablas a tus clientes?', ayuda:'Los textos de la web los escribimos nosotros, y tienen que sonar como tú.',
@@ -727,14 +763,15 @@ const P = {
   dominioCambiar: {t:'una', g:'Dirección de internet', e:'Qué quiere hacer con ella', q:'¿Qué quieres hacer con la dirección que tienes?', op:[['usar','Usarla en mi web'],['nombre','Ponerla a mi nombre: ahora la tiene otra persona'],['renovar','Que os encarguéis de renovarla cada año'],['cambiar','Cambiarla por otra']], otra:'Otra cosa'},
 };
 /* servicios.json: desde aquí lo escribe herramientas/servicios/generar.py. No se toca a mano. */
-const PRECIO = {"kit": "49 €", "web": "39 €", "kit_web": "69 €", "tarjeta": "15 €", "carta": "19 €", "plantillas": "19 €", "maps": "19 €", "mantenimiento": "12 €", "dominio": "19 €", "dominio_propio": "10-15 €"};
+const PRECIO = {"kit": "49 €", "web": "39 €", "kit_web": "69 €", "redes": "190 €", "tarjeta": "15 €", "carta": "19 €", "plantillas": "19 €", "maps": "19 €", "mantenimiento": "12 €", "dominio": "19 €", "reel": "39 €", "carrusel": "29 €", "perfil": "49 €", "dominio_propio": "10-15 €"};
 const SERVICIOS = [
   ['kit','Kit de marca','Logo, colores, letras y plantillas. Y el nombre, si no lo tienes.','49 €'],
   ['web','Página web','A medida y pensada para el móvil.','39 €'],
   ['kitweb','Kit + web','Marca y web a juego.','69 €'],
+  ['redes','Redes para tu negocio','4 reels al mes en Instagram y TikTok. Tú los apruebas y se publican solos.','190 € al mes'],
   ['extra','Solo algo suelto','Una tarjeta, una carta, plantillas, tu ficha de Google Maps, el mantenimiento o el dominio.','']];
-const EXTRAS = [['tarjeta','Tarjeta','15 €'],['carta','Carta','19 €'],['plantillas','6 plantillas más','19 €'],['maps','Ficha en Google Maps','19 €'],['mant','Mantenimiento','12 €/mes'],['dominio','Dominio','19 €/año']];
-const EXTRAS_REDES = [];
+const EXTRAS = [['tarjeta','Tarjeta','15 €'],['carta','Carta','19 €'],['plantillas','6 plantillas más','19 €'],['maps','Ficha en Google Maps','19 €'],['mant','Mantenimiento','12 €/mes'],['dominio','Dominio','19 €/año'],['perfil','Perfil a punto','49 €']];
+const EXTRAS_REDES = [['reel','Reel extra','39 €'],['carrusel','Carrusel','29 €'],['perfil','Perfil a punto','49 €']];
 /* servicios.json: hasta aquí. */
 const LOGOS = '../img/';
 const LOGO = {oscuro: "<svg viewBox=\"0 0 850.95 134\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(7.33 -0.54) scale(0.67)\"><g class=\"linea\" fill=\"none\" stroke=\"#C9A35C\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path pathLength=\"1\" d=\"M14 176 64 112 106 140 156 68 198 96 282 18\"/><path pathLength=\"1\" d=\"M129.7 132.1 156.9 92.95\"/><path pathLength=\"1\" d=\"M260.2 21 282 18 277.4 39.5\"/></g><g class=\"atomos\" fill=\"#C9A35C\"><circle cx=\"14\" cy=\"176\" r=\"13\"/><circle cx=\"64\" cy=\"112\" r=\"13\"/><circle cx=\"106\" cy=\"140\" r=\"13\"/><circle cx=\"156\" cy=\"68\" r=\"13\"/><circle cx=\"198\" cy=\"96\" r=\"13\"/></g></g><path class=\"palabra\" transform=\"translate(230.45 104.7)\" fill=\"#C9A35C\" d=\"M54.10-23.70L72.60-23.70Q71.80-16.20 67.05-10.50Q62.30-4.80 54.85-1.60Q47.40 1.60 38.10 1.60L38.10 1.60Q27.80 1.60 19.90-2.20Q12-6 7.60-12.80Q3.20-19.60 3.20-28.50L3.20-28.50Q3.20-37.40 7.60-44.20Q12-51 19.90-54.80Q27.80-58.60 38.10-58.60L38.10-58.60Q47.40-58.60 54.85-55.40Q62.30-52.20 67.05-46.55Q71.80-40.90 72.60-33.30L72.60-33.30L54.10-33.30Q53-38.80 48.65-41.70Q44.30-44.60 38.10-44.60L38.10-44.60Q33.20-44.60 29.55-42.70Q25.90-40.80 23.90-37.20Q21.90-33.60 21.90-28.50L21.90-28.50Q21.90-23.40 23.90-19.80Q25.90-16.20 29.55-14.30Q33.20-12.40 38.10-12.40L38.10-12.40Q44.40-12.40 48.70-15.45Q53-18.50 54.10-23.70L54.10-23.70ZM113.40 1.60L113.40 1.60Q102.60 1.60 94.50-2.20Q86.40-6 81.90-12.80Q77.40-19.60 77.40-28.50L77.40-28.50Q77.40-37.50 81.90-44.25Q86.40-51 94.55-54.80Q102.70-58.60 113.40-58.60L113.40-58.60Q124.20-58.60 132.35-54.80Q140.50-51 145-44.25Q149.50-37.50 149.50-28.50L149.50-28.50Q149.50-19.50 145-12.75Q140.50-6 132.35-2.20Q124.20 1.60 113.40 1.60ZM113.40-12.40L113.40-12.40Q118.90-12.40 122.75-14.35Q126.60-16.30 128.65-19.90Q130.70-23.50 130.70-28.50L130.70-28.50Q130.70-33.50 128.65-37.10Q126.60-40.70 122.75-42.65Q118.90-44.60 113.40-44.60L113.40-44.60Q108.10-44.60 104.20-42.65Q100.30-40.70 98.20-37.10Q96.10-33.50 96.10-28.50L96.10-28.50Q96.10-23.50 98.20-19.90Q100.30-16.30 104.20-14.35Q108.10-12.40 113.40-12.40Z\"/><path class=\"palabra\" transform=\"translate(230.45 104.7)\" fill=\"#F3ECDD\" d=\"M172.50-57L193-8.70L186.50-8.80L207.10-57L226.90-57L200 0L178.90 0L152-57L172.50-57ZM303.30 0L284 0L281.50-20.70L284.20-28.50L281.50-36.20L284-57L303.30-57L299.80-28.50L303.30 0ZM288.60-28.50L288.60-28.50Q287.10-19.40 282.90-12.65Q278.70-5.90 272.30-2.15Q265.90 1.60 257.90 1.60L257.90 1.60Q249.50 1.60 243.15-2.20Q236.80-6 233.20-12.75Q229.60-19.50 229.60-28.50L229.60-28.50Q229.60-37.50 233.20-44.25Q236.80-51 243.15-54.80Q249.50-58.60 257.90-58.60L257.90-58.60Q265.90-58.60 272.30-54.85Q278.70-51.10 282.95-44.40Q287.20-37.70 288.60-28.50ZM248.40-28.50L248.40-28.50Q248.40-23.90 250.30-20.35Q252.20-16.80 255.55-14.75Q258.90-12.70 263.30-12.70L263.30-12.70Q267.70-12.70 271.65-14.75Q275.60-16.80 278.60-20.35Q281.60-23.90 283.10-28.50L283.10-28.50Q281.60-33.10 278.60-36.65Q275.60-40.20 271.65-42.25Q267.70-44.30 263.30-44.30L263.30-44.30Q258.90-44.30 255.55-42.25Q252.20-40.20 250.30-36.65Q248.40-33.10 248.40-28.50ZM312.80 0L312.80-77L331.30-77L331.30 0L312.80 0ZM375.00 1.60L375.00 1.60Q364.80 1.60 356.75-2.20Q348.70-6 344.10-12.80Q339.50-19.60 339.50-28.70L339.50-28.70Q339.50-37.60 343.90-44.30Q348.30-51 356.05-54.80Q363.80-58.60 373.60-58.60L373.60-58.60Q383.60-58.60 390.80-54.20Q398.00-49.80 401.90-41.80Q405.80-33.80 405.80-23L405.80-23L354.40-23L354.40-34.70L395.60-34.70L388.90-30.50Q388.60-35.20 386.65-38.45Q384.70-41.70 381.50-43.45Q378.30-45.20 373.90-45.20L373.90-45.20Q369.10-45.20 365.60-43.30Q362.10-41.40 360.15-38Q358.20-34.60 358.20-30.10L358.20-30.10Q358.20-24.40 360.75-20.40Q363.30-16.40 368.15-14.30Q373.00-12.20 380.00-12.20L380.00-12.20Q386.40-12.20 392.80-13.95Q399.20-15.70 404.30-18.90L404.30-18.90L404.30-6.80Q398.50-2.80 391.05-0.60Q383.60 1.60 375.00 1.60ZM415.00-37.60L411.40-57L429.90-57L433.60-34.80L433.60 0L415.00 0L415.00-37.60ZM454.90-58.60L454.90-58.60Q463.10-58.60 468.85-55.35Q474.60-52.10 477.65-46.10Q480.70-40.10 480.70-31.80L480.70-31.80L480.70 0L462.10 0L462.10-29Q462.10-36.10 458.60-39.75Q455.10-43.40 448.60-43.40L448.60-43.40Q444.00-43.40 440.65-41.45Q437.30-39.50 435.45-35.95Q433.60-32.40 433.60-27.50L433.60-27.50L427.70-30.60Q428.80-39.70 432.65-45.90Q436.50-52.10 442.25-55.35Q448-58.60 454.90-58.60ZM497.20-43.20L485.40-43.20L485.40-51.30L497.20-55.60L505.20-72.20L515.80-72.20L515.80-57L540.40-57L540.40-43.20L515.80-43.20L515.80-24.40Q515.80-18 518.40-15.45Q521-12.90 527.70-12.90L527.70-12.90Q532-12.90 535.25-13.65Q538.50-14.40 541.40-15.70L541.40-15.70L541.40-1.60Q538.40-0.40 533.55 0.60Q528.70 1.60 523.50 1.60L523.50 1.60Q514.40 1.60 508.55-1.30Q502.70-4.20 499.95-9.45Q497.20-14.70 497.20-21.80L497.20-21.80L497.20-43.20ZM581.70 1.60L581.70 1.60Q571.50 1.60 563.45-2.20Q555.40-6 550.80-12.80Q546.20-19.60 546.20-28.70L546.20-28.70Q546.20-37.60 550.60-44.30Q555-51 562.75-54.80Q570.50-58.60 580.30-58.60L580.30-58.60Q590.30-58.60 597.50-54.20Q604.70-49.80 608.60-41.80Q612.50-33.80 612.50-23L612.50-23L561.10-23L561.10-34.70L602.30-34.70L595.60-30.50Q595.30-35.20 593.35-38.45Q591.40-41.70 588.20-43.45Q585-45.20 580.60-45.20L580.60-45.20Q575.80-45.20 572.30-43.30Q568.80-41.40 566.85-38Q564.90-34.60 564.90-30.10L564.90-30.10Q564.90-24.40 567.45-20.40Q570-16.40 574.85-14.30Q579.70-12.20 586.70-12.20L586.70-12.20Q593.10-12.20 599.50-13.95Q605.90-15.70 611-18.90L611-18.90L611-6.80Q605.20-2.80 597.75-0.60Q590.30 1.60 581.70 1.60Z\"/></svg>", claro: "<svg viewBox=\"0 0 850.95 134\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(7.33 -0.54) scale(0.67)\"><g class=\"linea\" fill=\"none\" stroke=\"#C9A35C\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path pathLength=\"1\" d=\"M14 176 64 112 106 140 156 68 198 96 282 18\"/><path pathLength=\"1\" d=\"M129.7 132.1 156.9 92.95\"/><path pathLength=\"1\" d=\"M260.2 21 282 18 277.4 39.5\"/></g><g class=\"atomos\" fill=\"#C9A35C\"><circle cx=\"14\" cy=\"176\" r=\"13\"/><circle cx=\"64\" cy=\"112\" r=\"13\"/><circle cx=\"106\" cy=\"140\" r=\"13\"/><circle cx=\"156\" cy=\"68\" r=\"13\"/><circle cx=\"198\" cy=\"96\" r=\"13\"/></g></g><path class=\"palabra\" transform=\"translate(230.45 104.7)\" fill=\"#C9A35C\" d=\"M54.10-23.70L72.60-23.70Q71.80-16.20 67.05-10.50Q62.30-4.80 54.85-1.60Q47.40 1.60 38.10 1.60L38.10 1.60Q27.80 1.60 19.90-2.20Q12-6 7.60-12.80Q3.20-19.60 3.20-28.50L3.20-28.50Q3.20-37.40 7.60-44.20Q12-51 19.90-54.80Q27.80-58.60 38.10-58.60L38.10-58.60Q47.40-58.60 54.85-55.40Q62.30-52.20 67.05-46.55Q71.80-40.90 72.60-33.30L72.60-33.30L54.10-33.30Q53-38.80 48.65-41.70Q44.30-44.60 38.10-44.60L38.10-44.60Q33.20-44.60 29.55-42.70Q25.90-40.80 23.90-37.20Q21.90-33.60 21.90-28.50L21.90-28.50Q21.90-23.40 23.90-19.80Q25.90-16.20 29.55-14.30Q33.20-12.40 38.10-12.40L38.10-12.40Q44.40-12.40 48.70-15.45Q53-18.50 54.10-23.70L54.10-23.70ZM113.40 1.60L113.40 1.60Q102.60 1.60 94.50-2.20Q86.40-6 81.90-12.80Q77.40-19.60 77.40-28.50L77.40-28.50Q77.40-37.50 81.90-44.25Q86.40-51 94.55-54.80Q102.70-58.60 113.40-58.60L113.40-58.60Q124.20-58.60 132.35-54.80Q140.50-51 145-44.25Q149.50-37.50 149.50-28.50L149.50-28.50Q149.50-19.50 145-12.75Q140.50-6 132.35-2.20Q124.20 1.60 113.40 1.60ZM113.40-12.40L113.40-12.40Q118.90-12.40 122.75-14.35Q126.60-16.30 128.65-19.90Q130.70-23.50 130.70-28.50L130.70-28.50Q130.70-33.50 128.65-37.10Q126.60-40.70 122.75-42.65Q118.90-44.60 113.40-44.60L113.40-44.60Q108.10-44.60 104.20-42.65Q100.30-40.70 98.20-37.10Q96.10-33.50 96.10-28.50L96.10-28.50Q96.10-23.50 98.20-19.90Q100.30-16.30 104.20-14.35Q108.10-12.40 113.40-12.40Z\"/><path class=\"palabra\" transform=\"translate(230.45 104.7)\" fill=\"#1A1A1A\" d=\"M172.50-57L193-8.70L186.50-8.80L207.10-57L226.90-57L200 0L178.90 0L152-57L172.50-57ZM303.30 0L284 0L281.50-20.70L284.20-28.50L281.50-36.20L284-57L303.30-57L299.80-28.50L303.30 0ZM288.60-28.50L288.60-28.50Q287.10-19.40 282.90-12.65Q278.70-5.90 272.30-2.15Q265.90 1.60 257.90 1.60L257.90 1.60Q249.50 1.60 243.15-2.20Q236.80-6 233.20-12.75Q229.60-19.50 229.60-28.50L229.60-28.50Q229.60-37.50 233.20-44.25Q236.80-51 243.15-54.80Q249.50-58.60 257.90-58.60L257.90-58.60Q265.90-58.60 272.30-54.85Q278.70-51.10 282.95-44.40Q287.20-37.70 288.60-28.50ZM248.40-28.50L248.40-28.50Q248.40-23.90 250.30-20.35Q252.20-16.80 255.55-14.75Q258.90-12.70 263.30-12.70L263.30-12.70Q267.70-12.70 271.65-14.75Q275.60-16.80 278.60-20.35Q281.60-23.90 283.10-28.50L283.10-28.50Q281.60-33.10 278.60-36.65Q275.60-40.20 271.65-42.25Q267.70-44.30 263.30-44.30L263.30-44.30Q258.90-44.30 255.55-42.25Q252.20-40.20 250.30-36.65Q248.40-33.10 248.40-28.50ZM312.80 0L312.80-77L331.30-77L331.30 0L312.80 0ZM375.00 1.60L375.00 1.60Q364.80 1.60 356.75-2.20Q348.70-6 344.10-12.80Q339.50-19.60 339.50-28.70L339.50-28.70Q339.50-37.60 343.90-44.30Q348.30-51 356.05-54.80Q363.80-58.60 373.60-58.60L373.60-58.60Q383.60-58.60 390.80-54.20Q398.00-49.80 401.90-41.80Q405.80-33.80 405.80-23L405.80-23L354.40-23L354.40-34.70L395.60-34.70L388.90-30.50Q388.60-35.20 386.65-38.45Q384.70-41.70 381.50-43.45Q378.30-45.20 373.90-45.20L373.90-45.20Q369.10-45.20 365.60-43.30Q362.10-41.40 360.15-38Q358.20-34.60 358.20-30.10L358.20-30.10Q358.20-24.40 360.75-20.40Q363.30-16.40 368.15-14.30Q373.00-12.20 380.00-12.20L380.00-12.20Q386.40-12.20 392.80-13.95Q399.20-15.70 404.30-18.90L404.30-18.90L404.30-6.80Q398.50-2.80 391.05-0.60Q383.60 1.60 375.00 1.60ZM415.00-37.60L411.40-57L429.90-57L433.60-34.80L433.60 0L415.00 0L415.00-37.60ZM454.90-58.60L454.90-58.60Q463.10-58.60 468.85-55.35Q474.60-52.10 477.65-46.10Q480.70-40.10 480.70-31.80L480.70-31.80L480.70 0L462.10 0L462.10-29Q462.10-36.10 458.60-39.75Q455.10-43.40 448.60-43.40L448.60-43.40Q444.00-43.40 440.65-41.45Q437.30-39.50 435.45-35.95Q433.60-32.40 433.60-27.50L433.60-27.50L427.70-30.60Q428.80-39.70 432.65-45.90Q436.50-52.10 442.25-55.35Q448-58.60 454.90-58.60ZM497.20-43.20L485.40-43.20L485.40-51.30L497.20-55.60L505.20-72.20L515.80-72.20L515.80-57L540.40-57L540.40-43.20L515.80-43.20L515.80-24.40Q515.80-18 518.40-15.45Q521-12.90 527.70-12.90L527.70-12.90Q532-12.90 535.25-13.65Q538.50-14.40 541.40-15.70L541.40-15.70L541.40-1.60Q538.40-0.40 533.55 0.60Q528.70 1.60 523.50 1.60L523.50 1.60Q514.40 1.60 508.55-1.30Q502.70-4.20 499.95-9.45Q497.20-14.70 497.20-21.80L497.20-21.80L497.20-43.20ZM581.70 1.60L581.70 1.60Q571.50 1.60 563.45-2.20Q555.40-6 550.80-12.80Q546.20-19.60 546.20-28.70L546.20-28.70Q546.20-37.60 550.60-44.30Q555-51 562.75-54.80Q570.50-58.60 580.30-58.60L580.30-58.60Q590.30-58.60 597.50-54.20Q604.70-49.80 608.60-41.80Q612.50-33.80 612.50-23L612.50-23L561.10-23L561.10-34.70L602.30-34.70L595.60-30.50Q595.30-35.20 593.35-38.45Q591.40-41.70 588.20-43.45Q585-45.20 580.60-45.20L580.60-45.20Q575.80-45.20 572.30-43.30Q568.80-41.40 566.85-38Q564.90-34.60 564.90-30.10L564.90-30.10Q564.90-24.40 567.45-20.40Q570-16.40 574.85-14.30Q579.70-12.20 586.70-12.20L586.70-12.20Q593.10-12.20 599.50-13.95Q605.90-15.70 611-18.90L611-18.90L611-6.80Q605.20-2.80 597.75-0.60Q590.30 1.60 581.70 1.60Z\"/></svg>"};
@@ -758,6 +795,7 @@ const LAM = {
         <div class="c n"><span class="cod">Negro #1A1A1A</span></div>
       </div>`,
   web: `<div class="lam p-web">${movil('<img src="img/web-nerea-movil.webp" alt="La web de muestra de Nerea Nails, en un móvil.">')}</div>`,
+  redes: '<div class="lam p-redes"><img class="llena" src="img/reels-redes.webp" alt="Tres reels de muestra de Covalente, en tres móviles."></div>',
   kitweb: `<div class="lam p-kitweb"><img class="llena" src="img/movil-covalente.webp" alt="Un móvil en la mano con la web de Covalente: la marca y la web, a juego."></div>`,
 };
 const V = {
@@ -772,6 +810,12 @@ const V = {
   movil: () => `<div class="lienzo viva lam-movil">${movil(vivaweb(390, 'La web de muestra de Nerea Nails, como se ve en un móvil'))}</div>`,
 };
 const EXV = {
+  reel: {cls:'ex-reel', pie:'Uno más en el mes, de los cuatro tipos del plan, con tu marca y tus fotos. El de la foto es de Taberna La Jarra, una muestra de Covalente.',
+    html:() => '<img class="llena" src="img/reel-extra.webp" alt="Un reel de muestra de Taberna La Jarra: un día en la barra.">'},
+  carrusel: {cls:'', pie:'Tu carta, un catálogo o un antes y después, en diapositivas para Instagram. El de la foto es de Taberna La Jarra, una muestra de Covalente.',
+    html:() => '<img class="llena" src="img/carrusel-jarra.webp" alt="Las tres primeras diapositivas de un carrusel de muestra de Taberna La Jarra.">'},
+  perfil: {cls:'ex-perfil', pie:'Foto, nombre, biografía, enlace y destacadas, en Instagram y TikTok, con tu marca. El ejemplo es nuestro perfil.',
+    html:() => `<div class="tel" role="img" aria-label="Un perfil de Instagram puesto a punto: el de Covalente, con su foto, su nombre, su biografía, su enlace y sus destacadas."><div class="c"><span class="foto"><img src="${LOGOS}favicon.svg" alt=""></span><div><b>covalenteestudio</b><span>Covalente, marca y web en Madrid</span></div></div><p>Tenemos química. Marca y web a medida para negocios pequeños.</p><p class="en">covalente.eu</p><div class="dest"><i>Trabajos</i><i>Precios</i><i>Contacto</i></div><div class="rej"><img src="img/perfil-1.webp" alt=""><img src="img/perfil-2.webp" alt=""><img src="img/perfil-3.webp" alt=""><img src="img/perfil-4.webp" alt=""><img src="img/perfil-5.webp" alt=""><img src="img/perfil-6.webp" alt=""></div></div>`},
   tarjeta: {cls:'', pie:'De visita o de fidelidad, con tu marca y lista para imprimir. Las de la foto son de Nerea Nails, una muestra de Covalente.',
     html:() => '<img class="llena" src="img/tarjeta.webp" alt="Un taco de tarjetas de visita y una tarjeta de fidelidad de Nerea Nails, sobre el mostrador del salón.">'},
   carta: {cls:'ex-carta', pie:'Carta, menú o lista de precios con tu marca, para imprimir y para redes. La de la foto es de Taberna La Jarra, una muestra, con precios de muestra.',
@@ -833,6 +877,7 @@ function flujo(a, sup){
   const r = k => a[k] || (sup ? SUP[k] || sup : '');
   const f = [], pon = (...l) => l.forEach(x => { if (x && !f.includes(x)) f.push(x); });
   if (!s) return f;
+  if (s === 'redes') { pon('nombreNegocio','negocio','redesCuentas','redesIG','redesTT','tieneAlgo','fotos','redesSuyo','porQue','decide','redesNunca'); return f; }   // 16/12: Redes, plan Reels
   const nombreBloque = () => {
     const n = ['tieneNombre'];
     if (a.tieneNombre === 'si' || a.tieneNombre === 'dudo') n.push('nombre');
@@ -862,6 +907,7 @@ function flujo(a, sup){
   pieza('tarjeta', 'tarjetaParte', ['tarjetaTipo','tarjetaDatos'], ['tarjetaCambiar']);
   pieza('carta', 'cartaParte', ['cartaTipo'], ['cartaCambiar']);
   pieza('plantillas', 'plantillasParte', ['plantillasTemas'], ['plantillasCambiar']);
+  if (ex.includes('perfil')) pon('redesCuentas');   // 16/12: el perfil a punto, también suelto
   if (!web && ex.includes('mant')) pon('webNuestra');
   const nuestra = web || r('webNuestra') === 'si';
   if (ex.includes('maps')){
@@ -1102,6 +1148,7 @@ let ejN = 0;
 function servicio(){
   escena.className = 'escena entra ancha';
   const ex = A.extras || [], s = A.servicio, ej = EJEMPLOS[s];
+  { const l = s === 'redes' ? EXTRAS_REDES : EXTRAS; if (!l.some(x => x[0] === exN)) exN = l[0][0]; }   // 16/12: los extras de Redes, aparte
   if (ej && ejN >= ej.vistas.length) ejN = 0;
   const v = ej && ej.vistas[ejN];
   escena.innerHTML = `
@@ -1117,7 +1164,7 @@ function servicio(){
       </div>`).join('')}
       <div class="paquete suelto" role="radio" aria-checked="${s === 'extra'}" tabindex="${s === 'extra' ? 0 : -1}" data-s="extra" aria-labelledby="pn-extra" aria-describedby="sueltoD">
         <span class="radio" aria-hidden="true"></span>
-        <div class="cuerpo"><span class="nombre" id="pn-extra">Solo necesito algo suelto</span><p class="que j" id="sueltoD">Una tarjeta, una carta, plantillas, la ficha de Google Maps, el mantenimiento o el dominio.</p></div>
+        <div class="cuerpo"><span class="nombre" id="pn-extra">Solo necesito algo suelto</span><p class="que j" id="sueltoD">Una tarjeta, una carta, plantillas, la ficha de Google Maps, el perfil a punto, el mantenimiento o el dominio.</p></div>
       </div>
     </div>
     ${ej ? `<section class="ejemplo" id="ejemplo" aria-label="Un ejemplo">
@@ -1136,7 +1183,7 @@ function servicio(){
       <div class="extras">
         <div class="ex-vis"><div class="lam ex-lam ${EXV[exN].cls}" id="exLam" data-ver="${exN}">${EXV[exN].html()}</div><p class="ex-pie" id="exPie">${EXV[exN].pie}</p></div>
         <div class="ex-lista" role="group" aria-label="Extras">
-          ${EXTRAS.map(([k, t, p]) => `<button class="op${k === exN ? ' viendo' : ''}" aria-pressed="${ex.includes(k)}" data-x="${k}"><span class="caja">${CHECK}</span><span class="txt">${t}</span><span class="precio">${p}</span></button>`).join('')}
+          ${(s === 'redes' ? EXTRAS_REDES : EXTRAS).map(([k, t, p]) => `<button class="op${k === exN ? ' viendo' : ''}" aria-pressed="${ex.includes(k)}" data-x="${k}"><span class="caja">${CHECK}</span><span class="txt">${t}</span><span class="precio">${p}</span></button>`).join('')}
         </div>
       </div>
     </section>
@@ -1144,7 +1191,7 @@ function servicio(){
   const ok = () => { $('#seguir').disabled = !A.servicio || (A.servicio === 'extra' && !(A.extras || []).length); };
   const repinta = foco => { servicio(); escena.classList.remove('entra'); const b = escena.querySelector(foco); if (b) b.focus({preventScroll:true}); };
   const elige = (k, baja) => {
-    A.servicio = k; ejN = 0; exN = EXTRAS[0][0]; guardar(); repinta(`[data-s="${k}"]`); pintarExpediente();
+    A.servicio = k; ejN = 0; exN = (k === 'redes' ? EXTRAS_REDES : EXTRAS)[0][0]; guardar(); repinta(`[data-s="${k}"]`); pintarExpediente();
     const e = baja && ($('#ejemplo') || $('#extras')); if (e) e.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'nearest'});
   };
   const radios = [...escena.querySelectorAll('.paquetes [role=radio]')];
@@ -1370,7 +1417,7 @@ function contacto(){
 }
 /* ---------- El expediente ---------- */
 const corta = s => { s = s.replace(/ \((opcional|nombre o enlace)\)/g, ''); return s.startsWith('¿') ? s.replace(/\?.*$/, '?') : s.replace(/[:,.].*$/, ''); };
-const nomExtra = x => { const n = (EXTRAS.find(e => e[0] === x) || [0, x])[1]; return n[0].toLowerCase() + n.slice(1); };
+const nomExtra = x => { const n = ([...EXTRAS, ...EXTRAS_REDES].find(e => e[0] === x) || [0, x])[1]; return n[0].toLowerCase() + n.slice(1); };
 const enLista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l.join('');
 const encargo = a => { const x = (a.extras || []).map(nomExtra); if (a.servicio === 'extra') { const t = enLista(x); return t ? t[0].toUpperCase() + t.slice(1) : NOMBRE_SERV.extra; } return NOMBRE_SERV[a.servicio] + (x.length ? ', con ' + enLista(x) : ''); };
 function filas(a = A){
