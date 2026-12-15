@@ -7,8 +7,8 @@
 <title>Fisioterapia La Gavia, simulación de Covalente</title>
 <meta name="theme-color" content="#F4F0E8">
 <link rel="icon" href="../marca/nueva-2026-12-13/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/AbhayaLibre-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fuentes/AverageSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fuentes/AbhayaLibre-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/AverageSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Simulación de la web nueva de Fisioterapia La Gavia (avenida de la Gavia 70, Ensanche de Vallecas). Covalente, Diseño. Rediseño del 12/12/2026
      (la versión del 10/12, en casos/versiones-anteriores/lagavia-antes-rediseno-2026-12-12/). Kit + web: marca nueva, la fi de su pared (../marca/).
      Estructura (Dirección, 12/12): todo sobre un eje central. Portada = el momento, centrado y a toda anchura, con su titular encima; debajo,
@@ -27,10 +27,12 @@
      15/12/2026: la marca pasa a ser la C, la G articulada (../marca/nueva-2026-12-13/), que se eligió. El logo de la cabecera y la
      pieza de arriba del eje (de la que cuelga el hilo) son ya la G; marca/hacer-marca.py ya no monta nada aquí.-->
 <style>
-@font-face{font-family:"Abhaya Libre";src:url("fuentes/AbhayaLibre-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
-@font-face{font-family:"Average Sans";src:url("fuentes/AverageSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Abhaya Libre";src:url("fuentes/AbhayaLibre-Medium.woff2") format("woff2"),url("fuentes/AbhayaLibre-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Abhaya respaldo";src:local("Georgia");size-adjust:91.76%;ascent-override:91.53%;descent-override:37.04%;line-gap-override:0%}
+@font-face{font-family:"Average respaldo";src:local("Arial"),local("Helvetica");size-adjust:90.63%;ascent-override:113.31%;descent-override:29.68%;line-gap-override:0%}
+@font-face{font-family:"Average Sans";src:url("fuentes/AverageSans-Regular.woff2") format("woff2"),url("fuentes/AverageSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 :root{--marfil:#F4F0E8;--marfil-2:#ECE6DA;--tinta:#262230;--granate:#7B2233;--granate-2:#5E1826;--lila:#8B8AA6;--lila-t:#5E5D7A;--lila-c:#E7E4EC;--linea:#DAD3C6;
-  --serif:"Abhaya Libre",Georgia,serif;--sans:"Average Sans",system-ui,sans-serif;--lado:clamp(16px,4.4vw,64px);--entra:cubic-bezier(.22,1,.36,1)}
+  --serif:"Abhaya Libre","Abhaya respaldo",Georgia,serif;--sans:"Average Sans","Average respaldo",system-ui,sans-serif;--lado:clamp(16px,4.4vw,64px);--entra:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{background:var(--marfil);-webkit-text-size-adjust:100%;scroll-behavior:smooth;caret-color:var(--granate)}
 html.incrustada{scrollbar-width:none}
@@ -335,7 +337,7 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
     <span class="cuenta" id="cuenta" aria-hidden="true"></span>
     <span class="asa" id="asa" aria-hidden="true"></span>
   </div>
-  <figure class="z-foto" id="z-foto"><img data-src="img/zona-mandibula.jpg" alt="Una fisioterapeuta apoya los dedos junto a la mandíbula de una paciente, que sonríe." width="1088" height="1360" loading="lazy"><img class="ve" src="img/zona-cuello.jpg" alt="Una camilla con sábana blanca, una toalla granate enrollada y una almohada cervical." width="1088" height="1360"><img data-src="img/zona-respiracion.jpg" alt="Un fisioterapeuta acompaña con la mano en la espalda a un paciente que toma aire y sonríe." width="1088" height="1360" loading="lazy"><img data-src="img/zona-suelo.jpg" alt="Una esterilla lila con una pelota de pilates granate y una toalla blanca." width="1088" height="1360" loading="lazy"><img data-src="img/zona-piernas.jpg" alt="Un frasco de aceite de masaje y toallas dobladas sobre la camilla." width="1088" height="1360" loading="lazy"><img data-src="img/zona-rodilla.jpg" style="object-position:50% 72%" alt="Rollos de vendaje neuromuscular, un rodillo de espuma y un cojín de equilibrio." width="1088" height="1360" loading="lazy"></figure>
+  <figure class="z-foto" id="z-foto"><img data-src="img/zona-mandibula.jpg" alt="Una fisioterapeuta apoya los dedos junto a la mandíbula de una paciente, que sonríe." width="1088" height="1360" loading="lazy"><picture><source type="image/webp" srcset="img/zona-cuello-800.webp"><img class="ve" fetchpriority="high" src="img/zona-cuello.jpg" alt="Una camilla con sábana blanca, una toalla granate enrollada y una almohada cervical." width="1088" height="1360"></picture><img data-src="img/zona-respiracion.jpg" alt="Un fisioterapeuta acompaña con la mano en la espalda a un paciente que toma aire y sonríe." width="1088" height="1360" loading="lazy"><img data-src="img/zona-suelo.jpg" alt="Una esterilla lila con una pelota de pilates granate y una toalla blanca." width="1088" height="1360" loading="lazy"><img data-src="img/zona-piernas.jpg" alt="Un frasco de aceite de masaje y toallas dobladas sobre la camilla." width="1088" height="1360" loading="lazy"><img data-src="img/zona-rodilla.jpg" style="object-position:50% 72%" alt="Rollos de vendaje neuromuscular, un rodillo de espuma y un cojín de equilibrio." width="1088" height="1360" loading="lazy"></figure>
   <div class="eje-ficha" id="eje-ficha" aria-live="polite">
     <p class="z-nombre" id="z-nombre">Cuello y espalda</p>
     <p class="z-que" id="z-que">Masaje terapéutico, osteopatía y punción seca.</p>

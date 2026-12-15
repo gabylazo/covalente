@@ -76,6 +76,7 @@ html.incrustada .rotulo{display:none}
 .portada{position:relative;background:var(--cacao);color:var(--harina);overflow:hidden;min-height:clamp(640px,calc(100svh - 134px),920px)}
 .portada::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 46%,#4A3328 0%,var(--cacao) 62%);pointer-events:none}
 .tarta{position:absolute;z-index:1;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-55.8%,-53.2%);--d:min(calc(100svh - 150px),900px,100vw)}
+.tarta picture{display:block;width:100%;height:100%}
 .tarta img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%);mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%)}
 /* la placa: donde está en la foto (se mide en ella; la de IA la trae en el centro) */
 .placa{position:absolute;left:var(--px,33.7%);top:var(--py,39.2%);width:var(--pw,32.6%);height:var(--ph,22.3%);overflow:visible;pointer-events:none}
@@ -118,6 +119,7 @@ html.vivo .placa .manga.escribe{animation:manga var(--dur,1100ms) cubic-bezier(.
 .pieza:nth-child(even){margin-top:clamp(24px,3.4vw,52px)}
 .pieza button{display:grid;justify-items:center;gap:10px;width:100%;border-radius:50%;text-align:center}
 .pieza .redonda{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--harina-2);box-shadow:0 22px 40px -26px rgb(42 28 21/.75);transition:transform 260ms var(--sale),box-shadow 260ms var(--sale)}
+.pieza .redonda picture{display:block;width:100%;height:100%}
 .pieza .redonda img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transform:scale(1.04);transition:transform 600ms var(--sale)}
 .pieza .nombre{font:600 clamp(17px,1.4vw,20px)/1.2 var(--t);color:var(--cacao)}
 .pieza .fiesta{display:block;font:700 14px/1.2 var(--f);color:var(--caramelo);margin-top:2px}
@@ -259,7 +261,7 @@ html.vivo .pedido{animation:sube 700ms var(--sale) 450ms both}
 <main id="arriba">
 <section class="portada" id="tarta" aria-labelledby="t-portada">
   <figure class="tarta" id="tarta-f">
-    <img id="tarta-img" src="img/tarta-placa.jpg" srcset="img/tarta-placa-800.jpg 800w, img/tarta-placa.jpg 1600w" sizes="(max-width: 980px) 100vw, 900px" alt="Una tarta de chocolate con frambuesas vista desde arriba, con una placa de chocolate blanco en el centro" width="1600" height="1600" fetchpriority="high">
+    <picture><source type="image/webp" srcset="img/tarta-placa-800.webp 800w, img/tarta-placa-1200.webp 1200w, img/tarta-placa-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 900px"><img id="tarta-img" src="img/tarta-placa.jpg" srcset="img/tarta-placa-800.jpg 800w, img/tarta-placa.jpg 1600w" sizes="(max-width: 980px) 100vw, 900px" alt="Una tarta de chocolate con frambuesas vista desde arriba, con una placa de chocolate blanco en el centro" width="1600" height="1600" fetchpriority="high"></picture>
     <svg class="placa" id="placa" viewBox="0 0 600 512" aria-hidden="true" focusable="false">
       <defs>
         <filter id="manga-f" x="-8%" y="-40%" width="116%" height="180%" color-interpolation-filters="sRGB">
@@ -436,22 +438,22 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const juevesSanto = a => { const [m, d] = pascua(a); const x = new Date(Date.UTC(a, m, d - 3)); return [x.getUTCMonth(), x.getUTCDate()]; };
   // sitio en la bandeja (ordenador): izquierda, arriba y ancho, en % de la bandeja
   const P = [
-    {id: 'roscon', n: 'Roscón de Reyes', q: 'Para Reyes, por encargo.', f: 'Reyes', fecha: a => [0, 6], img: 'roscon.jpg', w: 1200, h: 756, op: '50% 50%', alt: 'Un roscón de Reyes entero, con almendra, azúcar y fruta escarchada', s: 'g'},
-    {id: 'pan', n: 'Pan', q: 'Recién hecho cada día: de semillas, sin sal, integral, de centeno y gallego.', img: 'pan.jpg', w: 960, h: 1200, op: '50% 60%', alt: 'Barras y hogazas de pan con la corteza tostada y harina por encima', s: 'm'},
-    {id: 'obrador', n: 'Del obrador', q: 'Cada mañana, del horno a la vitrina.', img: 'obrador.jpg', w: 1600, h: 2000, op: '50% 22%', alt: 'Una pastelera sonríe en el obrador con una bandeja de napolitanas recién hechas', persona: true, s: 'g'},
-    {id: 'bolleria', n: 'Bollería', q: 'Napolitanas y caracolas del obrador.', img: 'napolitanas.jpg', w: 960, h: 1200, op: '50% 40%', alt: 'Caracolas y napolitanas recién hechas en su bandeja', s: 'm'},
+    {id: 'roscon', n: 'Roscón de Reyes', q: 'Para Reyes, por encargo.', f: 'Reyes', fecha: a => [0, 6], img: 'roscon-b.jpg', w: 1200, h: 756, op: '50% 50%', alt: 'Un roscón de Reyes entero, con almendra, azúcar y fruta escarchada', s: 'g'},
+    {id: 'pan', n: 'Pan', q: 'Recién hecho cada día: de semillas, sin sal, integral, de centeno y gallego.', img: 'pan-b.jpg', w: 960, h: 1200, op: '50% 60%', alt: 'Barras y hogazas de pan con la corteza tostada y harina por encima', s: 'm'},
+    {id: 'obrador', n: 'Del obrador', q: 'Cada mañana, del horno a la vitrina.', img: 'obrador-b.jpg', w: 1600, h: 2000, op: '50% 22%', alt: 'Una pastelera sonríe en el obrador con una bandeja de napolitanas recién hechas', persona: true, s: 'g'},
+    {id: 'bolleria', n: 'Bollería', q: 'Napolitanas y caracolas del obrador.', img: 'napolitanas-b.jpg', w: 960, h: 1200, op: '50% 40%', alt: 'Caracolas y napolitanas recién hechas en su bandeja', s: 'm'},
     {id: 'tartas', n: 'Tartas', q: 'Tartas personalizadas, por encargo, con su placa.', img: 'tartas.jpg', w: 600, h: 311, op: '50% 50%', alt: 'Tartas del obrador: de chocolate, de frutos rojos en forma de corazón y una individual de naranja, con su placa de Jaranda', s: 'p'},
     {id: 'pasteles', n: 'Pastas y pasteles', q: 'Pastas de té y pasteles, en la vitrina.', img: 'tarta-naranja.jpg', w: 657, h: 562, op: '50% 50%', alt: 'El corte de un pastel de naranja, con su capa de crema y el bizcocho', s: 'p'},
-    {id: 'torrija', n: 'Torrijas', q: 'Para Semana Santa.', f: 'Jueves Santo', fecha: juevesSanto, img: 'torrija.jpg', w: 1200, h: 827, op: '50% 55%', alt: 'Una torrija dorada y caramelizada en un plato blanco', s: 'p'},
-    {id: 'rosquillas', n: 'Rosquillas listas y tontas', q: 'Para San Isidro.', f: 'San Isidro', fecha: a => [4, 15], img: 'rosquillas-listas.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Rosquillas listas, cubiertas de almendra', s: 'p'},
-    {id: 'bunuelos', n: 'Buñuelos y huesos de santo', q: 'Para Todos los Santos.', f: 'Todos los Santos', fecha: a => [10, 1], img: 'bunuelos.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Una bandeja de huesos de santo y otra de buñuelos de viento', s: 'p'}
+    {id: 'torrija', n: 'Torrijas', q: 'Para Semana Santa.', f: 'Jueves Santo', fecha: juevesSanto, img: 'torrija-b.jpg', w: 1200, h: 827, op: '50% 55%', alt: 'Una torrija dorada y caramelizada en un plato blanco', s: 'p'},
+    {id: 'rosquillas', n: 'Rosquillas listas y tontas', q: 'Para San Isidro.', f: 'San Isidro', fecha: a => [4, 15], img: 'rosquillas-listas-b.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Rosquillas listas, cubiertas de almendra', s: 'p'},
+    {id: 'bunuelos', n: 'Buñuelos y huesos de santo', q: 'Para Todos los Santos.', f: 'Todos los Santos', fecha: a => [10, 1], img: 'bunuelos-b.jpg', w: 1200, h: 827, op: '50% 50%', alt: 'Una bandeja de huesos de santo y otra de buñuelos de viento', s: 'p'}
   ];
   P.forEach(p => { if (!p.fecha) return; let a = hoy.a, [m, d] = p.fecha(a), u = Date.UTC(a, m, d); if (u < H) { a++; [m, d] = p.fecha(a); u = Date.UTC(a, m, d); } Object.assign(p, {m, d, dias: Math.round((u - H) / 864e5)}); });
   const prox = P.filter(p => p.fecha).sort((a, b) => a.dias - b.dias)[0];
   const bandeja = $('#bandeja');
   bandeja.innerHTML = P.map((p, k) => `<li class="pieza ${p.s}" data-id="${p.id}" style="--k:${k};--op:${p.op}">
     ${p === prox ? `<span class="ahora" aria-hidden="true">Ahora</span>` : ''}
-    <button type="button" aria-pressed="false"><span class="redonda"><img src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy"></span>
+    <button type="button" aria-pressed="false"><span class="redonda"><picture><source type="image/webp" srcset="img/${p.img.replace(/\.jpg$/, '.webp')}"><img src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy"></picture></span>
     <span class="nombre">${p.n}${p.f ? `<span class="fiesta">${p.f}, ${p.d} de ${MES[p.m]}</span>` : ''}</span></button></li>`).join('');
   const piezas = [...bandeja.querySelectorAll('.pieza')], ficha = $('#ficha');
   // la foto de la pastelera es de IA: si no está, su pieza no sale
