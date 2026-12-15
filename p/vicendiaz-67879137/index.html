@@ -18,9 +18,11 @@
 <link rel="stylesheet" href="../comun/comun.css">
 <!-- Página privada para Belleza Integral 10 (b_vicendiaz.com), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño del 12/12/2026 (la de antes, en casos/versiones-anteriores/vicendiaz-antes-rediseno-2026-12-12/).
      Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Vicen Díaz: la simulación (sim/index.html) y el Kit de marca
-     (marca/, hacer-marca.py): Diez varillas, con Libre Caslon Display y Afacad (OFL). Las tres marcas propuestas, en marca/opciones.html (de trabajo, no se enlaza).
+     (marca/horquilla-2026-12-15/, rehecha el 15/12 por la tarde con la skill marca-con-significado): la V de Vicen es una horquilla azul, su algo azul;
+     Libre Caslon Text y Afacad (OFL). Sistema en DESIGN.md; la marca explicada, en marca/horquilla-2026-12-15/significado/ (y su PDF).
+     El abanico Diez varillas (12/12) queda fuera desde el 15/12; está en casos/versiones-anteriores/vicendiaz-antes-rehacer-2026-12-15-tarde/.
      Servicio: Kit + web (69 €), extras Ficha en Google Maps, 6 plantillas y Tarjeta.
-     Fotos: de su web y, para las personas, tres de Gemini (sim/img/novia.jpg, prueba.jpg y piel.jpg) que hace la Dirección. El rótulo y el pie ya dicen lo de la IA.
+     Fotos: de su web; la novia de la portada (suelto y recogido) sale de la foto original de la portada; el moodboard y las cosas, de FLUX.2. El rótulo y el pie dicen lo de la IA.
      Las fotos de su web no llevan retoque de IA (FLUX inventaba muebles; ver LEEME): si un día se pone una retocada, añadir al rótulo y al pie que están mejoradas con IA. -->
 <style>
 /* solo de esta página: el cronómetro de su portada de hoy */
@@ -28,27 +30,36 @@
 .crono b{font:400 clamp(56px,7vw,84px)/.9 var(--titulo);color:var(--verde);font-variant-numeric:tabular-nums}
 .crono span{color:var(--gris)}
 .ico.lleno{fill:currentColor;stroke:none}
-/* el Kit de Vicen Díaz: diez varillas */
-@font-face{font-family:"Libre Caslon Display";src:url("sim/fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Afacad";src:url("sim/fuentes/Afacad-500.woff2") format("woff2");font-weight:500;font-display:swap}
-.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:start}
-.kit .lamina{background:#F3F4F2;padding:clamp(28px,5vw,64px);display:grid;gap:clamp(24px,3vw,40px)}
-.kit .logo-grande{width:min(100%,360px);height:auto;justify-self:center}
-.kit .piezas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
-.tarjeta{aspect-ratio:85/55;background:#1E2329;color:#C3D1DE;padding:18px 20px;display:grid;align-content:space-between;border-radius:4px;box-shadow:0 18px 36px -22px rgb(30 35 41/.7);font:500 16px/1.35 "Afacad",sans-serif;letter-spacing:.04em}
-.post{aspect-ratio:1;background:#355F78;color:#F3F4F2;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;text-align:center;box-shadow:0 18px 36px -22px rgb(30 35 41/.7);font:400 19px/1.15 "Libre Caslon Display",serif}
-.post img{width:58%;height:auto}
-.tarjeta img{height:50px;width:auto}
-.kit .texto{display:grid;gap:var(--e3)}
+/* el Kit de Vicen Díaz: su algo azul */
+.kit{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:center}
+.kit .lamina{background:radial-gradient(120% 120% at 80% 0%,#F7F8F7 0%,#E9EDEF 100%);padding:clamp(36px,7vw,96px) clamp(28px,6vw,80px);display:grid;place-items:center}
+.kit .logo-grande{width:min(100%,520px);height:auto}
+.kit .texto{display:grid;gap:var(--e3);align-content:start}
 .kit .texto p{color:var(--suave)}
 .kit-fila{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:end}
-.kit-fila figure{display:grid;gap:8px;font-size:16px;color:var(--suave)}
+.kit-fila figure{margin:0;display:grid;gap:8px;font-size:16px;color:var(--suave)}
 .kit-fila .app{width:96px;height:96px;border-radius:22%}
+.kit-fila .redondo{width:96px;height:96px;border-radius:50%}
 .kit-fila .fav{width:32px;height:32px}
-.paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.paleta{display:grid;grid-template-columns:repeat(5,1fr);gap:0;list-style:none;margin:0;padding:0}
 .paleta li{min-height:92px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;line-height:1.25}
 .paleta b{font-weight:600}
-@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}.kit .piezas{grid-template-columns:1fr}.post{width:70%}}
+.mundo{margin-top:var(--e6);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--e5) clamp(40px,6vw,96px);align-items:center}
+.mundo .texto{display:grid;gap:var(--e3)}
+.mundo .texto p{color:var(--suave)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.tres img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.tres .centro{aspect-ratio:1;background:linear-gradient(180deg,#355F78,#142030);color:#F3F4F2;display:grid;align-content:end;padding:14px;font-size:16px;line-height:1.3}
+.tres .centro b{font:400 clamp(22px,2.4vw,30px)/1.05 "Libre Caslon Display",Georgia,serif;display:block;margin-bottom:6px}
+.tres figcaption{grid-column:1/-1;font-size:16px;color:var(--suave);margin-top:8px}
+.cosas{margin-top:var(--e6)}
+.cosas .fila3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:var(--e4)}
+.cosas figure{margin:0;display:grid;gap:10px}
+.cosas img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.cosas figcaption{font-size:16px;color:var(--suave)}
+.cosas .pie-ia{margin-top:var(--e3);font-size:16px;color:var(--suave)}
+.explicada{margin-top:var(--e4);display:flex;flex-wrap:wrap;gap:var(--e2) var(--e4)}
+@media (max-width:760px){.paleta{grid-template-columns:1fr 1fr}.kit,.mundo{grid-template-columns:1fr}.cosas .fila3{grid-template-columns:1fr 1fr}.cosas .fila3 figure:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -88,14 +99,14 @@
   <div class="ancho">
     <div class="sim-intro">
       <p class="antetitulo">La simulación</p>
-      <h2 class="t2" id="t-sim">Su web, como una portada de revista</h2>
+      <h2 class="t2" id="t-sim">Su web, la cuenta atrás de la novia</h2>
     </div>
     <div class="sim-in">
       <div class="movil"><iframe src="sim/index.html" title="Simulación de Covalente para Belleza Integral 10, en el móvil" width="320" height="700"></iframe></div>
       <ol class="momento">
-        <li><span class="n" aria-hidden="true">1</span><b>Deslice: del pelo suelto al recogido</b></li>
-        <li><span class="n" aria-hidden="true">2</span><b>La cuenta atrás, con su fecha</b></li>
-        <li><span class="n" aria-hidden="true">3</span><b>De la cabeza a los pies</b></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Su algo azul: la horquilla, al pelo de la novia, y el recogido se abre</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>“Me caso el…”: la novia elige su fecha y toda la web se pone en fecha</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Su prueba, pedida por WhatsApp con la fecha escrita</b></li>
       </ol>
     </div>
     <div class="rotulo">
@@ -114,32 +125,60 @@
 
     <div class="kit">
       <div class="lamina">
-        <img class="logo-grande" src="marca/logo.svg" alt="Logo de Vicen Díaz: un abanico de novia de diez pliegues sobre dos varillas que se juntan en el clavillo; debajo, Vicen Díaz y belleza integral." width="437" height="292">
-        <div class="piezas">
-          <div class="tarjeta" role="img" aria-label="Tarjeta de visita de Vicen Díaz: el logo en claro sobre tinta y la calle de La Bañeza 39.">
-            <img src="marca/logo-horizontal-claro.svg" alt="" width="526" height="120">
-            <span class="pie-t">La Bañeza 39</span>
-          </div>
-          <div class="post" role="img" aria-label="Plantilla de Instagram: el abanico en claro sobre azul y la frase Radiante en el día más importante."><img src="marca/simbolo-negativo.svg" alt="" width="200" height="200"><span>Radiante en el día más importante</span></div>
-        </div>
+        <img class="logo-grande" src="marca/horquilla-2026-12-15/logo.svg" alt="Logo de Vicen Díaz: la V es una horquilla azul abierta, con una pierna ondulada y las puntas con su bolita; debajo, belleza integral." width="526" height="152">
       </div>
       <div class="texto">
         <p class="antetitulo">El Kit de marca</p>
-        <h3 class="t3">Diez varillas</h3>
-        <p class="j">Un abanico de novia: la V de Vicen lo sujeta, la D de Díaz es su país y sus diez pliegues son el 10 de Belleza Integral 10. La tilde de Díaz es uno de esos pliegues.</p>
+        <h3 class="t3">Su algo azul</h3>
+        <p class="j">La V de Vicen es una horquilla azul abierta: el algo azul que lleva la novia y lo que sujeta su recogido. El resto del nombre va en Libre Caslon, la letra de imprenta de las invitaciones de boda, y el azul es el de los azulejos de su tocador.</p>
         <div class="kit-fila">
-          <figure><img class="app" src="marca/icono-app.svg" alt="El icono de app: el abanico en claro sobre azul" width="96" height="96"><figcaption>Icono</figcaption></figure>
-          <figure><img class="fav" src="marca/favicon.svg" alt="El icono pequeño de Vicen Díaz" width="32" height="32"><figcaption>Pestaña</figcaption></figure>
+          <figure><img class="redondo" src="marca/horquilla-2026-12-15/icono-app.svg" alt="El perfil redondo: el monograma VD en claro sobre la noche" width="96" height="96"><figcaption>Perfil</figcaption></figure>
+          <figure><img class="app" src="marca/horquilla-2026-12-15/icono-app.svg" alt="El icono de app: el monograma VD" width="96" height="96"><figcaption>Icono</figcaption></figure>
+          <figure><img class="fav" src="marca/horquilla-2026-12-15/favicon.svg" alt="El icono pequeño de Vicen Díaz" width="32" height="32"><figcaption>Pestaña</figcaption></figure>
         </div>
         <ul class="paleta" aria-label="Los colores de la marca">
           <li style="background:#F3F4F2;color:#1E2329;box-shadow:inset 0 0 0 1px #D3D8DA"><b>Blanco velo</b>#F3F4F2</li>
           <li style="background:#1E2329;color:#F3F4F2"><b>Tinta</b>#1E2329</li>
-          <li style="background:#355F78;color:#F3F4F2"><b>Azul novia</b>#355F78</li>
+          <li style="background:#142030;color:#F3F4F2"><b>Noche</b>#142030</li>
+          <li style="background:linear-gradient(180deg,#355F78,#2A4C61);color:#F3F4F2"><b>Azul novia</b>#355F78</li>
           <li style="background:#C3D1DE;color:#1E2329"><b>Azul velo</b>#C3D1DE</li>
-          <li style="background:#E7DED2;color:#1E2329"><b>Arena</b>#E7DED2</li>
         </ul>
-        <p style="font-size:16px">Letras: Libre Caslon y Afacad, de licencia libre.</p>
       </div>
+    </div>
+
+    <div class="mundo">
+      <div class="texto">
+        <p class="antetitulo">De dónde sale</p>
+        <h3 class="t3">Su mundo, en nueve fotos</h3>
+        <p class="j">Antes de dibujar la marca juntamos su mundo: los azulejos de su tocador, las horquillas, el velo, el recogido, el ramo, la seda y la manicura francesa. En el centro, el azul novia, que es el color que lo une todo.</p>
+      </div>
+      <figure class="tres">
+        <img src="marca/horquilla-2026-12-15/fotos/m1-azulejo.webp" alt="Azulejos azules y blancos con flores, con la luz de la mañana" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m2-horquillas.webp" alt="Unas horquillas lacadas en azul sobre seda marfil" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m3-velo.webp" alt="Un velo de tul blanco que cae con la luz" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m4-recogido.webp" alt="Unas manos ponen una horquilla en un recogido bajo" width="640" height="640" loading="lazy">
+        <div class="centro"><b>Azul novia</b>#355F78</div>
+        <img src="marca/horquilla-2026-12-15/fotos/m5-ramo.webp" alt="Un ramo de rosas blancas atado con una cinta azul" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m6-seda.webp" alt="Seda marfil en pliegues suaves" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m7-tocador.webp" alt="Un tocador blanco con espejo, peine y horquillas, con azulejos detrás" width="640" height="640" loading="lazy">
+        <img src="marca/horquilla-2026-12-15/fotos/m8-francesa.webp" alt="Unas manos con manicura francesa sobre seda" width="640" height="640" loading="lazy">
+        <figcaption>Fotos de muestra, hechas con IA.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cosas">
+      <p class="antetitulo">En sus cosas</p>
+      <h3 class="t3">La horquilla, donde la novia la toca</h3>
+      <div class="fila3">
+        <figure><img src="marca/horquilla-2026-12-15/fotos/o1-caja.webp" alt="Una caja de regalo abierta, con la horquilla de la marca en la tapa y una horquilla azul dentro, sobre seda" width="600" height="800" loading="lazy"><figcaption>La tapa de una caja</figcaption></figure>
+        <figure><img src="marca/horquilla-2026-12-15/fotos/o2-tarjeta.webp" alt="La tarjeta de su prueba, con el logo, apoyada en el espejo del tocador" width="600" height="800" loading="lazy"><figcaption>La tarjeta de su prueba</figcaption></figure>
+        <figure><img src="marca/horquilla-2026-12-15/fotos/o3-tocado.webp" alt="Un tocado de perlas con una etiqueta de papel con el monograma VD, atada con una cinta azul" width="600" height="800" loading="lazy"><figcaption>La etiqueta de un tocado</figcaption></figure>
+      </div>
+      <p class="pie-ia">Fotos de muestra, hechas con IA, con la marca puesta encima.</p>
+      <p class="explicada">
+        <a class="fino" href="marca/horquilla-2026-12-15/significado/vicen-diaz-la-marca-explicada.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>La marca explicada, en PDF</span></a>
+        <a class="fino" href="marca/horquilla-2026-12-15/significado/index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file-text"/></svg><span>Verla aquí</span></a>
+      </p>
     </div>
   </div>
 </section>
@@ -212,7 +251,7 @@
   </div>
 </footer>
 
-<!--ICONOS:coins,refresh-cw,calendar,whatsapp,mail,globe--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol></svg><!--/ICONOS-->
+<!--ICONOS:coins,refresh-cw,calendar,whatsapp,mail,globe,download,file-text--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol></svg><!--/ICONOS-->
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>
