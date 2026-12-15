@@ -21,13 +21,19 @@
      con personas prevista (prompt en ../prompts/foto-1.txt): mientras no llegue, su hueco no se enseña; cuando llega, el rótulo lo dice solo.
      Precios: su página Tarifas (sesión individual y bono de 5). Cinco sesiones sueltas, 265 €, es 5 x 53; la diferencia con el bono, 35 €,
      es la resta: no hay ninguna cifra inventada. Horario, tratamientos y datos: de su web. Los botones no llaman ni escriben a nadie. -->
+<link rel="preload" as="image" href="img/sala-fisio.webp" imagesrcset="img/sala-fisio-1170.webp 1170w, img/sala-fisio.webp 1664w" imagesizes="(max-width: 900px) 100vw, 60vw" fetchpriority="high">
 <style>
 @font-face{font-family:"Alumni Sans";src:url("fuentes/AlumniSans-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+/* 15/12, velocidad: respaldos con las medidas de Alumni Sans y Be Vietnam Pro, para que el texto no salte al llegar las letras (CLS) */
+@font-face{font-family:"Alumni respaldo";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:100 900;size-adjust:78.84%;ascent-override:114.15%;descent-override:38.05%;line-gap-override:0%}
+@font-face{font-family:"Vietnam respaldo";src:local("Arial"),local("ArialMT");font-weight:100 449;size-adjust:109.05%;ascent-override:91.70%;descent-override:24.30%;line-gap-override:0%}
+@font-face{font-family:"Vietnam respaldo";src:local("Arial"),local("ArialMT");font-weight:450 549;size-adjust:110.34%;ascent-override:90.63%;descent-override:24.02%;line-gap-override:0%}
+@font-face{font-family:"Vietnam respaldo";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:550 900;size-adjust:106.02%;ascent-override:94.32%;descent-override:24.99%;line-gap-override:0%}
 :root{--fondo:#F6F8FB;--blanco:#FFFFFF;--noche:#0E1A2B;--azul:#1F4FD1;--cian:#1BC6D6;--claro:#D5DDEA;--suave:#4D5A6B;--linea:#DCE2EA;
-  --a:"Alumni Sans","Arial Narrow",sans-serif;--f:"Be Vietnam Pro",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);
+  --a:"Alumni Sans","Alumni respaldo","Arial Narrow",sans-serif;--f:"Be Vietnam Pro","Vietnam respaldo",system-ui,sans-serif;--lado:clamp(16px,4.4vw,72px);
   --sale:cubic-bezier(.23,1,.32,1);--mueve:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box}
 html{background:var(--fondo);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -224,7 +230,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
 </head>
 <body>
 <header>
-  <p class="rotulo" id="rotulo">Simulación de Covalente para Clínica Rodmar.</p>
+  <p class="rotulo" id="rotulo">Simulación de Covalente para Clínica Rodmar. Fotos creadas con IA o de su web mejoradas con IA.</p>
   <div class="cab envuelve">
     <a class="marca" href="#arriba" aria-label="Clínica Rodmar, inicio"><img src="../marca/logo.svg" alt="Clínica Rodmar" width="371" height="92"></a>
     <nav aria-label="Secciones"><a href="#tarifas">Tarifas</a><a href="#tratamientos">Tratamientos</a><a href="#clinica">La clínica</a><a href="#llegar">Cómo llegar</a></nav>
@@ -249,7 +255,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
       <button class="fino" type="button" data-aviso="En su web, este botón abre WhatsApp con el 633 20 74 36 y el mensaje empezado."><svg class="ic lleno" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</button>
     </div>
   </div>
-  <figure class="cruza"><img src="img/sala-fisio.jpg" alt="Una sala de fisioterapia: la camilla azul con su hueco para la cara, las gomas elásticas colgadas en la pared turquesa y los rodillos de espuma." width="1664" height="928" fetchpriority="high"><figcaption>Sala de fisioterapia</figcaption></figure>
+  <figure class="cruza"><img src="img/sala-fisio.webp" srcset="img/sala-fisio-1170.webp 1170w, img/sala-fisio.webp 1664w" sizes="(max-width: 900px) 100vw, 60vw" alt="Una sala de fisioterapia: la camilla azul con su hueco para la cara, las gomas elásticas colgadas en la pared turquesa y los rodillos de espuma." width="1664" height="928" fetchpriority="high"><figcaption>Sala de fisioterapia</figcaption></figure>
 </section>
 
 <section class="bloque tarifas envuelve r12" id="tarifas" aria-labelledby="t-tarifas">
@@ -291,7 +297,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
 <section class="bloque clinica envuelve" id="clinica" aria-labelledby="t-clinica">
   <h2 id="t-clinica">La clínica</h2>
   <div class="tira" id="tira">
-    <figure class="fisio"><img id="foto-fisio" src="img/fisio.jpg" alt="Una fisioterapeuta sonriente trata el hombro de una paciente adulta, también sonriente, en una camilla azul." width="1200" height="1500"><figcaption>Fisioterapia</figcaption></figure>
+    <figure class="fisio"><img id="foto-fisio" src="img/fisio.jpg" fetchpriority="low" decoding="async" alt="Una fisioterapeuta sonriente trata el hombro de una paciente adulta, también sonriente, en una camilla azul." width="1200" height="1500"><figcaption>Fisioterapia</figcaption></figure>
     <figure class="an"><img src="img/material.jpg" alt="Material de fisioterapia sobre la camilla azul: rollos de vendaje neuromuscular, una toalla, rodillos de espuma y una goma elástica." width="1400" height="933" loading="lazy"><figcaption>El material</figcaption></figure>
     <figure class="al"><img src="img/recepcion.jpg" alt="El mostrador de recepción, con el logotipo de Clínica Rodmar y la pared turquesa." width="1024" height="1536" loading="lazy"><figcaption>Recepción</figcaption></figure>
     <figure class="al"><img src="img/espera.jpg" alt="La sala de espera, con sillas grises, una mesita y la pared turquesa." width="1024" height="1536" loading="lazy"><figcaption>Sala de espera</figcaption></figure>

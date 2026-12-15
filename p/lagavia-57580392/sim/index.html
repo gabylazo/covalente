@@ -77,6 +77,8 @@ html.vivo .marca .fi{animation:aparece 900ms var(--entra) 150ms both}
 
 /* el eje: el hilo de la fi baja por el centro como una plomada; las zonas, a un lado y a otro; la cuenta se para donde lo nota */
 .eje-lista{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);width:min(700px,100%);margin:14px auto 0;padding-top:46px}
+/* 15/12 (velocidad): el alto final de la lista (sus seis zonas las pone el JavaScript), reservado para que la foto de al lado no salte */
+.eje-lista{min-height:334px}
 .eje-lista .fi-mini{position:absolute;left:50%;margin-left:-17px;top:0;width:34px;height:34px}
 .eje-hilo{position:absolute;left:50%;margin-left:-20px;top:0;width:40px;height:100%;overflow:visible;pointer-events:none}
 .eje-hilo path{fill:none;stroke:var(--granate);stroke-width:1.6}
@@ -264,7 +266,7 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
 @media (max-height:820px) and (min-width:861px){
   .portada{padding-top:18px}
   .portada h1{font-size:clamp(44px,4.4vw,58px)}
-  .eje-lista{padding-top:40px;margin-top:8px}
+  .eje-lista{padding-top:40px;margin-top:8px;min-height:280px}
   .eje-lista button{min-height:40px;font-size:19px}
   .eje-ficha{margin-top:18px;padding-block:18px}
   .lado,.z-foto{width:min(100%,206px)!important;margin-top:28px!important}
@@ -279,6 +281,7 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
   .portada{padding-block:22px 52px}
   .portada h1{font-size:clamp(40px,11vw,54px)}
   .eje-lista button{font-size:18px;min-height:46px}
+  .eje-lista{min-height:322px}
   .eje-lista button span{padding-inline:8px}
   .pasos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--lado));padding:0 var(--lado) 12px;scrollbar-width:none}
   .pasos::-webkit-scrollbar{display:none}
