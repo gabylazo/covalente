@@ -7,6 +7,8 @@
 <title>Jaranda, simulación de Covalente</title>
 <meta name="theme-color" content="#2A1C15">
 <link rel="icon" href="../marca/b-2026-12-15/favicon.svg" type="image/svg+xml">
+<!-- 15/12 (velocidad): la tarta de la portada, precargada la primera -->
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/tarta-placa-800.webp 800w, img/tarta-placa-1200.webp 1200w, img/tarta-placa-1600.webp 1600w" imagesizes="(max-width: 980px) 100vw, 900px" fetchpriority="high">
 <link rel="preload" href="fuentes/Taviraj-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Mulish.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Damion.woff2" as="font" type="font/woff2" crossorigin>
@@ -453,9 +455,12 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const bandeja = $('#bandeja');
   bandeja.innerHTML = P.map((p, k) => `<li class="pieza ${p.s}" data-id="${p.id}" style="--k:${k};--op:${p.op}">
     ${p === prox ? `<span class="ahora" aria-hidden="true">Ahora</span>` : ''}
-    <button type="button" aria-pressed="false"><span class="redonda"><picture><source type="image/webp" srcset="img/${p.img.replace(/\.jpg$/, '.webp')}"><img src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy"></picture></span>
+    <button type="button" aria-pressed="false"><span class="redonda"><picture><source type="image/webp" data-srcset="img/${p.img.replace(/\.jpg$/, '.webp')}"><img data-src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></picture></span>
     <span class="nombre">${p.n}${p.f ? `<span class="fiesta">${p.f}, ${p.d} de ${MES[p.m]}</span>` : ''}</span></button></li>`).join('');
   const piezas = [...bandeja.querySelectorAll('.pieza')], ficha = $('#ficha');
+  // 15/12 (velocidad): las fotos de la bandeja se piden cuando la tarta de la portada ya está (antes competían con ella)
+  const suelta = () => bandeja.querySelectorAll('[data-srcset],[data-src]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; el.removeAttribute('data-srcset'); el.removeAttribute('data-src'); });
+  { const ti = document.getElementById('tarta-img'); if (!ti || (ti.complete && ti.naturalWidth)) suelta(); else { ti.addEventListener('load', suelta, {once: true}); ti.addEventListener('error', suelta, {once: true}); setTimeout(suelta, 5000); } }
   // la foto de la pastelera es de IA: si no está, su pieza no sale
   const oImg = bandeja.querySelector('[data-id="obrador"] img');
   oImg.addEventListener('load', () => { ia.persona = true; rotula(); });
