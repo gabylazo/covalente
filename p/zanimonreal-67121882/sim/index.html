@@ -12,7 +12,7 @@
      Letras: Red Hat Display y Red Hat Text (Red Hat y MCKL), SIL OFL 1.1, en fuentes/. Marca: ../marca/ (hacer-marca.py), su escalera granate, limpia.
      Colores: yeso #F4F2EE, negro de uniforme #18181B, granate Zani #93000B (el de su logo), madera #B98A5E, gris camilla #6E6B66.
      Fotos: las de su web (zanimonreal.com, robots.txt abierto), sin caras: manos, ecografía, sala, punción, vendaje, pilates y recepción.
-     La de personas (img/equipo.jpg) se pide a la Dirección (../prompts/foto-1.txt) y es de IA; hasta que llegue, se ve la foto de su recepción.
+     La de personas (img/equipo.jpg) es de IA (FLUX.2, 16/12, ../prompts/foto-1-flux-b.txt), con la marca de IA en sus metadatos.
      Plano: dibujado a mano en plano.py sobre el plano zonal de Lista del CRTM; orientativo. Textos y horario: solo lo que dice su web (10/12/2026).
      Los botones de llamar, escribir o pedir cita no llaman ni escriben a nadie: dicen lo que harían en su web. -->
 <style>
@@ -306,7 +306,7 @@ html.vivo .paso.entra{animation:enciende 480ms var(--entra) both;animation-delay
 
 <section class="sec envuelve" id="usted" aria-labelledby="t-usted">
   <div class="usted">
-    <figure><img src="img/recepcion.jpg" alt="La entrada del centro: el mostrador negro, dos butacas y, al fondo, la sala de pilates." width="1400" height="933" loading="lazy"><img class="foto-ia" src="img/equipo.jpg" alt="Una fisioterapeuta sonríe con su paciente, una mujer de unos cincuenta años, al terminar la sesión en la sala de tratamiento." width="1600" height="1200" loading="lazy" onerror="this.remove()" onload="document.querySelectorAll('.ia-r,.ia-p').forEach(e=>e.hidden=false)"><figcaption>En Ortega y Gasset 88</figcaption></figure>
+    <figure><img src="img/recepcion.jpg" alt="La entrada del centro: el mostrador negro, dos butacas y, al fondo, la sala de pilates." width="1400" height="933" loading="lazy"><img class="foto-ia" src="img/equipo.jpg" alt="Una fisioterapeuta sonríe y apoya la mano en el hombro de su paciente, una mujer de pelo canoso sentada en la camilla, al terminar la sesión." width="1600" height="1200" loading="lazy" onerror="this.remove()" onload="document.querySelectorAll('.ia-r,.ia-p').forEach(e=>e.hidden=false)"><figcaption>En Ortega y Gasset 88</figcaption></figure>
     <div>
       <h2 id="t-usted">Con usted, de principio a fin</h2>
       <ul class="filo">
