@@ -280,7 +280,7 @@ html.vivo #plano.mira #puerta{opacity:1;transform:none;transition:opacity 500ms 
   <div class="env horno">
     <div class="grande">
       <img src="img/cordero.jpg" alt="Un cuarto de cordero lechal asado, dorado y crujiente, en su cazuela de barro, con el pan y el vino al fondo." width="948" height="398" loading="lazy">
-      <img class="ia-foto" src="img/foto-1.jpg" alt="Un camarero sonríe al servir el cuarto de cordero en su cazuela de barro, en una mesa del comedor de piedra y madera." width="1500" height="1000" loading="lazy" onerror="this.remove()" onload="window.fotoIA && fotoIA('camarero')">
+      <img class="ia-foto" src="img/foto-1.jpg" alt="El maestro asador sonríe junto a la boca del horno de leña, con la pala de madera en la mano y las brasas encendidas." width="1500" height="1000" loading="lazy" onerror="this.remove()" onload="window.fotoIA && fotoIA('camarero')">
     </div>
     <div class="lado">
       <p class="antes">Del horno de leña</p>
@@ -492,7 +492,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   let F = FOTOS.fogon;   // la portada es fogon.jpg (de IA); si no carga, la del horno de su web
   // el texto de IA del rótulo, según las fotos de IA que hayan llegado
   const ias = new Set();
-  window.fotoIA = q => { ias.add(q); const t = ias.size > 1 ? ' Fotos de la cocina y del camarero creadas con IA.' : (ias.has('fogon') ? ' Foto de la cocina creada con IA.' : ' Una foto creada con IA.');
+  window.fotoIA = q => { ias.add(q); const t = ias.size > 1 ? ' Fotos de la cocina y del maestro asador creadas con IA.' : (ias.has('fogon') ? ' Foto de la cocina creada con IA.' : ' Una foto creada con IA.');
     document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = t; e.hidden = false; }); };
   const lista = () => { if (F === FOTOS.fogon) window.fotoIA('fogon'); };
   if (foto.complete && foto.naturalWidth) lista(); else foto.addEventListener('load', lista, {once: true});

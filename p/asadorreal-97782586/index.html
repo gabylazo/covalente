@@ -211,8 +211,8 @@
 <script>
 // las fotos de IA de la simulación (sim/img/fogon.jpg, la portada; sim/img/foto-1.jpg, el camarero): si han llegado, se dice en el rótulo y en el pie; si no, no
 (() => { const hay = new Set(); const di = () => { const dos = hay.size > 1, f = hay.has('fogon');
-    const r = dos ? ' Fotos de la cocina y del camarero creadas con IA.' : (f ? ' Foto de la cocina creada con IA.' : ' Foto del camarero creada con IA.');
-    const p = dos ? 'Las fotos de la cocina y del camarero de la simulación están creadas con IA.' : (f ? 'La foto de la cocina de la simulación está creada con IA.' : 'La foto de personas de la simulación está creada con IA.');
+    const r = dos ? ' Fotos de la cocina y del maestro asador creadas con IA.' : (f ? ' Foto de la cocina creada con IA.' : ' Foto del maestro asador creada con IA.');
+    const p = dos ? 'Las fotos de la cocina y del maestro asador de la simulación están creadas con IA.' : (f ? 'La foto de la cocina de la simulación está creada con IA.' : 'La foto de personas de la simulación está creada con IA.');
     document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = r; e.hidden = false; }); document.querySelectorAll('.pie .ia').forEach(e => { e.textContent = p; e.hidden = false; }); };
   [['fogon', 'sim/img/fogon.jpg'], ['camarero', 'sim/img/foto-1.jpg']].forEach(([k, src]) => { const i = new Image(); i.onload = () => { hay.add(k); di(); }; i.src = src; }); })();
 </script>
