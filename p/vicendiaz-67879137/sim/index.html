@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Vicen Díaz, simulación de Covalente</title>
-<meta name="description" content="Simulación de Covalente para Belleza Integral 10, de Vicen Díaz: peluquería y estética de novias en el Barrio del Pilar, centro oficial LPG.">
-<meta name="theme-color" content="#142030">
-<link rel="icon" href="../marca/horquilla-2026-12-15/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Simulación de Covalente para Belleza Integral 10, de Vicen Díaz: peluquería y estética de la cabeza a los pies en el Barrio del Pilar, centro oficial LPG.">
+<meta name="theme-color" content="#F3F4F2">
+<link rel="icon" href="../marca/vd-2026-12-16/svg/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/LibreCaslonDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/LibreCaslonText-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Afacad-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/novia-suelto-1100.webp" imagesrcset="img/novia-suelto-640.webp 640w, img/novia-suelto-1100.webp 1100w" imagesizes="(max-width: 900px) 100vw, 560px" type="image/webp" fetchpriority="high">
-<!-- Simulación de la web nueva de Belleza Integral 10 (Vicen Díaz), calle de La Bañeza 39, Barrio del Pilar. Covalente, Diseño.
-     Rehecha el 15/12/2026 por la tarde con la marca nueva (la V de Vicen es una horquilla azul: el algo azul de la novia); sistema en ../DESIGN.md,
-     marca en ../marca/horquilla-2026-12-15/. La de esta madrugada (abanico Diez varillas), en casos/versiones-anteriores/vicendiaz-antes-rehacer-2026-12-15-tarde/.
-     El momento: en la portada, la novia tiene el pelo suelto y la horquilla de la marca espera a su lado; se arrastra a su pelo (o se pulsa)
-     y el recogido se abre desde donde cae. Las dos fotos son la misma novia, alineadas por los ojos (../marca/horquilla-2026-12-15/alinear.py).
-     La frase «Me caso el…» pone en fecha toda la página: cinco capítulos con su hoja de calendario (la prueba, la piel, manos y pies, la mañana
-     y el día después), los packs, el resto del año, la cita, el horario y cómo llegar.
+<link rel="preload" as="image" href="img/ci-portada-1024.webp" imagesrcset="img/ci-portada-640.webp 640w, img/ci-portada-768.webp 768w, img/ci-portada-1024.webp 1024w" imagesizes="(max-width: 1000px) 62vw, 620px" type="image/webp" fetchpriority="high">
+<!-- Simulación de la web nueva de Belleza Integral 10 (Vicen Díaz), calle de La Bañeza 39, Barrio del Pilar. Covalente, Diseño, 16/12/2026.
+     Concepto nuevo (la Dirección, 15/12, 21:5x: cambio de concepto radical; fuera la novia y su fecha): DE LA CABEZA A LOS PIES.
+     Belleza integral, al pie de la letra: la portada es una clienta de cuerpo entero en su salón, con los azulejos detrás, y sus cinco partes
+     (cabello, rostro, cuerpo, manos y pies) son la carta de servicios. Al tocar una parte, esa parte de la foto crece hasta su primer plano
+     y la página baja a su parada (View Transitions; sin ellas, el enlace baja sin más). Cada parada lleva en su esquina la clienta en pequeño
+     con su parte encendida. Las novias, al final, en una línea y una foto.
+     Sistema: ../DESIGN.md (apartado de la web del 16/12). Marca: ../marca/vd-2026-12-16/ (las iniciales VD entrelazadas, con la curva de la D cerrada como una alianza; centrada en la cabecera, 16/12).
      Letras: Libre Caslon Display y Libre Caslon Text cursiva (Pablo Impallari), Afacad (Dicotype); SIL OFL 1.1, en fuentes/.
-     Fechas de las etapas (orientativas, del oficio, se dicen como tales). Horario y textos: los de su web (vicendiaz.com, leída tras su robots.txt). -->
+     Fotos: una sola sesión de FLUX.2 (prompts en casos/prompts/paginas/vicendiaz-67879137/fx-ci-*.txt), con la marca de IA en los metadatos;
+     la del salón es la de su web. Textos, horario y precios: los de su web (vicendiaz.com, leída tras su robots.txt). -->
 <style>
 @font-face{font-family:"Libre Caslon Display";src:url("fuentes/LibreCaslonDisplay.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Libre Caslon Text";src:url("fuentes/LibreCaslonText-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -32,209 +33,167 @@
 @font-face{font-family:"Caslon cursiva respaldo";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;size-adjust:104.79%;ascent-override:92.57%;descent-override:24.81%;line-gap-override:0%}
 @font-face{font-family:"Afacad respaldo";src:local("Arial"),local("ArialMT"),local("Helvetica");size-adjust:88.53%;ascent-override:112.95%;descent-override:37.65%;line-gap-override:0%}
 :root{/* sistema: ../DESIGN.md */
-  --azul-50:#EEF2F6;--azul-100:#DCE5EC;--azul-200:#C3D1DE;--azul-300:#A2B6C8;--azul-400:#7E98AF;--azul-500:#5A7B9B;--azul-600:#355F78;--azul-700:#2A4C61;--azul-800:#1D3446;--azul-900:#142030;
+  --azul-50:#EEF2F6;--azul-100:#DCE5EC;--azul-200:#C3D1DE;--azul-400:#7E98AF;--azul-500:#5A7B9B;--azul-600:#355F78;--azul-700:#2A4C61;--azul-800:#1D3446;--azul-900:#142030;
   --e1:8px;--e2:16px;--e3:24px;--e4:40px;--e5:64px;--e6:104px;--e7:152px;
-  --velo:#F3F4F2;--velo-2:#E7EBEC;--tinta:#1E2329;--piedra:#5B626A;--azul:var(--azul-600);--azul-h:var(--azul-700);--azul-c:var(--azul-200);
-  --noche:var(--azul-900);--noche-2:var(--azul-800);--claro-t:#C9CED3;--lado:clamp(20px,5vw,72px);--ancho:1296px;
+  --velo:#F3F4F2;--velo-2:#E7EBEC;--tinta:#1E2329;--piedra:#5B626A;--azul:var(--azul-600);--azul-c:var(--azul-200);--noche:var(--azul-900);--noche-2:var(--azul-800);--claro-t:#C9CED3;
+  --lado:clamp(20px,5vw,72px);--ancho:1296px;--fuera:calc(-1 * max(var(--lado), (100vw - var(--ancho)) / 2));
   --d:"Libre Caslon Display","Caslon respaldo",Georgia,serif;--i:"Libre Caslon Text","Caslon cursiva respaldo",Georgia,serif;--t:"Afacad","Afacad respaldo",system-ui,sans-serif;
-  --sale:cubic-bezier(.16,1,.3,1);--entra:cubic-bezier(.25,1,.5,1)}
+  --sale:cubic-bezier(.16,1,.3,1)}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--velo);color:var(--tinta);font:400 19px/1.55 var(--t);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--velo);color:var(--tinta);font:400 19px/1.55 var(--t);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 ::selection{background:var(--azul-c);color:var(--tinta)}
 img{display:block;max-width:100%;height:auto}
-figure>picture{display:block}
+picture{display:block}
 h1,h2,h3{font-weight:400;margin:0}
 p{margin:0}
+figure{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--azul);outline-offset:3px}
-.noche :focus-visible,.portada :focus-visible,.pie :focus-visible{outline-color:var(--azul-c)}
+.pie :focus-visible{outline-color:var(--azul-c)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ic.lleno{fill:currentColor;stroke:none}
 .envuelve{max-width:calc(var(--ancho) + 2 * var(--lado));margin-inline:auto;padding-inline:var(--lado)}
 .incrustada{scrollbar-width:none}
 .incrustada::-webkit-scrollbar{display:none}
-.justo{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
 
 /* el rótulo de la simulación y la cabecera */
 .rotulo{margin:0;padding:9px var(--lado);background:var(--velo-2);color:var(--tinta);font-size:15px;line-height:1.4;text-align:center;text-wrap:balance}
-.cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.marca{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
-.marca .nom{height:50px;width:auto;margin-bottom:-8px}
-.cab nav{display:flex;gap:34px;font-size:17px;font-weight:500}
+/* el logo, centrado (16/12): el menú a su izquierda y los contactos a su derecha */
+.cab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;min-height:112px;padding-block:10px}
+.marca{grid-column:2;grid-row:1;justify-self:center;display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+.marca .nom{height:88px;width:auto}
+.cab nav{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:30px;font-size:17px;font-weight:500}
 .cab nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:color 120ms}
 .cab nav a:hover{color:var(--azul)}
-.contactos{display:flex;align-items:center;gap:8px}
+.contactos{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:8px}
 .icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-weight:500;font-size:17px;transition:color 120ms}
 .icono-b:hover{color:var(--azul)}
 
 /* la tecla en relieve: sin borde, con canto y sombra; se hunde al pulsarla */
-.tecla{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:4px;font:600 17px/1 var(--t);letter-spacing:.01em;text-decoration:none;
-  color:var(--velo);background:linear-gradient(180deg,#3B6782,#2F566E);box-shadow:0 2px 0 var(--azul-800),0 14px 22px -14px rgba(10,20,30,.7);transition:transform 120ms var(--sale),box-shadow 120ms var(--sale)}
+.tecla{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:10px 28px;border-radius:4px;font:600 18px/1.1 var(--t);text-decoration:none;text-align:left;
+  color:var(--velo);background:linear-gradient(180deg,#3B6782,#2F566E);box-shadow:0 2px 0 var(--azul-800),0 14px 22px -14px rgba(10,20,30,.6);transition:transform 120ms var(--sale),box-shadow 120ms var(--sale)}
 .tecla:hover{background:linear-gradient(180deg,#406F8B,#315A73)}
-.tecla:active{transform:translateY(2px);box-shadow:0 0 0 var(--azul-800),0 6px 12px -8px rgba(10,20,30,.7)}
-.tecla.clara{color:var(--noche);background:linear-gradient(180deg,#FBFBFA,#E6EAED);box-shadow:0 2px 0 #9FAAB5,0 16px 26px -14px rgba(0,0,0,.75)}
-.tecla.clara:hover{background:linear-gradient(180deg,#FFFFFF,#EDF0F2)}
-.tecla.clara:active{box-shadow:0 0 0 #9FAAB5,0 6px 12px -8px rgba(0,0,0,.6)}
-.tecla .ic{width:19px;height:19px}
+.tecla:active{transform:translateY(2px);box-shadow:0 0 0 var(--azul-800),0 6px 12px -8px rgba(10,20,30,.6)}
+.tecla .tx{display:flex;flex-direction:column;gap:3px}
+.tecla small{font:400 15px/1.15 var(--t);color:#DCE5EC}
+/* la acción de cada parada: icono fino con su texto */
+.pedir{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:var(--e4);font:600 18px/1.2 var(--t);color:var(--azul);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color 150ms}
+.pedir:hover{text-decoration-color:currentColor}
+.pedir .ic{width:21px;height:21px}
 
-/* ── Portada: la novia en el centro, la frase a su izquierda y su algo azul al lado ── */
-.portada{position:relative;isolation:isolate;color:var(--velo);background:radial-gradient(80% 110% at 72% 0%,var(--noche-2) 0%,var(--noche) 62%)}
-.portada-in{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding-top:clamp(28px,4vh,48px);padding-bottom:clamp(36px,5vh,64px)}
-.portada .texto{grid-column:1/span 6;grid-row:1;align-self:center;position:relative;z-index:2}
-.novia{grid-column:7/span 5;grid-row:1;position:relative;margin:0;justify-self:center;height:clamp(520px,calc(100svh - 114px - 120px),860px);aspect-ratio:3/4;user-select:none;-webkit-user-select:none}
-.novia .capa,.novia .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.novia .capa{overflow:hidden;box-shadow:0 50px 90px -50px rgba(0,0,0,.9)}
-.novia .recogido{opacity:0}
-.novia.abierta .recogido{opacity:1}
-.novia figcaption{position:absolute;left:0;right:0;top:100%;margin-top:14px;text-align:center;font:italic 400 19px/1.3 var(--i);color:var(--azul-c)}
-.algo-azul{grid-column:12;grid-row:1;align-self:start;justify-self:start;margin-top:clamp(80px,16vh,170px);margin-left:-18px;position:relative;z-index:3}
-.horquilla{display:block;width:116px;height:116px;padding:8px;cursor:grab;touch-action:none;border-radius:4px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:filter 160ms var(--sale)}
-.horquilla svg{display:block;width:100%;height:100%;overflow:visible}
-.horquilla.coge{cursor:grabbing;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}
-.horquilla.va{transition:transform 460ms var(--sale),filter 460ms var(--sale)}
-.horquilla.puesta{filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));cursor:pointer}
-.horquilla.asoma{animation:asoma 900ms var(--sale) 1}
-@keyframes asoma{0%,100%{transform:none}45%{transform:translateX(-22px) rotate(-8deg)}}
-.soltar{grid-column:12;grid-row:1;align-self:start;justify-self:start;margin:calc(clamp(80px,16vh,170px) + 128px) 0 0 -6px;position:relative;z-index:3;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:italic 400 18px/1 var(--i);color:var(--azul-c);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.soltar[hidden]{display:none}
-.no-js .algo-azul,.no-js .novia figcaption{display:none}
-.ante{font:500 17px/1.3 var(--t);color:var(--azul-c);letter-spacing:.015em;margin-bottom:var(--e3)}
-.frase{font:400 clamp(40px,5.3vw,80px)/1.02 var(--d);letter-spacing:-.008em}
-.frase .l1,.frase .l2,.frase .l2 .de-a{display:block}
-.campo{position:relative;display:inline-flex;align-items:baseline;gap:.06em;font-family:var(--i);font-style:italic;color:var(--azul-100);border-radius:3px;white-space:nowrap}
-.campo .chev{width:.3em;height:.3em;align-self:center;margin-top:.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
-.campo select{position:absolute;inset:-.06em -.08em;width:calc(100% + .16em);height:calc(100% + .12em);opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none;border:0}
-.campo:hover{color:#FFFFFF}
-.campo:focus-within{outline:2px solid var(--azul-c);outline-offset:5px}
-.faltan{margin:var(--e3) 0 var(--e4);font-size:clamp(18px,1.5vw,21px);color:var(--claro-t)}
-.faltan b{font:400 1.55em/1 var(--d);color:var(--velo);font-variant-numeric:tabular-nums;padding:0 .08em}
+/* ── Portada: de la cabeza a los pies ── */
+.portada{padding:clamp(8px,2vh,24px) 0 clamp(48px,7vh,88px)}
+.portada-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto auto;grid-template-areas:"a a a a e e e e e e e e" "b b b b e e e e e e e e"}
+.t-a{grid-area:a;align-self:end;padding-bottom:var(--e4)}
+.t-b{grid-area:b;align-self:start}
+.ante{font:500 17px/1.3 var(--t);color:var(--azul);letter-spacing:.01em;margin-bottom:var(--e3)}
+.portada h1{font:400 clamp(44px,5.4vw,80px)/.98 var(--d);letter-spacing:-.012em;text-wrap:balance}
+.portada .lead{font-size:clamp(19px,1.45vw,21px);line-height:1.45;max-width:19em;margin-bottom:var(--e4)}
 
-/* la entrada: una sola, al abrir; el texto ya está desde el principio */
-.vivo .portada .texto>*{animation:sube 900ms var(--sale) both}
-.vivo .portada .texto>:nth-child(2){animation-delay:90ms}
-.vivo .portada .texto>:nth-child(3){animation-delay:180ms}
-.vivo .portada .texto>:nth-child(4){animation-delay:260ms}
-@keyframes sube{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.entero{grid-area:e;justify-self:end;position:relative;--r:.8;--h:clamp(540px,calc(100svh - 170px),860px);--col:clamp(140px,13vw,190px);height:var(--h);width:calc(var(--h) * var(--r) + var(--col) + clamp(48px,4.5vw,72px))}
+.retrato{position:absolute;left:0;top:0;width:calc(var(--h) * var(--r));height:100%;overflow:hidden;background:#E9EAE7;cursor:pointer}
+.retrato img{width:100%;height:100%;object-fit:cover}
+.retrato .velo{position:absolute;inset:0;background:rgba(243,244,242,.6);opacity:0;transition:opacity 260ms var(--sale);pointer-events:none;
+  -webkit-mask:radial-gradient(ellipse 26% 21% at calc(var(--fx,.5) * 100%) calc(var(--fy,.5) * 100%),transparent 55%,#000 100%);mask:radial-gradient(ellipse 26% 21% at calc(var(--fx,.5) * 100%) calc(var(--fy,.5) * 100%),transparent 55%,#000 100%)}
+.entero.foco .velo{opacity:1}
+.zona{position:absolute;left:0;top:0;width:10px;height:10px;pointer-events:none;background-repeat:no-repeat}
+.zona[hidden]{display:none}
+.partes{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.partes li{position:absolute;left:calc(var(--x) * var(--h) * var(--r));right:0;top:calc(var(--y) * var(--h));transform:translateY(-50%)}
+.parte{pointer-events:auto;display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--tinta)}
+.parte .pt{flex:none;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 2px rgba(243,244,242,.85);transition:background 150ms,transform 150ms}
+.parte .linea{flex:1;min-width:24px;height:1px;background:var(--tinta);opacity:.7;transform-origin:left center;transition:opacity 150ms,background 150ms}
+.parte .nom{flex:none;width:var(--col);padding-left:14px;font:italic 400 clamp(22px,2.15vw,31px)/1 var(--i);transition:color 150ms}
+.parte:hover .nom,.parte:focus-visible .nom,.parte.ve .nom{color:var(--azul)}
+.parte:hover .linea,.parte:focus-visible .linea,.parte.ve .linea{background:var(--azul);opacity:1}
+.parte:hover .pt,.parte:focus-visible .pt,.parte.ve .pt{background:var(--azul);transform:scale(1.5)}
+.parte:focus-visible{outline:none}
+.parte:focus-visible .nom{outline:2px solid var(--azul);outline-offset:4px}
+.pista{position:absolute;left:0;top:100%;width:calc(var(--h) * var(--r));margin-top:12px;font:italic 400 18px/1.3 var(--i);color:var(--piedra);text-align:center}
+/* la entrada: una sola, y no esconde nada. Todo está desde el principio; una luz azul recorre cada línea, del cuerpo al nombre, y se apaga */
+.parte .linea{position:relative}
+.parte .linea::after{content:"";position:absolute;left:0;right:0;top:-.5px;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left center;opacity:0}
+.vivo .parte .linea::after{animation:barre 1200ms var(--sale) both;animation-delay:calc(500ms + var(--n) * 110ms)}
+@keyframes barre{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 
-/* ── Las hojas de calendario de cada capítulo ── */
-.cap{padding-block:clamp(88px,12vw,200px)}
-.hoja{display:inline-grid;grid-template-columns:auto auto;justify-content:start;align-items:end;column-gap:14px;margin:0}
-.num{grid-row:1/3;display:inline-block;font:400 clamp(120px,16vw,240px)/.78 var(--d);font-variant-numeric:lining-nums;letter-spacing:-.03em;color:var(--azul);min-width:1ch;text-align:right}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.num{background:linear-gradient(180deg,var(--azul-500) 10%,var(--azul-700) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.04em}.noche .num{background-image:linear-gradient(180deg,var(--azul-100) 10%,var(--azul-400) 90%)}}
-.hoja .mes{font:italic 400 clamp(28px,3vw,44px)/1 var(--i);align-self:end}
-.hoja .sem{font:500 16px/1.2 var(--t);color:var(--piedra);margin-top:8px;align-self:start}
-.hoja .mes,.hoja .sem{grid-column:2}
-.cuando{font:500 16px/1.3 var(--t);color:var(--azul);letter-spacing:.01em;margin-bottom:var(--e2)}
-.cap h2{font:400 clamp(52px,6.6vw,96px)/.98 var(--d);letter-spacing:-.01em}
-.cap .lead{font-size:clamp(19px,1.5vw,22px);line-height:1.5;margin-top:var(--e3);max-width:32em}
-.noche{background:radial-gradient(120% 90% at 85% 0%,var(--noche-2) 0%,var(--noche) 62%);color:var(--velo)}
-.noche .num{color:var(--azul-c)}
-.noche .hoja .sem{color:var(--claro-t)}
-.noche .cuando{color:var(--azul-c)}
-.num.rueda{animation:rueda 520ms var(--sale)}
-@keyframes rueda{0%{transform:translateY(.16em);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+/* la transición de la parte a su primer plano (View Transitions) */
+::view-transition-group(zona){animation-duration:860ms;animation-timing-function:cubic-bezier(.5,0,.15,1)}
+::view-transition-old(zona),::view-transition-new(zona){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:520ms;animation-timing-function:ease-in-out}
 
-/* 1 · La prueba: la hoja y el texto en una fila; la foto de su tocador, a lo ancho */
-.prueba .fila{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
-.prueba .hoja{grid-column:1/span 5;justify-self:start}
-.prueba .txt{grid-column:7/span 6}
-.prueba .lead{max-width:25em}
-.prueba .lead,.pie .ia{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
-.prueba figure{margin:var(--e5) 0 0 auto;width:calc((100% + 24px) / 12 * 10 - 24px)}
-.prueba figure img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 46%}
-.prueba figcaption,.pie-f{font-size:16px;color:var(--piedra);margin-top:10px}
-.prueba figcaption{text-align:right}
+/* ── Las paradas, de la cabeza a los pies ── */
+.parada{padding-block:clamp(88px,10vw,168px)}
+.parada h2{font:400 clamp(56px,7.4vw,112px)/.92 var(--d);letter-spacing:-.012em}
+.serv{font-size:clamp(19px,1.5vw,22px);line-height:1.45;margin-top:var(--e3);max-width:22em;text-wrap:pretty}
+.dato{font:italic 400 clamp(22px,1.9vw,28px)/1.3 var(--i);color:var(--azul);margin-top:var(--e3);max-width:19em;text-wrap:balance}
+.foto{overflow:hidden;background:#E9EAE7}
+.foto picture,.retrato picture{height:100%}
+.foto img{width:100%;height:100%;object-fit:cover}
+/* 1. Cabello: la foto a sangre; el título, sobre la pared blanca de la propia foto */
+.cabello{position:relative;padding:0;margin-top:clamp(24px,4vw,64px)}
+.cabello .ancha{width:100%;aspect-ratio:1920/1072;max-height:94svh}
+.cabello .ancha img{object-position:62% 50%}
+.cabello .txt{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.cabello .caja{pointer-events:auto;max-width:min(30%,400px)}
+.cabello .ancha::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,244,242,.55),rgba(243,244,242,0) 38%);pointer-events:none}
+.cabello .ancha{position:relative}
+/* 2. Rostro: centrado */
+.rostro{text-align:center}
+.rostro .foto{width:min(540px,100%);aspect-ratio:4/5;margin:var(--e5) auto 0}
+.rostro .serv,.rostro .dato{margin-inline:auto}
+/* 3. Cuerpo: la banda a sangre y, debajo, el centro LPG en la única franja de noche de la página */
+.cuerpo{padding-block:0;background:radial-gradient(120% 140% at 85% 0%,var(--noche-2) 0%,var(--noche) 62%);color:var(--velo)}
+.cuerpo .banda{aspect-ratio:16/7;max-height:78svh;width:100%}
+.cuerpo .banda img{object-position:50% 38%}
+.cuerpo .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:var(--e6) clamp(88px,9vw,144px)}
+.cuerpo .cabeza{grid-column:1/span 4}
+.cuerpo .ante{margin:0 0 var(--e2);color:var(--azul-c)}
+.cuerpo :focus-visible{outline-color:var(--azul-c)}
+.cuerpo .lpg{grid-column:6/span 7;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e4);margin:0;align-self:end}
+.lpg div{border-top:1px solid rgba(195,209,222,.35);padding-top:var(--e3)}
+.lpg dt{font:400 clamp(52px,5.4vw,80px)/1 var(--d);color:var(--azul-100);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.lpg dd{margin:var(--e2) 0 0;font-size:19px;line-height:1.4;max-width:15em;color:var(--claro-t)}
+.cuerpo .pie-lpg{grid-column:6/span 7;margin-top:var(--e4)}
+.cuerpo .pie-lpg .serv{margin-top:0;max-width:26em;color:#DCE0E4}
+.cuerpo .pedir{color:var(--azul-c)}
+/* 4. Manos y pies: un díptico a sangre, cada foto con su pie */
+.manos-pies{padding-top:0;padding-bottom:clamp(72px,8vw,128px)}
+.manos-pies .diptico{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.manos-pies .foto{aspect-ratio:1/1}
+.manos-pies .txt{padding:var(--e4) var(--lado) 0}
+.manos-pies article+article .txt{padding-left:clamp(20px,4vw,64px)}
+.manos-pies h2{font-size:clamp(52px,6vw,96px)}
 
-/* 2 · La piel: columna centrada sobre noche, con capitular */
-.piel .col{max-width:680px;margin:0 auto;text-align:center}
-.piel .hoja{margin-bottom:var(--e3)}
-.piel .capitular{margin-top:var(--e3);text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:clamp(18px,1.35vw,20px);line-height:1.6;color:#DCE0E4}
-.piel .capitular::first-letter{float:left;font:400 4.6em/.78 var(--d);color:var(--azul-c);margin:.07em .1em 0 0}
-.lpg{display:grid;grid-template-columns:1fr 1fr;margin:var(--e4) 0 0;text-align:center}
-.lpg div{padding:4px 24px}
-.lpg div+div{border-left:1px solid rgba(195,209,222,.35)}
-.lpg dt{font:italic 400 clamp(26px,2.4vw,34px)/1.1 var(--i);color:var(--azul-c)}
-.lpg dd{margin:10px 0 0;font-size:18px;line-height:1.4;color:#DCE0E4}
-.lpg dd b{display:block;font:400 clamp(40px,3.6vw,52px)/1 var(--d);color:var(--velo);margin-bottom:6px}
-.piel .sello{margin-top:36px;font-size:16px;color:var(--claro-t)}
+/* Novias: la foto grande, a sangre a la izquierda, y una línea */
+.novias{padding-block:clamp(72px,8vw,128px)}
+.novias .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.novias .foto{grid-column:1/span 6;margin-left:var(--fuera);aspect-ratio:920/800}
+.novias .txt{grid-column:8/span 5}
+.novias h2{font:400 clamp(44px,4.6vw,68px)/1 var(--d)}
+.novias p{margin-top:var(--e3);font-size:clamp(19px,1.45vw,21px);line-height:1.5;max-width:22em}
 
-/* 3 · Manos y pies: díptico a sangre */
-.manos{padding-bottom:0}
-.manos .cabeza{text-align:center;margin-bottom:var(--e5)}
-.manos .cabeza .lead{margin-inline:auto}
-.diptico{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.diptico figure{margin:0;position:relative}
-.diptico img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 46%}
-.diptico figcaption{padding:var(--e1) var(--lado) 0;font:italic 400 clamp(19px,1.6vw,24px)/1.2 var(--i);color:var(--piedra)}
-.diptico figure+figure figcaption{text-align:right}
-
-/* 4 · La mañana: la hoja enorme detrás de la foto del recogido */
-.manana{text-align:center;overflow:hidden}
-.manana .hoja{display:inline-grid;position:relative;z-index:0;align-items:start}
-.manana .num{font-size:clamp(170px,28vw,420px)}
-.manana .hoja .mes{margin-top:.55em;font-size:clamp(30px,3.2vw,48px);color:var(--azul-c)}
-.mono{position:relative;z-index:1;width:min(560px,100%);margin:calc(clamp(170px,28vw,420px) * -.22) auto 0;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.mono img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
-.manana .txt{max-width:600px;margin:48px auto 0}
-.manana .lead{margin-inline:auto;color:#DCE0E4}
-
-/* 5 · El día después: solo letra */
-/* El día después: el ramo a sangre a la izquierda y la hoja con el texto a su lado */
-.despues-c{padding-block:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:var(--velo)}
-.despues-c .ramo{margin:0;align-self:stretch;min-height:clamp(480px,48vw,760px)}
-.despues-c .ramo picture{height:100%}
-.despues-c .ramo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.despues-c .txt{padding:clamp(64px,8vw,120px) var(--lado) clamp(64px,8vw,120px) clamp(40px,6vw,104px);max-width:640px}
-.despues-c .lead{max-width:24em}
-.nota{margin-top:var(--e3);font-size:16px;color:var(--piedra)}
-
-/* Packs: para la novia y para su madre. Sin tabla, sin tachados y sin cajas */
-.packs{background:var(--azul-50);text-align:center}
-.packs h2{max-width:12em;margin-inline:auto;text-wrap:balance}
-.dos{display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:var(--e5) auto 0}
-.pack{padding:0 var(--e4)}
-.pack+.pack{border-left:1px solid var(--azul-200)}
-.pack h3{font:italic 400 clamp(26px,2.5vw,34px)/1.1 var(--i);color:var(--azul)}
-.precio{font:400 clamp(60px,6vw,88px)/1 var(--d);margin-top:var(--e2);font-variant-numeric:lining-nums}
-.incluye{margin:var(--e2) auto 0;max-width:22em;font-size:18px;line-height:1.5;color:#3C434A;text-wrap:balance}
-.mas{margin-top:var(--e4);font-size:18px}
-.packs .acciones{margin-top:var(--e4)}
-.humano{max-width:30em;margin:var(--e3) auto 0;font-size:clamp(19px,1.5vw,21px);line-height:1.5;color:#DCE0E4;text-wrap:balance}
-
-/* El resto del año: dos fotos escalonadas y cuatro entradas */
-.ano{border-top:1px solid #D9DEE0}
-.ano h2{font:400 clamp(48px,6vw,88px)/1 var(--d);text-wrap:balance;max-width:12em}
-.ano .rejilla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);margin-top:var(--e5)}
-.ano .a{grid-column:1/span 6}
-.ano .b{grid-column:8/span 5;margin-top:var(--e7)}
-.ano figure{margin:0}
-.ano .a img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%}
-.ano .b img{aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;width:100%}
-.serv{margin-top:var(--e3)}
-.serv h3{font:400 clamp(30px,2.6vw,40px)/1.05 var(--d)}
-.serv p{margin-top:8px;font-size:18px;line-height:1.5;color:#3C434A;max-width:30em}
-.ano .c{grid-column:1/span 5;margin-top:var(--e5)}
-.ano .d{grid-column:8/span 5;margin-top:var(--e5)}
-
-/* La cita */
-.cita{text-align:center}
-.cita h2{font:400 clamp(52px,6.6vw,96px)/.98 var(--d)}
-.opciones{border:0;margin:var(--e3) auto var(--e4);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px}
-.opciones legend{padding:0;margin:0 auto 10px;font-size:16px;color:var(--claro-t)}
+/* La cita, con su salón de verdad */
+.cita{text-align:center;padding-block:0 clamp(88px,10vw,152px)}
+.salon{width:min(1062px,100%);margin:0 auto}
+.salon .foto{aspect-ratio:3/2}
+.salon figcaption{margin-top:10px;font-size:16px;color:var(--piedra);text-align:right}
+.cita h2{font:400 clamp(52px,6.4vw,96px)/.98 var(--d);margin-top:var(--e6)}
+.opciones{border:0;margin:var(--e4) auto var(--e4);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;max-width:900px}
+.opciones legend{padding:0;margin:0 auto 10px;font-size:16px;color:var(--piedra)}
 .opciones label{display:flex;align-items:center;gap:12px;min-height:48px;font-size:20px;cursor:pointer}
-.opciones input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--velo);background:transparent;display:grid;place-items:center;flex:none;cursor:pointer}
-.opciones input::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--azul-c);transform:scale(0);transition:transform 180ms var(--sale)}
-.opciones input:checked{border-color:var(--azul-c)}
+.opciones input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--tinta);background:transparent;display:grid;place-items:center;flex:none;cursor:pointer}
+.opciones input::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--azul);transform:scale(0);transition:transform 180ms var(--sale)}
+.opciones input:checked{border-color:var(--azul)}
 .opciones input:checked::after{transform:scale(1)}
-.tels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 var(--e3);margin-top:var(--e3);color:var(--claro-t);font-size:17px}
-.tels button{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--velo)}
+.tels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 var(--e3);margin-top:var(--e3);color:var(--piedra);font-size:17px}
+.tels button{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--tinta)}
 
 /* Horario y cómo llegar, juntos */
-.practico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);row-gap:var(--e5)}
+.practico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e3);row-gap:var(--e5);padding-block:clamp(88px,9vw,144px);border-top:1px solid #D9DEE0}
 .practico .hor{grid-column:1/span 5}
 .practico .llegar{grid-column:7/span 6}
 .practico h2{font:400 clamp(44px,4.6vw,68px)/1 var(--d)}
@@ -266,8 +225,9 @@ body:not(.no-js) .sin-js{display:none}
 .plano .calles polyline{fill:none;stroke:#FBFBFA;stroke-linecap:round;stroke-linejoin:round}
 .plano text{font-family:var(--t);font-size:23px;font-weight:600;fill:#4E5359}
 .plano .parque{font-family:var(--d);font-weight:400;fill:#4A6252;font-size:25px}
-.plano .camino{fill:none;stroke:var(--azul);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-.plano .camino.ve{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1000ms var(--sale)}
+.plano .camino{fill:none;stroke:var(--azul);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.vivo .plano .camino{stroke-dashoffset:1;opacity:0}
+.vivo .plano .camino.ve{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1000ms var(--sale)}
 .plano .late{fill:none;stroke:var(--azul);stroke-width:2;transform-box:fill-box;transform-origin:center}
 .plano .puerta.late-ya .late{animation:late 1600ms var(--sale) 2}
 @keyframes late{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
@@ -284,7 +244,7 @@ body:not(.no-js) .sin-js{display:none}
 .pie{background:var(--noche);color:var(--claro-t);padding-block:var(--e4);font-size:16px}
 .pie .envuelve{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
 .marca-pie{display:flex;align-items:center}
-.marca-pie .nom{height:44px;width:auto}
+.marca-pie .nom{height:92px;width:auto}
 .pie .redes{display:flex;gap:6px}
 .pie .redes button{min-width:44px;min-height:44px;display:inline-grid;place-items:center;color:var(--velo)}
 .pie .legal button{text-decoration:underline;text-underline-offset:3px;min-height:44px;color:var(--velo)}
@@ -294,67 +254,68 @@ body:not(.no-js) .sin-js{display:none}
   border-radius:4px;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity 220ms var(--sale),transform 220ms var(--sale);z-index:20}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
+/* al bajar, cada foto se acerca un poco, como una cámara (solo acompaña: sin esto, la foto está igual) */
 @supports (animation-timeline: view()){
-  .vivo .cap .hoja{animation:deriva linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  @keyframes deriva{from{transform:translateY(28px)}to{transform:translateY(-28px)}}
+  .vivo .parada .foto img{animation:acerca linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  @keyframes acerca{from{transform:scale(1.07)}to{transform:none}}
 }
-@media (max-width:1100px){
+@media (max-width:1180px){
   .cab nav{display:none}
-  .portada .texto{grid-column:1/span 6}
-  .novia{grid-column:7/span 5}
+  /* sin el menú, los dos contactos a los lados del logo, para que quede en medio */
+  .contactos{display:contents}
+  .contactos>.icono-b:first-child{grid-column:1;grid-row:1;justify-self:start}
+  .contactos>.icono-b:last-child{grid-column:3;grid-row:1;justify-self:end}
 }
-@media (max-width:900px){
-  .icono-b span{display:none}
-  .despues-c{display:block}
-  .despues-c .ramo{min-height:0}
-  .despues-c .ramo img{aspect-ratio:1}
-  .despues-c .txt{padding:64px var(--lado) 88px}
-  .portada-in{display:flex;flex-direction:column;padding:0 0 56px}
-  .novia{order:1;width:100%;height:auto;aspect-ratio:4/5;justify-self:stretch}
-  .novia .capa,.novia .capa img{object-position:50% 22%}
-  .novia .capa{box-shadow:none}
-  .novia{margin-bottom:44px}
-  .novia figcaption{margin-top:10px;padding-inline:var(--lado);text-align:left;font-size:18px}
-  .algo-azul{position:absolute;right:10px;top:calc(100vw * 1.25 * .58);margin:0}
-  .soltar{order:1;align-self:flex-start;margin:2px var(--lado) 0}
-  .portada .texto{order:2;padding:28px var(--lado) 0}
-  /* sobre la bata clara, la horquilla en azul novia; en el pelo, otra vez clara */
-  .horquilla:not(.puesta) stop:first-child{stop-color:var(--azul)}
-  .horquilla:not(.puesta) stop:last-child{stop-color:var(--noche)}
-  .prueba .fila{display:block}
-  .prueba .txt{margin-top:28px}
-  .prueba figure{margin-top:40px;margin-inline:calc(var(--lado) * -1);width:auto}
-  .prueba figure img{aspect-ratio:4/3}
-  .prueba figcaption{padding-inline:var(--lado)}
+@media (max-width:1000px){
+  .portada-in{grid-template-columns:1fr;grid-template-areas:"a" "e" "b"}
+  .t-a{padding-bottom:var(--e4)}
+  .entero{justify-self:start;--h:min(calc((100vw - 2 * var(--lado)) * .64 / var(--r)),860px);--col:clamp(110px,26vw,212px);width:100%;margin-bottom:56px}
+  .t-b{padding-top:var(--e3)}
+  .portada .lead{margin-bottom:var(--e3)}
+  .cuerpo .in,.novias .in{display:block}
+  .novias .foto{margin-inline:calc(var(--lado) * -1)}
+  .novias .txt{padding-top:var(--e4)}
+  .cabello{padding-bottom:88px}
+  .cabello .ancha{aspect-ratio:4/3;max-height:none}
+  .cabello .ancha img{object-position:74% 50%}
+  .cabello .ancha::after{display:none}
+  .cabello .txt{position:static;display:block;padding-top:var(--e5)}
+  .cabello .caja{max-width:none}
+  .cuerpo .lpg{margin-top:var(--e5)}
   .practico{display:block}
   .practico .llegar{margin-top:var(--e6)}
-  .ano .rejilla{display:block}
-  .ano .b{margin-top:var(--e5);margin-left:22%}
-  .ano .c,.ano .d{margin-top:var(--e4)}
 }
-@media (max-width:600px){
+@media (max-width:700px){
   body{font-size:17px}
   .rotulo{font-size:14px;min-height:calc(2 * 1.4em + 18px)}
-  .cab{min-height:60px}
-  .marca .nom{height:40px;margin-bottom:-6px}
-  .horquilla{width:88px;height:88px}
-    .frase{font-size:clamp(34px,10vw,44px);line-height:1.08}
-  .frase .l2 .de-a{display:block}
-  .faltan{margin:14px 0 22px}
-  .cap{padding-block:80px}
-  .num{font-size:120px}
-  .lpg{grid-template-columns:1fr}
-  .dos{grid-template-columns:1fr;margin-top:var(--e4)}
-  .pack{padding:var(--e3) 0}
-  .pack+.pack{border-left:0;border-top:1px solid var(--azul-200)}
-  .lpg div{padding:18px 0}
-  .lpg div+div{border-left:0;border-top:1px solid rgba(195,209,222,.35)}
-  .manos .cabeza{margin-bottom:40px}
-  .manana .num{font-size:180px}
-  .mono{margin-top:-22px}
-  .manana .hoja .mes{margin-top:.3em}
-  .ano .b{margin-left:0}
-  .opciones{display:grid;justify-content:center;text-align:left;gap:0}
+  .cab{min-height:84px;gap:8px;padding-block:6px}
+  .marca .nom{height:70px}
+  .icono-b span{display:none}
+  .ante{margin-bottom:14px;font-size:16px}
+  .portada h1{font-size:clamp(38px,11vw,46px);line-height:1.02}
+  .t-a{padding-bottom:var(--e3)}
+  .entero{--h:calc((100vw - 2 * var(--lado)) * .64 / var(--r));--col:clamp(96px,27vw,140px);margin-bottom:48px}
+  .parte .nom{font-size:21px;padding-left:10px}
+  .pista{font-size:16px;text-align:left}
+  .tecla{width:100%}
+  .parada{padding-block:80px}
+  .cabello,.cuerpo{padding-top:0}
+  .parada h2{font-size:clamp(52px,15vw,64px)}
+  .rostro .foto{margin-top:var(--e4)}
+  .manos-pies .diptico{grid-template-columns:1fr;gap:0}
+  .manos-pies article+article{margin-top:var(--e6)}
+  .manos-pies .txt,.manos-pies article+article .txt{padding:var(--e4) var(--lado) 0}
+  .cuerpo .banda{aspect-ratio:4/3}
+  .cuerpo .in{padding-top:var(--e5)}
+  .lpg{column-gap:var(--e3)}
+  .lpg dt{font-size:44px}
+  .lpg dd{font-size:17px}
+  .novias h2{font-size:40px}
+  .novias p{font-size:17px}
+  .salon{margin-inline:calc(var(--lado) * -1);width:auto}
+  .salon figcaption{padding-inline:var(--lado);text-align:left}
+  .cita h2{margin-top:var(--e5)}
+  .opciones{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;text-align:left;gap:0 16px;max-width:340px}
   .semana{grid-template-columns:36px repeat(7,minmax(0,1fr));column-gap:5px}
   .escala,.dcol{height:240px}
   .dia{grid-template-rows:240px auto}
@@ -365,20 +326,21 @@ body:not(.no-js) .sin-js{display:none}
   .pie .envuelve{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
-  .vivo .portada .texto>*,.vivo .cap .hoja,.horquilla.asoma{animation:none}
-  .horquilla.va{transition:none}
-  .num.rueda{animation:none}
-  .plano .camino.ve{transition:none}
+  .vivo .parte .linea::after,.vivo .parada .foto img{animation:none}
+  .retrato .velo{transition:none}
+  .vivo .plano .camino{opacity:1;stroke-dashoffset:0}
+  .vivo .plano .camino.ve{transition:none}
 }
 </style>
 </head>
 <body class="no-js">
-<aside aria-label="Aviso"><p class="rotulo" id="rotulo">Simulación de Covalente para Belleza Integral 10.</p></aside>
+<aside aria-label="Aviso"><p class="rotulo">Simulación de Covalente para Belleza Integral 10. Las personas están creadas con IA.</p></aside>
 <header class="envuelve cab">
-  <a class="marca" href="#arriba" aria-label="Vicen Díaz, belleza integral, al principio"><img class="nom" src="../marca/horquilla-2026-12-15/nombre.svg" alt="" width="516" height="126"></a>
+  <a class="marca" href="#arriba" aria-label="Vicen Díaz, belleza integral, al principio"><picture><source media="(max-width: 700px)" srcset="../marca/vd-2026-12-16/svg/cabecera-movil.svg" width="994" height="410"><img class="nom" src="../marca/vd-2026-12-16/svg/cabecera.svg" alt="" width="747" height="456"></picture></a>
   <nav aria-label="Secciones">
+    <a href="#cabello">Servicios</a>
+    <a href="#cuerpo">LPG</a>
     <a href="#novias">Novias</a>
-    <a href="#servicios">Servicios</a>
     <a href="#horario">Horario</a>
     <a href="#llegar">Cómo llegar</a>
   </nav>
@@ -391,142 +353,124 @@ body:not(.no-js) .sin-js{display:none}
 <main id="arriba">
 <section class="portada" aria-labelledby="t-portada">
   <div class="envuelve portada-in">
-  <div class="texto">
-    <p class="ante">Novias en el Barrio del Pilar</p>
-    <h1 class="frase" id="t-portada"><span class="l1">Me caso el <span id="f-sem">sábado</span></span>
-      <span class="l2"><span class="campo"><span id="v-d" aria-hidden="true">12</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg><select id="s-d" aria-label="Día de su boda"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select></span> de <span class="campo"><span id="v-m" aria-hidden="true">junio</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg><select id="s-m" aria-label="Mes de su boda"><option value="0">enero</option><option value="1">febrero</option><option value="2">marzo</option><option value="3">abril</option><option value="4">mayo</option><option value="5" selected>junio</option><option value="6">julio</option><option value="7">agosto</option><option value="8">septiembre</option><option value="9">octubre</option><option value="10">noviembre</option><option value="11">diciembre</option></select></span> <span class="de-a">de <span class="campo"><span id="v-a" aria-hidden="true">2027</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg><select id="s-a" aria-label="Año de su boda"><option>2026</option><option selected>2027</option><option>2028</option><option>2029</option></select></span></span></span></h1>
-    <p class="faltan" aria-live="polite"><span id="faltan-a">Faltan</span> <b id="faltan">179</b> <span id="faltan-t">días para su boda.</span></p>
-    <p><button class="tecla clara" type="button" id="pedir-prueba"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir su prueba</button></p>
-  </div>
-  <figure class="novia" id="novia">
-    <picture class="capa suelto"><source type="image/webp" srcset="img/novia-suelto-640.webp 640w, img/novia-suelto-1100.webp 1100w" sizes="(max-width: 900px) 100vw, 560px"><img src="img/novia-suelto-1100.jpg" width="1100" height="1467" alt="Una novia sonríe en el tocador, con el pelo suelto, mientras la peinan" fetchpriority="high" data-ia="persona"></picture>
-    <picture class="capa recogido" aria-hidden="true"><source type="image/webp" data-srcset="img/novia-recogido-640.webp 640w, img/novia-recogido-1100.webp 1100w" sizes="(max-width: 900px) 100vw, 560px"><img data-src="img/novia-recogido-1100.jpg" width="1100" height="1467" alt="La misma novia, ya con el recogido, sonríe mientras le ponen la última horquilla" fetchpriority="low" data-ia="persona"></picture>
-    <figcaption id="h-ayuda" aria-live="polite">Su algo azul: arrastre la horquilla a su pelo.</figcaption>
-  </figure>
-  <div class="algo-azul">
-    <button class="horquilla" id="horquilla" type="button" aria-pressed="false" aria-label="Ponerle la horquilla a la novia"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 179 180" aria-hidden="true" focusable="false"><defs><linearGradient id="hq-portada" gradientUnits="userSpaceOnUse" x1="0" y1="14.00" x2="0" y2="166.30"><stop offset="0" stop-color="#C3D1DE"/><stop offset="1" stop-color="#7E98AF"/></linearGradient></defs><path d="M20.20,20.82 L21.21,23.60 L21.86,26.55 L22.34,29.58 L22.88,32.57 L23.76,35.42 L25.19,38.01 L27.27,40.31 L29.96,42.33 L32.99,44.20 L35.75,46.19 L38.00,48.42 L39.58,50.94 L40.44,53.79 L40.63,56.95 L40.31,60.34 L39.71,63.85 L39.12,67.36 L38.80,70.75 L38.99,73.90 L39.85,76.76 L41.43,79.28 L43.68,81.51 L46.44,83.50 L49.47,85.36 L52.51,87.23 L55.26,89.22 L57.51,91.44 L59.09,93.97 L59.95,96.82 L60.14,99.98 L59.82,103.37 L59.23,106.88 L58.63,110.39 L58.31,113.78 L58.50,116.93 L59.55,119.70 L61.46,122.08 L63.86,124.23 L66.46,126.30 L68.98,128.39 L71.22,130.62 L73.04,133.04 L74.40,135.66 L75.38,138.46 L76.14,141.36 L76.84,144.29 L77.67,147.15 L78.74,149.91" fill="none" stroke="url(#hq-portada)" stroke-width="12.40" stroke-linecap="round" stroke-linejoin="round"/><path d="M78.74,149.91 Q84.97,166.33 91.20,149.91" fill="none" stroke="url(#hq-portada)" stroke-width="12.40" stroke-linecap="round" stroke-linejoin="round"/><path d="M91.20,149.91 L158.80,20.82" fill="none" stroke="url(#hq-portada)" stroke-width="12.40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.20" cy="20.82" r="7.69" fill="url(#hq-portada)"/><circle cx="158.80" cy="20.82" r="7.69" fill="url(#hq-portada)"/></svg></button>
-  </div>
-  <button class="soltar" id="soltar" type="button" hidden>Soltar el pelo</button>
-  </div>
-</section>
-
-<section class="cap prueba envuelve" id="novias" aria-labelledby="t-prueba">
-  <div class="fila">
-    <p class="hoja" data-k="prueba"><b class="num">17</b><span class="mes">abril</span><span class="sem">sábado</span></p>
-    <div class="txt">
-      <p class="cuando">Con la última prueba de su vestido</p>
-      <h2 id="t-prueba">La prueba</h2>
-      <p class="lead">Maquillaje y peinado, en sintonía.</p>
+    <div class="t-a">
+      <p class="ante">Belleza Integral 10, en el Barrio del Pilar</p>
+      <h1 id="t-portada">De la cabeza a los pies</h1>
+    </div>
+    <div class="entero" id="entero">
+      <figure class="retrato" id="retrato">
+        <picture><source type="image/webp" srcset="img/ci-portada-640.webp 640w, img/ci-portada-768.webp 768w, img/ci-portada-1024.webp 1024w" sizes="(max-width: 1000px) 62vw, 620px"><img src="img/ci-portada-1024.jpg" width="1024" height="1280" alt="Una clienta de unos cuarenta años, de pie en el salón, con jersey camel y pantalón claro, sonríe con una mano en el pelo; detrás, los azulejos, el espejo ondulado y el tocador" fetchpriority="high"></picture>
+        <span class="velo" aria-hidden="true"></span>
+        <span class="zona" id="zona" aria-hidden="true" hidden></span>
+      </figure>
+      <ul class="partes" aria-label="Elija por dónde empezar">
+        <li style="--x:.5;--y:.115;--n:0"><a class="parte" href="#cabello" data-p="cabello"><span class="pt" aria-hidden="true"></span><span class="linea" aria-hidden="true"></span><span class="nom">Cabello</span></a></li>
+        <li style="--x:.535;--y:.21;--n:1"><a class="parte" href="#rostro" data-p="rostro"><span class="pt" aria-hidden="true"></span><span class="linea" aria-hidden="true"></span><span class="nom">Rostro</span></a></li>
+        <li style="--x:.52;--y:.38;--n:2"><a class="parte" href="#cuerpo" data-p="cuerpo"><span class="pt" aria-hidden="true"></span><span class="linea" aria-hidden="true"></span><span class="nom">Cuerpo</span></a></li>
+        <li style="--x:.38;--y:.575;--n:3"><a class="parte" href="#manos" data-p="manos"><span class="pt" aria-hidden="true"></span><span class="linea" aria-hidden="true"></span><span class="nom">Manos</span></a></li>
+        <li style="--x:.545;--y:.94;--n:4"><a class="parte" href="#pies" data-p="pies"><span class="pt" aria-hidden="true"></span><span class="linea" aria-hidden="true"></span><span class="nom">Pies</span></a></li>
+      </ul>
+      <p class="pista" aria-hidden="true">Toque por dónde empezar.</p>
+    </div>
+    <div class="t-b">
+      <p class="lead">Peluquería y estética todo el año, y centro oficial LPG.</p>
+      <p><button class="tecla" type="button" data-cita="general"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="tx"><b>Pedir cita</b><small>por WhatsApp, en dos toques</small></span></button></p>
     </div>
   </div>
-  <figure><picture><source type="image/webp" srcset="img/salon-e.webp"><img src="img/salon-e.jpg" width="1062" height="709" loading="lazy" alt="El tocador del salón, en la calle de La Bañeza 39: el espejo ondulado sobre los azulejos, la cajonera blanca, la silla y la vitrina de esmaltes"></picture><figcaption>Su tocador, en la calle de La Bañeza 39.</figcaption></figure>
 </section>
 
-<section class="cap piel noche" aria-labelledby="t-piel">
-  <div class="col envuelve">
-    <p class="hoja" data-k="piel"><b class="num">1</b><span class="mes">mayo</span><span class="sem">sábado</span></p>
-    <p class="cuando">Desde seis semanas antes</p>
-    <h2 id="t-piel">La piel</h2>
-    <p class="capitular">Primero se trata la piel, y así el maquillaje dura toda la jornada. Con endermologie LPG, facial y corporal, 100 % natural y no invasiva.</p>
+<section class="parada cabello" id="cabello" aria-labelledby="t-cabello">
+  <figure class="foto ancha" data-zona><picture><source type="image/webp" srcset="img/ci-cabello-960.webp 960w, img/ci-cabello-1920.webp 1920w" sizes="100vw"><img src="img/ci-cabello-1920.jpg" width="1920" height="1072" loading="lazy" alt="La clienta, con la capa de peluquería, sonríe mientras la peluquera le trabaja el color con el pincel"></picture></figure>
+  <div class="envuelve txt">
+    <div class="caja">
+      <h2 id="t-cabello">Cabello</h2>
+      <p class="serv">Corte, color, mechas, balayage, babylights y recogidos.</p>
+      <button class="pedir" type="button" data-cita="cabello"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita de peluquería</button>
+    </div>
+  </div>
+</section>
+
+<section class="parada rostro" id="rostro" aria-labelledby="t-rostro">
+  <div class="envuelve">
+    <h2 id="t-rostro">Rostro</h2>
+    <figure class="foto" data-zona><picture><source type="image/webp" srcset="img/ci-rostro-640.webp 640w, img/ci-rostro-1024.webp 1024w" sizes="(max-width: 600px) 100vw, 540px"><img src="img/ci-rostro-1024.jpg" width="1024" height="1280" loading="lazy" alt="La clienta sonríe a cámara mientras la maquilladora le pasa una brocha por el pómulo"></picture></figure>
+    <p class="serv">Tratamientos faciales, cejas con hilo, lifting de pestañas y maquillaje.</p>
+    <p class="dato">Primero se trata la piel, y así el maquillaje dura toda la jornada.</p>
+    <button class="pedir" type="button" data-cita="rostro"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita de estética</button>
+  </div>
+</section>
+
+<section class="parada cuerpo" id="cuerpo" aria-labelledby="t-cuerpo">
+  <figure class="foto banda" data-zona><picture><source type="image/webp" srcset="img/ci-cuerpo-960.webp 960w, img/ci-cuerpo-1536.webp 1536w" sizes="100vw"><img src="img/ci-cuerpo-1536.jpg" width="1536" height="896" loading="lazy" alt="Tumbada en la camilla y tapada con una toalla, la clienta se vuelve sonriendo mientras la terapeuta le trabaja los hombros"></picture></figure>
+  <div class="envuelve in">
+    <div class="cabeza">
+      <p class="ante">Centro oficial LPG</p>
+      <h2 id="t-cuerpo">Cuerpo</h2>
+    </div>
     <dl class="lpg">
-      <div><dt>Facial</dt><dd><b>45 min</b>una sesión por semana</dd></div>
-      <div><dt>Corporal</dt><dd><b>1 h</b>dos o tres sesiones por semana</dd></div>
+      <div><dt>45 min</dt><dd>Endermologie facial, una sesión por semana.</dd></div>
+      <div><dt>1 h</dt><dd>Corporal, dos o tres sesiones por semana.</dd></div>
     </dl>
+    <div class="pie-lpg">
+      <p class="serv">100 % natural y no invasiva. Y tratamientos corporales, depilación y masajes.</p>
+      <button class="pedir" type="button" data-cita="cuerpo"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita para LPG</button>
+    </div>
   </div>
 </section>
 
-<section class="cap manos" aria-labelledby="t-manos">
-  <div class="cabeza envuelve">
-    <p class="hoja" data-k="manos"><b class="num">11</b><span class="mes">junio</span><span class="sem">viernes</span></p>
-    <p class="cuando" style="margin-top:var(--e3)">La víspera</p>
-    <h2 id="t-manos">Manos y pies</h2>
-    <p class="lead">Manicura y pedicura spa, con barros y aceites esenciales.</p>
-  </div>
+<section class="parada manos-pies" aria-label="Manos y pies">
   <div class="diptico">
-    <figure><picture><source type="image/webp" srcset="img/manicura-e.webp"><img src="img/manicura-e.jpg" width="707" height="1024" loading="lazy" alt="Unas manos con manicura francesa sobre unas hojas"></picture><figcaption>Francesa</figcaption></figure>
-    <figure><picture><source type="image/webp" srcset="img/pedicura-e.webp"><img src="img/pedicura-e.jpg" width="1200" height="900" loading="lazy" alt="Unos pies con pedicura francesa sobre fondo claro" style="object-position:62% 50%"></picture><figcaption>Pedicura spa</figcaption></figure>
+    <article id="manos" aria-labelledby="t-manos">
+      <figure class="foto" data-zona><picture><source type="image/webp" srcset="img/ci-manos-640.webp 640w, img/ci-manos-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 50vw"><img src="img/ci-manos-1024.jpg" width="1024" height="1024" loading="lazy" alt="La mano de la clienta, con semipermanente azul claro y un anillo fino, sobre una toalla doblada en el tocador"></picture></figure>
+      <div class="txt">
+        <h2 id="t-manos">Manos</h2>
+        <p class="serv">Manicura, semipermanente Faby, esculpidas y gel.</p>
+        <button class="pedir" type="button" data-cita="manos"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita de manicura</button>
+      </div>
+    </article>
+    <article id="pies" aria-labelledby="t-pies">
+      <figure class="foto" data-zona><picture><source type="image/webp" srcset="img/ci-pies-640.webp 640w, img/ci-pies-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 50vw"><img src="img/ci-pies-1024.jpg" width="1024" height="1024" loading="lazy" alt="Los pies de la clienta sobre una toalla blanca, junto a un cuenco con agua y eucalipto, con el bajo del pantalón remangado"></picture></figure>
+      <div class="txt">
+        <h2 id="t-pies">Pies</h2>
+        <p class="serv">Pedicura spa, con barros y aceites esenciales.</p>
+        <button class="pedir" type="button" data-cita="pies"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita de pedicura</button>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="cap manana noche" aria-labelledby="t-manana">
-  <div class="envuelve">
-    <p class="hoja" data-k="manana"><b class="num">12</b><span class="mes">junio</span><span class="sem">sábado</span></p>
-    <figure class="mono" style="margin-bottom:0"><picture><source type="image/webp" srcset="img/manana-recogido-900.webp"><img src="img/manana-recogido-900.jpg" width="900" height="1125" loading="lazy" alt="Unas manos sujetan con una horquilla un recogido bajo, visto por detrás" data-ia="persona"></picture></figure>
+<section class="novias" id="novias" aria-labelledby="t-novias">
+  <div class="envuelve in">
+    <figure class="foto"><picture><source type="image/webp" srcset="img/ci-novia-640.webp 640w, img/ci-novia-920.webp 920w" sizes="(max-width: 1000px) 100vw, 50vw"><img src="img/ci-novia-920.jpg" width="920" height="800" loading="lazy" alt="Una novia con velo se ríe en el salón mientras la peluquera le pone la última horquilla del recogido"></picture></figure>
     <div class="txt">
-      <p class="cuando">El gran día</p>
-      <h2 id="t-manana">La mañana</h2>
-      <p class="lead">Peinado y maquillaje, en el salón o a domicilio.</p>
+      <h2 id="t-novias">Y para su boda</h2>
+      <p>Prueba, peinado y maquillaje del día, también a domicilio. Pack Novia, 390 €; Pack Madrina, 235 €.</p>
+      <button class="pedir" type="button" data-cita="novia"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir su prueba</button>
     </div>
   </div>
 </section>
 
-<section class="cap despues-c" aria-labelledby="t-despues">
-  <figure class="ramo"><picture><source type="image/webp" srcset="img/ramo-1024.webp"><img src="img/ramo-1024.jpg" width="1024" height="1024" loading="lazy" alt="Un ramo de rosas blancas y eucalipto, atado con una cinta azul, sobre un mantel de lino"></picture></figure>
-  <div class="txt">
-    <p class="hoja" data-k="despues"><b class="num">13</b><span class="mes">junio</span><span class="sem">domingo</span></p>
-    <p class="cuando" style="margin-top:var(--e3)">Al día siguiente</p>
-    <h2 id="t-despues">El día después</h2>
-    <p class="lead">El peinado aguanta toda la ceremonia, la fiesta y el día siguiente.</p>
-    <p class="nota">Fechas orientativas: la prueba se cuadra con la de su vestido.</p>
-  </div>
-</section>
-
-<section class="cap packs" id="packs" aria-labelledby="t-packs">
+<section class="cita" id="cita" aria-labelledby="t-cita">
   <div class="envuelve">
-    <h2 id="t-packs">Para la novia y para su madre</h2>
-    <div class="dos">
-      <div class="pack">
-        <h3>Pack Novia</h3>
-        <p class="precio">390 €</p>
-        <p class="incluye">Prueba y día de maquillaje y peinado, cutis, facial, peeling, depilación, manos y pies.</p>
-      </div>
-      <div class="pack">
-        <h3>Pack Madrina</h3>
-        <p class="precio">235 €</p>
-        <p class="incluye">Prueba y día de peinado, maquillaje, cutis, lifting, manos y pies.</p>
-      </div>
-    </div>
-    <p class="mas">Novio, 115 €. Acompañante, 110 €. También a domicilio.</p>
-    <p class="acciones"><button class="tecla" type="button" id="pedir-prueba-2"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir su prueba</button></p>
-  </div>
-</section>
-
-<section class="cap ano envuelve" id="servicios" aria-labelledby="t-ano">
-  <h2 id="t-ano">Todo el año, de la cabeza a los pies</h2>
-  <div class="rejilla">
-    <div class="a">
-      <figure><picture><source type="image/webp" srcset="img/cabello-r-e.webp"><img src="img/cabello-r-e.jpg" width="602" height="682" loading="lazy" alt="Una melena rubia con ondas suaves, vista de lado"></picture></figure>
-      <div class="serv"><h3>Peluquería</h3><p>Corte, color, mechas, balayage, babylights y recogidos.</p></div>
-    </div>
-    <div class="b">
-      <figure><picture><source type="image/webp" srcset="img/manicura-color-e.webp"><img src="img/manicura-color-e.jpg" width="1134" height="1575" loading="lazy" alt="Unas manos con las uñas en varios azules sobre unas hortensias"></picture></figure>
-      <div class="serv"><h3>Uñas</h3><p>Semipermanente Faby, esculpidas, gel y pedicura spa.</p></div>
-    </div>
-    <div class="serv c"><h3>Estética</h3><p>Facial y corporal, cejas con hilo, pestañas, maquillaje, depilación y masajes.</p></div>
-    <div class="serv d"><h3>LPG</h3><p>Centro oficial de endermologie.</p></div>
-  </div>
-</section>
-
-<section class="cap cita noche" id="cita" aria-labelledby="t-cita">
-  <div class="envuelve">
+    <figure class="salon"><div class="foto"><picture><source type="image/webp" srcset="img/salon-e.webp"><img src="img/salon-e.jpg" width="1062" height="709" loading="lazy" alt="Su salón, en la calle de La Bañeza 39: el espejo ondulado sobre los azulejos, el tocador blanco, la silla y la vitrina de esmaltes"></picture></div><figcaption>Su salón, en la calle de La Bañeza 39.</figcaption></figure>
     <h2 id="t-cita">Pida su cita</h2>
-    <p class="humano">Nos gusta hablar con los novios: le preparamos su pack a su medida, su presupuesto y su horario.</p>
     <fieldset class="opciones">
       <legend>Para qué</legend>
-      <label><input type="radio" name="para" value="novia" checked>Novias</label>
-      <label><input type="radio" name="para" value="peluquería">Peluquería</label>
-      <label><input type="radio" name="para" value="uñas">Uñas</label>
-      <label><input type="radio" name="para" value="estética">Estética</label>
-      <label><input type="radio" name="para" value="LPG">LPG</label>
+      <label><input type="radio" name="para" value="cabello" checked>Cabello</label>
+      <label><input type="radio" name="para" value="rostro">Rostro</label>
+      <label><input type="radio" name="para" value="cuerpo">Cuerpo y LPG</label>
+      <label><input type="radio" name="para" value="manos">Manos</label>
+      <label><input type="radio" name="para" value="pies">Pies</label>
+      <label><input type="radio" name="para" value="novia">Novias</label>
     </fieldset>
-    <button class="tecla clara" type="button" id="pedir-cita"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir cita por WhatsApp</button>
+    <button class="tecla" type="button" id="pedir-cita"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="tx"><b>Pedir cita por WhatsApp</b><small>con el mensaje ya escrito</small></span></button>
     <p class="tels">o llame al
       <button type="button" data-aviso="En su web, este número se pulsa y llama al 91 386 56 23."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>91 386 56 23</button>
       <button type="button" data-aviso="En su web, este número se pulsa y llama al 629 09 67 30."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>629 09 67 30</button></p>
   </div>
 </section>
 
-<section class="cap envuelve practico" aria-label="Horario y cómo llegar">
+<section class="envuelve practico" aria-label="Horario y cómo llegar">
   <div class="hor" id="horario">
     <h2>Horario</h2>
     <p class="estado" id="estado" aria-live="polite"><i aria-hidden="true"></i><span>De lunes a sábado</span></p>
@@ -551,7 +495,7 @@ body:not(.no-js) .sin-js{display:none}
 <path class="camino" data-r="bus" pathLength="1" d="M795,792 L742,806"/>
 <g><circle cx="845" cy="712" r="17" fill="#1E2329"/><g transform="translate(834 701) scale(.9)" fill="none" stroke="#F3F4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-train-front-tunnel" width="24" height="24"/></g><text x="868" y="700">Metro</text></g>
 <g><circle cx="795" cy="792" r="13" fill="#355F78"/><g transform="translate(786.5 783.5) scale(.7)" fill="none" stroke="#F3F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bus-front" width="24" height="24"/></g></g>
-<g class="puerta" id="puerta"><circle class="late" cx="734" cy="812" r="13"/><circle cx="734" cy="812" r="22" fill="#F3F4F2" stroke="#1E2329" stroke-width="2"/><image href="../marca/horquilla-2026-12-15/icono.svg" x="712" y="790" width="44" height="44"/><text x="734" y="864" text-anchor="middle" style="font-family:'Libre Caslon Display',serif;font-size:26px;font-weight:400;fill:#1E2329">Vicen Díaz</text></g>
+<g class="puerta" id="puerta"><circle class="late" cx="734" cy="812" r="13"/><circle cx="734" cy="812" r="22" fill="#F3F4F2" stroke="#1E2329" stroke-width="2"/><image href="../marca/vd-2026-12-16/svg/monograma-reducido.svg" x="714" y="792" width="40" height="40"/><text x="734" y="864" text-anchor="middle" style="font-family:'Libre Caslon Display',serif;font-size:26px;font-weight:400;fill:#1E2329">Vicen Díaz</text></g>
 <g transform="translate(1040 1020)"><line x1="0" y1="0" x2="67" y2="0" stroke="#4E5359" stroke-width="2"/><line x1="0" y1="-6" x2="0" y2="6" stroke="#4E5359" stroke-width="2"/><line x1="67" y1="-6" x2="67" y2="6" stroke="#4E5359" stroke-width="2"/><text x="34" y="-12" text-anchor="middle" style="font-size:20px">30 m</text></g>
 <g transform="translate(1100 470)"><path d="M-7,6 L0,-12 L7,6" fill="none" stroke="#4E5359" stroke-width="2"/><text x="0" y="28" text-anchor="middle" style="font-size:20px">N</text></g>
 </svg>
@@ -572,13 +516,13 @@ body:not(.no-js) .sin-js{display:none}
 
 <footer class="pie">
   <div class="envuelve">
-    <p class="marca-pie"><img class="nom" src="../marca/horquilla-2026-12-15/nombre-claro.svg" alt="Vicen Díaz, belleza integral" width="516" height="126"></p>
+    <p class="marca-pie"><img class="nom" src="../marca/vd-2026-12-16/svg/cabecera-claro.svg" alt="Vicen Díaz, Belleza Integral 10" width="747" height="456"></p>
     <span class="redes">
       <button type="button" data-aviso="En su web, este botón abre su Instagram." aria-label="Instagram"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></button>
       <button type="button" data-aviso="En su web, este botón abre su página de Facebook." aria-label="Facebook"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg></button>
     </span>
     <span class="legal"><button type="button" data-aviso="En su web, aquí estaría el aviso legal.">Aviso legal</button>, <button type="button" data-aviso="En su web, aquí estaría la política de privacidad.">privacidad</button> y <button type="button" data-aviso="En su web, aquí estaría la política de cookies.">cookies</button></span>
-    <p class="ia">Simulación de Covalente. Las personas, el recogido y el ramo de las fotos están creados con IA.</p>
+    <p class="ia">Simulación de Covalente. Las personas y las fotos de los servicios están creadas con IA; la del salón es de su web.</p>
   </div>
 </footer>
 
@@ -595,110 +539,57 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const aviso = document.querySelector('.aviso'); let t;
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 6000); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
-  const cargada = i => !!i && i.isConnected && i.complete && i.naturalWidth > 0;
 
-  // el rótulo dice lo que hay de IA, solo cuando carga
-  const rot = $('rotulo'), base = rot.textContent;
-  const ponRotulo = () => { rot.textContent = base + ([...document.querySelectorAll('img[data-ia="persona"]')].some(cargada) ? ' Las personas están creadas con IA.' : ''); };
-  document.querySelectorAll('img[data-ia]').forEach(i => i.addEventListener('load', ponRotulo)); ponRotulo();
-
-  // ── la fecha de hoy, en Madrid ──
-  const ya = (() => { try { const q = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'}).formatToParts(new Date());
-    const g = k => +q.find(x => x.type === k).value; return {a: g('year'), m: g('month') - 1, d: g('day'), min: g('hour') * 60 + g('minute'), dia: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(q.find(x => x.type === 'weekday').value)}; }
-    catch (x) { const d = new Date(); return {a: d.getFullYear(), m: d.getMonth(), d: d.getDate(), min: d.getHours() * 60 + d.getMinutes(), dia: (d.getDay() + 6) % 7}; } })();
-  const DIA = 864e5, HOY = Date.UTC(ya.a, ya.m, ya.d);
+  // ── la fecha y la hora de ahora, en Madrid (para el horario) ──
+  const ya = (() => { try { const q = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'}).formatToParts(new Date());
+    const g = k => +q.find(x => x.type === k).value; return {min: g('hour') * 60 + g('minute'), dia: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(q.find(x => x.type === 'weekday').value)}; }
+    catch (x) { const d = new Date(); return {min: d.getHours() * 60 + d.getMinutes(), dia: (d.getDay() + 6) % 7}; } })();
   const NOM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  const larga = u => { const d = new Date(u); return `${NOM[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]} de ${d.getUTCFullYear()}`; };
 
-  // ── «Me caso el…»: la fecha de la frase pone en fecha toda la página ──
-  const sD = $('s-d'), sM = $('s-m'), sA = $('s-a');
-  sA.innerHTML = [0, 1, 2, 3].map(k => `<option>${ya.a + k}</option>`).join('');
-  const ej = (() => { const a = ya.a + (ya.m >= 4 ? 1 : 0), d = new Date(Date.UTC(a, 5, 1)); return Date.UTC(a, 5, (6 - d.getUTCDay() + 7) % 7 + 1 + 7); })();   // de ejemplo, el segundo sábado de junio que venga
-  const pone = u => { const d = new Date(u); sD.value = String(d.getUTCDate()); sM.value = String(d.getUTCMonth()); sA.value = String(d.getUTCFullYear()); };
-  pone(ej);
-  const ETAPAS = {prueba: -56, piel: -42, manos: -1, manana: 0, despues: 1};
-  const hojas = [...document.querySelectorAll('.hoja[data-k]')];
-  const nF = $('faltan');
-  let boda = ej, primera = true;
-  const rueda = (el, txt, anima) => { if (el.textContent === txt) return; el.textContent = txt;
-    if (anima && !quieto) { el.classList.remove('rueda'); void el.offsetWidth; el.classList.add('rueda'); } };
-  let cuentaId = 0;
-  const cuenta = (fin, anima) => { const mio = ++cuentaId; if (quieto || !anima) { nF.textContent = fin; return; }
-    const de = Math.max(0, +nF.textContent || 0), t0 = performance.now(), dura = 900; nF.textContent = de;
-    const paso = ahora => { if (mio !== cuentaId) return; const k = Math.min(1, (ahora - t0) / dura), e = 1 - Math.pow(1 - k, 3);
-      nF.textContent = Math.round(de + (fin - de) * e); if (k < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso); setTimeout(() => { if (mio === cuentaId) nF.textContent = fin; }, dura + 400); };
-  const pon = anima => {
-    const a = +sA.value, m = +sM.value, ult = new Date(Date.UTC(a, m + 1, 0)).getUTCDate();
-    if (+sD.value > ult) sD.value = String(ult);
-    [...sD.options].forEach(o => { o.disabled = +o.value > ult; });
-    const u = Date.UTC(a, m, +sD.value), dias = Math.round((u - HOY) / DIA);
-    $('v-d').textContent = sD.value; $('v-m').textContent = MES[m]; $('v-a').textContent = a;
-    $('f-sem').textContent = NOM[new Date(u).getUTCDay()];
-    if (dias < 1) { cuentaId++; $('faltan-a').textContent = 'Elija'; nF.textContent = ''; $('faltan-t').textContent = 'una fecha que esté por llegar.'; return; }
-    boda = u; $('faltan-a').textContent = dias === 1 ? 'Falta' : 'Faltan'; $('faltan-t').textContent = dias === 1 ? 'día para su boda.' : 'días para su boda.';
-    cuenta(dias, anima);
-    hojas.forEach(h => { const k = h.dataset.k, f = u + ETAPAS[k] * DIA, d = new Date(f), pasada = f <= HOY;
-      rueda(h.querySelector('.num'), pasada ? 'Ya' : String(d.getUTCDate()), anima && !primera);
-      h.querySelector('.mes').textContent = pasada ? 'cuanto antes' : MES[d.getUTCMonth()];
-      h.querySelector('.sem').textContent = pasada ? 'ya está en fecha' : NOM[d.getUTCDay()];
-      });
-    primera = false;
-  };
-  [sD, sM, sA].forEach(s => s.addEventListener('change', () => pon(true)));
-  pon(false);
-  const pidePrueba = () => avisa(`En su web, esto abriría WhatsApp con el mensaje escrito: Hola, me caso el ${larga(boda)} y quiero pedir la prueba de peinado y maquillaje.`);
-  $('pedir-prueba').addEventListener('click', pidePrueba); $('pedir-prueba-2').addEventListener('click', pidePrueba);
-  // la cuenta sube una vez, cuando la portada ya se ve
-  if (!quieto) { const fin = +nF.textContent; nF.textContent = Math.max(0, fin - 40); setTimeout(() => cuenta(fin, true), 650); }
+  // las fotos de abajo van en carga diferida, para que la portada llegue antes; en cuanto la página ha cargado, se piden todas
+  // (así una captura de la página entera, o quien baja deprisa, no encuentra huecos grises)
+  const todas = () => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') setTimeout(todas, 200); else addEventListener('load', () => setTimeout(todas, 200));
 
-  // ── La horquilla: se arrastra (o se pulsa) y el recogido se abre desde donde cae ──
-  const nov = $('novia'), capaR = nov.querySelector('.recogido'), capaS = nov.querySelector('.suelto'), imgS = capaS.querySelector('img');
-  const hq = $('horquilla'), solt = $('soltar'), ayuda = $('h-ayuda');
-  const DONDE = {x: .775, y: .215};   // dónde cae la horquilla: el moño, en la foto (de 0 a 1)
-  let puesta = false, ini = null, movida = false, tocada = false, anima = 0;
-  const reposo = () => { const t = hq.style.transform; hq.style.transform = 'none'; const r = hq.getBoundingClientRect(); hq.style.transform = t; return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
-  const enFoto = () => { const r = nov.getBoundingClientRect(), pos = getComputedStyle(imgS).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    const k = Math.max(r.width / 1100, r.height / 1467), W = 1100 * k, H = 1467 * k;
-    const fx = (r.width - W) * (isNaN(pos[0]) ? .5 : pos[0]) + DONDE.x * W, fy = (r.height - H) * (isNaN(pos[1]) ? .3 : pos[1]) + DONDE.y * H;
-    return {fx, fy, x: r.left + fx, y: r.top + fy, diag: Math.hypot(Math.max(fx, r.width - fx), Math.max(fy, r.height - fy))}; };
-  const enPelo = () => { const p = enFoto(), c = reposo(); return `translate(${(p.x - c.x).toFixed(1)}px,${(p.y - c.y).toFixed(1)}px) rotate(-28deg) scale(.42)`; };
-  const mascara = v => { capaR.style.webkitMaskImage = v; capaR.style.maskImage = v; };
-  const abre = () => { const p = enFoto(); nov.classList.add('abierta'); cancelAnimationFrame(anima);
-    if (quieto) { mascara(''); return; }
-    const t0 = performance.now(), dura = 700;
-    const paso = t => { const k = Math.min(1, (t - t0) / dura), e = 1 - Math.pow(1 - k, 3), rr = e * (p.diag + 80);
-      mascara(`radial-gradient(circle at ${p.fx.toFixed(0)}px ${p.fy.toFixed(0)}px,#000 ${Math.max(0, rr - 70).toFixed(0)}px,transparent ${rr.toFixed(0)}px)`);
-      if (k < 1) anima = requestAnimationFrame(paso); else mascara(''); };
-    mascara('radial-gradient(circle at 0 0,#000 0,transparent 0)'); anima = requestAnimationFrame(paso); };
-  // la foto del recogido no se pide hasta que la página ha cargado o alguien coge la horquilla
-  const carga = () => { const so = capaR.querySelector('source'), im = capaR.querySelector('img');
-    if (so.dataset.srcset) { so.srcset = so.dataset.srcset; delete so.dataset.srcset; }
-    if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
-    return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
-  if (document.readyState === 'complete') setTimeout(carga, 300); else addEventListener('load', () => setTimeout(carga, 300));
-  ['pointerenter', 'focus'].forEach(ev => hq.addEventListener(ev, carga, {once: true}));
-  const poner = () => { if (puesta) return; puesta = tocada = true; hq.classList.remove('asoma'); hq.classList.add('va', 'puesta'); hq.style.transform = enPelo();
-    hq.setAttribute('aria-pressed', 'true'); capaR.removeAttribute('aria-hidden'); capaS.setAttribute('aria-hidden', 'true');
-    const t0 = performance.now(); carga().then(() => setTimeout(abre, quieto ? 0 : Math.max(0, 380 - (performance.now() - t0)))); ayuda.textContent = 'Ya lleva su algo azul.'; solt.hidden = false; };
-  const soltar = () => { if (!puesta) return; puesta = false; cancelAnimationFrame(anima); mascara(''); nov.classList.remove('abierta');
-    hq.classList.add('va'); hq.classList.remove('puesta'); hq.style.transform = 'none'; hq.setAttribute('aria-pressed', 'false');
-    capaS.removeAttribute('aria-hidden'); capaR.setAttribute('aria-hidden', 'true'); ayuda.textContent = 'Su algo azul: arrastre la horquilla a su pelo.'; solt.hidden = true; };
-  hq.addEventListener('pointerdown', e => { if (puesta || e.button > 0) return; ini = {x: e.clientX, y: e.clientY}; movida = false; tocada = true; hq.classList.remove('va', 'asoma'); hq.setPointerCapture(e.pointerId); });
-  hq.addEventListener('pointermove', e => { if (!ini) return; const dx = e.clientX - ini.x, dy = e.clientY - ini.y; if (!movida && Math.hypot(dx, dy) < 6) return;
-    movida = true; hq.classList.add('coge'); hq.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-28, Math.min(10, dx / 10)).toFixed(1)}deg)`; });
-  const suelta = e => { if (!ini) return; ini = null; hq.classList.remove('coge'); if (!movida) return;
-    const r = nov.getBoundingClientRect(), dentro = e.type === 'pointerup' && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    if (dentro) poner(); else { hq.classList.add('va'); hq.style.transform = 'none'; } };
-  hq.addEventListener('pointerup', suelta); hq.addEventListener('pointercancel', suelta);
-  hq.addEventListener('click', () => { if (movida) { movida = false; return; } puesta ? soltar() : poner(); });
-  solt.addEventListener('click', () => { soltar(); hq.focus(); });
-  addEventListener('resize', () => { if (puesta) { hq.classList.remove('va'); hq.style.transform = enPelo(); } });
-  // una pista, una vez: la horquilla se acerca a la novia y vuelve
-  if (!quieto) setTimeout(() => { if (!tocada) hq.classList.add('asoma'); }, 1600);
-  hq.addEventListener('animationend', () => hq.classList.remove('asoma'));
-  if (new URLSearchParams(location.search).has("puesta")) poner();
+  // ── Pedir cita: cada parte escribe su mensaje ──
+  const QUE = {general: 'Hola, quiero pedir cita.', cabello: 'Hola, quiero pedir cita de peluquería.', rostro: 'Hola, quiero pedir cita de estética facial.',
+    cuerpo: 'Hola, quiero pedir cita para LPG.', manos: 'Hola, quiero pedir cita de manicura.', pies: 'Hola, quiero pedir cita de pedicura.', novia: 'Hola, me caso y quiero pedir la prueba de novia.'};
+  const escribe = k => avisa(`En su web, esto abriría WhatsApp con el mensaje escrito: ${QUE[k] || QUE.general}`);
+  document.querySelectorAll('[data-cita]').forEach(b => b.addEventListener('click', () => escribe(b.dataset.cita)));
+  $('pedir-cita').addEventListener('click', () => escribe(document.querySelector('input[name="para"]:checked').value));
+
+  // ── De la cabeza a los pies: tocar una parte la lleva a su primer plano ──
+  const entero = $('entero'), ret = $('retrato'), retImg = ret.querySelector('img'), zona = $('zona');
+  const partes = [...entero.querySelectorAll('.parte')];
+  const punto = a => { const li = a.parentElement.style; return {x: +li.getPropertyValue('--x'), y: +li.getPropertyValue('--y')}; };
+  const enciende = a => { partes.forEach(p => p.classList.toggle('ve', p === a)); if (!a) { entero.classList.remove('foco'); return; }
+    const p = punto(a); ret.style.setProperty('--fx', p.x); ret.style.setProperty('--fy', p.y); entero.classList.add('foco'); };
+  partes.forEach(a => { a.addEventListener('pointerenter', () => enciende(a)); a.addEventListener('focus', () => enciende(a)); a.addEventListener('blur', () => enciende(null)); });
+  entero.addEventListener('pointerleave', () => enciende(null));
+  // sobre la foto: se enciende la parte más cercana a la altura del dedo, y al tocar se va a ella
+  const cercana = ev => { const r = ret.getBoundingClientRect(), fy = (ev.clientY - r.top) / r.height; let m = null, d = 9;
+    partes.forEach(a => { const k = Math.abs(punto(a).y - fy); if (k < d) { d = k; m = a; } }); return m; };
+  ret.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') enciende(cercana(ev)); });
+  ret.addEventListener('click', ev => { const a = cercana(ev); if (a) a.click(); });
+
+  const puedeVT = !!document.startViewTransition && !quieto;
+  partes.forEach(a => a.addEventListener('click', ev => {
+    const id = a.dataset.p, dest = $(id), foto = dest && dest.querySelector('[data-zona]');
+    if (!puedeVT || !foto) return;                       // sin View Transitions, el enlace baja sin más
+    ev.preventDefault();
+    const r = ret.getBoundingClientRect(), W = r.width, H = r.height, p = punto(a), f = foto.getBoundingClientRect();
+    const asp = f.width && f.height ? f.width / f.height : .8, zw = Math.min(W * .62, W), zh = Math.min(zw / asp, H);
+    const x = Math.max(0, Math.min(W - zw, p.x * W - zw / 2)), y = Math.max(0, Math.min(H - zh, p.y * H - zh / 2));
+    Object.assign(zona.style, {left: x + 'px', top: y + 'px', width: zw + 'px', height: zh + 'px', backgroundImage: `url("${retImg.currentSrc || retImg.src}")`,
+      backgroundSize: `${W}px ${H}px`, backgroundPosition: `${-x}px ${-y}px`, viewTransitionName: 'zona'});
+    zona.hidden = false;
+    const vt = document.startViewTransition(() => {
+      zona.style.viewTransitionName = ''; zona.hidden = true; foto.style.viewTransitionName = 'zona';
+      const top = dest.getBoundingClientRect().top + scrollY;
+      window.scrollTo({top, behavior: 'instant'}); history.replaceState(null, '', '#' + id);
+    });
+    vt.finished.finally(() => { foto.style.viewTransitionName = ''; });
+  }));
 
   // ── El horario: la semana en columnas, de 9:00 a 19:00, con la franja abierta ──
   const ABRE = [[570,1140],[570,1140],[570,1140],[570,1140],[570,1140],[540,840],null];
@@ -714,20 +605,17 @@ if (!quieto) document.documentElement.classList.add('vivo');
   if (ab && ya.min >= ab[0] && ya.min < ab[1]) { est.classList.add('abierto'); es.textContent = `Abierto ahora. Cierra a las ${hm(ab[1])}`; }
   else { for (let k = 0; k < 8; k++) { const d = (ya.dia + k) % 7, s = ABRE[d]; if (s && (k > 0 || s[0] > ya.min)) { es.textContent = `Cerrado ahora. Abre ${k === 0 ? 'hoy' : k === 1 ? 'mañana' : 'el ' + NOM[(d + 1) % 7]} a las ${hm(s[0])}`; break; } } }
 
-  // ── Pedir cita ──
-  $('pedir-cita').addEventListener('click', () => { const v = document.querySelector('input[name="para"]:checked').value;
-    avisa(v === 'novia' ? `En su web, esto abriría WhatsApp con el mensaje escrito: Hola, me caso el ${larga(boda)} y quiero pedir cita para novia.` : `En su web, esto abriría WhatsApp con el mensaje escrito: Hola, quiero pedir cita de ${v}.`); });
-
   // ── El plano: el camino desde el metro o el autobús a la puerta ──
-  const pl = $('plano'), mm = matchMedia('(max-width: 600px)');
+  const pl = $('plano'), mm = matchMedia('(max-width: 700px)');
   const vista = () => pl.setAttribute('viewBox', mm.matches ? pl.dataset.movil : pl.dataset.ancho);
   vista(); mm.addEventListener ? mm.addEventListener('change', vista) : mm.addListener(vista);
   const rutas = document.querySelectorAll('.rutas button'), puerta = $('puerta');
   const dibuja = r => { rutas.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
-    pl.querySelectorAll('.camino').forEach(q => { q.classList.remove('ve'); if (q.dataset.r === r) { void q.getBoundingClientRect(); q.classList.add('ve'); } });
+    pl.querySelectorAll('.camino').forEach(q => { q.classList.remove('ve'); q.style.display = q.dataset.r === r ? '' : 'none'; if (q.dataset.r === r) { void q.getBoundingClientRect(); q.classList.add('ve'); } });
     puerta.classList.remove('late-ya'); void puerta.getBoundingClientRect(); puerta.classList.add('late-ya'); };
   rutas.forEach(b => b.addEventListener('click', () => dibuja(b.dataset.r)));
-  if ('IntersectionObserver' in window && !quieto) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); dibuja('metro'); } }, {threshold: .4}); io.observe($('plano-f')); }
+  if ('IntersectionObserver' in window && !quieto) { dibuja('metro'); pl.querySelectorAll('.camino').forEach(q => q.classList.remove('ve'));
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); dibuja('metro'); } }, {threshold: .4}); io.observe($('plano-f')); }
   else dibuja('metro');
 })();
 </script>
