@@ -98,6 +98,10 @@ html.pasado .sw-root{visibility:hidden}
 .vitrina-sec header{padding:0 var(--lado) 1.5rem;display:grid;gap:.6rem}
 .vitrina-sec h2{font-size:clamp(2.4rem,5vw,4rem)}
 .vitrina-sec .sub{color:var(--cal-2);font-size:1.0625rem;max-width:34rem}
+/* 16/12: el plato del día, dicho arriba y marcado en su bandeja (siempre a la vista, sin tocarla) */
+.vitrina-sec .del-dia{font-family:"Forum",serif;font-size:1.5rem;line-height:1.15;text-align:left}
+.bandeja .dia{position:absolute;left:50%;top:.35rem;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  padding:.3rem .65rem .25rem;background:rgb(30 20 13/.84);color:var(--cal);border-radius:2px;font-family:"Forum",serif;font-size:1.0625rem;line-height:1.05}
 .vitrina{position:relative;overflow:hidden;background:#15100B}
 .vitrina picture img{width:100%}
 .bandejas{list-style:none;padding:0;position:absolute;inset:0}
@@ -284,6 +288,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 <section class="vitrina-sec" aria-labelledby="vitrina-t">
   <header>
     <h2 id="vitrina-t" tabindex="-1">La vitrina de hoy</h2>
+    <p class="del-dia">Plato del día: croquetas de jamón</p>
     <p class="sub">Toca una bandeja para verla de cerca. Las raciones se piden en la barra.</p>
   </header>
   <div class="vitrina" id="vitrina">
@@ -443,7 +448,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const BANDEJAS = [
     { id: 'boquerones', n: 'Boquerones', nombre: 'Boquerones en vinagre', p: '9 €', d: 'Con ajo, perejil y buen aceite. La ración es para dos.', b: [18.4, 17.7, 39.6, 44.0] },
     { id: 'mejillones', n: 'Mejillones', nombre: 'Mejillones en escabeche', p: '8,50 €', d: 'En su escabeche de pimentón, para mojar pan.', b: [40.4, 17.7, 61.1, 44.0] },
-    { id: 'croquetas', n: 'Croquetas', nombre: 'Croquetas de jamón', p: '9 €', d: 'Seis, de jamón, hechas aquí cada mañana.', b: [62.1, 16.4, 83.9, 42.2] },
+    { id: 'croquetas', n: 'Croquetas', nombre: 'Croquetas de jamón', p: '9 €', d: 'Seis, de jamón, hechas aquí cada mañana.', b: [62.1, 16.4, 83.9, 42.2], dia: true },
     { id: 'tortilla', n: 'Tortilla', nombre: 'Pincho de tortilla', p: '3,50 €', d: 'De patatas, jugosa por dentro.', b: [18.2, 45.8, 38.6, 80.0], fin: 'Se acabó la tortilla. A las 20:00 sale otra.' },
     { id: 'gildas', n: 'Gildas', nombre: 'Gilda', p: '2,50 €', d: 'Aceituna, anchoa y guindilla. Se piden de una en una.', b: [40.9, 50.9, 63.9, 76.9] },
     { id: 'torreznos', n: 'Torreznos', nombre: 'Torreznos', p: '7 €', d: 'De panceta, crujientes por fuera.', b: [70.4, 43.4, 86.8, 81.3] },
@@ -456,14 +461,15 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const pintar = t => {
     const precio = t.p.replace(' ', ' ');
     t.btn.innerHTML = `<span class="letrero" aria-hidden="true"><span class="n">${t.n}</span>${t.agotado ? '<span class="fin">se acabó</span>' : `<span class="p">${precio}</span>`}</span>`;
-    t.btn.setAttribute('aria-label', `${t.nombre}, ${t.agotado ? 'se acabó' : precio.replace(' €', ' euros')}`);
+    t.btn.setAttribute('aria-label', `${t.nombre}${t.dia ? ', plato del día' : ''}, ${t.agotado ? 'se acabó' : precio.replace(' €', ' euros')}`);
   };
   BANDEJAS.forEach(t => {
     t.agotado = !!t.fin; t.finTxt = t.fin || 'Se acabó por hoy.';
     const li = document.createElement('li'); li.className = 'bandeja';
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'racion');
     b.addEventListener('click', () => actual === t.id ? cerrar() : elegir(t.id));   // otro toque en la misma, la cierra
-    li.appendChild(b); ul.appendChild(li); t.li = li; t.btn = b; pintar(t);
+    li.appendChild(b); if (t.dia) li.insertAdjacentHTML('beforeend', '<span class="dia" aria-hidden="true">Plato del día</span>');
+    ul.appendChild(li); t.li = li; t.btn = b; pintar(t);
   });
   function colocar() {
     BANDEJAS.forEach(t => { const [x0, y0, x1, y1] = caja(t.b); Object.entries({ x0, y0, x1, y1 }).forEach(([k, v]) => t.li.style.setProperty('--' + k, v.toFixed(2))); });
