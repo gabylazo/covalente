@@ -234,7 +234,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 .panel-cab h2{font-size:1.875rem}
 .panel-cab h2:focus{outline:none}
 .panel-cab .cerrar{position:static;background:none}
-.panel-nota{font-size:1rem;color:var(--cal-2)}
+.panel-nota{font-size:1rem;color:var(--cal-2)}.panel-nota strong{color:var(--cal);font-weight:600}
 .panel-lista{list-style:none;padding:0;display:grid;gap:.4rem}
 .panel-lista li{display:grid;grid-template-columns:minmax(0,1fr) 5.75rem auto;gap:.6rem;align-items:center}
 .panel-lista input[type=text]{width:100%;min-height:2.75rem;padding:.3rem .5rem;border:0;border-bottom:1px solid var(--cal-2);background:rgb(239 230 212/.06);color:var(--cal);font-size:1rem;font-variant-numeric:tabular-nums}
@@ -407,7 +407,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 <dialog class="panel" id="panel" aria-labelledby="panel-t">
   <div class="panel-in">
     <div class="panel-cab"><h2 id="panel-t" tabindex="-1">Panel de Charo</h2><button type="button" class="cerrar" id="cerrar-panel" aria-label="Cerrar el panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <p class="panel-nota">Lo que cambies sale al momento en la vitrina. En la muestra no se guarda nada.</p>
+    <p class="panel-nota"><strong>Precios de muestra.</strong> Lo que cambies sale al momento en la vitrina; aquí no se guarda nada.</p>
     <ul class="panel-lista" id="panel-lista"></ul>
   </div>
 </dialog>
