@@ -860,7 +860,7 @@ const WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curr
 const CORREO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="5" width="18.5" height="14" rx="1.5"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/></svg>';
 const BAJAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12.5"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20.5h15"/></svg>';
 const arriba = paso => `<div class="arriba"><button class="signo" id="volver" aria-label="Volver">${MENOR}</button>${paso ? `<span class="paso">${paso}</span>` : ''}</div>`;
-const NOMBRE_SERV = {kit:'Kit de marca', web:'Página web', kitweb:'Kit + web', extra:'Algo suelto'};
+const NOMBRE_SERV = {...Object.fromEntries(SERVICIOS.map(([k, n]) => [k, n])), extra:'Algo suelto'};   // 21/12: sale de SERVICIOS (servicios.json); antes faltaba redes y el resumen salía sin nombre
 const ORIGEN = {ig:'Instagram', tt:'TikTok', pin:'Pinterest', wa:'WhatsApp', correo:'correo', web:'la web'};
 const PALETA = [['Marfil','#EFE6D2'],['Arena','#D9C3A0'],['Arcilla','#B0674C'],['Teja','#8E3B2E'],['Mostaza','#C49A3A'],['Oliva','#6B6B3A'],['Salvia','#9DAA8C'],['Verde botella','#1F4A3D'],['Azul petróleo','#1E4B5A'],['Azul tinta','#22304A'],['Malva','#8E6E7E'],['Rosa empolvado','#D8B4AA'],['Gris piedra','#8C877D'],['Negro','#1A1A1A'],['Blanco','#FAFAF7']];
 const LETRAS = [
