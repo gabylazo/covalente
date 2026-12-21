@@ -29,15 +29,13 @@
 
 <link rel="preload" href="img/tramo-1-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-width:860px), (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse)">
 <link rel="preload" href="img/tramo-1.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-width:861px) and (hover:hover), (prefers-reduced-motion:no-preference) and (min-width:861px) and (pointer:fine)">
-<script>/* con el recorrido (sin «reducir movimiento»), las fotos quietas de reserva no se piden; si el motor no carga, el guion de abajo quita la clase */
+<script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('con-motor');</script>
 <style>
 @font-face{font-family:"Fraunces"; src:url(fuentes/Fraunces.woff2) format("woff2"); font-weight:300 700; font-display:swap}
 @font-face{font-family:"Instrument Sans"; src:url(fuentes/InstrumentSans.woff2) format("woff2"); font-weight:400 700; font-stretch:75% 100%; font-display:swap}
 
-/* Flores Santa María, «La pared»: cada ramo del día tiene su pared de color y la página entera es esa pared.
-   El nombre del ramo, enorme, pasa por detrás de las flores (la misma foto, recortada encima). Las fotos son enteras:
-   nada pegado. Lo demás de la página, en papel claro, para que el color lo pongan los ramos. */
+
 :root{--vineta:1; --pared:#266699; --tinta:#FFF4E4; --palabra:#FFE7C7; --boton:#FFF4E4; --boton-t:#123E66;
   --papel:#FBF7F1; --negro:#231C19; --gris:#6B605A; --linea:rgba(35,28,25,.14); --blanco:#FFFFFF;
   --serif:"Fraunces", Georgia, serif; --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --margen:max(16px, 3.6vw)}
@@ -61,17 +59,17 @@ button, input{font:inherit; color:inherit}
 
 .boton{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 24px; border:0; border-radius:4px; background:var(--negro); color:var(--papel); font-weight:600; font-size:16px; text-decoration:none; cursor:pointer; transition:filter .15s, transform .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s ease}
 .boton:hover{filter:brightness(1.12)}
-/* En relieve, como los de la casa (Dirección, 25/11: «no pongas más botones ovalados»): sin óvalo ni borde, con su canto y su sombra */
+
 .boton:not(.claro){box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 0 rgba(0,0,0,.55), 0 2px 3px rgba(35,28,25,.24), 0 14px 22px -14px rgba(35,28,25,.6)}
 @media (hover:hover) and (pointer:fine){.boton:not(.claro):not(:disabled):hover{transform:translateY(-1px)}}
 .boton:not(.claro):not(:disabled):active{transform:translateY(2px); box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
 .boton:disabled{box-shadow:none}
-/* las de apoyo (Cómo llegar, Ver el panel, Volver), sin caja: el icono fino y su texto */
+
 .boton.claro{background:none; color:var(--negro); box-shadow:none; min-height:44px; padding:0 6px; gap:9px}
 .boton.claro:hover{background:none; filter:none; text-decoration:none; opacity:.78}
 .boton .ico{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
 
-/* ——— La pared ——— */
+
 .pared{position:relative; background:var(--pared); color:var(--tinta); transition:background-color .7s ease, color .7s ease}
 .cab{position:absolute; inset:0 0 auto; z-index:6; display:flex; align-items:center; gap:10px 22px; padding:18px var(--margen)}
 .marca{font:500 24px/1 var(--serif); letter-spacing:-.01em; font-variation-settings:"opsz" 36}
@@ -79,12 +77,12 @@ button, input{font:inherit; color:inherit}
 .abierto{margin-left:auto; display:flex; align-items:center; gap:8px; font-size:16px}
 .abierto i{width:8px; height:8px; border-radius:50%; background:currentColor; opacity:.9}
 .abierto.cerrado i{opacity:.35}
-/* «Muestra de Covalente», sin óvalo ni borde (Dirección, 25/11): texto pequeño, como dato secundario, y sigue siendo el enlace */
+
 .inventado{display:inline-flex; align-items:center; min-height:44px; padding:0 2px; font-size:16px; font-weight:500; color:inherit; text-decoration:none; white-space:nowrap}
 .cab > *{white-space:nowrap}
 
 .escenas{position:relative; overflow:hidden; container-type:size; touch-action:pan-y}
-/* La foto (4:3) cubre la caja; dentro, todo se coloca en % de la foto, así el nombre y el recorte casan al píxel */
+
 .escena{position:absolute; inset:0; opacity:0; transition:opacity .6s ease; pointer-events:none}
 .escena.activa{opacity:1}
 .lienzo{--w:max(100cqw, 133.94cqh); --h:calc(var(--w) * .74667); position:absolute; width:var(--w); height:var(--h);
@@ -93,7 +91,7 @@ button, input{font:inherit; color:inherit}
 .palabra{position:absolute; left:50%; top:var(--y, 42%); translate:-50% -50%; margin:0; white-space:nowrap; color:var(--palabra);
   font:400 var(--fs, 160px)/.86 var(--serif); font-variation-settings:"opsz" 144; letter-spacing:-.035em; transition:translate .9s cubic-bezier(.2,.75,.2,1), opacity .6s ease, color .7s ease}
 .escena:not(.activa) .palabra{translate:calc(-50% + var(--dx, 6%)) -50%; opacity:0}
-/* En las paredes oscuras, las esquinas de abajo se oscurecen como en una foto (viñeta): ahí va el texto claro y se lee */
+
 .escenas::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:var(--vineta, 0); transition:opacity .7s ease;
   background:radial-gradient(60% 58% at 0% 100%, rgba(6,14,24,.5), transparent), radial-gradient(48% 52% at 100% 100%, rgba(6,14,24,.42), transparent)}
 
@@ -154,7 +152,7 @@ button, input{font:inherit; color:inherit}
 }
 @media (prefers-reduced-motion:reduce){ .pared, .escena, .palabra, .tam, .pide .boton{transition:none} }
 
-/* ——— Lo demás, en papel claro ——— */
+
 .banda{padding:72px var(--margen); display:grid; gap:20px}
 .banda h2{font:400 clamp(34px, 4.2vw, 56px)/1.02 var(--serif); letter-spacing:-.025em; font-variation-settings:"opsz" 96; text-wrap:balance}
 .banda p{font-size:17px; color:var(--gris); max-width:40ch}
@@ -206,7 +204,7 @@ button, input{font:inherit; color:inherit}
 footer{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:22px var(--margen) calc(26px + env(safe-area-inset-bottom)); border-top:1px solid var(--linea); font-size:16px; color:var(--gris)}
 footer .boton{min-height:44px; font-size:16px}
 
-/* ——— Hojas: el encargo y el panel de Inés ——— */
+
 dialog.hoja{width:min(100%, 480px); max-height:92dvh; margin:auto auto 0; padding:24px var(--margen) calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:18px 18px 0 0; background:var(--blanco); color:var(--negro)}
 dialog.hoja::backdrop{background:rgba(20,18,16,.5)}
 @media (min-width:640px){ dialog.hoja{margin:auto; border-radius:16px; padding:28px 32px} }
@@ -217,7 +215,7 @@ dialog.hoja::backdrop{background:rgba(20,18,16,.5)}
 .hoja form{display:grid; gap:18px}
 .hoja legend, .campo label{display:block; font-size:16px; font-weight:600; color:var(--gris); margin-bottom:8px}
 .entregas{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-/* Lo recojo / Me lo traéis, teclas claras en relieve como las horas; la elegida, hundida en negro (26/11; 25/11: «no use más los rectángulos esos para encerrar botones») */
+
 .opcion{position:relative; display:grid; gap:1px; padding:11px 14px 12px; border-radius:4px; background:linear-gradient(#FFFEFB,#FAF5EA); box-shadow:inset 0 1px 0 #fff, 0 1px 0 rgba(35,28,25,.18), 0 2px 3px rgba(35,28,25,.08), 0 6px 10px -8px rgba(35,28,25,.3); cursor:pointer}
 .opcion input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
 .opcion b{font-weight:600; font-size:16px}
@@ -230,7 +228,7 @@ dialog.hoja::backdrop{background:rgba(20,18,16,.5)}
 .horas{display:flex; flex-wrap:wrap; gap:6px}
 .hora{position:relative}
 .hora input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
-/* las horas, teclas claras en relieve; la elegida, hundida en negro (25/11: sin óvalos) */
+
 .hora span{display:grid; place-items:center; min-width:62px; min-height:44px; padding:0 10px; border-radius:4px; background:linear-gradient(#FFFEFB,#FAF5EA); box-shadow:inset 0 1px 0 #fff, 0 1px 0 rgba(35,28,25,.18), 0 2px 3px rgba(35,28,25,.08), 0 6px 10px -8px rgba(35,28,25,.3); font-weight:600; font-size:16px}
 .hora input:checked + span{background:var(--negro); color:var(--blanco); box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
 .hora input:focus-visible + span{outline:2px solid var(--negro); outline-offset:2px}
@@ -255,7 +253,7 @@ dialog.hoja::backdrop{background:rgba(20,18,16,.5)}
 .aviso{position:fixed; left:50%; bottom:calc(110px + env(safe-area-inset-bottom)); z-index:20; translate:-50% 20px; max-width:calc(100% - 32px); padding:12px 16px; border-radius:10px; background:var(--negro); color:var(--papel); font-size:16px; opacity:0; pointer-events:none; transition:opacity .25s, translate .25s}
 .aviso.ver{opacity:1; translate:-50% 0}
 
-/* ——— El recorrido al bajar (la prueba de la floristería), con la letra y los colores de Flores ——— */
+
 .cab-rec{position:fixed; top:0; left:0; right:0; z-index:70; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px var(--margen); color:var(--negro); pointer-events:none; transition:opacity .3s ease-out, visibility .3s}
 .cab-rec > *{pointer-events:auto}
 .cab-rec::before{content:""; position:absolute; inset:0 0 -3.5rem; z-index:-1; pointer-events:none; background:linear-gradient(180deg, color-mix(in srgb, var(--papel) 84%, transparent), transparent)}
@@ -263,7 +261,7 @@ dialog.hoja::backdrop{background:rgba(20,18,16,.5)}
 .inventado{gap:.28em}
 .cab-rec .inventado{font-size:16px}
 .cab-rec .marca{white-space:nowrap}
-/* en el móvil, «Web de muestra de Covalente» va en dos líneas a la derecha, para que quepa entero al lado del nombre */
+
 @media (max-width:699px){
   .inventado{display:grid; gap:0; justify-items:end; text-align:right; line-height:1.15; white-space:normal !important}
   .cab-rec .marca{font-size:21px}
@@ -278,8 +276,7 @@ html.dentro .cab-rec{opacity:0; visibility:hidden}
 .quieto img{width:100%; height:auto}
 .quieto h2{font:400 clamp(30px, 4vw, 48px)/1.08 var(--serif); font-variation-settings:"opsz" 96; letter-spacing:-.02em}
 .con-motor .quieto{display:none}
-/* 4/12: el sitio del recorrido, reservado desde el principio (el motor lo hace de 5,7 pantallas; esto es algo menos, así que al montarse no cambia nada).
-   Sin él, lo de debajo cae en la primera pantalla mientras carga y sus fotos se piden al abrir aunque vayan en diferido */
+
 .con-motor #mundo{min-height:560svh}
 .sw-root{--sw-bg:var(--papel); --sw-ink:var(--negro); --sw-ink-soft:var(--gris); --sw-accent:var(--negro);
   --sw-font-display:"Fraunces", Georgia, serif; --sw-font-body:"Instrument Sans", system-ui, sans-serif}
@@ -299,14 +296,14 @@ html.pasado .sw-root{visibility:hidden}
   .sw-copy{bottom:calc(clamp(56px, 11dvh, 110px) + env(safe-area-inset-bottom)) !important}
   .sw-copy__title{font-size:clamp(2.1rem, 8.8vw, 2.9rem) !important}
 }
-/* lo que va después del recorrido tapa el escenario fijo del motor */
+
 .tras{position:relative; z-index:80; background:var(--papel)}
 @media (prefers-reduced-motion:reduce){ .cab-rec{transition:none} }
 
-/* ——— Cómo llegar: el plano del barrio se mueve como un mapa (con dos dedos en el móvil, con el ratón en el ordenador) ——— */
+
 .mapa{position:relative; height:320px; overflow:hidden; border-radius:4px; background:#F1EEE8; container-type:size; touch-action:pan-x pan-y}
 .mapa img{position:absolute; max-width:none; --w:max(100cqw, 620px, 165cqh); width:var(--w); height:auto; left:calc(50cqw - .5 * var(--w)); top:calc(50cqh - .4 * var(--w))}
-/* 4/12: el plano va dentro de un enlace a la ruta en Google Maps (sin nada insertado de Google, sin cookies) */
+
 .mapa-ir{position:absolute;inset:0;display:block;cursor:pointer}
 .mapa-ir:focus-visible{outline:2px solid var(--negro);outline-offset:-4px}
 .mapa-ir>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
@@ -325,7 +322,7 @@ html.pasado .sw-root{visibility:hidden}
 @media (min-width:900px){ .mapa{height:400px} }
 @media (prefers-reduced-motion:reduce){ .mapa .m-llegada, .mapa .m-paso, .aviso-mapa{transition:none} }
 .precios-muestra{font-size:16px; text-align:center; opacity:.85; margin-top:-8px}
-/* los párrafos de más de una línea, justificados (regla de la casa, 18/11) */
+
 .banda p, .encargos span, .flores-txt{text-align:justify; hyphens:auto; -webkit-hyphens:auto}
 </style>
 <script type="application/ld+json" id="ld-pagina">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://covalente.eu/casos/flores-santa-maria/#pagina","url":"https://covalente.eu/casos/flores-santa-maria/","name":"Web de muestra de floristería: Flores Santa María | Covalente","description":"Web de muestra de Covalente para una floristería ficticia del barrio de las Letras: de la acera al ramo envuelto en kraft, y cinco ramos de su color.","inLanguage":"es","isPartOf":{"@type":"WebSite","@id":"https://covalente.eu/#web","name":"Covalente","url":"https://covalente.eu/"},"publisher":{"@id":"https://covalente.eu/#estudio"},"breadcrumb":{"@id":"https://covalente.eu/casos/flores-santa-maria/#migas"}},{"@type":"BreadcrumbList","@id":"https://covalente.eu/casos/flores-santa-maria/#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://covalente.eu/"},{"@type":"ListItem","position":2,"name":"Flores Santa María, web de muestra","item":"https://covalente.eu/casos/flores-santa-maria/"}]}]}</script>
@@ -491,7 +488,7 @@ html.pasado .sw-root{visibility:hidden}
 
 <script src="vendor/scrub-engine.js"></script>
 <script>
-// El recorrido al bajar: el de la prueba, con las mismas fotos, la misma cámara y el mismo ritmo. Con «reducir movimiento», las tres fotos quietas.
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!window.mountScrollWorld) document.documentElement.classList.remove('con-motor');
@@ -510,13 +507,13 @@ html.pasado .sw-root{visibility:hidden}
       connectors: [],
     });
   }
-  // la cabecera del recorrido se va cuando sube la tienda, y el escenario fijo se esconde cuando ya se ha pasado
+  
   const tras = document.querySelector('.tras');
   const mirar = () => { const t = tras.getBoundingClientRect().top; document.documentElement.classList.toggle('dentro', t < 80); document.documentElement.classList.toggle('pasado', t <= 0); };
   addEventListener('scroll', mirar, { passive: true }); addEventListener('resize', mirar); mirar();
 })();
-// Cómo llegar: el plano se mueve como un mapa. En el móvil, con dos dedos (con uno, la página sigue bajando); en el ordenador,
-// arrastrando con el ratón y con Ctrl o ⌘ y la rueda. Al entrar en pantalla, la ruta se dibuja sola desde el metro hasta la puerta.
+
+
 (() => {
   const caja = document.getElementById('mapa'), aviso = document.getElementById('aviso-mapa'); if (!caja) return;
   const img = caja.querySelector('img'), suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,17 +521,17 @@ html.pasado .sw-root{visibility:hidden}
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   let svg, W = 0, H = 0, k = 1, k0 = 1, kmin = 1, kmax = 1, cx = CENTRO[0], cy = CENTRO[1], tocado = false, mas, menos;
 
-  // una vez, cuando se cumple (se mira al bajar y al cambiar de tamaño)
+  
   const alVer = (cumple, fn) => { const mira = () => { if (!cumple()) return; removeEventListener('scroll', mira); removeEventListener('resize', mira); fn(); };
     addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira); mira(); };
-  // el aviso corto (Google Maps incrustado hace lo mismo): se quita solo a los dos segundos
+  
   let tAviso;
   const avisar = t => { if (aviso.textContent !== t) aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tAviso);
     tAviso = setTimeout(() => { aviso.classList.remove('ver'); setTimeout(() => { if (!aviso.classList.contains('ver')) aviso.textContent = ''; }, 300); }, 2000); };
 
   function medir() {
     const r = caja.getBoundingClientRect(); W = r.width; H = r.height;
-    k0 = EX.w / Math.max(W, 620, 1.65 * H);                  // el encuadre de siempre (el del plano quieto)
+    k0 = EX.w / Math.max(W, 620, 1.65 * H);                  
     kmax = Math.max(k0, Math.min(EX.w / W, EX.h / H)); kmin = k0 / 3;
     if (!tocado) { k = k0; [cx, cy] = CENTRO; }
   }
@@ -547,7 +544,7 @@ html.pasado .sw-root{visibility:hidden}
     grosor(Math.pow(k / k0, .55));
     mas.setAttribute('aria-disabled', String(k <= kmin * 1.001)); menos.setAttribute('aria-disabled', String(k >= kmax * .999));
   }
-  // acercar o alejar dejando quieto el punto (px, py) del recuadro
+  
   function zoomEn(f, px = W / 2, py = H / 2) {
     const mx = cx - W * k / 2 + px * k, my = cy - H * k / 2 + py * k;
     k = Math.min(kmax, Math.max(kmin, k / f)); cx = mx + W * k / 2 - px * k; cy = my + H * k / 2 - py * k; tocado = true; pintar();
@@ -560,9 +557,9 @@ html.pasado .sw-root{visibility:hidden}
     anim = requestAnimationFrame(paso);
   }
 
-  // al acercar, la ruta, el punto y los marcadores crecen menos que el plano, como en un mapa de verdad
+  
   let grosor = () => {};
-  // la ruta: la línea avanza con un punto que camina, y al llegar sale el marcador con el nombre
+  
   let ruta = () => {};
   function prepararRuta() {
     const masc = svg.querySelector('.m-ruta-mascara'), linea = svg.querySelector('.m-ruta-fondo'), arriba = svg.querySelector('.m-ruta');
@@ -587,7 +584,7 @@ html.pasado .sw-root{visibility:hidden}
       const q = linea.getPointAtLength(Math.min(p, 1) * L); punto.setAttribute('cx', q.x.toFixed(1)); punto.setAttribute('cy', q.y.toFixed(1));
       caja.classList.toggle('llegado', p >= 1);
     };
-    caja.ruta = ruta;                                          // para las capturas: caja.ruta(0.5)
+    caja.ruta = ruta;                                          
     if (!suave) return ruta(1);
     ruta(0);
     const andar = () => { const t0 = performance.now(), D = 3400;
@@ -612,26 +609,26 @@ html.pasado .sw-root{visibility:hidden}
     menos.addEventListener('click', () => { if (k < kmax * .999) zoomSuave(1 / 1.6); });
     new ResizeObserver(() => { const w = W, h = H; medir(); if (w !== W || h !== H) pintar(); }).observe(caja);
 
-    // ratón: arrastrar y doble clic para acercar
+    
     let arr = null;
     svg.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; arr = { x: e.clientX, y: e.clientY }; svg.setPointerCapture(e.pointerId); caja.classList.add('arrastra'); });
     svg.addEventListener('pointermove', e => { if (!arr) return; cx -= (e.clientX - arr.x) * k; cy -= (e.clientY - arr.y) * k; arr = { x: e.clientX, y: e.clientY }; tocado = true; pintar(); });
     const soltar = () => { arr = null; caja.classList.remove('arrastra'); };
     svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
     svg.addEventListener('dblclick', e => { const r = caja.getBoundingClientRect(); zoomEn(1.6, e.clientX - r.left, e.clientY - r.top); });
-    // 4/12: tocar el plano abre la ruta en Google Maps (el plano va dentro de un enlace); después de arrastrarlo con el ratón, no.
-    // Con un dedo la página baja y con dos el plano se mueve: ninguno de los dos gestos abre nada
+    
+    
     const ir = caja.querySelector('.mapa-ir'); let ini = null, movido = false;
     svg.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; movido = false; });
     svg.addEventListener('pointermove', e => { if (ini && e.buttons && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 4) movido = true; });
     if (ir) ir.addEventListener('click', e => { if (movido) { e.preventDefault(); movido = false; } });
-    // la rueda acerca solo con Ctrl o ⌘ (y el pellizco del trackpad, que llega con Ctrl); sola, la página sigue bajando
+    
     caja.addEventListener('wheel', e => {
       if (!(e.ctrlKey || e.metaKey)) return avisar(mac ? 'Usa ⌘ y la rueda para acercar el mapa' : 'Usa Ctrl y la rueda para acercar el mapa');
       e.preventDefault(); const r = caja.getBoundingClientRect(), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       zoomEn(Math.exp(-dy * .0022), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
-    // dedos: con dos, se mueve y se acerca; con uno, la página baja y sale el aviso
+    
     let dos = null, uno = null;
     const medio = (t, r) => ({ x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 });
     caja.addEventListener('touchstart', e => {
@@ -645,7 +642,7 @@ html.pasado .sw-root{visibility:hidden}
       else if (uno && e.touches.length === 1 && Math.hypot(e.touches[0].clientX - uno.x, e.touches[0].clientY - uno.y) > 10) { avisar('Usa dos dedos para mover el mapa'); uno = null; }
     }, { passive: false });
     caja.addEventListener('touchend', e => { if (e.touches.length < 2) dos = null; if (!e.touches.length) uno = null; });
-    // teclado: flechas para moverlo; más y menos para acercar y alejar
+    
     caja.addEventListener('keydown', e => {
       const P = 60 * k, m = { ArrowLeft: [-P, 0], ArrowRight: [P, 0], ArrowUp: [0, -P], ArrowDown: [0, P] }[e.key];
       if (m) { e.preventDefault(); cx += m[0]; cy += m[1]; tocado = true; pintar(); }
@@ -654,7 +651,7 @@ html.pasado .sw-root{visibility:hidden}
     });
   }
 
-  // el plano se trae cuando se acerca a la pantalla; si no llega, se queda la imagen quieta, con la ruta entera
+  
   alVer(() => { const r = caja.getBoundingClientRect(); return r.top < innerHeight + 600 && r.bottom > -600; },
     () => fetch(img.getAttribute('src')).then(r => r.ok ? r.text() : Promise.reject()).then(montar).catch(() => {}));
 })();
@@ -667,8 +664,8 @@ html.pasado .sw-root{visibility:hidden}
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const euros = n => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 
-  // Los ramos de hoy: uno por color, cada uno fotografiado en su pared. y: altura del nombre en la foto (en %).
-  // Precios de barrio en Madrid (investigacion/17-precios-reales-casos.md): 20, 30 y 45 €.
+  
+  
   const RAMOS = {
     mandarina: { n: 'Mandarina', flores: 'Ranúnculos, rosas y tulipanes naranjas.', pared: '#266699', y: 27, quedan: 4 },
     frambuesa: { n: 'Frambuesa', flores: 'Rosas fucsia y rosa palo, con lisianthus y eucalipto.', pared: '#366048', y: 26, quedan: 5 },
@@ -676,7 +673,7 @@ html.pasado .sw-root{visibility:hidden}
     azahar:    { n: 'Azahar', flores: 'Rosas blancas, ranúnculos y paniculata, con eucalipto.', pared: '#DCA840', y: 25, quedan: 4 },
     macedonia: { n: 'Macedonia', flores: 'Un poco de todo. Tú eliges los colores de la mezcla.', pared: '#5A3846', y: 27, quedan: 4, mixto: true }
   };
-  // Para el ramo mixto, los colores que se pueden mezclar (los de los otros ramos)
+  
   const TONOS = { naranjas: { n: 'Naranjas', c: '#F08A24' }, rosas: { n: 'Rosas', c: '#E2457E' }, rojos: { n: 'Rojos', c: '#B5121B' }, blancos: { n: 'Blancos', c: '#F6F3EC' } };
   const ORDEN = Object.keys(RAMOS);
   const TAMANO = { s: { n: 'Pequeño', precio: 20, tallos: 10 }, m: { n: 'Mediano', precio: 30, tallos: 15 }, l: { n: 'Grande', precio: 45, tallos: 25 } };
@@ -684,11 +681,11 @@ html.pasado .sw-root{visibility:hidden}
   const est = { ramo: RAMOS[pedido] ? pedido : 'mandarina', t: TAMANO[ptam] ? ptam : 'm', entrega: 'tienda', hora: null, cuando: 'Hoy', reparto: true, envio: 4, mezcla: new Set(Object.keys(TONOS)) };
   const mezclaTexto = () => { const l = [...est.mezcla].map(k => TONOS[k].n.toLowerCase()); return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l.at(-1) : l.join(''); };
   const foto = (id, w) => `img/ramos/${id}-${w}.jpg`;
-  // 4/12 (velocidad en el móvil): las fotos de la pared y de las bolas, después del load; si se llega directo a los ramos, en seguida
+  
   const tarde = fn => { if (document.readyState === 'complete' || location.hash === '#ramos-hoy') fn(); else addEventListener('load', fn, { once: true }); };
   const bola = (el, id) => { el.style.setProperty('--c', RAMOS[id].pared); tarde(() => { el.style.backgroundImage = `url(${foto(id, 960)})`; }); };
 
-  // ——— Hora de Madrid (o la de ?hora=HH:MM) ———
+  
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const ABRE = 10 * 60, CIERRA = 20 * 60;
@@ -716,7 +713,7 @@ html.pasado .sw-root{visibility:hidden}
     return { cuando, dia, lista };
   }
 
-  // ——— La pared: una escena por ramo (foto, nombre y el mismo ramo recortado delante) ———
+  
   $('#escenas').innerHTML = ORDEN.map(id => `<div class="escena" data-id="${id}" aria-hidden="true"><div class="lienzo">
       <img class="foto" alt="" width="2400" height="1792" data-srcset="${foto(id, 960)} 960w, ${foto(id, 1600)} 1600w, ${foto(id, 2400)} 2400w">
       <p class="palabra" style="--y:${RAMOS[id].y}%">${RAMOS[id].n}</p>
@@ -729,8 +726,8 @@ html.pasado .sw-root{visibility:hidden}
       i.sizes = sizes(); if (prioridad) i.fetchPriority = 'high'; i.srcset = i.dataset.srcset; i.removeAttribute('data-srcset');
     });
   }
-  // El nombre ocupa casi todo el ancho en el móvil y un 80 % en pantallas grandes, sin pasar del 30 % de alto.
-  // Va a la altura de las puntas del ramo: asoma entero por arriba y las flores le tapan solo la parte de abajo
+  
+  
   function medir() {
     const e = $('#escenas'), W = e.clientWidth, H = e.clientHeight, ancho = W < 700 ? .94 : W < 1100 ? .86 : .8;
     document.querySelectorAll('.palabra').forEach(p => {
@@ -766,7 +763,7 @@ html.pasado .sw-root{visibility:hidden}
     document.querySelectorAll('.ramo').forEach(l => { const q2 = RAMOS[l.dataset.id].quedan; l.classList.toggle('agotado', q2 === 0); l.querySelector('small').textContent = q2 === 0 ? 'Mañana' : ''; });
   }
 
-  // ——— Cambiar de ramo: la pared entera cambia de color y el nombre entra por el lado del que vienes ———
+  
   function elegir(id, mover = true) {
     const antes = ORDEN.indexOf(est.ramo), ahora_ = ORDEN.indexOf(id), dir = ahora_ >= antes ? 1 : -1;
     est.ramo = id; document.body.dataset.ramo = id;
@@ -779,12 +776,12 @@ html.pasado .sw-root{visibility:hidden}
     });
     const r = document.querySelector(`.ramo input[value="${id}"]`); if (r && !r.checked) r.checked = true;
     pintarRamo();
-    // carga el siguiente para que el cambio sea inmediato
+    
     cargar(ORDEN[(ahora_ + 1) % ORDEN.length]);
   }
   $('#ramos').addEventListener('change', e => elegir(e.target.value));
   $('#tamanos').addEventListener('change', e => { est.t = e.target.value; pintarRamo(); });
-  // Deslizar sobre la foto en el móvil
+  
   let x0 = null;
   $('#escenas').addEventListener('pointerdown', e => { x0 = e.clientX; });
   $('#escenas').addEventListener('pointerup', e => {
@@ -794,7 +791,7 @@ html.pasado .sw-root{visibility:hidden}
   });
   $('#escenas').addEventListener('pointercancel', () => { x0 = null; });
 
-  // ——— El encargo, en una hoja ———
+  
   const hoja = $('#hoja');
   function pintarHoras() {
     const { cuando, dia, lista } = horas();
@@ -845,7 +842,7 @@ html.pasado .sw-root{visibility:hidden}
   });
   $('#cerrar-hecho').onclick = () => hoja.close();
 
-  // ——— Cada viernes, un color: los cuatro próximos viernes, una pared cada uno ———
+  
   (() => {
     const { d } = ahora(), v = new Date(d); v.setUTCDate(v.getUTCDate() + ((5 - v.getUTCDay() + 7) % 7 || 7));
     $('#semanas').innerHTML = ORDEN.slice(0, 4).map((id, i) => { const f = new Date(v); f.setUTCDate(v.getUTCDate() + 7 * i);
@@ -853,7 +850,7 @@ html.pasado .sw-root{visibility:hidden}
     document.querySelectorAll('.semana .muestra').forEach(m => bola(m, m.dataset.id));
   })();
 
-  // ——— Panel de Inés ———
+  
   const panel = $('#panel');
   $('#abrir-panel').onclick = () => {
     $('#p-s').value = TAMANO.s.precio; $('#p-m').value = TAMANO.m.precio; $('#p-l').value = TAMANO.l.precio;
@@ -869,14 +866,14 @@ html.pasado .sw-root{visibility:hidden}
     $('#p-act').textContent = `Actualizado a las ${hhmm(ahora().min)}`;
   });
 
-  // ——— Lo que en la web real abre WhatsApp ———
+  
   let avisoT;
   document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => {
     const a = $('#aviso'); a.textContent = `En la web real, “${b.dataset.demo}” abre WhatsApp con la tienda.`;
     a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 3200);
   });
 
-  // ——— Arranque ———
+  
   pintarTamanos(); pintarAbierto();
   elegir(est.ramo, false);
   document.fonts.ready.then(medir); medir();
@@ -886,7 +883,7 @@ html.pasado .sw-root{visibility:hidden}
 })();
 </script>
 <script>
-// Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
+
 (() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>

@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>La Óptica Madrid, simulación de Covalente</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23151515'/%3E%3Cpath d='M4 17c4-6 8-8 12-8s8 2 12 8c-4 5-8 7-12 7s-8-2-12-7z' fill='none' stroke='%23F6F5F1' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16.5' r='4' fill='%23F6F5F1'/%3E%3C/svg%3E">
-<!-- Letras: Optician Sans (Fábio Duarte Martins y Mark Bloom, SIL OFL 1.1), la letra de las cartas de la vista, para la carta y los nombres de las monturas (no tiene Ñ); Onest (SIL OFL 1.1) para todo lo demás. Plano: ../plano/hacer-plano.py, con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0); sin servicios de mapas. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/; x y chevron-down de Lucide 0.460.0, en iconos/. -->
+<!-- Letras: Optician Sans (Fábio Duarte Martins y Mark Bloom, SIL OFL 1.1), la letra de las cartas de la vista, y Onest (SIL OFL 1.1), en fuentes/. Plano: coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0). Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/; x y chevron-down de Lucide 0.460.0 (ISC), en iconos/. -->
 <style>
 @font-face{font-family:"Optician";src:url("fuentes/Optician-Sans.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Onest";src:url("fuentes/Onest-wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .muestra{display:inline-block;font-size:16px;color:var(--suave);font-style:italic}
 .oscuro .muestra{color:#B9B6AE}
 
-/* cabecera */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--linea)}
 .marca{display:inline-flex;align-items:center;min-height:44px}
 .marca svg{height:38px;width:auto;display:block}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;font-size:17px;font-weight:500}
 .icono-b:hover{color:var(--azul)}
 
-/* portada: la carta de la vista con sus marcas */
+
 .portada{overflow-x:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:36px}
 .lugar{font-size:17px;color:var(--suave)}
 .portada h1{font-size:clamp(42px,4.6vw,70px);margin-top:14px}
@@ -83,13 +83,13 @@ html.vivo .aro.va{transition:left 900ms var(--entra),top 900ms var(--entra),opac
 .atril-pie{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 16px;font-size:16px;color:var(--suave)}
 .atril-pie b{color:var(--agua);font-weight:600}
 
-/* las monturas: el catálogo (prueba del 11/12, sin probador), sobre blanco total */
+
 .catalogo{background:#FFFFFF}
 .cat-cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(32px,4vw,64px);align-items:end}
 .cat-cab .sub-cat{font-size:18px;color:var(--suave);max-width:44ch;justify-self:end}
 .cat-cab .sub-cat b{color:var(--agua);font-weight:600}
 
-/* filtros: el tipo en pestañas y la forma y la marca en desplegables con su lista de círculos */
+
 .filtros{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;margin-top:40px;padding-bottom:6px;border-bottom:1px solid #ECEAE5}
 .pestanas{display:flex;gap:4px 28px;flex-wrap:wrap}
 .pestana{display:inline-flex;align-items:baseline;gap:7px;min-height:48px;font-size:18px;color:var(--suave);border-bottom:2px solid transparent;margin-bottom:-7px;transition:color 140ms,border-color 140ms}
@@ -125,7 +125,7 @@ html.vivo .panel:not([hidden]){animation:baja 220ms var(--entra)}
 .quitar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .quitar:hover{color:var(--agua)}
 
-/* la rejilla: foto grande sobre blanco, sin cajas; al pasar el ratón, la otra vista; en el móvil, se desliza */
+
 .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:56px clamp(20px,2.6vw,44px);margin-top:44px}
 .pieza{position:relative;display:grid;align-content:start;gap:2px;min-width:0}
 html.vivo .pieza.entra{animation:entra 520ms var(--entra) backwards;animation-delay:calc(var(--i,0) * 45ms)}
@@ -161,7 +161,7 @@ html.vivo .pieza.entra{animation:entra 520ms var(--entra) backwards;animation-de
 .muestra-c:hover i{transform:scale(1.12)}
 .muestra-c i{transition:transform 140ms}
 
-/* la foto de una persona con gafas, dentro de la rejilla (solo cuando existe el fichero) */
+
 .foto-cat{grid-column:span 1;grid-row:span 2;margin:0}
 .foto-cat figure{margin:0;height:100%}
 .foto-cat img{width:100%;height:100%;min-height:100%;object-fit:cover;object-position:50% 30%}
@@ -172,7 +172,7 @@ html.vivo .foto-cat.ve img{animation:campana 1200ms var(--entra) both}
 .cierre-cat p{font-size:19px;max-width:46ch}
 .cierre-cat p b{color:var(--agua);font-weight:600}
 
-/* la ficha de una montura */
+
 .ficha-d{width:min(1180px,calc(100% - 64px));max-width:none;max-height:calc(100% - 64px);padding:0;border:0;background:#FFFFFF;color:var(--negro);overflow:auto;box-shadow:0 40px 80px -30px rgb(0 0 0/.45)}
 .ficha-d:focus{outline:none}
 .ficha-d::backdrop{background:rgb(21 21 21/.5)}
@@ -245,7 +245,7 @@ html:has(.ficha-d[open]){overflow:hidden}
 .sec h2{font-size:clamp(36px,4vw,56px)}
 .ante{font-size:17px;color:var(--agua);font-weight:600}
 
-/* la revisión */
+
 .oscuro{background:var(--negro);color:var(--vitrina)}
 .oscuro .ante{color:#A8D5C8}
 .revision{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:start}
@@ -254,12 +254,12 @@ html:has(.ficha-d[open]){overflow:hidden}
 .fotos figure{position:relative}
 .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .fotos figure:nth-of-type(3) img{aspect-ratio:4/5}
-/* con la foto de la clienta: grande arriba, y los dos aparatos debajo, más pequeños */
+
 .fotos.con-ia{grid-template-columns:1fr 1fr;align-items:start}
 .fotos.con-ia .foto-ia{grid-column:1/-1}
 .fotos.con-ia .foto-ia img{aspect-ratio:4/3;object-position:50% 30%}
 .fotos.con-ia figure:not(.foto-ia) img{aspect-ratio:4/3}
-/* la banda de campaña, arriba del catálogo: solo cuando existe la foto */
+
 .campana{margin:0 0 clamp(40px,5vw,64px);position:relative;overflow:hidden;background:#F2F0EC}
 .campana img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:30% 32%}
 html.vivo .campana.ve img{animation:campana 1200ms var(--entra) both}
@@ -276,7 +276,7 @@ html.vivo .campana.ve img{animation:campana 1200ms var(--entra) both}
 .exp{display:flex;align-items:baseline;gap:14px;margin-top:22px}
 .exp b{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:#A8D5C8}
 
-/* preguntas */
+
 .preguntas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,72px);align-items:start}
 .preguntas details{border-top:1px solid var(--linea)}
 .preguntas details:last-child{border-bottom:1px solid var(--linea)}
@@ -286,7 +286,7 @@ html.vivo .campana.ve img{animation:campana 1200ms var(--entra) both}
 .preguntas details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
 .preguntas details p{padding:0 0 20px;color:var(--suave);max-width:62ch}
 
-/* cómo llegar */
+
 .llegar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:start}
 .paradas{margin-top:26px;border-top:1px solid var(--linea)}
 .paradas li{border-bottom:1px solid var(--linea)}
@@ -349,7 +349,7 @@ html.vivo #plano.mira .lente{transform:none;transition:transform 900ms var(--ent
 }
 </style>
 <script>
-// las fotos de IA (foto-1 y foto-2; la del catálogo, con fotoCat): sus huecos solo se ven cuando existe el fichero, y entonces el rótulo lo dice solo
+
 function iaLista(img) {
   const f = img.closest('figure'); if (f) { f.hidden = false; f.classList.add('ve'); }
   if (f && f.id === 'fig-ia-1') document.getElementById('fotos-rev').classList.add('con-ia');
@@ -591,8 +591,8 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 5000); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // sus monturas (laopticamadrid.es, fotos de producto de su tienda): marca, modelo, uso, forma (puesta mirando la foto) y colores; de cada color, su foto
-  // de frente (i), la de lado si la hay (l), la talla y lo que dice su web (t, mat, d: solo las que se pudieron leer el 11/12; las demás, sin datos)
+  
+  
   const M = [{"id": "exploration01", "n": "Exploration 01", "m": "Anne & Valentin", "u": "vista", "f": "geometrica", "t": ["46-24"], "mat": "Frontal de aluminio mate y varillas de acetato brillante", "d": "De la colección Alutitude, pensada en torno al aluminio: un frontal de presencia arquitectónica y unas varillas de acetato de formas redondeadas. El color es parte del diseño de Anne & Valentin.", "c": [{"n": "26C65", "e": "Rojo", "i": "exploration01-c65", "h": "#C2423A"}, {"n": "26C61", "e": "Azul marino", "i": "exploration01-c61", "h": "#2B3550"}, {"n": "26C66", "e": "Azul cielo", "i": "exploration01-c66", "h": "#B8D0DA"}]}, {"id": "hangar", "n": "Hangar II", "m": "Lool Eyewear", "u": "vista", "f": "redonda", "mat": "Frente de Cromatyl y varillas de beta titanio", "c": [{"n": "DBBL", "e": "Azul", "i": "hangar-dbbl", "h": "#2F3E5C", "l": "hangar-dbbl-l", "t": ["47-20", "49-20"]}, {"n": "GRBK", "e": "Gris y negro", "i": "hangar-grbk", "h": "#6E8F7E", "l": "hangar-grbk-l", "t": ["47-20"]}]}, {"id": "unico", "n": "Unico", "m": "Retrosuperfuture", "u": "sol", "f": "cuadrada", "t": ["50-20"], "mat": "Acetato italiano y lentes Zeiss", "d": "Negra, con lentes verde oscuro G-15.", "c": [{"n": "Black", "i": "unico", "h": "#1B1B1B", "l": "unico-l"}]}, {"id": "sya", "n": "Sya", "m": "Caroline Abram", "u": "vista", "f": "geometrica", "t": ["52-19"], "c": [{"n": "367", "e": "Azul", "i": "sya-367", "h": "#2D3E8C"}, {"n": "357", "e": "Rojo", "i": "sya-357", "h": "#C9464A"}]}, {"id": "echo", "n": "Echo", "m": "Retrosuperfuture", "u": "sol", "f": "gato", "t": ["53-20"], "mat": "Acetato italiano y lentes Zeiss", "c": [{"n": "Imperio Vintage", "i": "echo", "h": "#1B1B1B", "l": "echo-l"}]}, {"id": "exploration04", "n": "Exploration 04", "m": "Anne & Valentin", "u": "vista", "f": "cuadrada", "t": ["49-25"], "mat": "Frontal de aluminio mate y varillas de acetato brillante", "d": "De la colección Alutitude, pensada en torno al aluminio: un frontal de presencia arquitectónica y unas varillas de acetato de formas redondeadas. El color es parte del diseño de Anne & Valentin.", "c": [{"n": "26C60", "e": "Verde", "i": "exploration04", "h": "#2F4A3E"}]}, {"id": "axelle", "n": "Axelle", "m": "Caroline Abram", "u": "sol", "f": "geometrica", "t": ["53-18"], "c": [{"n": "394", "e": "Azul", "i": "axelle-394", "h": "#2E3E9A"}, {"n": "395", "e": "Negro y carey", "i": "axelle-395", "h": "#1E1C1A"}]}, {"id": "aldrin", "n": "Aldrin", "m": "Kaleos", "u": "vista", "f": "redonda", "fl": "pantos", "mat": "Frontal de acetato de alta densidad; varillas de acero inoxidable con terminal de acetato y bisagra sin tornillos", "d": "Forma pantos, de diseño atemporal, para el día a día. Plaquetas de acetato incorporadas. Hecha a mano.", "c": [{"n": "M 3", "e": "Gris oscuro mate", "i": "aldrin", "h": "#59606B", "l": "aldrin-l"}]}, {"id": "patrizia", "n": "Patrizia", "m": "Caroline Abram", "u": "sol", "f": "geometrica", "t": ["52-19"], "c": [{"n": "771", "e": "Violeta", "i": "patrizia-771", "h": "#4A2A8A"}, {"n": "770", "e": "Verde", "i": "patrizia-770", "h": "#1F5B45"}]}, {"id": "likers", "n": "Likers", "m": "Anne & Valentin", "u": "vista", "f": "cuadrada", "t": ["50-21"], "d": "Del concepto Puzzle de Anne & Valentin: un modelo sofisticado y alegre, que no pasa desapercibido.", "c": [{"n": "26C31", "e": "Ámbar y azul", "i": "likers", "h": "#B5703E"}]}, {"id": "ombra", "n": "Ombra", "m": "Retrosuperfuture", "u": "sol", "f": "aviador", "t": ["58-12"], "mat": "Acetato italiano y lentes Zeiss", "c": [{"n": "Vintage Brown", "i": "ombra", "h": "#1B1B1B", "l": "ombra-l"}]}, {"id": "orson", "n": "Orson", "m": "Anne & Valentin", "u": "vista", "f": "redonda", "t": ["46-25"], "mat": "Acetato y metal plegado", "d": "Del concepto Fold de Anne & Valentin: el metal plegado resalta los relieves y crea juegos de sombras, y el puente proyectado le da un aire retro y moderno.", "c": [{"n": "26C71", "e": "Carey y rojo", "i": "orson", "h": "#6B2E1E"}]}, {"id": "grange", "n": "Grange", "m": "Kaleos", "u": "vista", "f": "aviador", "t": ["55-15"], "mat": "Frontal y varillas de acetato premium", "d": "Forma de aviador, con un grosor que le da resistencia y estabilidad. Plaquetas nasales integradas, casi invisibles, y el logo de Kaleos en dorado al final de las varillas. Hechas a mano.", "c": [{"n": "5", "e": "Gris", "i": "grange", "h": "#C9C7C2", "l": "grange-l"}]}, {"id": "stacey", "n": "Stacey", "m": "Caroline Abram", "u": "sol", "f": "cuadrada", "t": ["51-20"], "c": [{"n": "355", "e": "Negro y gris", "i": "stacey", "h": "#2A2A2E"}]}];
   const R = 'img/m/';
   const FORMAS = [['redonda', 'Redonda'], ['cuadrada', 'Cuadrada'], ['geometrica', 'Geométrica'], ['aviador', 'Aviador'], ['gato', 'Ojo de gato']];
@@ -606,7 +606,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   const TAMS = '(max-width:560px) 50vw, (max-width:1100px) 46vw, 31vw';
   const nomColor = c => c.e || c.n;
 
-  // la rejilla, una vez; los filtros solo esconden y vuelven a enseñar
+  
   rej.innerHTML = M.map((x, k) => {
     const c = x.c[0];
     return `<li class="pieza" data-id="${x.id}">
@@ -619,7 +619,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   const piezas = [...rej.children];
   const pieza = id => rej.querySelector(`.pieza[data-id="${id}"]`);
 
-  // cambiar el color de una pieza: su foto de frente y la de lado
+  
   const ponTono = (x, ci) => {
     tono.set(x.id, ci); const li = pieza(x.id), c = x.c[ci], v = li.querySelector('.vistas');
     const a = v.querySelector('.a'); a.srcset = srcset(c.i); a.src = `${R}${c.i}-p.jpg`;
@@ -632,12 +632,12 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
     const m = e.target.closest('.muestra-c'); if (m) { ponTono(x, +m.dataset.ci); return; }
     if (e.target.closest('.abre') || e.target.closest('.vistas')) abre(x);
   });
-  // en el móvil, la foto se desliza a la otra vista: los dos trazos de debajo dicen cuál se ve
+  
   rej.querySelectorAll('.vistas.dos').forEach(v => v.addEventListener('scroll', () => {
     const k = Math.round(v.scrollLeft / v.clientWidth); v.nextElementSibling.querySelectorAll('i').forEach((i, j) => i.classList.toggle('ve', j === k));
   }, {passive: true}));
 
-  // los filtros: cuántas quedan con cada opción, contando los otros dos
+  
   const pasa = (x, sin) => (sin === 'u' || !F.u || x.u === F.u) && (sin === 'f' || !F.f || x.f === F.f) && (sin === 'm' || !F.m || x.m === F.m);
   const cuantas = (k, v) => M.filter(x => pasa(x, k) && (!v || x[k] === v)).length;
   const dF = document.getElementById('d-forma'), dM = document.getElementById('d-marca');
@@ -649,7 +649,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
     piezas.forEach(li => { const ve = ls.some(x => x.id === li.dataset.id); li.hidden = !ve; li.classList.remove('entra'); });
     if (anima && vivo && !primera) { void rej.offsetWidth; let i = 0; piezas.forEach(li => { if (!li.hidden) { li.style.setProperty('--i', i++); li.classList.add('entra'); } }); }
     primera = false;
-    // la foto de la persona, en la tercera casilla, solo con la rejilla llena
+    
     if (fotoCatLi && fotoCatLi.dataset.lista) { const vis = piezas.filter(li => !li.hidden); fotoCatLi.hidden = vis.length < 6; if (vis[2]) rej.insertBefore(fotoCatLi, vis[2]); }
     document.querySelectorAll('.pestana').forEach(b => { const n = cuantas('u', b.dataset.u); b.querySelector('.n').textContent = n; b.setAttribute('aria-pressed', F.u === b.dataset.u); b.disabled = !n && F.u !== b.dataset.u; });
     dF.innerHTML = opciones('f', FORMAS, 'Todas las formas');
@@ -677,11 +677,11 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   document.getElementById('quitar').addEventListener('click', quita);
   document.querySelector('[data-quitar]').addEventListener('click', quita);
   filtra(false);
-  // la foto de la persona con gafas: cuando llega, entra en la rejilla y el rótulo dice que es de IA
+  
   window.fotoCat = img => { if (!fotoCatLi) return; fotoCatLi.dataset.lista = '1'; fotoCatLi.classList.add('ve'); iaLista(img); filtra(false); };
   { const im = fotoCatLi && fotoCatLi.querySelector('img'); if (im && im.getAttribute('src') && im.complete && im.naturalWidth) window.fotoCat(im); }
 
-  // la ficha de una montura
+  
   const dlg = document.getElementById('ficha');
   let fx = null, fci = 0, fv = 0;
   const pintaFoto = () => {
@@ -707,8 +707,8 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   };
   const abre = (x, ci = tono.get(x.id)) => {
     fx = {x}; fci = ci; fv = 0; pintaFicha();
-    // el aviso, dentro de la ficha mientras está abierta (si no, quedaría debajo)
-    // al abrirse, el foco va a la ficha (no al botón de cerrar), y con el tabulador, a sus controles
+    
+    
     if (!dlg.open) { dlg.append(aviso); dlg.showModal(); dlg.focus(); }
   };
   const visibles = () => piezas.filter(li => !li.hidden).map(li => M.find(z => z.id === li.dataset.id));
@@ -724,7 +724,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   document.getElementById('fi-cita').addEventListener('click', () => avisa(`En su web, esto pediría cita en el paseo de La Habana para probarse la ${fx.x.n} de ${fx.x.m}, en ${nomColor(fx.x.c[fci]).toLowerCase()}.`));
   document.getElementById('fi-wa').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con La Óptica para preguntar por la ${fx.x.n}.`));
 
-  // la carta de la vista: sus marcas, borrosa; nítida y un poco más grande dentro de la lente de prueba
+  
   const FILAS = [['MOSCOT'], ['PERSOL', 'LINDBERG'], ['KALEOS', 'LOOL', 'VAVA'], ['CUTLER AND GROSS', 'WOOW'], ['OLIVER PEOPLES', 'THIERRY LASRY'], ['ANNE & VALENTIN', 'CAROLINE ABRAM'], ['RETROSUPERFUTURE', 'GARRETT LEIGHT', 'ANDY WOLF'], ['ETNIA BARCELONA', 'GIGI STUDIOS', 'MAUI JIM', 'EPOS MILANO']];
   const TAM = [64, 46, 36, 28, 23, 19, 16, 16];
   const PROB = {'LOOL': 'Lool Eyewear', 'KALEOS': 'Kaleos', 'ANNE & VALENTIN': 'Anne & Valentin', 'RETROSUPERFUTURE': 'Retrosuperfuture', 'CAROLINE ABRAM': 'Caroline Abram'};
@@ -748,12 +748,12 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   cn.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const m = b.dataset.m; lee.textContent = nombreM(m);
     if (vivo) { va(); const [x, y] = centro(b); lente(x, y); }
-    // con monturas en la tienda, el catálogo se filtra por esa marca; sin ellas, el aviso
+    
     if (PROB[m]) { F.u = ''; F.f = ''; F.m = PROB[m]; cierraPaneles(); filtra(); document.getElementById('monturas').scrollIntoView({behavior: vivo ? 'smooth' : 'auto'}); }
     else avisa(`En su web, esto abriría la colección de ${nombreM(m)}.`);
   });
 
-  // el plano: la lente se abre sobre la puerta al llegar
+  
   const pl = document.getElementById('plano');
   if (pl) {
     if (matchMedia('(max-width:560px)').matches) pl.setAttribute('viewBox', pl.dataset.movil);

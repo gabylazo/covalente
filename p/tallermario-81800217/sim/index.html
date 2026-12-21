@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Taller Mario 15J, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<!-- Letras: Barlow y Barlow Condensed (Jeremy Tribby), SIL OFL 1.1, en fuentes/. Plano: ../plano/hacer-plano.py lo dibuja con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0) y lo mete entre las marcas plano: inicio y plano: fin. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
+<!-- Letras: Barlow y Barlow Condensed (Jeremy Tribby), SIL OFL 1.1, en fuentes/. Plano: coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0). Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Barlow";src:url("fuentes/Barlow-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow";src:url("fuentes/Barlow-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
@@ -50,7 +50,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-size:18px;font-weight:600}
 .tel:hover{color:var(--cian)}
 
-/* portada: el taller y el parte */
+
 .portada{position:relative;min-height:calc(900px - 76px - 36px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:40px;overflow:hidden}
 .portada .fondo{position:absolute;inset:0;z-index:0}
 .portada .fondo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
@@ -100,7 +100,7 @@ html.vivo .parte{animation:sube 700ms var(--entra) 350ms both}
 .claro{background:var(--parte);color:var(--asfalto)}
 .claro .ante{color:var(--cian-t)}
 
-/* a plazos */
+
 .plazos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
 .plazos .datos{display:flex;gap:40px;margin-top:26px}
 .plazos .datos b{display:block;font-family:var(--fc);font-size:56px;line-height:1;color:var(--asfalto)}
@@ -127,7 +127,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:var(--part
 .cuotas span{font-size:16px;color:var(--grasa)}
 .ejemplo{margin-top:14px;font-size:16px;color:var(--grasa)}
 
-/* servicios */
+
 .serv-cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,64px);align-items:end}
 .serv-cab .gran{position:relative}
 .serv-cab .gran img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -142,7 +142,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:var(--part
 .servicios figcaption{font-family:var(--fc);font-size:22px;font-weight:600;line-height:1.05}
 .servicios small{display:block;font-family:var(--f);font-size:16px;font-weight:400;color:var(--acero);margin-top:2px}
 
-/* horario */
+
 .horario{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);align-items:start}
 .estado{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;margin-top:16px}
 .estado i{width:14px;height:14px;flex:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#9AA3A9}
@@ -162,7 +162,7 @@ html.vivo .semana.mira .tramo{transition:transform 700ms var(--entra)}
 .horas div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .ahora-l{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--cian-t);z-index:2}
 
-/* cómo llegar */
+
 .llegar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:start}
 .paradas{margin-top:26px;border-top:1px solid var(--linea)}
 .paradas li{border-bottom:1px solid var(--linea)}
@@ -422,12 +422,12 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
   const eur = v => v.toLocaleString('es-ES', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: true}).replace(/^(\d)(\d{3})(,|$)/, '$1.$2$3') + ' €';
 
-  // la hora de Madrid
+  
   const madrid = () => { try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()); const g = k => p.find(x => x.type === k).value; return {dia: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), m: +g('hour') * 60 + +g('minute')}; } catch (x) { const d = new Date(); return {dia: (d.getDay() + 6) % 7, m: d.getHours() * 60 + d.getMinutes()}; } };
   const ya = madrid();
   document.getElementById('fecha').textContent = new Intl.DateTimeFormat('es-ES', {timeZone: 'Europe/Madrid', day: 'numeric', month: 'numeric', year: 'numeric'}).format(new Date());
 
-  // el parte: lo que se marca se escribe en el mensaje de WhatsApp
+  
   const parte = document.getElementById('parte'), msg = document.getElementById('mensaje'), coche = document.getElementById('coche');
   let foto = false;
   const escribe = () => {
@@ -443,7 +443,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   document.getElementById('enviar').addEventListener('click', () => avisa('En su web, esto abriría WhatsApp con este mensaje ya escrito y la foto: ' + msg.textContent + ' La foto sale de su móvil solo cuando usted lo envía.'));
   escribe();
 
-  // a plazos: desde 1.500 €, sin intereses (cuotas de ejemplo)
+  
   const imp = document.getElementById('imp'), v = document.getElementById('importe-v'), ver = document.getElementById('veredicto'), cu = document.getElementById('cuotas');
   const plazos = () => {
     const x = +imp.value, p = (x - +imp.min) / (+imp.max - +imp.min) * 100;
@@ -454,12 +454,12 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   };
   imp.addEventListener('input', plazos); plazos();
 
-  // horario: de lunes a jueves, 9:10 a 14:10 y 16:00 a 19:30; viernes, 8:30 a 14:30
+  
   const H0 = 480, H1 = 1200, pc = m => ((m - H0) / (H1 - H0) * 100).toFixed(2) + '%', hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
   const LJ = [[550, 850], [960, 1170]], V = [[510, 870]];
   const DIAS = [['Lunes','L',LJ],['Martes','M',LJ],['Miércoles','X',LJ],['Jueves','J',LJ],['Viernes','V',V],['Sábado','S',[]],['Domingo','D',[]]];
   document.getElementById('semana').innerHTML = DIAS.map(([d, l, tr], i) => `<div class="fila${i === ya.dia ? ' hoy' : ''}"><span class="dia"><span class="largo">${d}</span><span class="corto">${l}</span></span><div class="pista">${tr.length ? tr.map(([a, b]) => `<span class="tramo" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})">${hm(a)}<span class="a">&nbsp;a&nbsp;</span><span class="a"></span>${hm(b)}</span>`).join('') : '<span class="cerrado">Cerrado</span>'}${i === ya.dia && ya.m >= H0 && ya.m <= H1 ? `<i class="ahora-l" style="left:${pc(ya.m)}"></i>` : ''}</div></div>`).join('');
-  // en el móvil, las dos horas se separan con un espacio
+  
   document.querySelectorAll('.tramo').forEach(s => { if (matchMedia('(max-width:560px)').matches) s.innerHTML = s.innerHTML.replace('<span class="a">&nbsp;a&nbsp;</span>', '<span>&nbsp;</span>'); });
   const hoy = DIAS[ya.dia][2], est = document.getElementById('estado');
   const abierto = hoy.some(([a, b]) => ya.m >= a && ya.m < b);
@@ -468,7 +468,7 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   else { const sig = hoy.find(([a]) => a > ya.m); if (sig) txt = `Cerrado ahora. Abre hoy a las ${hm(sig[0])}.`; else { let k = 1; while (!DIAS[(ya.dia + k) % 7][2].length) k++; const d = DIAS[(ya.dia + k) % 7]; txt = `Cerrado ahora. Abre ${k === 1 ? 'mañana' : 'el ' + d[0].toLowerCase()} a las ${hm(d[2][0][0])}.`; } }
   est.classList.toggle('abierto', abierto); est.querySelector('span').textContent = txt;
 
-  // al llegar a la pantalla: la semana se rellena y el plano se escanea de arriba abajo
+  
   const mira = (el, f) => { if (!el) return; if (!vivo) { el.classList.add('mira'); f && f(); return; } const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); el.classList.add('mira'); f && f(); } }, {threshold: .3}); io.observe(el); };
   mira(document.getElementById('semana'));
   const pl = document.getElementById('plano');

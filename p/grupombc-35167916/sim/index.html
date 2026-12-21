@@ -29,10 +29,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .envuelve{padding-inline:var(--lado)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* el rótulo de la simulación, siempre arriba */
+
 .rotulo{margin:0;padding:8px var(--lado);background:var(--granito);color:var(--piedra);font-size:16px;line-height:1.3}
 
-/* cabecera: el apunte de marca en pequeño */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--filete)}
 .marca{display:inline-grid;justify-items:start;gap:2px;text-decoration:none;line-height:1}
 .marca .grupo{font:400 16px/1 var(--sans);letter-spacing:.62em;margin-right:-.62em}
@@ -43,11 +43,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tel{color:var(--nogal);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;gap:10px}
 .ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* fotos: un tono de piedra mientras llega la imagen */
+
 .ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#CFC6B7,#A99E8C)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* portada: la pregunta, cuatro fotos y el recorrido */
+
 .portada{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;padding-top:48px;padding-bottom:72px}
 .pregunta{padding-right:clamp(24px,3.4vw,56px)}
 .lugar{font-size:16px;letter-spacing:.02em;color:var(--gris)}
@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .opcion[aria-pressed="false"]::after{background:linear-gradient(180deg,rgb(31 33 36/.25),rgb(31 33 36/.82))}
 .opcion[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nogal)}
 .opcion[aria-pressed="true"]::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--claro);z-index:2}
-/* el momento de abrir: las cuatro fotos se descubren de abajo arriba, una tras otra */
+
 .anima .opcion{clip-path:inset(100% 0 0 0);transition:clip-path 900ms var(--entra)}
 .anima .opcion.sale{clip-path:inset(0 0 0 0)}
 
@@ -101,14 +101,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hablar:hover{transform:translateY(-1px)}
 .hablar:active{transform:translateY(1px)}
 
-/* una sola puerta: la foto del equipo a lo ancho */
+
 .puerta{position:relative;min-height:clamp(320px,42vw,560px);display:grid;align-items:end;color:#F4F1EB;overflow:hidden}
 .puerta .ph{position:absolute;inset:0}
 .puerta .ph img{object-position:50% 32%}
 .puerta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(31 33 36/.72),rgb(31 33 36/.1) 62%)}
 .puerta p{position:relative;z-index:1;font:400 clamp(30px,3.6vw,52px)/1.1 var(--serif);max-width:15em;padding-block:48px;text-wrap:balance}
 
-/* el grupo: las empresas en órbita alrededor de MBC */
+
 .grupo-s{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px clamp(40px,6vw,104px);padding-block:104px;align-items:center}
 .grupo-s h2,.donde h2{font-size:clamp(34px,4.2vw,56px)}
 .grupo-s .intro{margin-top:14px;color:#3A3832}
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nodo .placa{width:104px;height:104px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;padding:14px;
   box-shadow:0 0 0 1px var(--filete),0 14px 30px -18px rgb(31 33 36/.5);transition:box-shadow 240ms var(--entra),transform 240ms var(--entra)}
 .nodo .placa img{width:100%;height:auto;filter:grayscale(1) contrast(1.05);opacity:.7;transition:filter 240ms,opacity 240ms}
-/* las empresas sin logo, con su nombre centrado dentro del círculo en dos líneas (9/12, la Dirección) */
+
 .nodo .placa:has(.letra){padding:6px}
 .nodo .placa .letra{font:400 14px/1.15 var(--serif);text-align:center;color:var(--gris);letter-spacing:-.005em}
 .nodo .area{font-size:16px;line-height:1.2;color:var(--gris);text-align:center;background:var(--travertino);padding:0 6px;position:relative;z-index:1}
@@ -148,7 +148,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .anima .ficha:not([hidden]) .logos li:nth-child(3){animation-delay:180ms}
 @keyframes llega{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* dónde estamos: el mapa que se acerca */
+
 .donde{background:var(--granito);color:#E9E5DD;padding-block:96px}
 .donde h2{color:#F4F1EB}
 .donde-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px}
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lugar-b:hover{color:#F4F1EB}
 .lugar-b[aria-pressed="true"]{color:#F4F1EB;border-bottom-color:var(--piedra)}
 .donde-cuerpo{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:40px 56px;margin-top:40px;align-items:start}
-/* mapa más pequeño (la Dirección, 8/12): 500 px a 1440, con los botones de lugar al lado, encima de su ficha */
+
 .lado-donde{display:grid;gap:28px;align-content:start}
 @media (min-width:861px){.sitio:not([hidden]){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 32px;align-items:start}.sitio .ph{grid-row:1 / span 6}.sitio h3{margin-top:0}.sitio > br{display:none}.sitio .tel{justify-self:start}}
 .mapa{background:#262A2E;position:relative}
@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pie-sim .legal{font-size:14px}
 .pie-sim .legal button{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-/* el aviso de los botones que en su web llamarían o escribirían */
+
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--granito);color:#F4F1EB;
   font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--entra),transform 200ms var(--entra);box-shadow:0 18px 40px -18px rgb(0 0 0/.6);z-index:5}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
@@ -411,7 +411,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   if (!quieto) document.documentElement.classList.add('anima');
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // 1. la portada: las cuatro fotos se descubren y el recorrido se ilumina paso a paso
+  
   const ops = $$('.opcion'), rutas = $$('.ruta');
   let reloj = [];
   const ilumina = ruta => {
@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   ops.forEach((o, i) => setTimeout(() => o.classList.add('sale'), quieto ? 0 : 150 + i * 130));
   setTimeout(() => ilumina($('.ruta:not([hidden])')), quieto ? 0 : 800);
 
-  // 2. el grupo: las áreas giran solas hasta que alguien toca una
+  
   const nodos = $$('.nodo'), fichas = $$('.ficha'), rayos = $$('.rayo');
   let turno = 0, gira = null;
   const elige = i => {
@@ -462,7 +462,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     $('.orbita').addEventListener('focusin', () => { ojo.vivo = false; });
   }
 
-  // 3. el mapa: se dibujan los arcos al verlo y se acerca al lugar que se elige
+  
   const mapa = $('#mapa'), svg = $('svg', mapa), lug = $$('.lugar-b'), sitios = $$('.sitio'), todo = $('.ver-todo');
   $$('.arco', svg).forEach(a => a.style.setProperty('--l', Math.ceil(a.getTotalLength()) + 'px'));
   const vistas = { todo: [0,0,1000,760], madrid: [465.7,10.7,300,228], berlin: [541.0,0.0,300,228], chile: [70,471,380,289] };
@@ -489,7 +489,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   lugar('madrid', false);
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { mapa.classList.add('visto'); o.disconnect(); } }), { threshold: .35 }).observe(mapa);
 
-  // los botones que en su web llamarían o escribirían: aquí solo lo dicen
+  
   const aviso = $('.aviso'); let t;
   const di = txt => { aviso.textContent = 'Simulación. ' + txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4200); };
   $$('[data-aviso]').forEach(b => b.addEventListener('click', () => di(b.dataset.aviso)));

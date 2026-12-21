@@ -15,7 +15,7 @@
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";src:url("fuentes/BeVietnamPro-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
-/* 15/12, velocidad: respaldos con las medidas de Alumni Sans y Be Vietnam Pro, para que el texto no salte al llegar las letras (CLS) */
+
 @font-face{font-family:"Alumni respaldo";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:100 900;size-adjust:78.84%;ascent-override:114.15%;descent-override:38.05%;line-gap-override:0%}
 @font-face{font-family:"Vietnam respaldo";src:local("Arial"),local("ArialMT");font-weight:100 449;size-adjust:109.05%;ascent-override:91.70%;descent-override:24.30%;line-gap-override:0%}
 @font-face{font-family:"Vietnam respaldo";src:local("Arial"),local("ArialMT");font-weight:450 549;size-adjust:110.34%;ascent-override:90.63%;descent-override:24.02%;line-gap-override:0%}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .reservar:hover{background:#1A43B4}
 .reservar:active{transform:scale(.97)}
 
-/* portada: titular alto arriba a la izquierda y la foto que cruza */
+
 .portada{padding-top:clamp(24px,4vw,56px);row-gap:clamp(24px,3vw,40px)}
 .portada h1{grid-column:1/span 8;font-size:clamp(76px,13.2vw,212px);font-weight:600;line-height:.82;letter-spacing:-.01em}
 .portada h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cruza{grid-column:2/-1;margin-right:calc(var(--lado) * -1);position:relative}
 .cruza img{width:100%;height:clamp(280px,40vw,600px);object-fit:cover;object-position:50% 62%;border-radius:4px 0 0 4px}
 .cruza figcaption{position:absolute;right:calc(var(--lado) + 4px);bottom:14px;background:rgb(14 26 43/.72);color:#fff;font-size:16px;padding:6px 12px;border-radius:3px}
-/* lo que cuesta: columnas que crecen con sus datos */
+
 .bloque{padding-block:clamp(56px,7vw,112px)}
 .bloque h2{font-size:clamp(64px,9vw,140px)}
 .tarifas h2{grid-column:1/-1}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vivo .barras.crece .c{clip-path:inset(0 0 0 0)}
 .vivo .barras.crece .ahorro{opacity:1}
 
-/* especialidades: tres palabras escalonadas, con lo que tratan a su lado */
+
 .esp{display:grid;gap:clamp(20px,2.6vw,40px)}
 .esp li{display:flex;align-items:flex-end;gap:12px clamp(20px,2.4vw,40px);flex-wrap:wrap}
 .esp li:nth-child(2){padding-left:calc(100% / 12 * 3)}
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .esp h3{font-size:clamp(68px,10.6vw,168px);font-weight:500;line-height:.82}
 .esp p{font-size:17px;color:var(--suave);max-width:34ch;padding-bottom:.5em}
 .esp p b{color:var(--noche);font-weight:600}
-/* la clínica: tira de fotos */
+
 .clinica h2{font-size:clamp(56px,7vw,110px)}
 .tira{margin-top:clamp(28px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(10px,1.4vw,20px);align-items:end}
 .tira.con-fisio{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,2fr) minmax(0,2fr)}
@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tira figcaption{margin-top:8px;font-size:16px;color:var(--suave)}
 .convenios{font-size:17px}
 
-/* cómo llegar */
+
 .tres{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:24px clamp(24px,3vw,48px);align-items:start}
 .tres b{display:block;font-family:var(--a);font-weight:600;font-size:clamp(44px,5vw,76px);line-height:.86}
 .tres p>span{display:block;margin-top:8px;font-size:17px;color:var(--suave)}
@@ -178,7 +178,7 @@ footer{background:var(--noche);color:#fff;padding-block:48px 28px}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);max-width:min(520px,calc(100% - 32px));background:var(--noche);color:#fff;padding:14px 18px;font-size:16px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--sale);box-shadow:0 14px 34px -16px rgb(0 0 0/.6);z-index:5;border-radius:3px}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-/* la entrada: el titular sube línea a línea, la foto cruza de derecha a izquierda y las reseñas se cuentan */
+
 .vivo .portada h1 .l>span{transform:translateY(105%);animation:sube .9s var(--sale) forwards}
 .vivo .portada h1 .l:nth-child(2)>span{animation-delay:.09s}
 @keyframes sube{to{transform:none}}
@@ -370,11 +370,11 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la foto de IA con personas (la hace la Dirección): si ha llegado, entra en la tira y el rótulo lo dice; si no, su hueco no sale
-  // MEJORADAS: true cuando las fotos de su web de img/ sean las mejoradas con IA (FLUX); el rótulo lo dice solo
-  const MEJORADAS = true;   // 12/12, 21:1x: la espera, de FLUX; la recepción, la original (FLUX cambió las letras del diploma)
-  // 14/12: fuera la sala con el sillón reclinado y la podología (ella: "tienes puesta foto de dentista y es fisioterapia"); la sala de
-  // fisioterapia y el material, creados con IA (FLUX, sin personas)
+  
+  
+  const MEJORADAS = true;   
+  
+  
   const rotula = personas => { document.getElementById('rotulo').textContent = 'Simulación de Covalente para Clínica Rodmar.' +
     (MEJORADAS ? ' Fotos creadas con IA o de su web mejoradas con IA.' : ''); };
   rotula(false);
@@ -383,21 +383,21 @@ if (!quieto) document.documentElement.classList.add('vivo');
     rotula(true); };
   ft.addEventListener('load', llega); if (ft.complete && ft.naturalWidth) llega();
 
-  // la raya del bono: de lo alto de las sueltas a lo alto del bono, con la diferencia al lado
+  
   const bono = document.getElementById('bono');
-  // las columnas crecen al llegar a ellas, una vez
+  
   const barras = [...document.querySelectorAll('.barras')];
   const crecer = el => { el.classList.add('crece'); };
   if (quieto || !('IntersectionObserver' in window)) barras.forEach(crecer);
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { crecer(e.target); io.unobserve(e.target); } }), { threshold: .45 }); barras.forEach(b => io.observe(b)); }
   const ponRaya = () => requestAnimationFrame(() => { const cs = bono.querySelectorAll('.barra .c'), a = cs[0], b = bono.getBoundingClientRect();
-    // la altura final de la columna de las sueltas (no la que tiene mientras crece)
+    
     const hFinal = a.offsetHeight, yTop = bono.clientHeight - hFinal, l = document.getElementById('raya'), z = cs[1].getBoundingClientRect(), x0 = a.getBoundingClientRect();
     l.setAttribute('x1', x0.left + x0.width / 2 - b.left); l.setAttribute('x2', z.right - b.left + 6); l.setAttribute('y1', yTop); l.setAttribute('y2', yTop);
     document.getElementById('menos').style.top = (yTop + 8) + 'px'; });
   ponRaya(); addEventListener('resize', ponRaya);
 
-  // horario de su web: de lunes a viernes, de 10:00 a 20:00
+  
   const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'})), hoy = (ahora.getDay() + 6) % 7, hh = ahora.getHours() + ahora.getMinutes() / 60;
   const sem = document.getElementById('semana');
   sem.innerHTML = ['L','M','X','J','V','S','D'].map((n, i) => '<div class="d' + (i > 4 ? ' cerr' : '') + (i === hoy ? ' hoy' : '') + '"><i class="c" style="--i:' + i + '"></i><span class="n">' + n + '</span></div>').join('');

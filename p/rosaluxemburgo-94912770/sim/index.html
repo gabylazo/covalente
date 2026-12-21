@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Rosa Luxemburgo, simulación de Covalente</title>
 <link rel="icon" href="../marca/logo-2026-12-09/c-sello/favicon-16.svg" type="image/svg+xml">
-<!-- Letras: Gabarito (Naipe Foundry) y Parkinsans (Red Stone), SIL OFL 1.1, de google/fonts, en fuentes/. Iconos: Lucide 0.460.0 (ISC) y WhatsApp de Simple Icons 13.21.0 (CC0), de ../../comun/iconos/, en línea. Cómo llegar: plano a escala con la cartografía del Catastro (INSPIRE, CC BY 4.0; ../mapa/dibujar-plano.py); el que se hizo antes con el callejero de datos.madrid.es se quitó (su descarga no estaba permitida). -->
+<!-- Letras: Gabarito (Naipe Foundry) y Parkinsans (Red Stone), SIL OFL 1.1, de google/fonts, en fuentes/. Iconos: Lucide 0.460.0 (ISC) y WhatsApp de Simple Icons 13.21.0 (CC0), de ../../comun/iconos/, en línea. Plano: cartografía del Catastro (INSPIRE, CC BY 4.0). -->
 <style>
 @font-face{font-family:"Gabarito";src:url("fuentes/Gabarito-wght.ttf") format("truetype");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Parkinsans";src:url("fuentes/Parkinsans-wght.ttf") format("truetype");font-weight:300 800;font-display:swap}
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .envuelve{padding-inline:var(--lado)}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* iconos de verdad: Lucide en trazo fino y WhatsApp de Simple Icons, en el color del texto, a 20 px */
+
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ico.lleno{fill:currentColor;stroke:none}
 
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fino span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgb(23 26 33/.4)}
 .fino:hover span{text-decoration-color:currentColor}
 
-/* portada: mandan las fotos; el nombre y el aviso vivo, al lado */
+
 .portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"n f" "v f";grid-template-rows:auto 1fr;column-gap:clamp(28px,3.4vw,56px);row-gap:22px;
   min-height:calc(900px - 80px - 36px);padding-block:24px 32px}
 .p-n{grid-area:n}.p-v{grid-area:v;align-self:start}.fotos{grid-area:f}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .aviso-arriba{display:grid;gap:10px}
 .botones-fila{display:flex;flex-wrap:wrap;gap:0 28px}
 
-/* la entrada orquestada (solo con JS y sin movimiento reducido): el monograma, la foto que se abre desde el centro, las fotos pequeñas y el aviso */
+
 .entra .marca .signo{transform:scale(.6);opacity:0}
 .entra .f-grande{clip-path:circle(44px at 50% 50%)}
 .entra .f-peq,.entra .p-v{opacity:0;transform:translateY(18px)}
@@ -97,20 +97,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .entra.va .f-peq+.f-peq{transition-delay:740ms}
 .entra.va .p-v{opacity:1;transform:none;transition:opacity 380ms var(--entra) 860ms,transform 380ms var(--entra) 860ms}
 
-/* las mascotas, con fotos */
+
 .mascotas{padding-block:88px;border-top:1px solid var(--filete)}
 .mascotas h2,.servicios h2,.campanas h2,.instalaciones h2,.contacto h2{font-size:clamp(36px,4.2vw,60px)}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .tres .foto{aspect-ratio:4/5}
 .ia{margin-top:18px;font-size:16px;color:var(--gris)}
 
-/* servicios */
+
 .servicios{padding-block:88px;background:var(--rosa-2)}
 .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:40px}
 .lista li{padding:20px 0;border-top:2px solid var(--verde)}
 .lista h3{font-size:24px}
 
-/* campañas del año */
+
 .campanas{padding-block:88px}
 .campanas .intro{margin-top:14px;font-size:19px;color:#3B3836}
 .campanas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(40px,6vw,104px);align-items:start}
@@ -122,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lista-c button:hover .nom{transform:translateX(6px)}
 .lista-c button:hover .pide span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
-/* instalaciones */
+
 .instalaciones{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--noche);color:#F3EEEB}
 .instalaciones .texto{padding:88px var(--lado);display:grid;gap:22px;align-content:center}
 .instalaciones h2{color:#fff}
@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .instalaciones li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);flex:none;transform:translateY(-1px)}
 .instalaciones .foto{border-radius:0;min-height:460px}
 
-/* contacto: el plano, la dirección y la parada */
+
 .contacto{padding-block:88px;background:var(--papel)}
 .contacto .in{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:48px clamp(40px,5vw,88px);align-items:start}
 .contacto .dir{margin-top:10px;font-size:19px;color:#3B3836}
@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .norte path{fill:var(--noche)}
 .plano .norte text,.plano .escala text{font:600 12px var(--sans);fill:var(--noche)}
 .plano .escala path{fill:none;stroke:var(--noche);stroke-width:1.3}
-/* plano más pequeño (la Dirección, 8/12): 500 px a 1440, encuadrado en la colonia y con los rótulos subidos para que pasen de 11 px */
+
 .plano .rotulos text{font-size:11px}.plano .rotulos .mayor{font-size:13.5px}
 .plano .parada circle{fill:var(--hondo)}
 .plano .parada use{color:#FBF5F2}
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .r-parada{font:700 12px var(--sans);fill:var(--hondo);paint-order:stroke;stroke:#FDF9F7;stroke-width:3px;stroke-linejoin:round}
 .parada-l{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:17px;color:var(--noche)}
 .parada-l .ico{color:var(--hondo)}
-/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12); el plano sigue siendo nuestro */
+
 .gmaps{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:18px;padding:0 20px;border-radius:3px;background:linear-gradient(#FFFFFF,#F8ECE8);color:var(--noche);font:600 17px/1.1 var(--sans);text-decoration:none;
   box-shadow:0 1px 0 #fff inset,0 2px 0 var(--rosa),0 12px 22px -14px rgb(23 26 33/.5);transition:transform 120ms var(--entra)}
 .gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
@@ -167,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .orienta{margin-top:6px;font-size:16px;color:var(--gris)}
 
 
-/* la semana (cuarta vuelta, 9/12): siete columnas, la clínica en franjas rosas con sus horas escritas, la asistencia por teléfono en verde claro y hoy marcado */
+
 .semana{padding-block:88px;border-top:1px solid var(--filete);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(40px,6vw,104px);align-items:start}
 .semana h2{font-size:clamp(36px,4.2vw,60px)}
 .estado-h{display:flex;align-items:baseline;gap:10px;margin-top:16px;font-size:19px}
@@ -407,15 +407,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const raiz = document.documentElement;
   if (window.self !== window.top) raiz.classList.add('incrustada');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // la entrada orquestada: el monograma (0 ms), la foto que se abre desde el centro (160 ms), las fotos pequeñas (620 y 740 ms) y el aviso (860 ms)
+  
   if (!quieto) { raiz.classList.add('entra'); requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('va'))); }
   const aviso = document.querySelector('.aviso'); let t;
   const di = txt => { aviso.textContent = 'Simulación. ' + txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) di(b.dataset.aviso); });
 
-  // el aviso vivo, con la hora de Madrid (su web: asistencia por teléfono L-V 9:00-22:00; clínica laborables 10:30-13:30 y 17:00-20:00 con cita, sábados 11:00-14:00 con cita)
+  
   const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  // ?hora=2026-12-05T10:00 fija la hora de Madrid (para revisar los casos); sin él, la hora real
+  
   const fija = (new URLSearchParams(location.search).get('hora') || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
   const madrid = () => {
     if (fija) { const [, y, mo, d, h, mi] = fija.map(Number); return {dia: new Date(y, mo - 1, d).getDay(), min: h * 60 + mi}; }
@@ -433,12 +433,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     if (sig) return 'Hoy abre a las ' + hm(sig[0]) + (sig[2] ? ', con cita previa.' : '.');
     return b.length ? 'Ya ha cerrado por hoy.' : 'Hoy está cerrada.';
   };
-  // el próximo día que abre, para cuando hoy ya ha cerrado
+  
   const proxima = dia => {
     for (let k = 1; k <= 7; k++) { const d = (dia + k) % 7, b = bloques(d); if (b.length) return 'Abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[d]) + ' a las ' + hm(b[0][0]) + '.'; }
     return '';
   };
-  // la próxima cita que tiene la clínica (Dirección, 5/12)
+  
   const siguiente = (dia, min) => {
     if (dia >= 1 && dia <= 5 && min < 540) return 'de hoy';
     if (dia >= 1 && dia <= 4) return 'de mañana';
@@ -473,7 +473,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     antes = atiende;
   };
 
-  // la semana: el estado primero (abierta o cerrada ahora, en Madrid) y la columna de hoy marcada
+  
   const diasS = [...document.querySelectorAll('.semana .dia')], estado = document.querySelector('.estado-h');
   const semana = (dia, min) => {
     diasS.forEach(d => d.classList.toggle('hoy', +d.dataset.dia === dia));
@@ -487,10 +487,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   ahora();
   if (!fija) setInterval(ahora, 30000);
 
-  // el plano: en el móvil, más cerca; el norte y la escala, en su esquina de cada encuadre
+  
   const svgP = document.querySelector('#plano svg');
   const encuadre = () => {
-    const v = (innerWidth <= 560 ? '80 92 440 338' : '70 84 480 384').split(' ').map(Number);   // antes 80 100 440 350 y 0 40 600 420 (plano más pequeño, 8/12)
+    const v = (innerWidth <= 560 ? '80 92 440 338' : '70 84 480 384').split(' ').map(Number);   
     svgP.setAttribute('viewBox', v.join(' '));
     svgP.querySelector('.norte').setAttribute('transform', `translate(${v[0] + v[2] - 22} ${v[1] + 24})`);
     svgP.querySelector('.escala').setAttribute('transform', `translate(${v[0] + 22} ${v[1] + v[3] - 16})`);

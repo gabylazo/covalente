@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .rotulo{margin:0;padding:8px var(--lado);background:var(--negro);color:#D9D6CE;font-size:14px;line-height:1.3}
 
-/* cabecera: el logo afinado */
+
 .cab{display:flex;align-items:center;gap:24px;min-height:80px;border-bottom:1px solid var(--filete)}
 .cab nav{margin-inline:auto}
 .logo{display:inline-flex;align-items:center;min-height:44px}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cab nav{display:flex;gap:32px}
 .cab nav a{font-size:17px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .cab nav a:hover{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:6px;text-decoration-thickness:2px}
-/* abierto o cerrado, en la cabecera: un vistazo y lleva al horario (cuarta vuelta, 9/12) */
+
 .ya{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:16px;font-stretch:87%;text-decoration:none;white-space:nowrap}
 .ya .t-c{display:none}
 @media (max-width:380px){.ya .t-a{display:none}.ya .t-c{display:inline}.logo img{width:96px!important}}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ya.abierto i,.estado.abierto i{background:var(--naranja);border-color:var(--naranja)}
 .tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;font-weight:600}
 
-/* portada: la foto manda; debajo, la máquina; al lado, la orden de trabajo */
+
 .portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,4vw,64px);padding-block:24px 40px;align-items:stretch}
 .portada>div:first-child{display:flex}
 .foto-portada{position:relative;margin:0;flex:1;min-height:420px;overflow:hidden;background:var(--carton)}
@@ -58,8 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foto-portada::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(22 22 22/.82))}
 .foto-portada h1{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff;font-size:clamp(46px,5vw,80px)}
 .foto-portada h1 em{font-style:normal;color:#FF9A6B}
-/* el momento (segunda vuelta): el papel que sale de la máquina. Cada cambio en la orden imprime su prueba: sale de la ranura (translateY dentro de un recorte),
-   a su proporción real, con las marcas de corte naranjas y la tira de control de color de imprenta. */
+
 .maquina{margin-top:10px}
 .prueba-t{font:700 19px/1.2 var(--f);font-stretch:87%;margin-top:16px}
 .lado-pedido{display:flex;flex-direction:column}
@@ -86,7 +85,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hoja .tira{display:flex;height:9px;gap:0;justify-self:stretch}
 .hoja .tira i{flex:1}
 
-/* la orden de trabajo, con las marcas de corte en naranja */
+
 .orden{position:relative;background:var(--blanco);padding:clamp(22px,2.6vw,36px);box-shadow:0 1px 0 var(--filete),0 30px 60px -36px rgb(22 22 22/.45)}
 .corte{position:absolute;width:22px;height:22px;pointer-events:none}
 .corte::before,.corte::after{content:"";position:absolute;background:var(--naranja)}
@@ -128,7 +127,7 @@ fieldset.paso legend{margin-bottom:2px}
 .pedir .ico{width:22px;height:22px}
 .pedir .ico.lleno,.contacto .ico.lleno{fill:currentColor;stroke:none}
 
-/* la pasada del cabezal: los trabajos, en fotos */
+
 .trabajos{padding-block:96px}
 .trabajos h2,.llegar h2{font-size:clamp(42px,5vw,72px)}
 .fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
@@ -143,7 +142,7 @@ fieldset.paso legend{margin-bottom:2px}
 .fotos .marcaf::before{width:16px;height:2px}.fotos .marcaf::after{width:2px;height:16px}
 .fotos .m1{left:6px;top:6px}.fotos .m2{right:6px;top:6px;transform:scaleX(-1)}
 
-/* la casa */
+
 .casa-banda{background:var(--negro);color:#EDEBE5}
 .casa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,5vw,88px);padding-block:72px;align-items:end}
 .cifra{display:grid;gap:6px;border-top:1px solid #3A3A3A;padding-top:16px}
@@ -151,7 +150,7 @@ fieldset.paso legend{margin-bottom:2px}
 .cifra.gen b{color:var(--naranja)}
 .cifra>span{color:#CFCCC4;font-weight:500;font-size:18px}
 
-/* cómo llegar: el plano de Arganzuela, a escala, impreso como un pliego con su trama y sus marcas de corte (8/12, cuarta pasada; forma: planos zonales del CRTM) */
+
 .llegar{display:grid;grid-template-columns:minmax(0,524px) minmax(0,1fr);gap:40px clamp(32px,4vw,72px);padding-block:96px;align-items:start}
 .plano{position:relative;margin:12px 12px 0;background:#E7E3DA;box-shadow:0 1px 0 var(--filete),0 30px 60px -36px rgb(22 22 22/.45)}
 .plano svg{display:block;width:100%;height:auto}
@@ -176,30 +175,30 @@ fieldset.paso legend{margin-bottom:2px}
 .plano .rotulo-puerta{font:800 17px var(--f);font-stretch:75%;fill:var(--negro);paint-order:stroke;stroke:#FBFAF7;stroke-width:5px;stroke-linejoin:round}
 .plano .norte path{fill:var(--negro)}.plano .norte text,.plano .escala text,.plano .orientativo{font:700 12px var(--f);font-stretch:87%;fill:var(--negro)}
 .plano .escala path{fill:none;stroke:var(--negro);stroke-width:1.6}
-/* plano más pequeño (la Dirección, 8/12): 500 px a 1440, encuadrado y con los nombres subidos para que pasen de 11 px */
+
 .plano .nombre{font-size:16px}.plano .nombre.mayor{font-size:17.5px}
 .plano .rotulo-metro{font-size:17px}.plano .cota-t{font-size:19px}.plano .rotulo-puerta{font-size:19px}
 .plano .norte text,.plano .escala text,.plano .orientativo{font-size:15.5px}
 .plano .orientativo{font-weight:500;fill:#4A4B4D}
 .plano .solo-movil{display:none}
-/* en el móvil el plano abarca la puerta y el metro: los nombres de las calles se quitan (la dirección va al lado) y los rótulos suben para pasar de 16 px (cuarta vuelta, 9/12) */
+
 @media (max-width:860px){.plano .nombre{display:none}.plano .solo-ancho{display:none}.plano .solo-movil{display:inline}.plano .rotulo-metro{font-size:28px}.plano .rotulo-puerta{font-size:30px}.plano .cota-t{font-size:30px}
   .plano .norte text,.plano .escala text,.plano .orientativo{font-size:25px}.plano .transporte{transform-box:fill-box;transform-origin:center;transform:scale(1.4)}.plano .registro circle{r:15}}
-/* fin del plano */
-/* dónde: la dirección y la parada más cercana a la puerta, con sus metros medidos en el plano (cuarta vuelta, 9/12: sin rutas ni tiempos desde ningún sitio) */
+
+
 @media (min-width:861px){.llegar .plano{position:sticky;top:32px}}
 .donde{margin-top:24px;border-top:2px solid var(--negro)}
 .donde li{display:flex;gap:14px;align-items:flex-start;padding-block:14px;border-bottom:1px solid var(--filete)}
 .donde .ico{margin-top:3px}
 .donde b{display:block;font-weight:700;font-size:19px;line-height:1.3}
 .donde .d{display:block;font-size:17px;color:#3E3F41}
-/* la dirección lleva su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12); el plano sigue siendo nuestro */
+
 .gmaps{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:20px;padding:0 20px;border-radius:2px;background:linear-gradient(#FFFFFF,#F0EEE8);color:var(--negro);font:700 18px/1.1 var(--f);font-stretch:87%;text-decoration:none;
   box-shadow:0 1px 0 #fff inset,0 2px 0 #BDB8AC,0 14px 24px -14px rgb(0 0 0/.5);transition:transform 120ms var(--entra)}
 .gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
 .gmaps:hover{background:linear-gradient(#FFFFFF,#E8E5DD)}
 .gmaps:active{transform:translateY(1px)}
-/* el horario: la semana en columnas, con las franjas en tinta y las horas dentro; hoy, en su naranja (cuarta vuelta, 9/12) */
+
 .horario{margin-top:44px;scroll-margin-top:24px}
 .hor-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
 .hor-cab h3{font-size:clamp(30px,2.6vw,38px)}
@@ -464,9 +463,9 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
   const aviso = document.querySelector('.aviso'); let t;
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4800); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
-  const robot = navigator.webdriver, FRENA = 'cubic-bezier(.16,1,.3,1)'; // robot: las capturas automáticas ven el estado final
+  const robot = navigator.webdriver, FRENA = 'cubic-bezier(.16,1,.3,1)'; 
 
-  // medidas de cada trabajo (las de su web; lo demás, a medida)
+  
   const MED = {
     flyers:    {tit:'Medida', ops:['A5','A4','A3','A medida'], nombre:'flyers'},
     tarjetas:  {tit:'Medida', ops:['Tarjeta de visita','A medida'], nombre:'tarjetas de visita'},
@@ -491,7 +490,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     msg.textContent = `Su pedido: ${m.nombre}, ${val('medida')}, ${c} ${c === '1' ? 'unidad' : 'unidades'}.${f ? ' Archivo: ' + f + '.' : ''}`;
     document.getElementById('h-arch').textContent = f || '';
   };
-  // el papel que sale de la máquina: cada cambio imprime su prueba, a la proporción de su medida (ancho x alto, en mm)
+  
   const PROP = {'A5':[148,210],'A4':[210,297],'A3':[297,420],'SRA3':[320,450],'33x74':[330,740],'Tarjeta de visita':[85,55],'A medida':[210,297],
     'Vinilo impreso':[300,300],'Vinilo de corte':[300,300],'Lona':[300,150],'Roll up':[85,200],'Display':[250,250]};
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -526,7 +525,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
   arch.addEventListener('change', () => { nomArch.textContent = arch.files[0] ? arch.files[0].name + ', listo' : 'PDF, JPG o PNG'; escribe(); });
   document.getElementById('pedir').addEventListener('click', () => avisa('En su web, este botón abriría WhatsApp en el móvil con el archivo y el pedido ya escrito, para mandárselo a Furo. La web no guarda nada.'));
 
-  // 1. la entrada, orquestada: la foto (0 ms), el titular (120 ms), la orden (240 ms) y, a los 500 ms, la máquina imprime su primera prueba
+  
   const mueve = !quieto.matches && !robot;
   if (mueve) {
     const entra = (sel, ms, desde) => document.querySelectorAll(sel).forEach(el => el.animate([{opacity:0, transform:desde}, {opacity:1, transform:'none'}], {duration:700, delay:ms, easing:FRENA, fill:'backwards'}));
@@ -535,7 +534,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
   }
   pinta();
   addEventListener('resize', () => { ultimo = ''; escribe(); });
-  // 2. dentro de la pantalla del ordenador de la propuesta, la máquina va imprimiendo sola los trabajos, hasta que se toca
+  
   if (window.self !== window.top && innerWidth >= 1000 && mueve) {
     const radios = [...document.querySelectorAll('input[name="trabajo"]')], cu = [...document.querySelectorAll('input[name="cuantos"]')];
     let i = 0, sigue = true; const para = () => { sigue = false; };
@@ -544,7 +543,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     setTimeout(otro, 3600);
   }
 
-  // 3. la pasada del cabezal: al llegar, una línea naranja baja por cada foto y la va descubriendo, una detrás de otra
+  
   const vista = (el, fn, umbral = .35) => { if (!mueve || !('IntersectionObserver' in window)) return; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, {threshold:umbral}).observe(el); };
   const figs = document.querySelectorAll('.fotos figure');
   if (mueve) figs.forEach(f => f.style.clipPath = 'inset(0 0 100% 0)');
@@ -554,9 +553,9 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     cab.animate([{opacity:1, transform:'translateY(0)'}, {opacity:1, transform:`translateY(${f.clientHeight}px)`, offset:.98}, {opacity:0, transform:`translateY(${f.clientHeight}px)`}], {duration:900, delay:ms, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
   }));
 
-  // 4. el plano: la puerta y la boca de metro más cercana, con su cota en metros (medida en el plano, en línea recta); al llegar, la cota se traza y la marca de registro de la puerta gira y casa
+  
   const psvg = document.getElementById('plano-svg'), reg = document.getElementById('registro'), cotaL = psvg.querySelector('.cota-l');
-  // el plano se encuadra: a 1440 el barrio entero; en el móvil, de la puerta al metro
+  
   const encuadre = () => {
     const movil = innerWidth <= 860, [x, y, w, h] = movil ? [60, 160, 625, 415] : [10, 20, 700, 510];
     psvg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
@@ -571,13 +570,13 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     reg.animate([{transform:'rotate(-90deg) scale(1.6)', opacity:.3}, {transform:'none', opacity:1}], {duration:600, delay:250, easing:FRENA, fill:'backwards'});
   }, .5);
 
-  // 5. el horario: la semana en columnas con la hora de Madrid; hoy en su naranja, la raya de ahora y, arriba y en la cabecera, si está abierto
+  
   const partes = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Madrid', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(p => [p.type, p.value]));
   const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday), hora = +partes.hour + +partes.minute / 60, laborable = d => d >= 1 && d <= 5;
   const TRAMOS = [[9, 14], [16, 20]];
   const abierto = laborable(dia) && TRAMOS.find(([a, b]) => hora >= a && hora < b);
   let largo, corto;
-  let minimo; // el móvil estrecho (el marco de la página, 320 px): la cabecera, en lo justo
+  let minimo; 
   if (abierto) { largo = `Abierto ahora, hasta las ${abierto[1]}:00`; corto = `Abierto hasta las ${abierto[1]}:00`; minimo = `Abierto hasta ${abierto[1]}:00`; }
   else {
     const sig = laborable(dia) && TRAMOS.find(([a]) => hora < a);
@@ -591,7 +590,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
   if (laborable(dia) && hora >= 9 && hora < 20) {
     const ah = document.getElementById('ahora'); ah.style.gridColumn = String(dia); ah.style.marginTop = `calc(var(--u) * ${(hora - 9).toFixed(3)})`; ah.classList.add('ve');
   }
-  // las franjas se entintan de arriba abajo, día a día, como una pasada de la máquina
+  
   if (mueve) vista(document.querySelector('.semana'), () => document.querySelectorAll('.semana .f').forEach((f, i) => f.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:520, delay:Math.floor(i / 2) * 70 + (i % 2) * 140, easing:FRENA, fill:'backwards'})), .45);
 })();
 </script>

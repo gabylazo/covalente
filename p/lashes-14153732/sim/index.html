@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .seccion{padding-block:clamp(36px,4.2vw,60px)}
 .seccion h2{font-size:clamp(36px,3.6vw,54px)}
 
-/* botones: rectos, en relieve y sin borde */
+
 .reserva,.segundo{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;font:400 17px/1 var(--f);letter-spacing:.03em;border-radius:1px;
   transition:transform 140ms var(--entra),background 200ms;white-space:nowrap}
 .reserva{background:var(--mora);color:var(--polvo);box-shadow:0 12px 22px -14px rgb(42 26 35/.8),inset 0 1px 0 rgb(255 255 255/.08)}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .segundo{background:var(--malva);color:var(--mora);box-shadow:0 12px 22px -16px rgb(42 26 35/.6),inset 0 1px 0 rgb(255 255 255/.4)}
 .segundo:hover{background:#C8A1AD}
 .reserva:active,.segundo:active{transform:translateY(1px)}
-/* acciones de contacto: icono fino y su texto */
+
 .accion{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;transition:opacity 200ms}
 .accion:hover{opacity:.72}
 
@@ -63,8 +63,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cab .reserva{min-height:44px;padding:10px 18px}
 @media (max-width:960px){.cab nav a{display:none}.cab .logo{height:18px}.cab{min-height:58px}.cab .reserva{padding:10px 14px}}
 
-/* portada: más baja, para que los efectos asomen en la primera pantalla; el lema en Arapey, con su cursiva */
-/* mezcla de color (14/12): solo con los colores de la paleta, nunca en la parte de los efectos */
+
+
 .portada{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:clamp(420px,calc(100svh - 400px),500px);padding-left:var(--lado);background:var(--polvo);background:linear-gradient(112deg,var(--polvo) 0%,color-mix(in oklab,var(--polvo),var(--rubor) 55%) 52%,color-mix(in oklab,var(--rubor),var(--malva) 20%) 100%)}
 .portada > div{align-self:center;padding-block:clamp(24px,2.6vw,40px);padding-right:clamp(24px,3.5vw,56px);position:relative;z-index:2}
 .portada .ante{display:flex;align-items:center;gap:14px}
@@ -84,14 +84,12 @@ html.vivo .retrato img.foto{animation:asienta 2600ms var(--entra) both}
 .retrato .tipo{display:grid;gap:18px;justify-items:center;width:74%;text-align:center}
 .retrato .tipo img{width:100%;height:auto}
 .retrato .tipo span{font-size:16px;letter-spacing:.06em;color:var(--malva)}
-/* en el móvil: la foto, una franja a sangre a la altura de los ojos; debajo, el lema y la reserva */
+
 @media (max-width:760px){.portada{grid-template-columns:1fr;padding-left:0;min-height:0}.retrato{order:-1;aspect-ratio:8/5;min-height:0}
   .retrato img.foto{object-position:50% 33%}.portada > div{padding:18px var(--lado) 26px}.portada h1{margin-top:12px}.portada h1 span{white-space:normal}
   .portada .sub{font-size:17px;margin-top:10px}.portada .acciones{margin-top:16px;gap:10px}.portada .acciones > *{flex:1 1 0;padding-inline:12px}.portada .prueba{display:none}.portada{background:linear-gradient(180deg,var(--polvo) 0%,color-mix(in oklab,var(--polvo),var(--rubor) 60%) 100%)}}
 
-/* ---------- los efectos: la escala de natural a intenso (cuarta versión, 11/12; se queda igual) ----------
-   La foto del ojo, grande pero nunca a más de 822 px (cada recorte de Gemini mide unos 822 x 545); al moverse por la escala,
-   la foto nueva se abre desde la línea de las pestañas, como al abrir los ojos, y se funde sobre la anterior. */
+
 .efectos{background:var(--malva);padding-block:clamp(28px,3.4vw,48px) clamp(36px,4.2vw,60px)}
 .efectos .ante,.efectos .nota{color:var(--pizarra)}
 .efectos h2{font-family:var(--t-ef);font-size:clamp(36px,3.8vw,56px);margin-top:8px;max-width:none}
@@ -114,7 +112,7 @@ html.vivo .retrato img.foto{animation:asienta 2600ms var(--entra) both}
 .capa img{width:108%;max-width:none;height:100%;object-fit:cover;object-position:0 50%;-webkit-user-drag:none}
 .capa.vacia{display:grid;place-items:center;background:radial-gradient(120% 95% at 50% 42%,#3E2A35,#2A1A23 70%)}
 .capa.vacia span{font:400 clamp(30px,3vw,46px)/1.1 var(--t-ef);color:var(--malva);text-align:center;padding:0 10%}
-/* abrir los ojos: una máscara de bordes suaves que se abre en vertical desde la línea de las pestañas */
+
 html.vivo .escena:not(.vista) .capa{opacity:0}
 html.vivo .capa.abre{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 52%;mask-position:50% 52%;
@@ -123,7 +121,7 @@ html.vivo .capa.abre > *{animation:acerca 1900ms var(--entra) both}
 @keyframes abre-ojo{from{-webkit-mask-size:150% 0%;mask-size:150% 0%}to{-webkit-mask-size:260% 300%;mask-size:260% 300%}}
 @keyframes aparece{from{opacity:.2}to{opacity:1}}
 @keyframes acerca{from{transform:scale(1.05)}to{transform:none}}
-/* la escala: una cuña que engorda de lo natural a lo intenso, como la fibra */
+
 .escala{margin-top:clamp(28px,3vw,44px)}
 .extremos{display:flex;justify-content:space-between;font-size:16px;letter-spacing:.04em;color:var(--pizarra)}
 .regla{position:relative;height:44px;margin-top:4px}
@@ -148,7 +146,7 @@ html.vivo .capa.abre > *{animation:acerca 1900ms var(--entra) both}
 @media (max-width:1099px){.nombres{display:none}}
 @media (max-width:899px){.escenario{grid-template-columns:1fr;grid-template-areas:"escena" "escala" "texto" "nota"}.compra{display:grid;justify-items:start;gap:16px;margin-top:24px}.nota-ef{margin-top:22px}.escena{max-width:none}.texto-ef{margin-top:24px}.escala{margin-top:18px}}
 
-/* trabajos, en banda mora: sus fotos a su tamaño (240 x 144), en una tira que se desliza; cada una lleva a su efecto en la escala */
+
 .trabajos{background:var(--mora);background:radial-gradient(90% 150% at 88% 0%,color-mix(in oklab,var(--mora),var(--malva) 20%) 0%,transparent 62%),radial-gradient(70% 130% at 0% 100%,color-mix(in oklab,var(--mora),var(--malva) 9%) 0%,transparent 70%),var(--mora);color:var(--polvo);padding-block:clamp(32px,3.6vw,52px)}
 .cab-tira{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
 .cab-tira h2{font-size:clamp(34px,3.2vw,48px)}
@@ -176,7 +174,7 @@ html.vivo .capa.abre > *{animation:acerca 1900ms var(--entra) both}
 html.vivo .tira li{opacity:0;transform:translateX(40px);transition:opacity 600ms var(--entra),transform 900ms var(--entra)}
 html.vivo .tira.vista li{opacity:1;transform:none}
 
-/* precios y su cita, lado a lado: dos tablas limpias y los cuatro pasos sobre un hilo */
+
 .servicios{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px clamp(40px,4.5vw,80px);align-items:start}
 .precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px);margin-top:18px;align-items:start}
 .tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -201,7 +199,7 @@ html.vivo .pasos.vista::before{transform:none}
 html.vivo .pasos li{opacity:0;transform:translateY(12px);transition:opacity 600ms var(--entra),transform 800ms var(--entra)}
 html.vivo .pasos.vista li{opacity:1;transform:none}
 
-/* sus reseñas y el espejo (foto-3, IA). Sin la foto, las frases en una fila; con ella, sobre la foto a lo ancho */
+
 .opinion{padding-block:0 clamp(36px,4.2vw,60px)}
 .espejo{position:relative;overflow:hidden;background:var(--rubor)}
 .espejo[hidden]{display:none}
@@ -215,7 +213,7 @@ html.vivo .pasos.vista li{opacity:1;transform:none}
 html.vivo .frases li{opacity:0;transform:translateY(14px);transition:opacity 700ms var(--entra),transform 900ms var(--entra)}
 html.vivo .resenas.vista .frases li{opacity:1;transform:none}
 @media (max-width:900px){.resenas{grid-template-columns:1fr}.frases{grid-template-columns:1fr}}
-/* con la foto: a sangre, más baja (42 % del ancho, 620 px como mucho); las reseñas, a la izquierda sobre un velo de polvo */
+
 .opinion.con-foto{display:grid;padding-bottom:0}
 .opinion.con-foto .espejo{grid-area:1/1;height:min(42vw,620px)}
 .opinion.con-foto .resenas{grid-area:1/1;z-index:1;align-self:center;grid-template-columns:1fr;max-width:calc(var(--lado) + min(420px,31vw));gap:24px}
@@ -227,7 +225,7 @@ html.vivo .opinion.con-foto .resenas.vista ~ .espejo img,html.vivo .opinion.con-
   .opinion.con-foto .espejo::after{display:none}.opinion.con-foto .resenas{max-width:none;padding-block:26px 30px;grid-template-columns:auto minmax(0,1fr);gap:16px 24px}
   .opinion.con-foto .resenas .cuantas b{font-size:64px}}
 
-/* visítenos, en banda rubor */
+
 .visitenos{background:var(--rubor);background:linear-gradient(165deg,var(--rubor) 0%,color-mix(in oklab,var(--rubor),var(--malva) 45%) 100%)}
 .visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:28px clamp(40px,5vw,96px);margin-top:18px;align-items:start}
 .estado{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px}
@@ -252,7 +250,7 @@ html.vivo .opinion.con-foto .resenas.vista ~ .espejo img,html.vivo .opinion.con-
 #plano .r{font-size:8.5px;fill:#5A4752;letter-spacing:.02em}
 #plano .c1{font-size:11px;fill:var(--mora)}
 #plano .c2{font-size:9.5px}
-#plano .c3,#plano .rotulos text:nth-child(3){display:none} /* menos rótulos: quedan Arenal, Tetuán, la Puerta del Sol y el metro */
+#plano .c3,#plano .rotulos text:nth-child(3){display:none} 
 #plano .plaza{font-size:13px;font-family:var(--t);fill:var(--mora)}
 #plano .camino{fill:none;stroke:var(--mora);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 html.vivo #plano .camino{stroke-dashoffset:1}
@@ -455,10 +453,10 @@ html.vivo #plano.anda .onda{animation:late 2.4s ease-out 1.2s 3}
 if (window.self !== window.top) document.documentElement.classList.add('incrustada');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!quieto) document.documentElement.classList.add('vivo');
-// Las fotos de IA: cuando llegue cada una a img/, se apunta aquí su nombre y se pone sola.
-//   'foto-1' = la portada; 'efectos' = las nueve de los efectos (img/efecto-natural.jpg, -hiper, -fibra, -fairy, -mix, -foxy, -coquette, -anime, -queen);
-//   'foto-3' = el espejo, en Su cita. Mientras no estén, no se pide ningún fichero (uno que no existe cuelga las capturas del Mac mini).
-const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada. 11/12, 05:47: los nueve efectos (unos 822 x 545) y el espejo (2400 x 1350)
+
+
+
+const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   
 (() => {
   if (FOTOS_IA.includes('foto-1')) document.querySelector('.retrato').insertAdjacentHTML('beforeend', '<img class="foto" src="img/foto-1.jpg" alt="Una mujer sonríe de perfil con extensiones de pestañas de efecto natural, con luz cálida de estudio." width="1200" height="1600">');
   if (FOTOS_IA.includes('foto-3')) { const m = document.getElementById('espejo'); m.hidden = false; m.innerHTML = '<img src="img/foto-3.jpg" alt="Una clienta se mira en un espejo de mano al terminar su cita y sonríe al ver sus pestañas." width="2400" height="1350" loading="lazy">'; document.getElementById('opinion').classList.add('con-foto'); }
@@ -468,8 +466,8 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // Sus nueve efectos, de lo más natural a lo más intenso (nombre, frase y precio: su web, con sus erratas).
-  // Tipo, curva y largo: ORIENTATIVOS (texto de muestra), estándar del oficio (curvas y largos por estilo: falseeyelashes.co.uk, leída el 10/12/2026).
+  
+  
   const EF = [
     {n:'Natural baby', p:40, f:'natural', q:'Realza su mirada con un efecto natural y sutil, sin excesos.', tec:['Clásica 1:1', 'Curva C', '8 a 11 mm']},
     {n:'Hiperrealismo', f:'hiper', q:'Una mirada natural, donde cada pestaña se integra de forma armoniosa y realista.', tec:['Híbrida ligera', 'Curvas B y C', '8 a 11 mm']},
@@ -490,7 +488,7 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
   const capa = e => conFotos
     ? `<div class="capa"><img src="img/efecto-${e.f}.jpg" alt="Primer plano de un ojo con extensiones de pestañas de efecto ${limpio(e.n)}." width="822" height="545" decoding="async"></div>`
     : `<div class="capa vacia" aria-hidden="true"><span>${e.n}</span></div>`;
-  // la foto nueva entra encima y se abre desde la línea de las pestañas; las de debajo se quitan al terminar
+  
   const ponFoto = (e, abre) => {
     marco.insertAdjacentHTML('beforeend', capa(e));
     const nueva = marco.lastElementChild;
@@ -522,18 +520,18 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
   nombres.querySelector('span').classList.add('es');
   rango.addEventListener('input', () => elige(rango.value - 1, true));
   nombres.addEventListener('click', ev => { const s = ev.target.closest('span[data-k]'); if (s) { parar(); elige(+s.dataset.k); } });
-  // en el móvil, también deslizando la foto con el dedo
+  
   let x0 = null;
   marco.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
   marco.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { parar(); elige(k + (dx < 0 ? 1 : -1)); } });
-  // al llegar a la pantalla, la primera foto se abre
+  
   const abreLaPrimera = () => { escena.classList.add('vista'); const c = marco.lastElementChild; if (c && !quieto) { c.classList.add('abre'); } };
   if (quieto || !('IntersectionObserver' in window)) escena.classList.add('vista');
-  else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); abreLaPrimera(); } }, {threshold: .15}); io.observe(escena); }   // .15 (quinta versión): asoma ya en la primera pantalla y se abre allí
-  // las nueve fotos, pedidas de antemano cuando ya estén (para que el fundido no espere)
+  else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); abreLaPrimera(); } }, {threshold: .15}); io.observe(escena); }   
+  
   if (conFotos) addEventListener('load', () => EF.slice(1).forEach(e => { const i = new Image(); i.src = `img/efecto-${e.f}.jpg`; }));
-  // en la pantalla del ordenador de la página, recorre la escala sola una vez, de natural a intenso, a partir de los 5 s;
-  // no en las capturas con la ventana muy alta (más de 2.000 px), porque el cambio en marcha cuelga las del Mac mini
+  
+  
   let solo = null; const parar = () => clearInterval(solo);
   let altaVentana = false; try { altaVentana = window.top.innerHeight > 2000; } catch (_) {}
   if (!quieto && !altaVentana && document.documentElement.classList.contains('incrustada') && innerWidth >= 1200) {
@@ -541,7 +539,7 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
     addEventListener('pointerdown', parar, {once: true});
   }
 
-  // trabajos de Francheska: sus fotos a su tamaño, en una tira que se desliza; al tocar una, su efecto en la escala
+  
   const gal = document.getElementById('galeria');
   EF.forEach((e, i) => gal.insertAdjacentHTML('beforeend', `<li style="transition-delay:${i * 70}ms"><button class="trabajo" type="button" data-k="${i}" aria-label="${limpio(e.n)}: ver este efecto en la escala"><span class="foto-t"><img src="img/trabajo-${e.f}.jpg" alt="" width="240" height="144" loading="lazy"></span><span class="nom">${e.n}</span></button></li>`));
   let arrastre = null;
@@ -551,7 +549,7 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
     parar(); document.getElementById('efectos').scrollIntoView({behavior: quieto ? 'auto' : 'smooth'});
     setTimeout(() => elige(+b.dataset.k), quieto ? 0 : 500);
   });
-  // con el ratón, la tira también se arrastra
+  
   gal.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') return; arrastre = {x: ev.clientX, s: gal.scrollLeft, movido: false}; });
   addEventListener('pointermove', ev => { if (!arrastre) return; const dx = ev.clientX - arrastre.x; if (Math.abs(dx) > 6) { arrastre.movido = true; gal.classList.add('arrastra'); } if (arrastre.movido) gal.scrollLeft = arrastre.s - dx; });
   addEventListener('pointerup', () => { if (!arrastre) return; gal.classList.remove('arrastra'); setTimeout(() => { arrastre = null; }, 0); });
@@ -562,12 +560,12 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
   const flechas = () => { ant.disabled = gal.scrollLeft < 4; sig.disabled = gal.scrollLeft > gal.scrollWidth - gal.clientWidth - 4; };
   gal.addEventListener('scroll', flechas, {passive: true}); addEventListener('resize', flechas); flechas();
 
-  // lo que entra al llegar a la pantalla: la tira, el hilo de los pasos y las reseñas (con la foto del espejo)
+  
   const alVer = (el, umbral) => { if (!el) return; if (quieto || !('IntersectionObserver' in window)) { el.classList.add('vista'); return; }
     const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); el.classList.add('vista'); } }, {threshold: umbral}); io.observe(el); };
   alVer(gal, .25); alVer(document.getElementById('pasos'), .3); alVer(document.getElementById('resenas'), .25);
 
-  // el horario de su web: lunes a viernes de 10:00 a 21:00, sábados de 11:00 a 15:00, domingos cerrado
+  
   const H = [[600, 1260], [600, 1260], [600, 1260], [600, 1260], [600, 1260], [660, 900], null];
   const LET = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], NOM = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   const HA = 540, HB = 1320, hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -587,7 +585,7 @@ const FOTOS_IA = ['foto-1', 'efectos', 'foto-3'];   // 10/12, 18:08: la portada.
   if (hoy && m >= hoy[0] && m < hoy[1]) { est.classList.add('abierto'); es.textContent = `Abierto. Cierra a las ${hm(hoy[1])}`; }
   else for (let k = 0; k < 7; k++) { const dd = (d + k) % 7, h = H[dd]; if (h && (k > 0 || m < h[0])) { es.textContent = `Cerrado. Abre ${k === 0 ? 'hoy' : k === 1 ? 'mañana' : 'el ' + NOM[dd]} a las ${hm(h[0])}`; break; } }
 
-  // el plano
+  
   const plano = document.getElementById('plano');
   if (plano) {
     const vista = () => plano.setAttribute('viewBox', innerWidth < 600 ? plano.dataset.movil : plano.dataset.ancho);

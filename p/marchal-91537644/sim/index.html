@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="img/sofa/hoy-ancha.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" href="fuentes/JosefinSans-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Marca nueva (../marca/hacer-marca.py): dos muestras de tela cortadas con tijeras de picos y MARCHAL en Josefin Sans (Santiago Orozco, OFL). Letras: Josefin Sans y Fira Sans (Carrois Apostrophe), SIL OFL 1.1, en fuentes/, pasadas a woff2 sin recortar (las dos tienen nombre reservado). Plano: ../plano/ (Catastro, CC BY 4.0, y plano zonal del CRTM). -->
+<!-- Letras: Josefin Sans (Santiago Orozco) y Fira Sans (Carrois Apostrophe), SIL OFL 1.1, en fuentes/, pasadas a woff2 sin recortar (las dos tienen nombre reservado). Plano: Catastro (CC BY 4.0) y plano zonal del CRTM. -->
 <style>
 @font-face{font-family:"Josefin Sans";src:url("fuentes/JosefinSans-wght.woff2") format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url("fuentes/FiraSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.lleno{fill:currentColor;stroke:none}
 
-/* cabecera */
+
 .rotulo{margin:0;padding:8px var(--lado);background:var(--hilo);color:var(--lino);font-size:16px;line-height:1.35;text-wrap:balance}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cab nav a:hover{text-decoration:underline;text-underline-offset:7px}
 .tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;font-weight:600;font-size:17px}
 
-/* portada: el sofá a sangre */
+
 .escena{position:relative;width:100%;aspect-ratio:2400/1020;min-height:360px;overflow:hidden;background:#E6DED2}
 .capa{position:absolute;inset:0;visibility:hidden}
 .capa.ve{visibility:visible}
@@ -82,13 +82,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pie-tela{font-size:16px;color:var(--suave);margin-top:6px}
 .pie-tela b{color:var(--hilo);font-weight:600}
 
-/* costuras entre secciones: dos telas cosidas con un pespunte */
+
 .costura{position:relative;height:30px;background:linear-gradient(to bottom,var(--de) 0 50%,var(--a) 50% 100%)}
 .costura::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:6px;background:linear-gradient(to bottom,rgb(0 0 0/.18),transparent);pointer-events:none}
 .costura svg{position:absolute;left:0;top:calc(50% - 12px);width:100%;height:6px;display:block;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.45,.05,.4,1)}
 .costura.cosida svg{clip-path:inset(0 0 0 0)}
 
-/* trabajos: galería horizontal con marcos tapizados */
+
 .ber{background:var(--ber) radial-gradient(130% 90% at 25% 0%,rgb(255 255 255/.07),transparent 60%);color:var(--lino)}
 .trabajos{padding-block:clamp(56px,7vw,104px) clamp(56px,6vw,88px)}
 .trabajos-cab{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .marco-in::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;box-shadow:inset 0 0 0 3px var(--yute),inset 0 0 0 4px rgb(60 30 20/.35),inset 0 0 18px rgb(0 0 0/.18)}
 .galeria figcaption{margin-top:16px;font:400 15px/1.3 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--lino)}
 
-/* lo que hacen, en grande */
+
 .hacen{padding-block:clamp(72px,9vw,136px)}
 .grande{font:300 clamp(30px,3.9vw,58px)/1.16 var(--t);letter-spacing:-.01em;max-width:21em;text-wrap:balance}
 .grande .w{color:#6E6368;transition:color .6s var(--sale)}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .conjunto .que{font-size:18px;color:var(--suave)}
 .conjunto b{font:400 clamp(36px,4vw,56px)/1 var(--t);color:var(--ber)}
 
-/* el taller */
+
 .taller{background:var(--crudo);padding-block:0 clamp(56px,7vw,96px)}
 .taller figure{background:#D8CCB8}
 .taller img{width:100%;height:clamp(280px,44vw,640px);object-fit:cover}
@@ -127,11 +127,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .taller h2{font-size:clamp(38px,4.4vw,62px);font-weight:300}
 .taller p{font-size:19px;max-width:36ch}
 
-/* horario */
+
 .horario{padding-block:clamp(64px,8vw,112px) clamp(32px,4vw,56px)}
 .horario-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 .horario h2{font-size:clamp(38px,4.4vw,62px);font-weight:300}
-/* 14/12: «muy grande lo de cómo llegar»; título, plano y datos, a medida */
+
 .llegar h2{font-size:clamp(28px,2.8vw,40px);font-weight:300}
 .estado{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
 .estado i{width:12px;height:12px;border-radius:50%;background:var(--suave);flex:none}
@@ -145,7 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .dia.hoy .franja{background:var(--ber)}
 .cerrado{position:absolute;inset:0;display:grid;place-items:center;color:var(--suave);font-size:16px;writing-mode:vertical-rl;transform:rotate(180deg)}
 
-/* cómo llegar */
+
 .llegar{padding-block:clamp(32px,4vw,56px) clamp(56px,6vw,88px)}
 .llegar-in{margin-top:28px;display:grid;justify-items:center;gap:20px}
 .plano-svg{width:min(100%,480px);height:auto;display:block;border-radius:3px}
@@ -181,7 +181,7 @@ footer{padding-block:48px 28px}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);max-width:min(520px,calc(100% - 32px));background:var(--hilo);color:var(--lino);padding:14px 18px;font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--sale);box-shadow:0 14px 34px -16px rgb(0 0 0/.6);z-index:5;border-radius:3px}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-/* entrada de la portada: el titular sube una vez */
+
 .vivo .titular span{opacity:0;transform:translateY(18px);animation:sube .9s var(--sale) forwards}
 .vivo .titular span+span{animation-delay:.12s}
 @keyframes sube{to{opacity:1;transform:none}}
@@ -365,7 +365,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la foto del taller: si aún no ha llegado la de IA, su hueco enseña el escaparate de su web (mejorado con IA)
+  
   const ft = document.getElementById('foto-taller'), rotulo = document.getElementById('rotulo');
   const sinIA = () => { if (ft.dataset.propia) return; ft.dataset.propia = 1; ft.src = 'img/trabajos/escaparate.webp'; ft.width = 1400; ft.height = 1050;
     ft.alt = 'El escaparate de la tienda 16, con cojines de colores, butacas, un estor y el cartel de la tapicería.'; };
@@ -373,8 +373,8 @@ if (!quieto) document.documentElement.classList.add('vivo');
   ft.addEventListener('load', () => { if (!ft.dataset.propia) rotulo.textContent += ' Foto del taller creada con IA.'; });
   if (ft.complete && !ft.naturalWidth) sinIA();
 
-  // el sofá: la misma foto de su sofá, retapizado con las telas de sus trabajos (FLUX 3 klein, img/sofa/)
-  // las telas con foto de FLUX revisada (las demás, sin foto que valga, no se enseñan; ver ../LEEME.md)
+  
+  
   const LISTAS = ['hoy', 'frambuesa', 'azul', 'rosas', 'flor', 'toile', 'chenilla'];
   const TODAS = [
     {id:'hoy', n:'La de hoy', d:'tapizado en algodón rosa pálido de rayas finas, la tela que tiene en su foto'},
@@ -389,7 +389,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const capas = document.getElementById('capas'), caja = document.querySelector('.telas'), filo = document.getElementById('filo');
   const capaDe = {};
   TELAS.forEach((tl, i) => {
-    let c = i ? null : capas.querySelector('.capa[data-t="' + tl.id + '"]');   // 15/12: la primera viene en el HTML
+    let c = i ? null : capas.querySelector('.capa[data-t="' + tl.id + '"]');   
     if (!c) {
       c = document.createElement('picture'); c.className = 'capa'; c.dataset.t = tl.id;
       const src = 'img/sofa/' + tl.id;
@@ -401,7 +401,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     b.innerHTML = '<span class="m" aria-hidden="true" data-bg="img/sofa/' + tl.id + '-muestra.webp"></span><span>' + tl.n + '</span>';
     caja.appendChild(b);
   });
-  // 15/12 (velocidad): primero la foto de la portada; después, las muestras y la tela del primer cambio; el resto, al acabar de cargar
+  
   const cargaCapa = c => c.querySelectorAll('[data-src],[data-srcset]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; el.removeAttribute('data-src'); el.removeAttribute('data-srcset'); });
   const carga = () => Object.values(capaDe).forEach(cargaCapa);
   const lista = c => { const im = c.querySelector('img'); return (im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, {once: true}); im.addEventListener('error', r, {once: true}); })).then(() => im.decode ? im.decode().catch(() => {}) : 0); };
@@ -425,7 +425,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const muestra = (vieja, nueva, id, conMovimiento) => {
     capas.appendChild(nueva); nueva.classList.add('ve');
     if (!conMovimiento || quieto) { Object.values(capaDe).forEach(c => { if (c !== nueva) c.classList.remove('ve'); }); return; }
-    // la tela nueva se extiende sobre la de antes, de izquierda a derecha, con un filo de luz
+    
     const ancho = capas.clientWidth;
     anim.push(nueva.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:1100, easing:'cubic-bezier(.77,0,.175,1)'}));
     anim.push(filo.animate([{transform:'translateX(0)', opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.85}, {transform:'translateX(' + ancho + 'px)', opacity:0}], {duration:1100, easing:'cubic-bezier(.77,0,.175,1)'}));
@@ -436,10 +436,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const tl = TELAS.find(x => x.id === actual);
     avisa('En su web, esto abriría WhatsApp con el mensaje empezado' + (actual === 'hoy' ? '' : ' y la tela ' + tl.n.toLowerCase()) + '. Usted manda la foto y las medidas del mueble.');
   });
-  // al llegar, el sofá se retapiza una vez solo, para que se vea que las telas se tocan; con movimiento reducido, se queda como está
+  
   if (!quieto) primera.then(() => setTimeout(() => { if (!tocado) pon('frambuesa', true); }, 1500));
 
-  // la galería: flechas que avanzan un marco, y se apagan en los extremos
+  
   const gal = document.getElementById('galeria'), atras = document.getElementById('atras'), adelante = document.getElementById('adelante');
   const paso = () => (gal.querySelector('li')?.getBoundingClientRect().width || 400) + parseFloat(getComputedStyle(gal).columnGap || 32);
   const estadoFlechas = () => { atras.disabled = gal.scrollLeft < 8; adelante.disabled = gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 8; };
@@ -447,11 +447,11 @@ if (!quieto) document.documentElement.classList.add('vivo');
   adelante.addEventListener('click', () => gal.scrollBy({left:paso(), behavior: quieto ? 'auto' : 'smooth'}));
   gal.addEventListener('scroll', () => requestAnimationFrame(estadoFlechas), {passive:true}); estadoFlechas(); addEventListener('resize', estadoFlechas);
 
-  // las costuras se cosen al entrar en pantalla, una vez
+  
   const vistas = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cosida'); vistas.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
   document.querySelectorAll('.costura').forEach(c => quieto ? c.classList.add('cosida') : vistas.observe(c));
 
-  // lo que hacen: cada palabra se enciende al cruzar la línea de lectura
+  
   const grande = document.getElementById('grande');
   if (!quieto) {
     grande.innerHTML = grande.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ');
@@ -460,7 +460,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mira); } }, {passive:true}); mira();
   }
 
-  // horario de su web: lunes a viernes de 10:00 a 14:00 y de 17:00 a 20:00; sábados de 10:30 a 14:00
+  
   const H = [['Lun','L',[[10,14],[17,20]]],['Mar','M',[[10,14],[17,20]]],['Mié','X',[[10,14],[17,20]]],['Jue','J',[[10,14],[17,20]]],['Vie','V',[[10,14],[17,20]]],['Sáb','S',[[10.5,14]]],['Dom','D',[]]];
   const D0 = 9.5, D1 = 20.5, fmt = h => Math.floor(h) + ':' + (h % 1 ? '30' : '00');
   const corto = matchMedia('(max-width:520px)').matches;

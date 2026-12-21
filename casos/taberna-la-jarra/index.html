@@ -24,12 +24,12 @@
 <meta name="twitter:description" content="Web de muestra de Covalente para una taberna ficticia del barrio de las Letras: al bajar entras de la acera a la barra, y la vitrina tiene sus precios.">
 <meta name="twitter:image" content="https://covalente.eu/casos/taberna-la-jarra/img/og.jpg">
 <!-- Letras: Forum, de Denis Masharov, y Proza Libre, de Jasper de Waard (SIL OFL 1.1, en fuentes/). Motor del recorrido: scroll-world (MIT, en vendor/). Mapa: © colaboradores de OpenStreetMap (ODbL). -->
-<!-- 4/12 (velocidad en el móvil): las letras en woff2, sin tocar su contenido (OFL-FAQ 2.2.1), y la foto del primer tramo del recorrido, pedida pronto y con prioridad alta -->
+<!-- Las letras van en woff2, sin tocar su contenido (OFL-FAQ 2.2.1). -->
 <link rel="preload" href="fuentes/Forum-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/ProzaLibre-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/tramo-1-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-width:860px), (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse)">
 <link rel="preload" href="img/tramo-1.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-width:861px) and (hover:hover), (prefers-reduced-motion:no-preference) and (min-width:861px) and (pointer:fine)">
-<script>/* con el recorrido (sin «reducir movimiento»), las fotos quietas de reserva no se piden; si el motor no carga, el guion de abajo quita la clase */
+<script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('con-motor');</script>
 <style>
 @font-face{font-family:"Forum";src:url("fuentes/Forum-Regular.woff2") format("woff2"),url("fuentes/Forum-Regular.ttf") format("truetype");font-display:swap}
@@ -49,7 +49,7 @@ button,input{font:inherit;color:inherit}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,h3{font-family:"Forum",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:.005em}
 
-/* La cabecera: el rótulo de la fachada, Taberna en pequeño sobre La Jarra, entre dos filetes de zinc */
+
 .cab{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:calc(12px + env(safe-area-inset-top)) var(--lado) 12px;pointer-events:none}
 .cab::before{content:"";position:absolute;inset:0 0 -2.5rem;z-index:-1;background:linear-gradient(180deg,rgb(36 23 15/.86),rgb(36 23 15/0));transition:background .3s var(--ease-out)}
@@ -64,7 +64,7 @@ h1,h2,h3{font-family:"Forum",Georgia,serif;font-weight:400;line-height:1.08;lett
 .saltar{pointer-events:auto;position:fixed;left:var(--lado);top:5.5rem;z-index:95;background:var(--cal);color:var(--caoba);padding:.6rem .9rem;border-radius:3px;font-size:1rem}
 .saltar:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* El recorrido: el motor, con la letra y el color de la taberna */
+
 .sw-root{--sw-bg:var(--caoba);--sw-ink:var(--cal);--sw-ink-soft:var(--cal-2);--sw-accent:var(--cal);
   --sw-font-display:"Forum",Georgia,serif;--sw-font-body:"Proza Libre",system-ui,sans-serif}
 .sw-scrollbar,.sw-copy__num,.sw-route{display:none!important}
@@ -80,26 +80,25 @@ html.pasado .sw-root{visibility:hidden}
   .sw-copy{bottom:calc(clamp(48px,9dvh,96px) + env(safe-area-inset-bottom))!important}
   .sw-copy__title{font-size:clamp(2.3rem,10vw,3.1rem)!important}
 }
-/* Sin JavaScript o con reducir movimiento: las tres fotos quietas, con su frase */
+
 .quieto{display:grid;gap:3.5rem;padding:7rem var(--lado) 1rem;max-width:80rem;margin:0 auto}
 .quieto figure{margin:0;display:grid;gap:1.1rem}
 .quieto img{width:100%}
 .quieto h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
 .quieto p{max-width:34rem;color:var(--cal)}
 .con-motor .quieto{display:none}
-/* 4/12: el sitio del recorrido, reservado desde el principio (el motor lo hace de 6,1 pantallas; esto es algo menos, así que al montarse no cambia nada).
-   Sin él, lo de debajo cae en la primera pantalla mientras carga y sus fotos se piden al abrir aunque vayan en diferido */
+
 .con-motor #mundo{min-height:600svh}
 
-/* Lo que va después del recorrido tapa el escenario fijo del motor */
+
 .tras{position:relative;z-index:80;background:var(--caoba)}
 
-/* La vitrina abierta: la carta */
+
 .vitrina-sec{padding:5.5rem 0 0}
 .vitrina-sec header{padding:0 var(--lado) 1.5rem;display:grid;gap:.6rem}
 .vitrina-sec h2{font-size:clamp(2.4rem,5vw,4rem)}
 .vitrina-sec .sub{color:var(--cal-2);font-size:1.0625rem;max-width:34rem}
-/* 16/12: el plato del día, dicho arriba y marcado en su bandeja (siempre a la vista, sin tocarla) */
+
 .vitrina-sec .del-dia{font-family:"Forum",serif;font-size:1.5rem;line-height:1.15;text-align:left}
 .bandeja .dia{position:absolute;left:50%;top:.35rem;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
   padding:.3rem .65rem .25rem;background:rgb(30 20 13/.84);color:var(--cal);border-radius:2px;font-family:"Forum",serif;font-size:1.0625rem;line-height:1.05}
@@ -109,7 +108,7 @@ html.pasado .sw-root{visibility:hidden}
 .bandeja{position:absolute;left:calc(var(--x0)*1%);top:calc(var(--y0)*1%);width:calc((var(--x1) - var(--x0))*1%);height:calc((var(--y1) - var(--y0))*1%)}
 .bandeja button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:4px}
 .bandeja button:focus-visible{outline:2px solid var(--cal);outline-offset:-2px}
-/* el nombre y el precio solo aparecen en la bandeja que miras (con el ratón, con el teclado o al tocarla) */
+
 .letrero{position:absolute;left:50%;bottom:.6rem;transform:translate(-50%,.35rem);opacity:0;pointer-events:none;white-space:nowrap;
   display:grid;justify-items:center;gap:.05rem;padding:.4rem .75rem .35rem;background:rgb(30 20 13/.84);color:var(--cal);border-radius:2px;
   transition:opacity .18s var(--ease-out),transform .18s var(--ease-out)}
@@ -124,7 +123,7 @@ html.pasado .sw-root{visibility:hidden}
 .bajo-vitrina{padding:1rem var(--lado) 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;color:var(--cal-2);font-size:1rem}
 .bajo-vitrina p{text-align:left}
 
-/* La ración: hoja que sube en el móvil; columna al lado en escritorio */
+
 .racion{position:fixed;left:0;right:0;bottom:0;z-index:85;background:var(--caoba-2);color:var(--cal);padding:0 0 calc(1.25rem + env(safe-area-inset-bottom));
   box-shadow:0 -16px 34px -14px rgb(0 0 0/.6);transform:translateY(105%);transition:transform .3s var(--ease-drawer);max-height:86svh;overflow:auto}
 .racion.abierta{transform:none}
@@ -142,7 +141,7 @@ html.pasado .sw-root{visibility:hidden}
 .cerrar{position:absolute;top:.6rem;right:.6rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgb(36 23 15/.72);display:grid;place-items:center;cursor:pointer}
 .cerrar svg{width:1.1rem;height:1.1rem;stroke:var(--cal);stroke-width:1.3;fill:none}
 
-/* En la barra, a cualquier hora: cuatro momentos, con aire */
+
 .barra{padding:6rem var(--lado) 1rem;display:grid;gap:2.5rem}
 .barra h2,.mesas h2,.donde h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
 .momentos{display:grid;gap:3rem}
@@ -155,7 +154,7 @@ html.pasado .sw-root{visibility:hidden}
 .momento .nota{color:var(--cal-2);font-size:1rem}
 .precios-muestra{color:var(--cal-2);font-size:1rem;text-align:left}
 
-/* Las mesas: la sala vista desde arriba, en líneas finas de cal sobre la madera */
+
 .mesas{padding:6rem var(--lado) 2rem;display:grid;gap:1.5rem}
 .mesas .sub{color:var(--cal-2);font-size:1.0625rem;max-width:30rem}
 .turnos{display:grid;gap:1.25rem}
@@ -199,16 +198,16 @@ html.pasado .sw-root{visibility:hidden}
 .boton:active{transform:translateY(1px)}
 .hecho{background:var(--caoba-2);padding:1.25rem}
 .hecho[hidden]{display:none}
-/* lo que se pulsa y no es la acción principal: icono fino con su texto, sin caja */
+
 .fino{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0;border:0;background:none;color:var(--cal);font-size:1rem;cursor:pointer;text-decoration:none}
 .fino svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Cómo llegar: el plano del barrio, que se mueve como un mapa (con dos dedos en el móvil, con el ratón en el ordenador) */
+
 .donde{padding:6rem var(--lado) 0;display:grid;gap:1.25rem}
 .donde p{max-width:30rem}
 .mapa{position:relative;height:320px;overflow:hidden;background:#33251A;container-type:size;touch-action:pan-x pan-y}
 .mapa img{position:absolute;max-width:none;--w:max(100cqw,620px,165cqh);width:var(--w);height:auto;left:calc(50cqw - .52 * var(--w));top:calc(50cqh - .35 * var(--w))}
-/* 4/12: el plano va dentro de un enlace a la ruta en Google Maps (sin nada insertado de Google, sin cookies) */
+
 .mapa-ir{position:absolute;inset:0;display:block;cursor:pointer}
 .mapa-ir:focus-visible{outline:2px solid var(--cal);outline-offset:-4px}
 .mapa-ir>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
@@ -227,7 +226,7 @@ html.pasado .sw-root{visibility:hidden}
 .atrib{font-size:.8125rem;color:var(--cal-2);margin-top:.45rem;text-align:left}
 .atrib a{color:inherit}
 
-/* El panel de Charo */
+
 dialog.panel{margin:auto;width:min(34rem,calc(100% - 2rem));max-height:88svh;border:0;padding:0;background:var(--caoba-2);color:var(--cal);box-shadow:0 30px 60px -20px rgb(0 0 0/.7)}
 dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 .panel-in{padding:1.1rem 1.25rem 1.5rem;display:grid;gap:.85rem}
@@ -419,7 +418,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── El recorrido al bajar (sin él, con reducir movimiento: las tres fotos quietas)
+  
   if (!window.mountScrollWorld) document.documentElement.classList.remove('con-motor');
   if (!reduce && window.mountScrollWorld) {
     document.documentElement.classList.add('con-motor');
@@ -436,15 +435,15 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
       connectors: [],
     });
   }
-  // la cabecera se vuelve opaca y el escenario fijo se esconde cuando ya se ha pasado el recorrido
+  
   const tras = $('.tras'), cab = $('#cab');
   const mirar = () => { const t = tras.getBoundingClientRect().top; cab.classList.toggle('dentro', t < innerHeight * .25); document.documentElement.classList.toggle('pasado', t <= 0); };
   addEventListener('scroll', mirar, { passive: true }); addEventListener('resize', mirar); mirar();
-  // 4/12: la foto de la vitrina no se pide al abrir; justo después del load, sí, para que «Saltar el recorrido» la encuentre ya cargada
+  
   addEventListener('load', () => document.querySelectorAll('.vitrina img').forEach(i => { i.loading = 'eager'; }), { once: true });
 
-  // ── La vitrina: cada bandeja es un botón (lista para el lector de pantalla); el nombre y el precio salen solo en la que miras.
-  // Cajas en % de la foto horizontal de la B (2400 × 1380, desde y = 233), pasadas al recorte de ahora (x 250-2250, y 327-1452).
+  
+  
   const BX = x => (x * 24 - 250) / 20, BY = y => (233 + y * 13.8 - 327) / 11.25;
   const BANDEJAS = [
     { id: 'boquerones', n: 'Boquerones', nombre: 'Boquerones en vinagre', p: '9 €', d: 'Con ajo, perejil y buen aceite. La ración es para dos.', b: [18.4, 17.7, 39.6, 44.0] },
@@ -456,7 +455,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   ].map(t => ({ ...t, b: [BX(t.b[0]), BY(t.b[1]), BX(t.b[2]), BY(t.b[3])] }));
   const ul = $('#bandejas'), foco = $('#foco'), rac = $('#racion');
   const movil = matchMedia('(max-width:899px)');
-  const caja = ([x0, y0, x1, y1]) => movil.matches ? [100 - y1, x0, 100 - y0, x1] : [x0, y0, x1, y1];   // la girada: 90° a la derecha
+  const caja = ([x0, y0, x1, y1]) => movil.matches ? [100 - y1, x0, 100 - y0, x1] : [x0, y0, x1, y1];   
   let actual = null;
   const euros = v => `${(Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(/,00$/, '')} €`;
   const pintar = t => {
@@ -468,7 +467,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     t.agotado = !!t.fin; t.finTxt = t.fin || 'Se acabó por hoy.';
     const li = document.createElement('li'); li.className = 'bandeja';
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'racion');
-    b.addEventListener('click', () => actual === t.id ? cerrar() : elegir(t.id));   // otro toque en la misma, la cierra
+    b.addEventListener('click', () => actual === t.id ? cerrar() : elegir(t.id));   
     li.appendChild(b); if (t.dia) li.insertAdjacentHTML('beforeend', '<span class="dia" aria-hidden="true">Plato del día</span>');
     ul.appendChild(li); t.li = li; t.btn = b; pintar(t);
   });
@@ -500,7 +499,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   }
   $('#cerrar').addEventListener('click', () => cerrar());
   addEventListener('keydown', e => { if (e.key === 'Escape' && actual && !$('#panel').open) cerrar(); });
-  // Para llevar: la hora de recogida (las próximas medias horas en que está abierto), el nombre y el teléfono
+  
   const abiertoEn = m => (m >= 480 && m < 990) || (m >= 1200 && m < 1440);
   $('#llevar-abrir').addEventListener('click', () => {
     const f = $('#llevar'), abre = f.hidden; f.hidden = !abre; $('#llevar-abrir').setAttribute('aria-expanded', String(abre)); $('#ll-hecho').hidden = true;
@@ -517,15 +516,15 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     h.textContent = `${t ? t.nombre : 'Tu ración'}, apartada para las ${b ? b.textContent : 'la hora que elegiste'}. Pagas al recoger. Es una web de muestra: no se envía nada.`;
   });
   movil.addEventListener('change', colocar); colocar();
-  // en el móvil, la hoja de la ración se cierra sola cuando la vitrina sale de la pantalla
+  
   const vit = $('#vitrina');
-  addEventListener('scroll', () => {   // sin devolver el foco: si no, la página vuelve a subir
+  addEventListener('scroll', () => {   
     if (!actual || !movil.matches) return; const r = vit.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) cerrar(true);
   }, { passive: true });
   window.elegirBandeja = elegir;
 
-  // ── El panel de Charo: el precio y Se acabó de cada bandeja cambian la vitrina al momento
+  
   const panel = $('#panel');
   $('#abrir-panel').addEventListener('click', () => {
     $('#panel-lista').innerHTML = BANDEJAS.map(t => `<li><span>${t.nombre}</span><input type="text" inputmode="decimal" autocomplete="off" value="${t.p.replace(' €', '')}" data-precio="${t.id}" aria-label="Precio de ${t.nombre.toLowerCase()}, en euros"><label class="acabo"><input type="checkbox" data-acabo="${t.id}" ${t.agotado ? 'checked' : ''}>Se acabó</label></li>`).join('');
@@ -541,13 +540,13 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
   window.abrirPanel = () => $('#abrir-panel').click();
 
-  // ── La hora de Madrid
+  
   const ahoraD = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
   const ahora = ahoraD.getHours() * 60 + ahoraD.getMinutes();
   const hhmm = m => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`;
   if (ahoraD.getDay() === 4) $('#nota-cocido').textContent = 'Hoy es jueves: hay cocido.';
 
-  // ── Las mesas: seis en la sala; las libres de cada hora salen siempre igual (las mismas cuentas que la La Jarra de ahora)
+  
   const MESAS = [
     { n: 1, x: 300, y: 110, w: 90, h: 90, cap: 2 }, { n: 2, x: 300, y: 260, w: 90, h: 90, cap: 2 },
     { n: 3, x: 470, y: 110, w: 150, h: 90, cap: 4 }, { n: 4, x: 470, y: 290, w: 150, h: 90, cap: 4 },
@@ -603,8 +602,8 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const primera = document.querySelector('#turnos .tecla:not(:disabled)'); if (primera) elegirHora(+primera.dataset.m);
   window.elegirHoraMesa = elegirHora; window.elegirMesa = elegirMesa;
 })();
-// Cómo llegar: el plano se mueve como un mapa. En el móvil, con dos dedos (con uno, la página sigue bajando); en el ordenador,
-// arrastrando con el ratón y con Ctrl o ⌘ y la rueda. Al entrar en pantalla, la ruta se dibuja sola desde el metro hasta la puerta.
+
+
 (() => {
   const caja = document.getElementById('mapa'), aviso = document.getElementById('aviso-mapa'); if (!caja) return;
   const img = caja.querySelector('img'), suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -612,17 +611,17 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   let svg, W = 0, H = 0, k = 1, k0 = 1, kmin = 1, kmax = 1, cx = CENTRO[0], cy = CENTRO[1], tocado = false, mas, menos;
 
-  // una vez, cuando se cumple (se mira al bajar y al cambiar de tamaño)
+  
   const alVer = (cumple, fn) => { const mira = () => { if (!cumple()) return; removeEventListener('scroll', mira); removeEventListener('resize', mira); fn(); };
     addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira); mira(); };
-  // el aviso corto (Google Maps incrustado hace lo mismo): se quita solo a los dos segundos
+  
   let tAviso;
   const avisar = t => { if (aviso.textContent !== t) aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tAviso);
     tAviso = setTimeout(() => { aviso.classList.remove('ver'); setTimeout(() => { if (!aviso.classList.contains('ver')) aviso.textContent = ''; }, 300); }, 2000); };
 
   function medir() {
     const r = caja.getBoundingClientRect(); W = r.width; H = r.height;
-    k0 = EX.w / Math.max(W, 620, 1.65 * H);                  // el encuadre de siempre (el del plano quieto)
+    k0 = EX.w / Math.max(W, 620, 1.65 * H);                  
     kmax = Math.max(k0, Math.min(EX.w / W, EX.h / H)); kmin = k0 / 3;
     if (!tocado) { k = k0; [cx, cy] = CENTRO; }
   }
@@ -635,7 +634,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     grosor(Math.pow(k / k0, .55));
     mas.setAttribute('aria-disabled', String(k <= kmin * 1.001)); menos.setAttribute('aria-disabled', String(k >= kmax * .999));
   }
-  // acercar o alejar dejando quieto el punto (px, py) del recuadro
+  
   function zoomEn(f, px = W / 2, py = H / 2) {
     const mx = cx - W * k / 2 + px * k, my = cy - H * k / 2 + py * k;
     k = Math.min(kmax, Math.max(kmin, k / f)); cx = mx + W * k / 2 - px * k; cy = my + H * k / 2 - py * k; tocado = true; pintar();
@@ -648,9 +647,9 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     anim = requestAnimationFrame(paso);
   }
 
-  // al acercar, la ruta, el punto y los marcadores crecen menos que el plano, como en un mapa de verdad
+  
   let grosor = () => {};
-  // la ruta: la línea avanza con un punto que camina, y al llegar sale el marcador con el nombre
+  
   let ruta = () => {};
   function prepararRuta() {
     const masc = svg.querySelector('.m-ruta-mascara'), linea = svg.querySelector('.m-ruta-fondo'), arriba = svg.querySelector('.m-ruta');
@@ -675,7 +674,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
       const q = linea.getPointAtLength(Math.min(p, 1) * L); punto.setAttribute('cx', q.x.toFixed(1)); punto.setAttribute('cy', q.y.toFixed(1));
       caja.classList.toggle('llegado', p >= 1);
     };
-    caja.ruta = ruta;                                          // para las capturas: caja.ruta(0.5)
+    caja.ruta = ruta;                                          
     if (!suave) return ruta(1);
     ruta(0);
     const andar = () => { const t0 = performance.now(), D = 3400;
@@ -700,26 +699,26 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     menos.addEventListener('click', () => { if (k < kmax * .999) zoomSuave(1 / 1.6); });
     new ResizeObserver(() => { const w = W, h = H; medir(); if (w !== W || h !== H) pintar(); }).observe(caja);
 
-    // ratón: arrastrar y doble clic para acercar
+    
     let arr = null;
     svg.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; arr = { x: e.clientX, y: e.clientY }; svg.setPointerCapture(e.pointerId); caja.classList.add('arrastra'); });
     svg.addEventListener('pointermove', e => { if (!arr) return; cx -= (e.clientX - arr.x) * k; cy -= (e.clientY - arr.y) * k; arr = { x: e.clientX, y: e.clientY }; tocado = true; pintar(); });
     const soltar = () => { arr = null; caja.classList.remove('arrastra'); };
     svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
     svg.addEventListener('dblclick', e => { const r = caja.getBoundingClientRect(); zoomEn(1.6, e.clientX - r.left, e.clientY - r.top); });
-    // 4/12: tocar el plano abre la ruta en Google Maps (el plano va dentro de un enlace); después de arrastrarlo con el ratón, no.
-    // Con un dedo la página baja y con dos el plano se mueve: ninguno de los dos gestos abre nada
+    
+    
     const ir = caja.querySelector('.mapa-ir'); let ini = null, movido = false;
     svg.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY }; movido = false; });
     svg.addEventListener('pointermove', e => { if (ini && e.buttons && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 4) movido = true; });
     if (ir) ir.addEventListener('click', e => { if (movido) { e.preventDefault(); movido = false; } });
-    // la rueda acerca solo con Ctrl o ⌘ (y el pellizco del trackpad, que llega con Ctrl); sola, la página sigue bajando
+    
     caja.addEventListener('wheel', e => {
       if (!(e.ctrlKey || e.metaKey)) return avisar(mac ? 'Usa ⌘ y la rueda para acercar el mapa' : 'Usa Ctrl y la rueda para acercar el mapa');
       e.preventDefault(); const r = caja.getBoundingClientRect(), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       zoomEn(Math.exp(-dy * .0022), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
-    // dedos: con dos, se mueve y se acerca; con uno, la página baja y sale el aviso
+    
     let dos = null, uno = null;
     const medio = (t, r) => ({ x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 });
     caja.addEventListener('touchstart', e => {
@@ -733,7 +732,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
       else if (uno && e.touches.length === 1 && Math.hypot(e.touches[0].clientX - uno.x, e.touches[0].clientY - uno.y) > 10) { avisar('Usa dos dedos para mover el mapa'); uno = null; }
     }, { passive: false });
     caja.addEventListener('touchend', e => { if (e.touches.length < 2) dos = null; if (!e.touches.length) uno = null; });
-    // teclado: flechas para moverlo; más y menos para acercar y alejar
+    
     caja.addEventListener('keydown', e => {
       const P = 60 * k, m = { ArrowLeft: [-P, 0], ArrowRight: [P, 0], ArrowUp: [0, -P], ArrowDown: [0, P] }[e.key];
       if (m) { e.preventDefault(); cx += m[0]; cy += m[1]; tocado = true; pintar(); }
@@ -742,13 +741,13 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     });
   }
 
-  // el plano se trae cuando se acerca a la pantalla; si no llega, se queda la imagen quieta, con la ruta entera
+  
   alVer(() => { const r = caja.getBoundingClientRect(); return r.top < innerHeight + 600 && r.bottom > -600; },
     () => fetch(img.getAttribute('src')).then(r => r.ok ? r.text() : Promise.reject()).then(montar).catch(() => {}));
 })();
 </script>
 <script>
-// Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
+
 (() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>

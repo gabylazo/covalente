@@ -18,9 +18,9 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo de La Caseta: la simulación (sim/plantilla.html, montada con sim/montar.py) y el Kit de marca de abajo, con Zilla Slab y Hind (OFL) y las tres marcas de marca/hacer-marca.py (tercera vuelta, 11/12), cada una al lado de su logo de hoy. -->
+<!-- Letras: Zilla Slab (Typotheque para Mozilla) y Hind (Indian Type Foundry), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
-/* solo de esta página: el Kit de marca de La Caseta (tercera vuelta, 11/12): tres marcas que salen de su logo de hoy, cada una al lado de él */
+
 @font-face{font-family:"Zilla Slab";src:url("sim/fuentes/ZillaSlab-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:"Hind";src:url("sim/fuentes/Hind-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 .lamina.caseta{background:#F3EEE4;color:#24201C;display:grid;gap:0;padding:0}
@@ -226,7 +226,7 @@ html.vivo .caseta.mira .par.c{transition-delay:300ms}
 <script src="../comun/contar-cifras.js" defer></script>
 <script>(()=>{const i=new Image();i.onload=()=>document.querySelectorAll('.ia-p').forEach(e=>e.hidden=false);i.src='sim/img/veterinaria.jpg';})();</script>
 <script>
-// las tres parejas (hoy y propuesta) entran, una detrás de otra, cuando la lámina se ve
+
 (() => {
   const l = document.querySelector('.lamina.caseta');
   if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

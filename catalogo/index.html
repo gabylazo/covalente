@@ -78,7 +78,7 @@ figcaption b, .pie b, .lista b, .mas b, .nota b{font-weight:600; color:var(--neg
 .m-foto{display:block}
 .boton svg{flex:none; width:1.25em; height:1.25em; fill:currentColor}
 .accion{text-align:left}
-/* 4/12: cada servicio lleva a su página de covalente.eu, con el icono fino de abrir y su texto (solo en la web; el PDF no cambia) */
+
 .ver-pagina{margin-top:14px; text-align:left}
 .ver-pagina a{display:inline-flex; align-items:center; gap:.6em; min-height:44px; padding:0 .5em; margin-left:-.5em; border-radius:3px; color:var(--verde); font-weight:600; text-decoration:none}
 .ver-pagina a:hover{background:rgba(15,59,50,.07)}
@@ -568,12 +568,12 @@ figcaption b, .pie b, .lista b, .mas b, .nota b{font-weight:600; color:var(--neg
 .cierre .c-cuest{margin-top:56px; text-align:center}
 .c-cuest .boton{min-height:54px; padding:0 26px; font-size:17px}
 @media (min-width:900px){ .cierre .c-cuest{margin-top:80px} }
-/* ════ Redes para tu negocio, plan Reels (16/12/2026, Operaciones; a revisar por Diseño): los tres reels de muestra y dos columnas ════ */
+
 .r-moviles{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:end}
 .r-moviles img{aspect-ratio:9 / 16; border-radius:12px; box-shadow:0 0 0 var(--linea) rgba(26,26,26,.18), 0 18px 34px -20px rgba(26,26,26,.6)}
 .r-moviles img:nth-child(2){margin-bottom:6%}
 .r-cols h3{font:600 var(--t-h3)/1.1 "Bodoni Moda", serif; color:var(--verde)}
-.r-incluye li, .r-como li{position:relative; text-align:left}   /* columnas estrechas: justificado dejaba calles (Diseño, 15/12) */
+.r-incluye li, .r-como li{position:relative; text-align:left}   
 .r-como ol{counter-reset:r}
 .r-como ol li{counter-increment:r}
 .r-como ol li::before{content:counter(r); position:absolute; left:0; font-weight:700; color:var(--verde)}
@@ -590,7 +590,7 @@ figcaption b, .pie b, .lista b, .mas b, .nota b{font-weight:600; color:var(--neg
   .r-como ol li{padding-left:1.4em}
   .redes .det{margin-top:34px}
 }
-/* En pantalla ancha, los reels a la izquierda y lo que incluye a su lado (Diseño, 15/12: sin dos tercios vacíos) */
+
 @media screen and (min-width:900px){
   .redes{display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); column-gap:56px; align-items:start}
   .redes > .cab, .redes > .det{grid-column:1 / -1}

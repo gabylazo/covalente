@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Valdos Joyeros, simulación de Covalente</title>
-<!-- Letras: Trirong (Cadson Demak) y Urbanist (Corey Hu), SIL OFL 1.1, de google/fonts, en fuentes/. Tercera vuelta (8/12/2026): marca nueva (el brillante VJ: la V es el pabellón del brillante y la J, el aro; ../marca/), iconos de Lucide 0.460.0 (ISC) y WhatsApp de Simple Icons 13.21.0 (CC0), de ../../comun/iconos/, en línea; el encargo en tres fotos (escuchamos, dibujamos, hacemos); el plano del barrio, con la lupa del joyero que se acerca a la puerta. -->
+<!-- Letras: Trirong (Cadson Demak) y Urbanist (Corey Hu), SIL OFL 1.1, de google/fonts, en fuentes/. Iconos: Lucide 0.460.0 (ISC) y WhatsApp de Simple Icons 13.21.0 (CC0), de ../../comun/iconos/, en línea. -->
 <link rel="icon" href="../marca/favicon-16.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"Trirong";src:url("fuentes/Trirong-Light.ttf") format("truetype");font-weight:300;font-display:swap}
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .rotulo{margin:0;padding:8px var(--lado);background:#000;color:#B9BCC0;font-size:16px;line-height:1.3}
 
-/* cabecera: el punzón VJ */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--filete-osc)}
 .marca{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
 .marca .signo{width:58px;height:38px;flex:none;color:var(--rosa);--vj-letra:#E7E5E0}
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   box-shadow:0 1px 0 rgb(255 255 255/.3) inset,0 2px 0 rgb(0 0 0/.35);transition:transform 120ms var(--entra)}
 .cita:active{transform:translateY(1px)}
 
-/* portada: del boceto a la pieza */
+
 .portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4.4vw,72px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:40px}
 .lugar{font-size:16px;color:#B9BCC0}
 .portada h1{font-size:clamp(40px,4.9vw,70px);letter-spacing:-.01em;margin-top:22px}
@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fino{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;color:var(--platino)}
 .fino span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgb(231 229 224/.45)}
 .fino:hover span{text-decoration-color:currentColor}
-/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12): hematites en relieve; el plano sigue siendo nuestro */
+
 .gmaps{display:flex;width:fit-content;align-items:center;gap:10px;min-height:48px;margin-top:12px;padding:0 20px;border-radius:2px;background:linear-gradient(#383B40,#2A2C2F);color:var(--platino);font-weight:500;font-size:17px;letter-spacing:.01em;text-decoration:none;
   box-shadow:0 1px 0 rgb(255 255 255/.09) inset,0 2px 0 #0A0B0C,0 14px 24px -14px #000;transition:transform 120ms var(--entra)}
 .gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .boceto .t{fill:none;stroke:#3F4145;stroke-linecap:round;stroke-linejoin:round}
 .boceto .c{fill:none;stroke:#9A9C9F;stroke-width:1;stroke-dasharray:6 7}
 .boceto text{font-family:"Trirong",Georgia,serif;font-style:italic;font-weight:300;font-size:25px;fill:#3F4145}
-/* la pieza se abre desde la piedra (el centro del zafiro, en el 49 % y el 59,7 % de la foto) */
+
 .lienzo .pieza{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(76% at 49% 59.7%);transition:clip-path 1100ms cubic-bezier(.65,0,.35,1)}
 .lienzo.boceto-ve .pieza{clip-path:circle(0% at 49% 59.7%);transition-duration:700ms}
 .lienzo.boceto-ve .capa{opacity:1;transition-delay:0ms}
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .banco figcaption{font-size:16px;color:#B9BCC0;flex:1 1 18rem}
 .banco .ver:disabled{opacity:.55;cursor:default}
 
-/* el encargo, en tres fotos: escuchamos, dibujamos, hacemos */
+
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pasos .foto{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(165deg,#3A3B3E,#17181A);border-radius:2px}
 .pasos .foto span{position:absolute;right:.1em;bottom:-.18em;font:300 clamp(90px,10vw,160px)/1 var(--serif);letter-spacing:.06em;color:rgb(231 229 224/.07)}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .persona img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .persona-pie{margin-top:12px;font-size:16px;color:#B9BCC0}
 
-/* el encargo, dicho en tres frases */
+
 .encargo{padding-block:112px;border-top:1px solid var(--filete-osc)}
 .encargo .tres{font:300 clamp(36px,5.2vw,76px)/1.12 var(--serif);letter-spacing:-.01em;max-width:18ch}
 .encargo .tres span{display:block}
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .encargo .tres span:nth-child(3){padding-left:2.8em;color:var(--rosa)}
 .encargo .texto{margin-top:40px;max-width:34rem;font-size:19px;color:#CFCDC8}
 
-/* la joya heredada */
+
 .heredada{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);background:var(--platino);color:var(--azabache)}
 .heredada .texto{padding:104px var(--lado);display:grid;align-content:center;gap:26px}
 .heredada h2{font-size:clamp(36px,4.4vw,60px)}
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hueco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hueco span{position:absolute;right:.1em;bottom:-.18em;font:300 clamp(110px,12vw,200px)/1 var(--serif);letter-spacing:.06em;color:rgb(231 229 224/.07)}
 
-/* piezas de su tienda */
+
 .piezas{background:var(--claro);color:var(--azabache);padding-block:104px}
 .piezas .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
 .piezas h2{font-size:clamp(34px,4vw,54px)}
@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .piezas .fino span{text-decoration-color:rgb(18 19 20/.4)}
 
 
-/* el taller */
+
 .taller{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px clamp(40px,5vw,88px);padding-block:104px;border-top:1px solid var(--filete-osc);align-items:start}
 .taller h2{font-size:clamp(38px,4.2vw,60px);line-height:1;margin-top:14px}
 .taller .donde{margin-top:14px;font-size:19px;color:#CFCDC8;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
@@ -168,7 +168,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .google{margin-top:18px;padding-top:16px;border-top:1px solid var(--filete-osc);font-size:16px;color:#B9BCC0}
 .google b{font:300 34px/1 var(--serif);color:var(--platino);margin-right:8px}
 
-/* el horario: la semana en columnas; cada franja, como una piedra en su carril, con sus horas dentro; hoy, en cobre */
+
 .hor-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}
 .hor-cab h3{font-size:28px}
 .semana{--h:24px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
@@ -181,7 +181,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .col.cerrado span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;padding:10px 0;background:var(--azabache);font-size:16px;color:#B9BCC0}
 .muestra{margin-top:14px;font-size:16px;color:#B9BCC0}
 
-/* el plano: grabado fino sobre azabache; la lupa del joyero se acerca a la puerta */
+
 .plano{position:relative;background:#141516;border:1px solid var(--filete-osc);border-radius:2px;overflow:hidden;max-width:440px}
 .plano>svg{display:block;width:100%;height:auto}
 .plano .suelo{fill:#2A2C2F}
@@ -461,7 +461,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script>
 (() => {
   if (window.self !== window.top) document.documentElement.classList.add('incrustada');
-  // del boceto a la pieza: al abrir, el boceto se dibuja solo y la sortija se abre desde la piedra; el botón va y viene
+  
   const lienzo = document.getElementById('lienzo'), ver = document.querySelector('.banco .ver'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pon = boceto => { lienzo.classList.toggle('boceto-ve', boceto); ver.querySelector('span').textContent = boceto ? 'Ver la pieza' : 'Ver el boceto'; };
   ver.addEventListener('click', () => { lienzo.classList.remove('dibuja'); pon(!lienzo.classList.contains('boceto-ve')); });
@@ -471,12 +471,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     setTimeout(() => { pon(false); ver.disabled = false; }, 3100);
     setTimeout(() => lienzo.classList.remove('dibuja'), 4400);
   }
-  // el plano: la lupa del joyero se acerca a la puerta (transform) y vuelve al barrio; ?plano=puerta lo deja acercado (para revisar)
+  
   const plano = document.getElementById('plano'), acercar = document.querySelector('.acercar');
   const acerca = si => { plano.classList.toggle('acerca', si); acercar.querySelector('span').textContent = si ? 'Ver el barrio' : 'Ver la puerta de cerca'; };
   acercar.addEventListener('click', () => acerca(!plano.classList.contains('acerca')));
   if (new URLSearchParams(location.search).get('plano') === 'puerta') acerca(true);
-  // el horario (de muestra, de su ficha de Google): abierto o cerrado ahora, en hora de Madrid, y el día de hoy en cobre
+  
   const HOR = { 1: [[615, 825], [975, 1185]], 2: [[615, 825], [975, 1185]], 3: [[615, 825], [975, 1185]], 4: [[615, 825], [975, 1185]], 5: [[615, 825], [975, 1185]], 6: [], 0: [] };
   const NOM = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
   const hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
@@ -496,7 +496,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     document.querySelectorAll('[data-estado-corto]').forEach(e => { e.classList.toggle('abierto', abierto); e.querySelector('span').textContent = abierto ? 'Abierto ahora' : 'Cerrado ahora'; });
     const hoy = document.querySelector('.dia[data-d="' + d + '"]'); if (hoy) hoy.classList.add('hoy');
   } catch (e) {}
-  // los botones que en su web llamarían, escribirían o pedirían cita: aquí solo lo dicen
+  
   const aviso = document.querySelector('.aviso'); let t;
   document.querySelectorAll('[data-aviso]').forEach(b => b.addEventListener('click', () => {
     aviso.textContent = 'Simulación. ' + b.dataset.aviso; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4200);

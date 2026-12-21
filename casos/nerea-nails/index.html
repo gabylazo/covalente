@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Letras: SUSE (The SUSE Project Authors, SIL OFL 1.1), de 400 a 800, y Unna cursiva (The Unna Project Authors, SIL OFL 1.1), recortadas al latín; sus OFL, en fuentes/. Mapa: herramientas/mapa/mapa.py, con datos © colaboradores de OpenStreetMap. -->
+<!-- Letras: SUSE (The SUSE Project Authors, SIL OFL 1.1), de 400 a 800, y Unna cursiva (The Unna Project Authors, SIL OFL 1.1), recortadas al latín; sus OFL, en fuentes/. Mapa: datos © colaboradores de OpenStreetMap (ODbL). -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -29,14 +29,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="img/logo/icono-180.png">
 <style>
-/* Las letras de la marca (14/12): SUSE para el nombre, los titulares y el texto (de 400 a 800), y Unna cursiva para las frases */
+
 @font-face{font-family:"SUSE"; src:url(fuentes/SUSE.woff2) format("woff2"); font-weight:400 800; font-display:swap}
 @font-face{font-family:"Unna"; src:url(fuentes/Unna-Italic.woff2) format("woff2"); font-weight:400; font-style:italic; font-display:swap}
 
-/* La paleta de la marca (14/12, regla 2 + 1): leche y rosa francesa de fondo, tinta para leer y el lacado de acento, de cereza a rosa,
-   como la punta de cada letra del logotipo. Contrastes calculados: tinta 15,7:1 sobre leche y 13,1:1 sobre rosa; gris 7,2:1 y 5,9:1;
-   cereza 6,6:1 sobre leche y 7,6:1 sobre blanco. El rosa claro del lacado (#C9606F) da 3,9:1 con blanco: nunca lleva letra.
-   Con letra blanca encima, el lacado va de cereza a #C14C5E (4,7:1 en su punto más claro); la letra de color, siempre cereza plano */
+
 :root{--papel:#F5EEE8; --rosa:#EAD7D3; --texto:#1C1417; --suave:#5A4B4F; --acento:#A8102B; --carta:#FFFFFF; --linea:color-mix(in srgb, var(--texto) 16%, transparent);
   --lacado:linear-gradient(0deg, #A8102B, #C9606F); --lacado-letra:linear-gradient(0deg, #A8102B, #C14C5E);
   --hoja:#FBF8F5; --linea-hoja:#E5D6D1; --curva:cubic-bezier(.2,.7,.1,1); --radio:3px}
@@ -53,79 +50,71 @@ h2{font:800 clamp(38px,4.8vw,64px)/1.02 "SUSE", system-ui, sans-serif; letter-sp
 .boton{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 22px; border:0; border-radius:var(--radio);
   background:var(--texto); color:#fff; font:600 16px/1.15 "SUSE", system-ui, sans-serif; text-decoration:none; cursor:pointer; text-align:center; transition:background-color .2s}
 .boton.acento{background:var(--acento); background-image:var(--lacado-letra)}
-/* Botones en relieve, como los de la casa (Dirección, 25/11): una tecla con su canto y su sombra, que sube un pelo al pasar y baja al pulsar */
+
 .boton:not(.contorno){box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(29,20,24,.24), 0 14px 22px -14px rgba(29,20,24,.62); transition:transform .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s ease, filter .15s ease}
 .boton.acento{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 #6A0A1B, 0 2px 3px rgba(80,8,22,.26), 0 14px 22px -14px rgba(80,8,22,.65)}
 @media (hover:hover) and (pointer:fine){.boton:not(.contorno):not(:disabled):hover{transform:translateY(-1px)}}
 .boton:not(.contorno):not(:disabled):active{transform:translateY(2px); box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
 .boton:disabled{box-shadow:none}
-/* Las acciones de apoyo, sin caja ni borde (25/11): el icono fino y su texto. Con dos juntas (WhatsApp y Correo), solo una en relieve */
+
 .boton.contorno{background:none; color:var(--texto); box-shadow:none; min-height:44px; padding:0 6px; gap:9px}
 .boton.contorno:hover{background:none; color:var(--acento)}
 .boton svg{width:20px; height:20px; flex:none}
 
-/* Cabecera */
+
 .cab{position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:16px; padding:10px max(16px,4vw);
   background:var(--papel); box-shadow:0 1px 0 var(--linea)}
-/* El logotipo (14/12), en su versión reducida: a este tamaño la letra queda por debajo de 48 px y la punta va pegada, sin el corte fino.
-   Letra del dibujo = alto x 1000 / 860: 37 px en el escritorio, 28 a 420 px, 26 a 389 y 22 a 350. El margen negativo pone el palo de la N
-   en la línea del texto (el dibujo deja aire a su izquierda) */
+
 .marca{display:flex; flex:none; align-items:center; margin:0 auto 0 0; line-height:0}
 .marca img{--alto:32px; display:block; height:var(--alto); width:auto; max-width:none; margin-left:calc(var(--alto) * -.13)}
-/* Los iconos de los datos: de línea fina, al lado de un dato y nunca de adorno */
+
 .ico{display:inline-block; width:17px; height:17px; flex:none; vertical-align:-.2em; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round}
-/* «Muestra de Covalente», sin placa (Dirección, 25/11: texto sin óvalo ni borde, más pequeño, como dato secundario). Solo texto:
-   el logo en oro sobre el papel no se leía. Sigue siendo el enlace a covalente.eu. En el móvil, en dos líneas */
+
 .muestra{display:inline-flex; align-items:center; min-height:44px; padding:0 4px; color:var(--suave); font-size:13px; font-weight:500; line-height:1.2; text-decoration:none; white-space:nowrap; transition:color .2s ease}
 .muestra:hover{color:var(--texto)}
 .muestra .m-in{display:inline-flex; align-items:baseline; gap:8px}
-.muestra .m-logo{display:none}     /* la línea de base de «covalente», a la de «Muestra de» */
+.muestra .m-logo{display:none}     
 .muestra .m-ico{display:none; width:auto; height:19px}
 .muestra .m-nom{font-weight:600; color:var(--texto)}
 .cab .boton{min-height:44px; padding:0 18px; font-size:15px}
-/* En el móvil (hasta 520 px), el botón de la muestra va en dos líneas, del mismo alto que «Pedir cita», para que la cabecera no se salga */
+
 @media (max-width:520px){.muestra{padding:0 2px; font-size:13px} .muestra .m-in{align-items:center; gap:7px} .muestra .m-logo{display:none} .muestra .m-ico{display:none}
   .muestra .m-txt{display:flex; flex-direction:column} .muestra .m-nom{position:static; width:auto; height:auto; clip-path:none; font-size:13px; font-weight:600}}
 @media (max-width:420px){.marca img{--alto:24px} .cab{gap:10px} .cab .boton{padding:0 14px}}
 @media (max-width:389px){.marca img{--alto:22px} .cab{gap:8px; padding-inline:12px} .cab .boton{padding:0 10px}}
 @media (max-width:350px){.marca img{--alto:19px} .cab{gap:6px} .muestra{padding:0} .muestra .m-ico{display:none}}
 
-/* ===== Servicios: eliges uno y la foto enseña cómo queda ===== */
+
 .servicio{display:grid}
-.fotos{position:relative; display:grid; height:min(42svh, 100vw); overflow:hidden; background:var(--rosa)}      /* 42 %: debajo caben los cuatro botones con foto */
+.fotos{position:relative; display:grid; height:min(42svh, 100vw); overflow:hidden; background:var(--rosa)}      
 .fotos{grid-template:minmax(0,1fr) / minmax(0,1fr)}
 .fotos > *{grid-area:1/1; min-height:0; opacity:0; transition:opacity .6s var(--curva); pointer-events:none}
 .fotos > picture{display:block; height:100%; overflow:hidden}
 .fotos > .ver{opacity:1}
-/* ===== El antes y el después (momento/LEEME.md): encima de la foto de cada servicio van sus uñas de antes, un trozo por uña.
-   Al llegar, y al elegir otro servicio, se apagan de una en una y queda la foto de siempre. Pulsar la foto lo repite ===== */
+
 .fotos > .antes{-webkit-appearance:none; appearance:none; width:100%; height:100%; margin:0; padding:0; border:0; background:none; cursor:pointer; z-index:1; -webkit-tap-highlight-color:transparent}
 .fotos > .antes.ver{pointer-events:auto}
 .fotos > .antes:focus-visible{outline-offset:-6px}
 .antes svg{display:block; width:100%; height:100%}
-.antes image{transition:opacity .25s linear}                                                     /* vuelven todas a la vez, deprisa */
-.antes.hecha image{opacity:0; transition:opacity .8s var(--curva) calc(var(--i) * var(--paso, .42s))}          /* y se hacen de una en una */
+.antes image{transition:opacity .25s linear}                                                     
+.antes.hecha image{opacity:0; transition:opacity .8s var(--curva) calc(var(--i) * var(--paso, .42s))}          
 .fotos.con-antes [data-foto="semi"] img{transition:opacity .3s linear}
-.fotos.con-antes:not(.lista) [data-foto="semi"] img{opacity:0}                                   /* la foto no se enseña hasta tener encima las uñas de antes */
+.fotos.con-antes:not(.lista) [data-foto="semi"] img{opacity:0}                                   
 .fotos.con-antes:not(.lista) > .antes{visibility:hidden}
-/* En el móvil, la foto entera se recorta por CSS a la mano (las fotos dejan mucho papel arriba); cada foto puede traer su encuadre.
-   De 640 px en adelante va otro fichero, ya recortado cerca para la columna (fuente/fotos.py) */
+
 .fotos img{width:100%; height:100%; object-fit:cover; object-position:var(--pos, 50% 100%); scale:var(--zoom, 1.25); transform-origin:var(--origen, 53% 100%)}
 .fotos [data-foto="semi"]{--zoom:1; --pos:50% 50%}
 .fotos [data-foto="pedi"]{--zoom:1.1; --origen:50% 100%}
 .fotos > .de-seccion{display:none}
-/* La banda del pincel, solo en el móvil (en el escritorio esa foto va en la columna) */
+
 .banda{display:block; margin:-26px calc(-1 * max(16px,4vw)) 24px}
 .banda img{width:100%; aspect-ratio:2/1; object-fit:cover; object-position:50% 45%}
 .mando{padding:18px max(16px,4vw) 6px; display:grid; gap:16px; align-content:start}
 .intro{margin:0; font-size:17px; color:var(--suave)}
-.pista{display:none; margin:0 0 -6px; font-size:14px; color:var(--suave)} .pista b{font-weight:600; color:var(--texto)}      /* debajo de la foto: qué pasa si la pulsas */
-.fotos.con-pista ~ .mando .pista{display:block} .pista .sin-movimiento{display:none}                 /* solo si el guion ha puesto las uñas de antes */
+.pista{display:none; margin:0 0 -6px; font-size:14px; color:var(--suave)} .pista b{font-weight:600; color:var(--texto)}      
+.fotos.con-pista ~ .mando .pista{display:block} .pista .sin-movimiento{display:none}                 
 @media (prefers-reduced-motion:reduce){.pista .con-movimiento{display:none} .pista .sin-movimiento{display:inline}}
-/* Los botones de las técnicas (20/11, tarde: «deben ser diferentes, otro diseño… pensar en cada recuadro como una pantalla»):
-   cada uno enseña su técnica en una foto, con el nombre y el precio debajo. Son botones de verdad, rectos y de radio pequeño.
-   La foto del botón es un detalle de cerca de las uñas; la escena entera va en la foto grande, para que la técnica elegida no enseñe dos veces lo mismo.
-   El elegido lleva un marco cereza de 2 px y el precio en cereza y en negrita; los demás, un filo de 1 px */
+
 .elegir{container-type:inline-size; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px}
 .elegir button{position:relative; display:grid; grid-template-rows:auto 1fr; padding:0; border:0; border-radius:var(--radio); overflow:hidden;
   background:var(--carta); color:var(--texto); font:inherit; text-align:left; cursor:pointer}
@@ -135,36 +124,36 @@ h2{font:800 clamp(38px,4.8vw,64px)/1.02 "SUSE", system-ui, sans-serif; letter-sp
 .elegir .pie{display:grid; gap:1px; align-content:start; padding:9px 12px 11px}
 .elegir .n{font-weight:600; font-size:15.5px; line-height:1.25}
 .elegir .p{font-size:14.5px; line-height:1.3; color:var(--suave)}
-/* El elegido, con un filo de 2 px lacado, de cereza abajo a rosa arriba (14/12) */
+
 .elegir button[aria-pressed=true]::after{box-shadow:none; padding:2px; background:var(--lacado);
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
 .elegir button[aria-pressed=true] .p{color:var(--acento); font-weight:700}
 .detalle h2{font-size:clamp(44px,6.2vw,88px); line-height:.98; margin:4px 0 12px}
-@media (max-width:350px){.elegir .pie{padding:8px 9px 10px} .elegir .n{font-size:14px} .detalle h2{font-size:38px}}   /* a 320 px no se sale nada */
-/* Lo principal es el precio; la duración y cada cuánto se renueva, más pequeños y con su icono */
+@media (max-width:350px){.elegir .pie{padding:8px 9px 10px} .elegir .n{font-size:14px} .detalle h2{font-size:38px}}   
+
 .cifras{margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px; font-size:15px; color:var(--suave)}
 .cifras b{color:var(--texto); font-weight:600; font-size:26px; line-height:1.1}
 .cifras .ico{margin-right:6px}
 .que{margin:12px 0 0; max-width:60ch}
 .acciones{display:grid; gap:10px}
 @media (min-width:600px){.acciones{display:flex; flex-wrap:wrap}}
-.nota{margin:0; font:italic 400 19px/1.3 "Unna", Georgia, serif; color:var(--suave); text-wrap:balance}      /* lo que se dice de pasada: la frase, en la cursiva de la marca (a 19 px, su altura de x es la de la SUSE a 17) */
+.nota{margin:0; font:italic 400 19px/1.3 "Unna", Georgia, serif; color:var(--suave); text-wrap:balance}      
 
-/* ===== «¿Qué día te viene bien?»: los días, siempre a la vista; al tocar uno, enseña si puede ser por la mañana o por la tarde ===== */
+
 section{padding:26px max(16px,4vw)}
 .agenda{padding-top:20px}
 .tarjeta{background:var(--carta); border-radius:4px; padding:16px; border:1px solid var(--linea)}
-.agenda h2{font-size:clamp(31px,4vw,48px); margin:0}      /* 31 px en el móvil: con la SUSE gruesa, a 390 la pregunta cabe en una línea, como antes */
+.agenda h2{font-size:clamp(31px,4vw,48px); margin:0}      
 .agenda .cab-ag{display:flex; align-items:end; justify-content:space-between; gap:10px 16px; margin-bottom:14px; flex-wrap:wrap}
 .agenda .para{display:block; margin-top:4px; font-size:15px; color:var(--suave)}
-/* Con quién: lista con su círculo, sin cajas (25/11) */
+
 .quien{display:flex; gap:2px 24px; flex-wrap:wrap}
 .quien input{position:absolute; opacity:0; width:1px; height:1px}
 .quien label{min-height:44px; display:inline-flex; align-items:center; gap:10px; padding:0 2px; border-radius:var(--radio); cursor:pointer; font-size:15px; font-weight:600}
 .quien label::before{content:""; flex:none; width:18px; height:18px; border-radius:50%; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--texto) 62%, transparent); transition:background-color .15s ease, box-shadow .15s ease}
-.quien input:checked + label::before{box-shadow:inset 0 0 0 1px var(--acento); background:radial-gradient(circle, #C9606F 0 1px, #A8102B 4.5px, transparent 5px)}      /* el punto, lacado como el de la i del logotipo */
+.quien input:checked + label::before{box-shadow:inset 0 0 0 1px var(--acento); background:radial-gradient(circle, #C9606F 0 1px, #A8102B 4.5px, transparent 5px)}      
 .quien input:focus-visible + label{outline:3px solid var(--texto); outline-offset:2px}
-.semana{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px}      /* siete casillas iguales, también con «Cerrado» dentro */
+.semana{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px}      
 .dia{display:grid; justify-items:center; align-content:start; gap:3px; min-height:84px; padding:8px 2px 6px; border:0; border-radius:4px; background:color-mix(in srgb, var(--papel) 60%, #fff); cursor:pointer; transition:background-color .2s}
 .dia small{font-size:13px; font-weight:600; text-transform:lowercase}
 .dia b{font-size:22px; line-height:1}
@@ -176,7 +165,7 @@ section{padding:26px max(16px,4vw)}
 .dia .lleno{font-size:13px}
 .cuerpo-sem{container-type:inline-size}
 .cerrados{display:none; margin:8px 0 0; font-size:13px; color:var(--suave)}
-@container (max-width:419px){.dia .lleno{display:none} .cerrados:not(:empty){display:block}}     /* a 13 px, «Cerrado» no cabe en una casilla de móvil: se dice debajo */
+@container (max-width:419px){.dia .lleno{display:none} .cerrados:not(:empty){display:block}}     
 .horas{display:flex; flex-wrap:wrap; gap:8px; padding-top:14px}
 .hora{min-height:48px; min-width:72px; padding:0 14px; border:0; border-radius:var(--radio); background:var(--rosa); font-weight:700; font-size:16px; cursor:pointer}
 .hora small{display:block; font-weight:500; font-size:13px; color:var(--suave)}
@@ -184,33 +173,33 @@ section{padding:26px max(16px,4vw)}
 .hora:hover small{color:#fff}
 .vacio{margin:14px 0 0; color:var(--suave)}
 .primero{display:flex; align-items:center; gap:10px; width:100%; margin-top:10px; min-height:52px; padding:0 16px; border:0; border-radius:var(--radio); background:var(--rosa); cursor:pointer; text-align:left; font-size:15px}
-.primero b{margin-left:auto; white-space:nowrap; padding:9px 14px; border-radius:var(--radio); background:var(--acento); background-image:var(--lacado-letra); color:#fff; font-weight:600; font-size:14px}  /* un botón de verdad, no una palabra en rojo (20/11) */
+.primero b{margin-left:auto; white-space:nowrap; padding:9px 14px; border-radius:var(--radio); background:var(--acento); background-image:var(--lacado-letra); color:#fff; font-weight:600; font-size:14px}  
 
-/* ===== Diseños: el muestrario del salón, en fotos ===== */
+
 .disenos{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 10px; list-style:none; margin:0; padding:0}
 .disenos button{display:grid; width:100%; padding:0; border:0; background:none; cursor:pointer; text-align:left; gap:8px}
 .disenos img{width:100%; aspect-ratio:176/220; object-fit:cover; border-radius:2px; transition:filter .2s}
 .disenos button:hover img{filter:brightness(.94)}
 .disenos span{font-size:15px; line-height:1.25; font-weight:600}
 .disenos small{display:block; font-weight:500; font-size:14px; color:var(--suave)}
-/* La casilla doce (Dirección, 23/11): no es un diseño ni se toca. Dice, con la letra de la casa y sobre el fondo del muestrario, que el tono se elige en el salón */
-.disenos .tonos{container-type:inline-size}
-.disenos .tonos p{margin:0; padding-top:2px; font:italic 400 clamp(19px, 19cqw, 32px)/1.1 "Unna", Georgia, serif; text-wrap:balance}      /* la frase, en la cursiva de la marca */
 
-/* ===== Nerea y Yaiza ===== */
+.disenos .tonos{container-type:inline-size}
+.disenos .tonos p{margin:0; padding-top:2px; font:italic 400 clamp(19px, 19cqw, 32px)/1.1 "Unna", Georgia, serif; text-wrap:balance}      
+
+
 .retrato{display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:2px}
 .equipo{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
 .persona{border-radius:4px; padding:14px 16px; background:var(--carta); border:1px solid var(--linea)}
 .persona b{display:block; font:800 28px/1.05 "SUSE", system-ui, sans-serif; letter-spacing:-.02em}
 .persona span{display:block; margin-top:4px; font-size:15px; font-weight:500; color:var(--suave)}
 
-/* ===== Dónde: el salón, el mapa y el contacto ===== */
+
 .donde .foto{border-radius:2px; overflow:hidden}
 .donde .foto img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 80%}
 .mapa{display:block; width:100%; margin-top:10px; padding:0; border:0; border-radius:2px; overflow:hidden; cursor:pointer; position:relative; background:#F1EEE8;
   height:220px; transition:height .45s var(--curva)}
 .mapa.grande{height:min(440px, 72vw)}
-.mapa svg{position:absolute; left:50%; top:50%; width:max(112%, 620px); height:auto; min-height:112%; translate:-55% -55%}      /* 112 % y recorte (slice): con el mapa corrido para centrar el camino, quedaba una franja vacía a la derecha o abajo */
+.mapa svg{position:absolute; left:50%; top:50%; width:max(112%, 620px); height:auto; min-height:112%; translate:-55% -55%}      
 .m-suelo{fill:#F1EEE8} .m-edificio{fill:#E4DFD6;stroke:#D6CFC3;stroke-width:.7} .m-parque{fill:#CFE5C0} .m-plaza{fill:#EBE6DC}
 .m-borde path{fill:none;stroke:#D3CDC2;stroke-linecap:round;stroke-linejoin:round} .m-borde .g{stroke:#E2C774}
 .m-calle path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round} .m-calle .g{stroke:#FCE9A6} .m-calle .z{stroke:#F7F4EE}
@@ -223,8 +212,8 @@ section{padding:26px max(16px,4vw)}
 .m-sombra{fill:rgb(0 0 0/.22)} .m-pin path{fill:url(#m-lacado);stroke:#fff;stroke-width:2.5} .m-pin circle{fill:#fff}
 .m-nombre-pin,.m-nombre-origen{font:700 15px "SUSE", system-ui, sans-serif;fill:#2A2724;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .mapa .crece{position:absolute; right:10px; top:10px; margin:0; padding:7px 12px; border-radius:var(--radio); background:#fff; box-shadow:0 1px 2px rgba(29,20,24,.2), 0 6px 14px -6px rgba(29,20,24,.4); font-size:14px; font-weight:600}
-@media (max-width:639px){.mapa .crece{right:auto; left:10px}}      /* en el móvil, a la izquierda: a la derecha tapaba el nombre del salón */
-/* En Huertas: lo importante (lo cerca que queda del metro) va primero, en grande y con su icono; la dirección y el horario, pequeños */
+@media (max-width:639px){.mapa .crece{right:auto; left:10px}}      
+
 .datos-sitio{margin:18px 0 0}
 .cerca{display:flex; align-items:flex-start; gap:10px; margin:0; font-size:19px; line-height:1.3; font-weight:700}
 .cerca .ico{width:22px; height:22px; margin-top:.08em; color:var(--acento); stroke-width:1.4; vertical-align:0}
@@ -240,11 +229,11 @@ section{padding:26px max(16px,4vw)}
 
 footer{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:26px max(16px,4vw) calc(34px + env(safe-area-inset-bottom)); font-size:14px}
 footer .boton{min-height:44px; font-size:15px; padding:0 18px}
-/* El logotipo entero en el pie (14/12): de 46 a 64 px de alto, la letra queda entre 53 y 74 px, por encima de los 48 de la versión con el corte fino */
+
 .pie-marca{flex:1 0 100%; padding-top:14px; line-height:0}
 .pie-marca img{--alto:clamp(46px, 4.6vw, 64px); display:block; height:var(--alto); width:auto; max-width:none; margin-left:calc(var(--alto) * -.13)}
 
-/* ===== Tableta, móvil tumbado y ventanas altas (de 640 px en adelante): la foto, a la izquierda de los servicios, con el recorte de columna ===== */
+
 @media (min-width:500px) and (max-width:639px){.fotos{height:min(72svh, 100vw)}}
 @media (min-width:640px) and (max-width:799px){.elegir .pie{padding:8px 9px 10px} .elegir .n{font-size:14px}}
 @media (min-width:640px){
@@ -262,8 +251,7 @@ footer .boton{min-height:44px; font-size:15px; padding:0 18px}
   .mapa{margin-top:0; height:100%; min-height:340px}
   .mapa.grande{height:100%}
 }
-/* ===== Escritorio (ventana ancha y apaisada): la foto a la izquierda, fija a toda altura, y acompaña a lo que se lee; a la derecha,
-   todo lo demás, sin huecos. En una ventana más alta que ancha la columna quedaría tan estrecha que cortaría la mano: ahí no se usa */
+
 @media (min-width:900px) and (min-aspect-ratio:23/20){
   body{display:grid; grid-template-columns:minmax(0, 46vw) minmax(0, 1fr)}
   .cab{grid-column:1 / -1}
@@ -274,16 +262,16 @@ footer .boton{min-height:44px; font-size:15px; padding:0 18px}
   .mando{grid-column:2; padding:34px 48px 10px}
   .elegir img{aspect-ratio:2/1}
   main > section,footer{grid-column:2; padding-inline:48px}
-  /* En Huertas: el salón ya es la foto de la columna, así que aquí va solo el mapa, a todo el ancho */
+  
   .donde .foto{display:none}
   .donde .grid{grid-template-columns:minmax(0, 1fr)}
   .mapa{min-height:400px}
 }
-@media (min-width:1100px) and (min-aspect-ratio:23/20){ .elegir{grid-template-columns:repeat(4, minmax(0, 1fr))} .elegir img{aspect-ratio:5/4}      /* de 1100 a 1399 los botones son estrechos: la foto, más alta */
+@media (min-width:1100px) and (min-aspect-ratio:23/20){ .elegir{grid-template-columns:repeat(4, minmax(0, 1fr))} .elegir img{aspect-ratio:5/4}      
   .elegir .pie{padding-inline:clamp(8px, 1.8cqi, 12px)} .elegir .n{font-size:clamp(13.5px, 2.5cqi, 15.5px)} .elegir .p{font-size:clamp(13.5px, 2.4cqi, 14.5px)} }
 @media (min-width:1400px){ body{grid-template-columns:minmax(0, 44vw) minmax(0, 1fr)} .detalle h2{font-size:clamp(44px,6.2vw,88px)} .elegir img{aspect-ratio:3/2} .disenos{grid-template-columns:repeat(6, 1fr)} }
 
-/* ===== Hojas: la cita, el mensaje ya escrito y el panel ===== */
+
 dialog.hoja{position:fixed; inset:auto 0 0 0; margin:0; width:100%; max-width:100%; max-height:92dvh; border:0; padding:0;
   border-radius:6px 6px 0 0; background:var(--hoja); color:var(--texto); display:flex; flex-direction:column;
   transition:transform .3s ease-out, opacity .3s ease-out, overlay .3s allow-discrete, display .3s allow-discrete}
@@ -291,25 +279,23 @@ dialog.hoja:not([open]){display:none; transform:translateY(28px); opacity:0}
 @starting-style{dialog.hoja[open]{transform:translateY(28px); opacity:0}}
 dialog.hoja::backdrop{background:rgba(29,20,24,.45)}
 @media (min-width:900px){dialog.hoja{inset:0 0 0 auto; width:460px; height:100dvh; max-height:100dvh; border-radius:0}}
-/* 4/12 (en un iPhone: «sale muy pequeño, en un tercio de la pantalla»): en el móvil, cada hoja es una pantalla entera encima de la página,
-   con su «Cerrar» arriba, el botón de seguir abajo y lo de en medio con su propio scroll. La página de debajo no se mueve mientras está abierta */
+
 @media (max-width:899px){
   dialog.hoja{inset:0; width:100%; height:100vh; height:100dvh; max-height:none; border-radius:0}
   .hoja .arriba{padding-top:calc(14px + env(safe-area-inset-top))}
 }
 .hoja .cuerpo{min-height:0}
 html:has(dialog.hoja[open]){overflow:hidden}
-/* los campos, a 17 px como el texto (de 16 px para arriba el iPhone no acerca la página al tocarlos) */
+
 .hoja input:not([type=radio]):not([type=checkbox]),.hoja select{font-size:17px}
 .hoja .arriba{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px 8px}
-/* Volver es el signo ‹ solo, sin caja ni borde (20/11: «la flecha de atrás, ponla este signo, el de comparación, solo, sin botón»).
-   Por dentro sigue siendo un botón, con su nombre, 44 × 44 de zona de toque y el foco visible; se arrima a la izquierda para alinearse con el título */
+
 .hoja .volver{display:grid; place-items:center; width:44px; height:44px; margin-left:-13px; padding:0; border:0; border-radius:var(--radio); background:transparent; color:var(--texto); cursor:pointer}
 .hoja .volver:hover{color:var(--acento)}
 .hoja .volver svg{width:24px; height:24px}
 .hoja .volver[hidden]{display:grid; visibility:hidden}
 .hoja .cerrar{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 2px 0 8px; border:0; border-radius:var(--radio); background:transparent; color:var(--texto); font:600 15px/1 "SUSE", system-ui, sans-serif; cursor:pointer}
-/* Cerrar, sin recuadro (25/11): una x fina y su nombre */
+
 .hoja .cerrar::before{content:""; width:14px; height:14px; flex:none; background:linear-gradient(45deg,transparent calc(50% - .65px),currentColor calc(50% - .65px),currentColor calc(50% + .65px),transparent calc(50% + .65px)),linear-gradient(-45deg,transparent calc(50% - .65px),currentColor calc(50% - .65px),currentColor calc(50% + .65px),transparent calc(50% + .65px))}
 .hoja .cerrar:hover{color:var(--acento)}
 .hoja h2{font-size:38px; margin:0; padding:2px 20px 14px}
@@ -342,7 +328,7 @@ input:focus-visible + .fila,input:focus-visible + .ficha{outline:3px solid var(-
 .ficha small{font-size:13px; color:var(--suave)}
 input:checked + .ficha{background:var(--texto); color:#fff; border-color:var(--texto)}
 input:checked + .ficha small{color:#E4D9DC}
-/* en la hoja, «Con quién» también en lista con su círculo (25/11) */
+
 .fichas.quienes{flex-direction:column; gap:0}
 .fichas.quienes .ficha{display:flex; align-items:center; justify-content:flex-start; gap:12px; min-height:52px; padding:6px 2px; border:0; border-radius:0; background:none; text-align:left}
 .fichas.quienes .ficha::before{content:""; flex:none; width:18px; height:18px; border-radius:50%; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--texto) 62%, transparent)}
@@ -351,16 +337,16 @@ input:checked + .ficha small{color:#E4D9DC}
 .fichas.quienes input:checked + .ficha small,.fichas.quienes .ficha small{color:var(--suave)}
 input:disabled + .ficha{opacity:.45; cursor:not-allowed}
 .aviso-demo{font-size:14px; margin:12px 0 0; color:var(--suave)}
-/* En la web real, «Enviar por WhatsApp» y «Enviar el correo» abren la aplicación con el mensaje ya escrito; en la muestra se enseña el mensaje y no se envía nada */
+
 .hoja .chat{display:grid; padding:22px 16px; border-radius:4px; background:var(--rosa)}
 .hoja .burbuja{animation:burbuja-llega .35s ease-out both; justify-self:end; max-width:88%; margin:0; padding:10px 14px; border-radius:10px 10px 2px 10px; background:#fff; font-size:16px; line-height:1.45; white-space:pre-line; box-shadow:0 1px 2px rgba(29,20,24,.12)}
 .mensaje .correo .burbuja{justify-self:stretch; max-width:none; border-radius:4px}
-@keyframes burbuja-llega{from{opacity:0; transform:translateY(8px)}}      /* el mensaje llega como en un chat; con movimiento reducido, sin animación (regla general de abajo) */
-.aviso-demo.dicho{color:var(--texto); font-weight:600}      /* después de pulsar «Enviar» */
+@keyframes burbuja-llega{from{opacity:0; transform:translateY(8px)}}      
+.aviso-demo.dicho{color:var(--texto); font-weight:600}      
 .precios{display:grid; gap:8px}
 .precios label{display:grid; grid-template-columns:1fr 96px; align-items:center; gap:10px}
 .precios input,.hoja select{font:inherit; min-height:46px; padding:0 10px; border-radius:var(--radio); border:1px solid #BCAEB4; width:100%; background:#fff; color:inherit}
-/* El toque (Dirección, 23/11): sin el resalte azul del navegador. Lo que se toca se oscurece un punto mientras dura el dedo */
+
 a, button, label, summary{-webkit-tap-highlight-color:transparent}
 .boton:active, .muestra:active, .hora:active, .primero:active, .mapa .crece:active, .dia:not(:disabled):active, .quien label:active, .ficha:active, .fila:active, .elegir button:active, .disenos button:active img{filter:brightness(.92)}
 a:not(.boton):not(.muestra):active{opacity:.7}
@@ -428,13 +414,13 @@ a:not(.boton):not(.muestra):active{opacity:.7}
       
     </div>
     <script>
-    /* El antes y el después (momento/LEEME.md). Va aquí, pegado a las fotos, para que la primera no llegue a verse sin sus uñas de antes encima */
+    
     (() => {
       const fotos = document.getElementById('fotos'), botones = [...fotos.querySelectorAll('.antes')]; if (!botones.length) return;
       const esperas = new Map();
-      const quieto = matchMedia('(prefers-reduced-motion: reduce)'), columna = matchMedia('(min-width: 640px)');   // 640: donde cambia el fichero de la foto
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)'), columna = matchMedia('(min-width: 640px)');   
       const foto = b => fotos.querySelector(`picture[data-foto="${b.dataset.foto}"] img`);
-      // El trozo de la foto original que se ve en el marco: la misma cuenta que hace el CSS con la foto (cover, con su posición y su escala)
+      
       const encuadrar = b => {
         const im = foto(b), W = im.offsetWidth, H = im.offsetHeight; if (!W || !H) return;
         const c = (columna.matches ? b.dataset.columna : b.dataset.entera).split(' ').map(Number), cs = getComputedStyle(im);
@@ -445,7 +431,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
       const encuadre = () => botones.forEach(encuadrar);
       encuadre(); columna.addEventListener('change', encuadre);
       if (window.ResizeObserver) new ResizeObserver(encuadre).observe(fotos); else addEventListener('resize', encuadre);
-      // Las uñas de antes de los demás servicios se piden cuando la página ya ha cargado
+      
       const cargar = b => {
         const ims = [...b.querySelectorAll('image[data-href]')]; let faltan = ims.length; if (!faltan) { if (!b.querySelector('image:not([href])')) b.dataset.cargada = '1'; return; }
         ims.forEach(i => { i.addEventListener('load', () => { if (!--faltan) b.dataset.cargada = '1'; }, { once: true }); i.setAttribute('href', i.dataset.href); i.removeAttribute('data-href'); });
@@ -457,7 +443,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
       const luego = (b, ms) => { clearTimeout(esperas.get(b)); esperas.set(b, setTimeout(() => hacer(b), ms)); };
       botones.forEach(b => { b.dataset.vista = b.classList.contains('ver') ? '1' : ''; b.hidden = false; });
       fotos.classList.add('con-pista');
-      if (quieto.matches) {      // sin movimiento: la foto de siempre, y pulsarla cambia entre el antes y el después, de golpe
+      if (quieto.matches) {      
         botones.forEach(b => {
           b.classList.add('hecha'); b.setAttribute('aria-pressed', 'false'); b.querySelector('.sr').textContent = `Ver las uñas antes ${b.dataset.de}`;
           b.addEventListener('click', () => b.setAttribute('aria-pressed', String(!b.classList.toggle('hecha'))));
@@ -468,17 +454,17 @@ a:not(.boton):not(.muestra):active{opacity:.7}
         fotos.classList.add('con-antes');
         if (img.complete && img.naturalWidth) lista(); else { img.addEventListener('load', lista, { once: true }); img.addEventListener('error', lista, { once: true }); }
         botones.forEach(b => b.addEventListener('click', () => {
-          if (!b.classList.contains('hecha')) return hacer(b);      // todavía en el antes: se hace ya
+          if (!b.classList.contains('hecha')) return hacer(b);      
           b.classList.remove('hecha'); luego(b, 900);
         }));
       }
-      // Al elegir otro servicio, su foto llega con las uñas de antes y se hace sola
+      
       const visto = new MutationObserver(cambios => cambios.forEach(({ target: b }) => {
         const ver = b.classList.contains('ver'); if (ver === (b.dataset.vista === '1')) return;
         b.dataset.vista = ver ? '1' : ''; b.tabIndex = ver ? 0 : -1; clearTimeout(esperas.get(b));
         if (!ver) return;
         if (quieto.matches) { b.classList.add('hecha'); b.setAttribute('aria-pressed', 'false'); return; }
-        if (b.dataset.cargada !== '1') { cargar(b); b.classList.add('hecha'); return; }      // sus uñas de antes no han llegado: la foto, tal cual
+        if (b.dataset.cargada !== '1') { cargar(b); b.classList.add('hecha'); return; }      
         encuadrar(b); b.classList.remove('hecha'); luego(b, 1200);
       }));
       botones.forEach(b => visto.observe(b, { attributes: true, attributeFilter: ['class'] }));
@@ -593,25 +579,25 @@ a:not(.boton):not(.muestra):active{opacity:.7}
 
 <script>
 (() => {
-  /* =================== Datos del salón =================== */
-  // Precios y tiempos de barrio en Madrid centro (Fresha y Treatwell, 07/11/2026) y cada cuánto se renueva el semipermanente
-  // (Nivier Nails, Fresha, 19/11/2026): investigacion/17-precios-reales-casos.md, apartados 1 y 1b
+  
+  
+  
   const SERVICIOS = [
     { id: 'semi', n: 'Semipermanente', min: 45, p: 25, vuelve: 'Se renueva cada 2 o 3 semanas', que: 'Esmalte de gel que secamos con lámpara: sales con las uñas secas y el brillo te dura hasta la próxima cita.' },
     { id: 'rusa', n: 'Manicura rusa', min: 75, p: 35, vuelve: 'Se renueva cada 2 o 3 semanas', que: 'Limpiamos la cutícula en seco, con torno y fresas finas, para que el color empiece pegado a la piel. Lleva semipermanente.' },
     { id: 'retirada', n: 'Retirada y semi', min: 60, p: 29, vuelve: 'Se renueva cada 2 o 3 semanas', que: 'Te quitamos el semipermanente que traes sin dañar la uña y te ponemos el nuevo en la misma cita.' },
     { id: 'pedi', n: 'Pedicura semi', min: 60, p: 30, vuelve: '', que: 'Te arreglamos cutículas y durezas y te pintamos con semipermanente, seco al momento.' }
   ];
-  // El muestrario del salón (la foto de las 12 puntas sobre lino, cortada en fichas: fuente/fotos.py muestrario). Se enseñan once: la 4, «Verde salvia»,
-  // no sale (23/11: en Nerea no hay uñas verdes, azules ni aceituna). f es el número de la foto, y también el del id. Los suplementos, del informe 17, apartado 1:
-  // francesa +3, cromado y nácar (polvo de efecto) +4, ojo de gato +5, baby boomer +6, una línea de decoración +4 y el arte a mano +5
+  
+  
+  
   const DISENOS = [
     { f: 1, n: 'Cereza', extra: 0 }, { f: 2, n: 'Burdeos', extra: 0 }, { f: 3, n: 'Nude rosado', extra: 0 },
     { f: 5, n: 'Francesa', extra: 3 }, { f: 6, n: 'Baby boomer', extra: 6 }, { f: 7, n: 'Nácar', extra: 4 }, { f: 8, n: 'Cromado plata', extra: 4 },
     { f: 9, n: 'Ojo de gato', extra: 5 }, { f: 10, n: 'Negro y oro', extra: 4 }, { f: 11, n: 'Línea fina', extra: 5, arte: true }, { f: 12, n: 'Media luna', extra: 5, arte: true }
   ].map(d => ({ ...d, id: `d${d.f}`, img: `img/muestrario/diseno-${d.f}.webp` }));
   const EQUIPO = [{ id: 'nerea', n: 'Nerea', que: 'Nail art y diseños' }, { id: 'yaiza', n: 'Yaiza', que: 'Manicura rusa' }];
-  const HORARIO = { 2: [600, 1200], 3: [600, 1200], 4: [600, 1200], 5: [600, 1200], 6: [600, 900] }; // minutos; 0 = domingo
+  const HORARIO = { 2: [600, 1200], 3: [600, 1200], 4: [600, 1200], 5: [600, 1200], 6: [600, 900] }; 
 
   const $ = s => document.querySelector(s);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -626,19 +612,19 @@ a:not(.boton):not(.muestra):active{opacity:.7}
   const minutos = m => m < 60 ? `${m} minutos` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
   const cerrados = new Set();
 
-  /* =================== Servicios: cada botón lleva un detalle de cerca de su técnica y, al elegirlo, la foto grande enseña la escena entera =================== */
+  
   let actual = SERVICIOS.find(s => s.id === new URLSearchParams(location.search).get('s')) || SERVICIOS[0];
-  const TAM_TEC = '(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw';      // lo que mide la foto de cada botón
+  const TAM_TEC = '(min-width: 1100px) and (min-aspect-ratio: 23/20) 13vw, (min-width: 640px) 25vw, 46vw';      
   if (!$('#elegir [data-servicio]')) $('#elegir').innerHTML = SERVICIOS.map(s => `<button type="button" data-servicio="${s.id}" aria-pressed="${s === actual}"><picture><source type="image/avif" srcset="img/tec-${s.id}-360.avif 360w, img/tec-${s.id}-720.avif 720w" sizes="${TAM_TEC}"><img src="img/tec-${s.id}-720.jpg" srcset="img/tec-${s.id}-360.jpg 360w, img/tec-${s.id}-720.jpg 720w" sizes="${TAM_TEC}" width="720" height="480" alt="" decoding="async"></picture><span class="pie"><span class="n">${s.n}</span><span class="p">${s.p} €</span></span></button>`).join('');
-  // Las fotos que no se ven al entrar se cargan después de la página (la primera pantalla pesa solo la primera foto).
-  // Las dos de sección (pincel y mesa) solo existen en el escritorio: en el móvil no se descargan
-  const ancho = matchMedia('(min-width: 900px) and (min-aspect-ratio: 23/20)');   // la misma condición que la columna fija del CSS
+  
+  
+  const ancho = matchMedia('(min-width: 900px) and (min-aspect-ratio: 23/20)');   
   const cargarFotos = () => document.querySelectorAll('#fotos [data-srcset]').forEach(e => {
     if (!ancho.matches && e.closest('.de-seccion')) return;
     e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset');
   });
-  // La columna enseña la foto del servicio elegido y, en el escritorio, acompaña a lo que se lee: al llegar a Diseños, el pincel;
-  // en Nerea y Yaiza y en Huertas, la mesa. Solo cambia la opacidad (0,6 s; con movimiento reducido, cambio seco)
+  
+  
   let zona = '';
   const pintarFoto = () => {
     const ver = (ancho.matches && zona) || actual.id;
@@ -671,7 +657,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
   $('#elegir').addEventListener('click', e => { const b = e.target.closest('[data-servicio]'); if (b) elegirServicio(SERVICIOS.find(s => s.id === b.dataset.servicio)); });
   $('#pedir-servicio').onclick = () => abrir({ servicio: actual.id });
 
-  /* ---------- WhatsApp y correo: en la muestra se enseña el mensaje ya escrito, con su botón de enviar. No se envía nada ---------- */
+  
   const ICO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
   const avisar = (a, texto) => { a.textContent = texto; a.classList.add('dicho'); };
   const mensaje = $('#mensaje'); let porWa = true;
@@ -689,7 +675,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
   $('#cerrar-mensaje').onclick = () => mensaje.close();
   mensaje.addEventListener('click', e => { if (e.target === mensaje) mensaje.close(); });
 
-  /* ---------- Diseños: al tocar uno, se pide cita con ese diseño ---------- */
+  
   const pintarDisenos = () => {
     $('#disenos').innerHTML = DISENOS.map(d => `<li><button type="button" data-diseno="${d.id}" aria-label="${d.n}, ${d.extra ? `${d.extra} euros más` : 'sin coste extra'}. Pedir cita con este diseño"><img src="${d.img}" width="176" height="220" loading="lazy" alt=""><span>${d.n}<small>${d.extra ? `+${d.extra} €` : 'Incluido'}</small></span></button></li>`).join('') + '<li class="tonos"><p>Y cualquier tono, entre más de 300, en el salón</p></li>';
     $('#disenos').querySelectorAll('[data-diseno]').forEach(b => b.onclick = () => {
@@ -698,11 +684,11 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     });
   };
 
-  /* ---------- Los días: el horario del salón. La cita se pide por WhatsApp: aquí no hay agenda con horas ni se guarda nada ---------- */
+  
   const proximos = (n = 7) => { const out = [], hoy = new Date(); hoy.setHours(12, 0, 0, 0); for (let i = 0; out.length < n && i < 21; i++) { const d = new Date(hoy); d.setDate(hoy.getDate() + i); out.push(d); } return out; };
   const abierto = d => !!HORARIO[d.getDay()] && !cerrados.has(clave(d));
-  const CORTE = 840;      // las 14:00: hasta ahí, la mañana
-  // Mañana y tarde de un día, según el horario; el sábado, que cierra a las 15:00, solo hay mañana. De hoy, lo que queda con tiempo para el servicio
+  const CORTE = 840;      
+  
   const franjasDe = (d, min) => {
     if (!abierto(d)) return [];
     const [a, c] = HORARIO[d.getDay()], ahora = new Date();
@@ -714,7 +700,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
   const fDia = new Intl.DateTimeFormat('es-ES', { weekday: 'long' });
   const laFranja = f => f === 'm' ? 'por la mañana' : 'por la tarde';
 
-  /* ---------- «¿Qué día te viene bien?», en la página: al tocar un día, enseña si puede ser por la mañana o por la tarde ---------- */
+  
   let quienAg = 'cualquiera', diaAg = null;
   $('#quien-ag').innerHTML = [{ id: 'cualquiera', n: 'Me da igual' }, ...EQUIPO].map(p => `<input type="radio" name="quien-ag" id="qa-${p.id}" value="${p.id}"${p.id === quienAg ? ' checked' : ''}><label for="qa-${p.id}">${p.n}</label>`).join('');
   $('#quien-ag').addEventListener('change', e => { quienAg = e.target.value; });
@@ -737,27 +723,27 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     caja.innerHTML = `<div class="horas">${franjasDe(deClave(diaAg), min).map(f => `<button type="button" class="hora" data-franja="${f.id}">${f.n}<small>de ${hm(f.a)} a ${hm(f.c)}</small></button>`).join('')}</div>`;
     caja.querySelectorAll('[data-franja]').forEach(b => b.onclick = () => abrir({ servicio: actual.id, dia: diaAg, franja: b.dataset.franja, quien: quienAg }));
   }
-  // En el escritorio hay sitio: la semana sale abierta por el primer día que se puede
+  
   const primerDia = () => { const d = proximos(7).find(d => franjasDe(d, actual.min).length); return d ? clave(d) : null; };
 
-  /* ---------- Equipo ---------- */
+  
   $('#equipo').innerHTML = EQUIPO.map(p => `<div class="persona"><b>${p.n}</b><span>${p.que}</span></div>`).join('');
 
-  /* ---------- El mapa: pequeño siempre; al tocarlo crece ---------- */
-  /* El mapa va dentro de la página (antes se pedía con fetch y, abierta como fichero, no salía) */
+  
+  
   $('#mapa').onclick = () => {
     const m = $('#mapa'), g = !m.classList.contains('grande'); m.classList.toggle('grande', g); m.setAttribute('aria-expanded', g);
     m.querySelector('.crece').textContent = g ? 'Reducir' : 'Ampliar';
   };
 
-  /* ---------- La hoja de la cita: qué, con quién y qué día, y al final el mensaje de WhatsApp ya escrito. No pide nombre ni teléfono ---------- */
+  
   const hoja = $('#hoja');
   const r = { paso: 0, servicio: null, diseno: null, quien: 'cualquiera', dia: null, franja: null, pronto: false };
   const TITULOS = ['¿Qué te hacemos?', '¿Qué día te viene bien?', 'Tu mensaje, ya escrito'];
   const serv = () => SERVICIOS.find(s => s.id === r.servicio);
   const dis = () => DISENOS.find(d => d.id === r.diseno);
   const total = () => (serv() ? serv().p : 0) + (dis() ? dis().extra : 0);
-  // Hay día si se ha pedido «cuanto antes» o si el día y la mañana o la tarde elegidos siguen pudiendo ser para ese servicio
+  
   const conDia = () => !!serv() && (r.pronto || (!!r.dia && franjasDe(deClave(r.dia), serv().min).some(f => f.id === r.franja)));
   const abrir = (o = {}) => { Object.assign(r, { paso: 0, servicio: null, diseno: null, quien: 'cualquiera', dia: null, franja: null, pronto: false }, o); pintarPaso(); hoja.showModal(); $('#t-hoja').focus(); };
   document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); }));
@@ -770,7 +756,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     const izq = [s ? s.n + (d && d.extra ? ` + ${d.n.toLowerCase()}` : '') : '', cuando].filter(Boolean).join('<br>');
     $('#resumen').innerHTML = `<span>${izq || 'Elige un servicio'}</span>${s ? `<b>${total()} €</b>` : ''}`;
   };
-  // El mensaje, como lo escribiría una clienta: qué, cuándo y, si lo ha dicho, con quién
+  
   const textoCita = () => {
     const s = serv(), d = dis(), dia = r.dia && deClave(r.dia);
     const que = s.n.toLowerCase() + (d && d.extra ? ` con ${d.n.toLowerCase()}` : '');
@@ -799,7 +785,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
       p.querySelectorAll('[name=quien]').forEach(i => i.onchange = () => { r.quien = i.value; pintarResumen(); });
       p.querySelectorAll('[name=dia]').forEach(i => i.onchange = () => { r.pronto = !i.value; if (i.value) r.dia = i.value; pintarPaso(); p.querySelector(`#${i.id}`).focus(); });
       p.querySelectorAll('[name=franja]').forEach(i => i.onchange = () => { r.franja = i.value; actualizarBoton(); pintarResumen(); });
-      const sel = p.querySelector('.dias-h input:checked'); if (sel) sel.nextElementSibling.scrollIntoView({ block: 'nearest', inline: 'nearest' });      // sin centrar: «Cuanto antes», el primero, se queda a la vista
+      const sel = p.querySelector('.dias-h input:checked'); if (sel) sel.nextElementSibling.scrollIntoView({ block: 'nearest', inline: 'nearest' });      
     } else {
       p.innerHTML = '<div class="chat"><p class="burbuja" id="burbuja-cita"></p></div><p class="aviso-demo" id="aviso-envio" role="status">Web de muestra: no se envía nada.</p>';
       $('#burbuja-cita').textContent = textoCita();
@@ -819,14 +805,14 @@ a:not(.boton):not(.muestra):active{opacity:.7}
     r.paso = r.paso === 0 && !conDia() ? 1 : 2; pintarPaso(); $('#t-hoja').focus();
   };
 
-  /* 4/12: al cerrar una hoja (con «Cerrar», con Escape o tocando fuera), el foco vuelve a lo que la abrió */
+  
   document.querySelectorAll('dialog.hoja').forEach(d => {
     const abrirModal = d.showModal.bind(d); let de = null;
     d.showModal = () => { de = document.activeElement; abrirModal(); };
     d.addEventListener('close', () => { if (de && de.isConnected && typeof de.focus === 'function') de.focus(); de = null; });
   });
 
-  /* ---------- Panel de la dueña ---------- */
+  
   const panel = $('#panel');
   const pintarPanel = () => {
     $('#precios').innerHTML = SERVICIOS.map(s => `<label>${s.n}<input type="number" min="0" step="1" inputmode="numeric" value="${s.p}" data-precio="${s.id}" aria-label="Precio de ${s.n}, en euros"></label>`).join('');
@@ -851,7 +837,7 @@ a:not(.boton):not(.muestra):active{opacity:.7}
 })();
 </script>
 <script>
-// Si la visita llega con ?o= (la red de origen), la vuelta a covalente.eu lo conserva. No se guarda nada
+
 (() => { const o = new URLSearchParams(location.search).get('o'); if (/^(ig|tt|pin|g|cartel|tarjeta|taller|web)$/.test(o || '')) document.querySelectorAll('a[href="https://covalente.eu"], a[href="https://covalente.eu/"]').forEach(a => { a.href = 'https://covalente.eu/?o=' + o; }); })();
 </script>
 <script src="/contar.js" defer></script>

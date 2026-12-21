@@ -18,7 +18,7 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo de La Óptica Madrid: la simulación (sim/index.html), con Optician Sans y Onest (OFL); se conserva su marca. -->
+<!-- Letras: Optician Sans (Fábio Duarte Martins y Mark Bloom) y Onest (The Onest Project Authors), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
 .ico.lleno{fill:currentColor;stroke:none}
 .ia[hidden]{display:none}
@@ -154,7 +154,7 @@
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 <script>
-// si ya ha llegado alguna foto de IA de la simulación (foto-1, foto-2 o la de la clienta del catálogo), se dicen las dos líneas de IA; si no, no
+
 (() => { const i = new Image(); i.onload = () => document.querySelectorAll('.ia').forEach(e => e.hidden = false); i.src = 'sim/img/foto-1.jpg'; const j = new Image(); j.onload = i.onload; j.src = 'sim/img/foto-catalogo.jpg'; const k = new Image(); k.onload = i.onload; k.src = 'sim/img/foto-2.jpg'; })();
 </script>
 </body>

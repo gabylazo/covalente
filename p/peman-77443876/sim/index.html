@@ -12,7 +12,7 @@
 <!-- Letra: Pathway Extreme (Eduardo Tunni), SIL OFL 1.1, en fuentes/. Movimiento: GSAP 3.13 con ScrollTrigger (vendor/, licencia en vendor/LICENSE-gsap.md), sin nada de fuera. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Pathway";src:url("fuentes/PathwayExtreme-var.woff2") format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap}
-/* 15/12, velocidad: respaldo con las medidas de Pathway Extreme, para que el texto no salte al llegar la letra (CLS) */
+
 @font-face{font-family:"Pathway respaldo";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:700 900;size-adjust:119.84%;ascent-override:89.28%;descent-override:23.86%;line-gap-override:0%}
 @font-face{font-family:"Pathway respaldo";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold");font-weight:550 699;size-adjust:125.40%;ascent-override:85.33%;descent-override:22.81%;line-gap-override:0%}
 @font-face{font-family:"Pathway respaldo";src:local("Arial Narrow"),local("ArialNarrow");font-weight:100 549;size-adjust:122.07%;ascent-override:87.66%;descent-override:23.43%;line-gap-override:0%}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html.incrustada .rotulo{display:none}
 .centro{text-align:center;display:grid;justify-items:center}
 
-/* cabecera */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;border-bottom:1px solid var(--linea)}
 .marca{display:inline-flex;align-items:center;min-height:44px;color:var(--papel)}
 .marca svg{height:40px;width:auto;display:block}
@@ -51,7 +51,7 @@ html.incrustada .rotulo{display:none}
 .tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;font-size:19px;font-weight:700;letter-spacing:.02em}
 .tel:hover{color:var(--ambar)}
 
-/* 1. portada: el cuadro de mandos a toda anchura, con el texto en medio */
+
 .portada{position:relative;overflow:hidden;min-height:calc(100svh - 78px);display:grid;align-content:center;justify-items:center;text-align:center;
   padding:clamp(40px,6vh,72px) var(--lado) clamp(44px,7vh,80px);background:radial-gradient(70% 90% at 50% 45%,#1D2024 0,#121416 62%,#0C0D0F 100%)}
 .reloj{position:absolute;top:50%;width:var(--d);aspect-ratio:1;--d:clamp(440px,44vw,660px);pointer-events:none}
@@ -89,7 +89,7 @@ html.incrustada .rotulo{display:none}
 .llamar:hover{background:#F6B23F}
 .llamar:active{transform:translateY(1px) scale(.98)}
 
-/* 2. la entrada en el taller, atada al scroll */
+
 .entrar{position:relative;background:#08090A}
 .cine{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#08090A}
 .plano-cine{position:absolute;inset:0;margin:0;background:#08090A}
@@ -104,14 +104,14 @@ html.incrustada .rotulo{display:none}
 .letrero{position:absolute;left:50%;bottom:15vh;z-index:4;width:min(92%,880px);transform:translateX(-50%);text-align:center;font-size:clamp(28px,3.4vw,52px);font-weight:800;font-stretch:76%;line-height:1.02;
   color:#F4F2EC;text-shadow:0 2px 24px rgb(0 0 0/.75),0 1px 2px rgb(0 0 0/.6);text-wrap:balance}
 .letrero small{display:block;margin-top:10px;font-size:clamp(17px,1.4vw,20px);font-weight:600;font-stretch:92%;letter-spacing:.06em;color:var(--ambar)}
-/* sin movimiento: las tres tomas, una debajo de otra, con su letrero */
+
 .entrar:not(.con-cine) .cine{height:auto;min-height:0;display:grid;gap:4px;overflow:visible}
 .entrar:not(.con-cine) .plano-cine{position:relative;inset:auto;aspect-ratio:3/2}
 .entrar:not(.con-cine) .franja{display:none}
 .entrar:not(.con-cine) .cine::after{display:none}
 .entrar:not(.con-cine) .letrero{bottom:7%}
 
-/* 3. la garantía, en el cuentakilómetros */
+
 .sec{padding-block:clamp(80px,10vw,136px)}
 .sec h2{font-size:clamp(44px,5vw,76px)}
 .contador{margin-top:clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px}
@@ -123,14 +123,14 @@ html.incrustada .rotulo{display:none}
 .claves li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 2px;border-bottom:1px solid var(--linea);font-size:20px;font-weight:650;text-align:left}
 .claves li span{font-size:17px;font-weight:600;color:var(--acero);text-align:right}
 
-/* 4. el presupuesto: la foto de la persona */
+
 .taller-foto{position:relative;width:min(100%,1080px);margin-inline:auto;aspect-ratio:4/3;overflow:hidden;background:var(--panel);border-radius:6px}
 .taller-foto img{width:100%;height:100%;object-fit:cover}
 .taller-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(48px,8vw,96px) clamp(18px,4vw,48px) clamp(20px,3vw,36px);text-align:center;
   background:linear-gradient(to top,rgb(10 11 12/.92),rgb(10 11 12/0));font-size:clamp(26px,3vw,44px);font-weight:820;font-stretch:76%;line-height:1.04;text-wrap:balance}
 .taller-foto figcaption small{display:block;margin-top:8px;font-size:18px;font-weight:600;font-stretch:92%;color:var(--acero)}
 
-/* 5. opiniones, en claro */
+
 .claro{background:var(--papel);color:var(--cuadro)}
 .claro :focus-visible{outline-color:var(--cuadro)}
 .ops{margin-top:clamp(28px,3vw,44px);display:grid;width:min(100%,920px);min-height:clamp(210px,22vw,260px)}
@@ -146,7 +146,7 @@ html.incrustada .rotulo{display:none}
 .pasar .ic{width:22px;height:22px}
 .fuente{margin-top:22px;font-size:16px;color:#55585C}
 
-/* 6. la semana */
+
 .estado{display:inline-flex;align-items:center;gap:12px;margin-top:16px;font-size:20px;font-weight:700}
 .estado i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acero)}
 .estado.abierto{color:var(--ambar)}
@@ -165,7 +165,7 @@ html.incrustada .rotulo{display:none}
 html.vivo .semana:not(.puesta) .franja-h{transform:scaleY(0)}
 .semana .franja-h{transition:transform 520ms var(--entra)}
 
-/* 7. cómo llegar: el plano, en la pantalla del navegador del coche */
+
 .plano-col{margin-top:clamp(32px,4vw,52px);width:min(100%,500px);display:grid;gap:14px}
 .plano{margin:0}
 .plano svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:inset 0 0 0 1px #2A2E32}
@@ -197,18 +197,18 @@ html.vivo .semana:not(.puesta) .franja-h{transform:scaleY(0)}
 .datos button:hover{color:var(--ambar)}
 .datos .ic{color:var(--ambar)}
 
-/* 8. el cierre */
+
 .cierre h2{font-size:clamp(48px,6.4vw,104px)}
 .cierre .llamar{margin-top:30px}
 .pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:28px;border-top:1px solid var(--linea);font-size:16px;color:var(--acero)}
 .pie-sim button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.pie-sim .pie-logo{height:40px;width:auto;display:block}   /* 15/12: la marca también en el pie (la de fondo oscuro, la misma de la cabecera) */
+.pie-sim .pie-logo{height:40px;width:auto;display:block}   
 .pie-sim button:hover{color:var(--papel)}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);width:min(560px,calc(100% - 32px));padding:14px 18px;background:var(--papel);color:var(--cuadro);
   font-size:17px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity 200ms var(--sale),transform 200ms var(--sale);box-shadow:0 18px 40px -18px #000;z-index:6}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-/* entrada orquestada de la portada (lo demás, en el JavaScript) */
+
 html.vivo .portada h1,html.vivo .portada .sub{animation:sube 620ms var(--entra) both}
 html.vivo .portada .sub{animation-delay:120ms}
 html.vivo .portada h1{animation-delay:80ms}
@@ -230,7 +230,7 @@ html.vivo .portada .llamar{animation:sube 620ms var(--entra) 1100ms both}
   .tel span:not(.vh){display:none}
   .portada{min-height:0;padding-block:36px 52px}
   .portada h1{font-size:clamp(40px,11.4vw,60px)}
-  .testigos{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-height:188px}   /* 15/12: el sitio de los testigos, reservado antes de que los pinte el JavaScript */
+  .testigos{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-height:188px}   
   .testigo{min-height:78px}
   .testigo .ic{width:28px;height:28px}
   .claves li{flex-direction:column;gap:2px}
@@ -397,23 +397,23 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la foto de la persona (IA) puede no haber llegado: entonces, el salpicadero de su web; si llega, el rótulo lo dice
+  
   const fp = $('#foto-persona');
   const sinPersona = () => { fp.onerror = null; fp.src = 'img/salpicadero.jpg'; fp.width = 1536; fp.height = 1024; fp.alt = 'El salpicadero de un coche en el taller, con el volante, la pantalla y los mandos del aire.'; };
   fp.addEventListener('error', sinPersona);
-  // MEJORADAS: true cuando las fotos de su web de sim/img/ sean las de FLUX (herramientas/poner-fotos-flux.py); hoy son las originales
-  const MEJORADAS = true;   // 12/12, 21:1x: el clásico, de FLUX; fachada, elevador y salpicadero, las originales (FLUX estropeó carteles, Valeo y la esfera)
+  
+  const MEJORADAS = true;   
   const rotulo = persona => 'Simulación de Covalente para Talleres Peman.' + (MEJORADAS && persona ? ' Una foto de su web mejorada con IA y persona creada con IA.' : MEJORADAS ? ' Una foto de su web mejorada con IA.' : persona ? ' Foto de la persona creada con IA.' : '');
-  // 15/12, velocidad: el rótulo ya viene escrito entero en el HTML (con la persona), para que no crezca al cargar y empuje la página;
-  // solo cambia si la foto de la persona no está
+  
+  
   $('#rotulo').textContent = fp.src.includes('mecanico') ? rotulo(true) : rotulo(false);
   fp.addEventListener('load', () => { $('#rotulo').textContent = rotulo(fp.src.includes('mecanico')); });
   fp.addEventListener('error', () => { $('#rotulo').textContent = rotulo(false); });
   if (fp.complete && fp.naturalWidth === 0) sinPersona();
 
-  // los dos relojes del cuadro, dibujados aquí: cuentavueltas (0 a 7, la zona roja desde 6) y velocímetro (0 a 240)
+  
   const NS = 'http://www.w3.org/2000/svg';
-  const reloj = (svg, max, paso, sub, unidad, rojo, ux) => { // la unidad, dentro del arco, en el lado que se ve
+  const reloj = (svg, max, paso, sub, unidad, rojo, ux) => { 
     let h = '<defs><radialGradient id="cara" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1A1D21"/><stop offset="1" stop-color="#0D0F11"/></radialGradient></defs>';
     h += '<circle class="bisel" r="152"/><circle class="cara" r="146"/>';
     const n = max / paso * sub;
@@ -428,7 +428,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const ang = v => -135 + 270 * v;
   [aRpm, aKmh].forEach(a => a.style.transform = `rotate(${ang(0)}deg)`);
 
-  // los testigos: lo que hace el taller, con las palabras de su web
+  
   const T = [
     {i:'triangle-alert', n:'Avería', s:'Diagnosis', l:'Averías electrónicas y borrado del testigo'},
     {i:'battery-warning', n:'Eléctrico', s:'Electricidad', l:'Averías eléctricas y electrónicas'},
@@ -455,7 +455,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     ? `En su web, este botón llamaría al 91 408 60 34 para traer el coche por ${elegido.s.toLowerCase()}. El presupuesto se hace en el taller.`
     : 'En su web, este botón llamaría al 91 408 60 34 para traer el coche. El presupuesto se hace en el taller.'));
 
-  // la semana: columnas con las horas de apertura como franjas, hoy marcado, abierto o cerrado según la hora de Madrid
+  
   const ABRE = [[[540,780],[960,1140]],[[540,780],[960,1140]],[[540,780],[960,1140]],[[540,780],[960,1140]],[[540,780]],[],[]];
   const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], CORTO = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
   const H0 = 480, H1 = 1200, pc = m => ((m - H0) / (H1 - H0) * 100).toFixed(2) + '%';
@@ -479,7 +479,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const pon = () => sem.classList.add('puesta');
   if ('IntersectionObserver' in window && !quieto) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); pon(); } }, {threshold: .3}); io.observe(sem); } else pon();
 
-  // el plano: la cota se tiende del metro a la puerta y la puerta late, cuando el plano llega a la pantalla
+  
   const plano = $('#plano');
   if (plano) {
     const ajusta = () => { const movil = innerWidth <= 860, v = (movil ? plano.dataset.movil : plano.dataset.ancho).split(' ').map(Number);
@@ -491,7 +491,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     if ('IntersectionObserver' in window && !quieto) { const io2 = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io2.disconnect(); tiende(); } }, {threshold: .4}); io2.observe(plano); }
   }
 
-  // lo que dicen: una opinión cada vez, grande; se pasa con los dos botones
+  
   (() => { const fs = [...document.querySelectorAll('#ops figure')], n = $('#op-n'); let k = 0;
     const ve = d => { fs[k].classList.remove('ve'); k = (k + d + fs.length) % fs.length; fs[k].classList.add('ve'); n.textContent = (k + 1) + ' de ' + fs.length; };
     $('#op-ant').addEventListener('click', () => ve(-1)); $('#op-sig').addEventListener('click', () => ve(1)); })();
@@ -499,14 +499,14 @@ if (!quieto) document.documentElement.classList.add('vivo');
   if (quieto || !window.gsap || !window.ScrollTrigger) { bs.forEach(b => b.classList.remove('on')); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  // el encendido: al girar la llave se encienden los testigos, las agujas barren los relojes y los testigos se apagan uno a uno
+  
   const enc = gsap.timeline({delay: .15});
   enc.to([aRpm, aKmh], {rotation: ang(1), duration: .7, ease: 'power2.inOut'})
      .to([aRpm, aKmh], {rotation: ang(0), duration: .8, ease: 'power3.inOut'})
      .add(() => bs.forEach((b, k) => setTimeout(() => b.classList.remove('on'), k * 70)), .9)
-     .to(aRpm, {rotation: ang(.12), duration: .6, ease: 'power2.out'}, '>-.1');   // el motor, al ralentí
+     .to(aRpm, {rotation: ang(.12), duration: .6, ease: 'power2.out'}, '>-.1');   
 
-  // la entrada en el taller: la cámara avanza hacia la puerta, entra, el coche está en el elevador y, al fondo, el clásico
+  
   const E = $('.entrar'); E.classList.add('con-cine');
   const p1 = $('.p1'), p2 = $('.p2'), p3 = $('.p3'), l1 = $('.l1'), l2 = $('.l2'), l3 = $('.l3');
   gsap.set([p2, p3], {opacity: 0});

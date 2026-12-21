@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .boton:active{transform:translateY(1px)}
 .cab .boton{min-height:46px;padding:2px 18px 0;margin-left:10px;font-size:17px}
 
-/* portada: la práctica, punto por punto, en la carretera */
+
 .portada{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:30px clamp(40px,5vw,80px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:40px}
 .portada h1{font-size:clamp(50px,5.4vw,82px)}
 .portada h1 span{color:var(--verde)}
@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .flechas button:hover{background:#30363A}
 .flechas .ic{width:24px;height:24px}
 
-/* la familia: el cuentakilómetros */
+
 .sec{padding-block:104px;border-top:1px solid var(--linea)}
 .sec h2{font-size:clamp(40px,4.4vw,64px)}
 .familia{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px clamp(40px,5vw,96px);align-items:center}
@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foto-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .foto-f figcaption{position:absolute;left:12px;bottom:12px;font-size:16px;font-weight:700;color:#fff;background:rgb(32 36 39/.78);padding:4px 10px 2px}
 
-/* qué incluye: teórica, práctica, coches y aula */
+
 .aula{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,5vw,96px);align-items:center}
 .aula figure img{width:100%;height:auto;aspect-ratio:540/303;object-fit:cover}
 .aula figcaption{font-size:16px;color:var(--gris);margin-top:10px}
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cosas li:nth-child(even){padding-left:16px;border-left:1px solid var(--linea)}
 .cosas .ic{color:var(--verde);width:22px;height:22px}
 
-/* horario: la semana en columnas, por tipo */
+
 .hor-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .tipos{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:28px;border-bottom:1px solid var(--linea)}
 .tipos button{min-height:52px;font:800 18px/1 var(--f);color:var(--gris);border-bottom:3px solid transparent;margin-bottom:-1px;padding-top:3px}
@@ -147,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html.vivo .col .bloque{animation:crece 480ms var(--entra) both;transform-origin:top}
 @keyframes crece{from{transform:scaleY(0)}to{transform:none}}
 
-/* cómo llegar: el cartel con sus referencias */
+
 .llegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px clamp(40px,5vw,96px);align-items:start}
 .datos{display:grid;gap:6px;margin-top:28px}
 .datos button,.datos p{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:18px;font-weight:600}
@@ -360,7 +360,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la práctica: los trece puntos de su web, en la carretera; la placa L va de uno a otro
+  
   const P = [['Comprobaciones previas', 'Antes de arrancar.'], ['Instalación en el vehículo', 'Asiento, espejos y cinturón.'], ['Incorporación a la circulación', 'Salir con seguridad.'],
     ['Progresión normal', 'Circular con soltura.'], ['Desplazamiento lateral', 'Cambiar de carril.'], ['Adelantamiento', 'Cuándo y cómo.'], ['Intersecciones', 'Cruces y prioridades.'],
     ['Cambio de sentido', 'Dar la vuelta, bien.'], ['Paradas y estacionamientos', 'Aparcar sin sustos.'], ['Obediencia de las señales', 'Leer la vía.'],
@@ -390,10 +390,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
   document.getElementById('ant').addEventListener('click', () => { para(); ve(actual - 1); });
   document.getElementById('sig').addEventListener('click', () => { para(); ve(actual + 1); });
   ve(0, false);
-  // una vuelta sola por los trece puntos al llegar (en el ordenador de la página, también), y se para al tocar
+  
   if (!quieto) { setTimeout(() => { auto = setInterval(() => { if (tocado || actual === 12) return clearInterval(auto); ve(actual + 1); }, 1500); }, 900); }
 
-  // el cuentakilómetros: de los años 60 a 1999; los tambores ruedan una vez al llegar
+  
   const odo = document.getElementById('odo'), FIN = [1, 9, 9, 9], DESDE = [1, 9, 5, 9];
   FIN.forEach((d, k) => {
     const v = document.createElement('span'); v.className = 'tambor' + (k === 3 ? ' ultimo' : '');
@@ -413,7 +413,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   }
   addEventListener('resize', final);
 
-  // el horario: oficina, prácticas y teórica, en columnas; y si la oficina está abierta ahora (hora de Madrid)
+  
   const H = {
     oficina: {n: 'Oficina', d: [[[645, 780], [1050, 1200]], [[645, 780], [1050, 1200]], [[645, 780], [1050, 1200]], [[645, 780], [1050, 1200]], [[660, 780]], [], []]},
     practicas: {n: 'Clases prácticas', d: [[[480, 840], [960, 1200]], [[480, 840], [960, 1200]], [[480, 840], [960, 1200]], [[480, 840], [960, 1200]], [[480, 840], [960, 1200]], 'cita', 'cita']},
@@ -449,7 +449,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     else if (tr === 'cita') txt = `${H[k].n}: hoy, con cita`;
     else { const sig = Array.isArray(tr) && tr.find(([a]) => a > min); txt = sig ? `${H[k].n}: hoy, ${tramo(sig)}` : `${H[k].n}: hoy ya no hay`; }
     est.classList.toggle('abierto', abierto); est.querySelector('span').textContent = txt;
-    // el detalle del día de hoy, escrito, debajo del dibujo
+    
     const DN = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
     const det = d => { const x = H[k].d[d]; document.getElementById('detalle').innerHTML = `<b>${DN[d]}:</b> ` + (x === 'cita' ? 'con cita, según disponibilidad' : x.length ? x.map(tramo).join(' y ') : 'cerrado'); };
     det(hoy);

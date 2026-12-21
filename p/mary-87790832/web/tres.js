@@ -1,11 +1,5 @@
-/* tres.js de Tintorería Mary, propuesta 3 (Covalente, Diseño, 30/11/2026). Va después de GSAP y ScrollTrigger (vendor/).
-   1. La foto que se destapa: la fachada se queda fija, la cámara entra por el escaparate y el mostrador acaba llenando la pantalla.
-      Todo es función del progreso del scroll (0 a 1, ScrollTrigger): igual al bajar, al subir y al grabar.
-   2. El horario vivo, con la hora de Madrid (Intl, Europe/Madrid): abierto en verde, cerrado en rojo, siempre con su texto.
-   3. Lo que hacemos: cada oficio cambia al pasar o al tocar (la prenda y su dueño, o lo que dicen sus clientes).
-   4. Los avisos a tu WhatsApp (recibida y lista), dibujados en un móvil: solo mensajes de la tienda. No se guarda ni se envía nada.
-   5. Cómo llegar: el camino se dibuja desde el metro y un punto lo recorre.
-   Con «reducir movimiento» o ?quieta=1, todo quieto. ?grabar=1: recorrido de 29,5 s; sigue window.__tiempo(ms) si lo llama el grabador. */
+
+
 (() => {
   const H = document.documentElement, Q = new URLSearchParams(location.search);
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('quieta') === '1';
@@ -17,24 +11,24 @@
   const seg = (x, a, b) => cl((x - a) / (b - a));
   const sale = x => 1 - Math.pow(1 - x, 3), suave = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-  // ---------- el reloj: el del grabador o el del navegador; tweens y bucles que siguen ese reloj ----------
+  
   let relojG = 0; const ahora = () => GRABAR ? relojG : performance.now();
   const tws = new Set(), bucles = new Set();
   const correr = () => { const n = ahora(); for (const t of [...tws]) { const x = cl((n - t.t0) / t.dur); t.paso(t.ease(x)); if (x >= 1) { tws.delete(t); t.fin && t.fin(); } } bucles.forEach(f => f(n)); };
   let latiendo = false;
   const latir = () => { if (GRABAR || latiendo) return; latiendo = true; const f = () => { correr(); if (tws.size || bucles.size) requestAnimationFrame(f); else latiendo = false; }; requestAnimationFrame(f); };
   const tw = (dur, paso, ease = sale, fin) => { if (QUIETO || dur <= 0) { paso(1); fin && fin(); return null; } const t = { t0: ahora(), dur, paso, ease, fin }; tws.add(t); paso(0); latir(); return t; };
-  // una secuencia de pasos con su retraso (ms desde el principio)
+  
   const secuencia = pasos => { const t0 = ahora(); let i = 0; if (QUIETO) { pasos.forEach(p => p[1]()); return; }
     const f = n => { while (i < pasos.length && n - t0 >= pasos[i][0]) pasos[i++][1](); if (i >= pasos.length) bucles.delete(f); };
     bucles.add(f); f(t0); latir(); return () => bucles.delete(f); };
 
-  // ---------- la hora de Madrid ----------
+  
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], CORTOS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const HOR = { 1: [[600, 840], [1020, 1200]], 2: [[600, 840], [1020, 1200]], 3: [[600, 840], [1020, 1200]], 4: [[600, 840], [1020, 1200]], 5: [[600, 840], [1020, 1200]], 6: [[630, 780]], 0: [] };
   const hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-  const fijo = (Q.get('ahora') || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/);   // para probar: ?ahora=2026-12-01T11:48 (hora de Madrid)
+  const fijo = (Q.get('ahora') || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/);   
   const madrid = () => {
     let y, mo, d, min;
     if (fijo) { [y, mo, d] = [+fijo[1], +fijo[2], +fijo[3]]; min = +fijo[4] * 60 + +fijo[5]; }
@@ -43,7 +37,7 @@
     return { y, mo, d, min, dia: new Date(Date.UTC(y, mo - 1, d)).getUTCDay() };
   };
   const masDias = (t, k) => { const u = new Date(Date.UTC(t.y, t.mo - 1, t.d + k)); return { y: u.getUTCFullYear(), mo: u.getUTCMonth() + 1, d: u.getUTCDate(), dia: u.getUTCDay() }; };
-  // 30/11 (Dirección): «2 h 12 min» no se parte, con espacios duros
+  
   const dura = f => { const n = '\u00a0'; if (f < 60) return f + n + 'min'; if (f < 1440) { const h = Math.floor(f / 60), m = f % 60; return h + n + 'h' + (m ? n + m + n + 'min' : ''); }
     const d = Math.floor(f / 1440), h = Math.round((f % 1440) / 60); return d + (d === 1 ? ' día' : ' días') + (h ? ' y ' + h + ' h' : ''); };
   const estado = () => {
@@ -57,8 +51,8 @@
   const INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'], NOMBRES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const horasTxt = d => { const r = HOR[d] || []; return r.length ? r.map(([a, b]) => 'de ' + hm(a) + ' a ' + hm(b)).join(' y ') : 'cerrado'; };
   let diaSel = null, diaFijo = null;
-  // 30/11, tarde: la semana en columnas (de 9:00 a 21:00, de arriba abajo), hoy en tinto y la aguja en la hora de ahora.
-  // Las horas escritas salen una sola vez, debajo, del día que se toca (al entrar, el de hoy). El estado vivo, solo en la portada.
+  
+  
   const pintaDia = () => { const t = madrid(), d = diaSel == null ? t.dia : diaSel;
     $$('#cols .col').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.d === d)));
     const dh = $('#dia-horas'); if (dh) dh.innerHTML = '<b>' + (d === t.dia ? 'Hoy, ' + DIAS[d] : NOMBRES[d]) + '</b>: ' + horasTxt(d) + '.'; };
@@ -86,16 +80,16 @@
     c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') elegirDiaSemana(d, false); }); });
   const colsG = $('#cols'); if (colsG) colsG.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') elegirDiaSemana(diaFijo, false); });
 
-  // ---------- la entrada: una sola, que se salta con cualquier toque ----------
+  
   if (!QUIETO && !GRABAR && !location.hash) {
     H.classList.add('entra'); requestAnimationFrame(() => requestAnimationFrame(() => H.classList.add('va')));
     const fin = () => H.classList.remove('entra', 'va'); setTimeout(fin, 2000);
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, fin, { once: true, passive: true }));
   }
 
-  // ---------- 30/11, tarde: en la A, la palabra tinto de la frase entra en tinto y se lava hasta el papel (del tinto, nada) ----------
+  
   const lava = $('.portada .lava'), cab = $('#cab');
-  // se limpia de izquierda a derecha, como un paño: el tinto no se mezcla con el papel (mezclados darían rosa)
+  
   const lavar = (retraso = 700) => { if (!lava) return; const S = lava.style; const fin = () => { S.backgroundImage = S.webkitBackgroundClip = S.backgroundClip = S.color = ''; };
     if (QUIETO) { fin(); return; }
     const pon = e => { const x = (102 * e).toFixed(1); S.backgroundImage = `linear-gradient(100deg,#F7F6F2 ${x}%,#BC2F42 ${x}%)`; };
@@ -103,16 +97,16 @@
     secuencia([[retraso, () => tw(1400, pon, suave, fin)]]); };
   if (!GRABAR) lavar(location.hash ? 200 : 900);
 
-  // ---------- 1. la foto que se destapa ----------
+  
   const calle = $('#calle'); let pintaCalle = null, stCalle = null;
   if (!QUIETO && window.gsap && window.ScrollTrigger) {
     calle.classList.add('cine');
     const esc = $('.escena', calle), fuera = $('.p-fuera img', calle), dentro = $('.p-dentro', calle), dimg = $('.p-dentro img', calle);
     const vFuera = $('.p-fuera .velo', calle), vDentro = $('.p-dentro .velo', calle), r1 = $('#r1'), r2 = $('#r2');
-    const IW = 2400, IH = 1792, V = [.4817, .4821, .7133, .7701];   // el escaparate, medido en la foto (izquierda, arriba, derecha, abajo)
+    const IW = 2400, IH = 1792, V = [.4817, .4821, .7133, .7701];   
     let L = null;
-    // 30/11 (Dirección): en vertical, el nombre del toldo entero en todos los fotogramas. La cámara se acerca solo lo que cabe el nombre
-    // (de .372 a .658 del ancho de la foto) y es el mostrador el que se destapa desde el escaparate hasta llenar la pantalla.
+    
+    
     const N0 = .372, N1 = .658, NC = (N0 + N1) / 2;
     const medir = () => { const vw = esc.clientWidth, vh = esc.clientHeight, s0 = Math.max(vw / IW, vh / IH), retrato = vw / vh < 1;
       const wcx = (V[0] + V[2]) / 2 * IW, wcy = (V[1] + V[3]) / 2 * IH, ww = (V[2] - V[0]) * IW, wh = (V[3] - V[1]) * IH;
@@ -128,12 +122,12 @@
       const tx = cx - L.ax * S, ty = cy - L.wcy * S;
       fuera.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${S.toFixed(5)})`;
       const x0 = tx + V[0] * IW * S, y0 = ty + V[1] * IH * S, x1 = tx + V[2] * IW * S, y1 = ty + V[3] * IH * S;
-      // en vertical, el escaparate se abre hasta los bordes: primero a los lados (el toldo sigue entero encima) y luego arriba y abajo,
-      // de modo que el nombre desaparece de una vez y nunca se ve cortado
+      
+      
       const kl = L.retrato ? 1 - suave(seg(p, .24, .5)) : 1, kv = L.retrato ? 1 - suave(seg(p, .5, .76)) : 1;
       const ins = [Math.max(0, y0) * kv, Math.max(0, L.vw - x1) * kl, Math.max(0, L.vh - y1) * kv, Math.max(0, x0) * kl].map(v => v.toFixed(1) + 'px').join(' ');
       dentro.style.clipPath = `inset(${ins})`;
-      // por el cristal: al principio se ve el reflejo; el mostrador se enciende al acercarse
+      
       dentro.style.opacity = (.15 + .85 * sale(seg(p, .06, .5))).toFixed(3);
       dimg.style.transform = `scale(${lerp(1.22, 1, sale(seg(p, .1, 1))).toFixed(4)})`;
       const a1 = 1 - seg(p, .07, .18); r1.style.opacity = a1.toFixed(3); r1.style.transform = `translate3d(0,${(-24 * (1 - a1)).toFixed(1)}px,0)`; vFuera.style.opacity = (.35 + .65 * a1).toFixed(3);
@@ -150,7 +144,7 @@
     medir(); pintaCalle(0);
   }
 
-  // ---------- 3. lo que hacemos ----------
+  
   const oficios = $$('.of').map(of => {
     const bt = $('.mira', of), lbl = bt.querySelector('span'), b = $('.capa.b', of), fuerte = $('.velo.fuerte', of), l1 = $('.l1', of), l2 = $('.l2', of), aimg = $('.capa.a img', of);
     const T0 = lbl.textContent, T1 = b ? 'Ver la prenda' : 'Volver al oficio';
@@ -165,7 +159,7 @@
     return { pon };
   });
 
-  // ---------- 30/11, tarde: la carta, en tres capítulos, y la cuenta de lo que traes ----------
+  
   const tabs = $$('.capitulos [role="tab"]');
   const elegirCap = (i, foco) => { tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
       const h = document.getElementById(t.getAttribute('aria-controls')); if (h) h.hidden = !on; }); if (foco) tabs[i].focus(); };
@@ -175,7 +169,7 @@
   const filas = $$('.platos li[data-p]'), cuentaEl = $('#cuenta');
   const euros = v => new Intl.NumberFormat('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v) + ' €';
   const yJunta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
-  // 30/11, noche (Dirección): el ticket, una línea por prenda con su importe
+  
   const escHTML = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const pintaCuenta = () => { let tot = 0, desde = false; const l = [], lineas = [];
     filas.forEach(f => { const q = +f.dataset.q || 0; f.classList.toggle('lleva', q > 0); f.querySelector('output').textContent = q; if (!q) return;
@@ -193,7 +187,7 @@
   $('#vaciar').addEventListener('click', () => { vaciar(); const t = tabs.find(t => t.getAttribute('aria-selected') === 'true'); t && t.focus(); });
   pintaCuenta();
 
-  // ---------- uno, dos, tres: tu móvil, recibida y lista; los dos avisos, en el móvil ----------
+  
   const pasos = $$('#pasos .paso');
   const abrirPaso = i => pasos.forEach((p, j) => { p.classList.toggle('on', i === j); p.querySelector('.paso-cab').setAttribute('aria-expanded', String(i === j)); });
   pasos.forEach((p, i) => p.querySelector('.paso-cab').addEventListener('click', () => abrirPaso(i)));
@@ -206,9 +200,9 @@
     tw(360, e => { d.style.opacity = e.toFixed(3); d.style.transform = `translate3d(0,${(10 * (1 - e)).toFixed(1)}px,0)`; }); return d; };
   const fmtTel = v => { const d = v.replace(/\D/g, '').slice(0, 9); return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' '); };
   tel.addEventListener('input', () => { const p = tel.selectionStart === tel.value.length; tel.value = fmtTel(tel.value); if (p) tel.selectionStart = tel.selectionEnd = tel.value.length; err.textContent = ''; });
-  // 1/12: solo mensajes de la tienda, sin conversación. Uno al recibir la prenda y otro cuando está lista, con el horario y el ticket.
+  
   const RECIBIDA = 'Hola. Hemos recibido tu abrigo de paño (ticket 4127). Te avisamos por aquí cuando esté listo.';
-  // cuándo puede pasar: lo que queda de hoy o el próximo día abierto, con la hora de Madrid
+  
   const ventana = () => { const t = madrid();
     for (let k = 0; k < 8; k++) { const dd = masDias(t, k);
       const r = (HOR[dd.dia] || []).filter(([, b]) => k > 0 || b > t.min); if (!r.length) continue;
@@ -219,13 +213,13 @@
   const listaTxt = () => LISTA1 + ' ' + ventana() + ', o mira nuestro horario en la web. Trae tu ticket para identificarte.';
   const pintaVentana = () => { const v = $('#hilo .ventana'); if (v) v.textContent = ventana(); };
   pintaVentana();
-  const HILO0 = hilo.innerHTML;   // sin tocar nada: los dos mensajes, el del viernes y el de hoy
+  const HILO0 = hilo.innerHTML;   
   const burLista = () => { const d = burbuja(LISTA1 + ' '); const tm = d.querySelector('time');
     const v = document.createElement('span'); v.className = 'ventana'; v.textContent = ventana(); d.insertBefore(v, tm);
     d.insertBefore(document.createTextNode(', o mira nuestro horario en la web. Trae tu ticket para identificarte.'), tm);
     const c = document.createElement('span'); c.className = 'cta'; c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Ver el horario';
     d.appendChild(c); return d; };
-  // n = 1: el de recibida; n = 2: el de lista (con la pantalla de bloqueo y su notificación); seguido = de uno a otro, como al probar
+  
   const mostrar = (n, seguido) => {
     if (parar) parar();
     hilo.innerHTML = ''; bloqueo.style.visibility = 'hidden'; bloqueo.style.opacity = '0';
@@ -246,7 +240,7 @@
   $('#ver-recibida').addEventListener('click', () => { mostrar(1); alMovil(); });
   $('#ver-lista').addEventListener('click', () => { mostrar(2); alMovil(); });
 
-  // ---------- 5. cómo llegar: el plano pequeño, con el camino que se dibuja y se recorre; al tocarlo, crece ----------
+  
   const planos = $$('svg.plano').map(s => ({ s, ruta: $('.ruta', s), andar: $('.andar', s) }));
   let andando = false;
   const andar = () => { if (andando) return; andando = true;
@@ -271,15 +265,15 @@
     else if (!GRABAR) dibujar(mini);
   }
 
-  // ---------- ?grabar=1: el recorrido de 29,5 s (1/12: un segundo más en el aviso, para leer los dos mensajes) ----------
+  
   if (GRABAR) {
     const top = s => $(s).getBoundingClientRect().top + scrollY;
     const cabH = () => cab.offsetHeight;
-    // cada parada: [segundo, posición]; entre paradas, curva suave
+    
     const paradas = () => { const fin = top('#calle') + calle.offsetHeight - innerHeight;
       const aviso = top('.aviso-in') - cabH() - 32;
       const donde = top('.donde') + ($('.donde').offsetHeight - innerHeight) / 2 + cabH() / 2;
-      // en el móvil (1/12), el teléfono va debajo de los pasos: tras escribir el número, la página baja hasta él para ver los dos avisos
+      
       const mv = $('.movil'), movil = top('.movil') + mv.offsetHeight / 2 - innerHeight / 2 - cabH() / 2;
       const enAviso = innerWidth <= 900 ? [[17.5, aviso], [18.8, aviso], [19.6, movil], [24.4, movil]] : [[17.5, aviso], [24.4, aviso]];
       return [[0, 0], [1.5, 0], [9.5, fin], [10.5, top('#hacemos') - cabH() + 8], [12.6, top('#hacemos') - cabH() + 8], [13.6, top('#carta') - cabH() + 24], [16.6, top('#carta') - cabH() + 24],
@@ -292,12 +286,12 @@
     let hecho = 0, antes = -1;
     const reinicio = () => { hecho = 0; oficios.forEach(o => o.pon(false, 0)); vaciar(); cerrarMapa(); abrirPaso(0); diaSel = diaFijo = null; pintaDia();
       if (parar) parar(); hilo.innerHTML = HILO0; pintaVentana(); bloqueo.style.visibility = 'hidden'; bloqueo.style.opacity = '0'; };
-    const en = ms => { const s = ms / 1000; relojG = ms; P = paradas();   // cada vez: al cambiar de paso, el teléfono se mueve en el móvil
+    const en = ms => { const s = ms / 1000; relojG = ms; P = paradas();   
       if (s < antes) reinicio(); antes = s;
       while (hecho < EVENTOS.length && s >= EVENTOS[hecho][0]) EVENTOS[hecho++][1]();
       let y = P[P.length - 1][1];
       for (let i = 0; i < P.length - 1; i++) if (s >= P[i][0] && s < P[i + 1][0]) { const [a, ya] = P[i], [b, yb] = P[i + 1]; y = lerp(ya, yb, i === 1 ? seg(s, a, b) : suave(seg(s, a, b))); break; }
-      // el número se escribe solo, de 17,7 a 18,4 s
+      
       const n = Math.round(seg(s, 17.7, 18.4) * NUM.length); tel.value = NUM.slice(0, n);
       scrollTo({ top: Math.round(y), behavior: 'instant' }); if (stCalle) { window.ScrollTrigger.update(); pintaCalle(stCalle.progress); } correr(); };
     let externo = false;

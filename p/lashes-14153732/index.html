@@ -19,9 +19,9 @@
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sim/fuentes/Belleza-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo de Lashes Francheska: la simulación (sim/index.html) y el Kit de marca de abajo (marca/, hacer-marca.py), con Arapey y Belleza (Eduardo Tunni, OFL; quinta versión, 11/12). -->
+<!-- Letras: Arapey y Belleza (Eduardo Tunni), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
-/* solo de esta página: el Kit de marca de Lashes Francheska, con su letra y sus colores */
+
 @font-face{font-family:"Belleza";src:url("sim/fuentes/Belleza-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Arapey";src:url("sim/fuentes/Arapey-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 .lamina.lf{background:#2A1A23;color:#F6EEEA;display:grid;justify-items:center;gap:20px;text-align:center}
@@ -207,7 +207,7 @@ html.vivo .lf:not(.mira) .logo.ele{clip-path:inset(0 100% 0 0)}
 <script src="../comun/comun.js"></script>
 <script src="cuenta.js" defer></script>
 <script>
-// la marca: la L de pestaña y el nombre se descubren de izquierda a derecha cuando la lámina entra en pantalla
+
 (() => {
   const l = document.querySelector('.lamina.lf');
   if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

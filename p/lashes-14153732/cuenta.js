@@ -1,7 +1,7 @@
-// cuenta.js (Covalente, Diseño, 10/12/2026), para Lashes Francheska: las cifras se cuentan hasta su número al llegar a la pantalla.
-// Lo mismo que ../comun/contar-cifras.js, con una diferencia pedida por la Dirección (10/12): la cifra final está SIEMPRE escrita;
-// solo se pone a cero en el momento de empezar a contar, así que una captura o una pantalla sin desplazar nunca enseña «0 €».
-// Uso: <span data-cuenta>80</span>, <span data-cuenta>1.080&nbsp;€</span>. Nunca en teléfonos, horas, fechas ni números de portal.
+
+
+
+
 (() => {
   const els = [...document.querySelectorAll('[data-cuenta]')];
   if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

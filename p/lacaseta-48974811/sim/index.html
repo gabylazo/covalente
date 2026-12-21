@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ic.lleno{fill:currentColor;stroke:none}
 .rotulo{margin:0;padding:8px var(--lado);background:var(--trufa);color:var(--heno);font-size:16px;line-height:1.3;text-wrap:balance}
 
-/* cabecera */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--linea)}
 .marca{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
 .marca .logo{width:auto;height:42px;flex:none}
@@ -56,8 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .suave span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .suave:hover{color:var(--azul)}
 
-/* portada: así crecen. La foto grande, a sangre, y la regla de sus semanas: al entrar, los días corren
-   y la foto pasa de la camada más nueva a la más crecida; después se elige cada camada en la regla */
+
 .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(900px - 84px - 35px)}
 .crece{padding:56px clamp(28px,4vw,80px) 48px var(--lado);display:flex;flex-direction:column}
 .ante{font:600 17px/1.3 var(--h);color:var(--azul)}
@@ -82,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foto{position:relative;overflow:hidden;background:#D7CFBF;margin:0}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transform:scale(1.07);transition:opacity 1000ms ease,transform 7000ms linear}
 .foto img.ve{opacity:1;transform:none}
-/* galería */
+
 .sec{padding-block:120px;border-top:1px solid var(--linea)}
 .sec h2{font-size:clamp(40px,4.2vw,62px)}
 .mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(200px,25vw,370px);grid-auto-flow:dense;gap:14px;margin-top:48px}
@@ -93,7 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mosaico li:hover img{transform:scale(1.03)}
 .mosaico p{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 14px;color:#fff;background:linear-gradient(to top,rgb(20 18 16/.5),transparent);font:600 21px/1.1 var(--z)}
 
-/* se va a casa */
+
 .lleva{margin-top:44px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 .lleva li{display:grid;justify-items:center;gap:14px;font-size:18px;font-weight:600;text-align:center}
 .lleva .ic{color:var(--azul);width:30px;height:30px;stroke-width:1.4}
@@ -101,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html.vivo .lleva li{opacity:0;transform:translateY(8px);transition:opacity 420ms var(--entra),transform 420ms var(--entra);transition-delay:calc(var(--n)*80ms)}
 html.vivo .lleva.mira li{opacity:1;transform:none}
 
-/* toda su vida */
+
 .vida-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(40px,5vw,96px);align-items:end}
 .foto-v{position:relative;aspect-ratio:3/2;overflow:hidden;background:#D7CFBF}
 .foto-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -112,7 +111,7 @@ html.vivo .lleva.mira li{opacity:1;transform:none}
 .servicio .cifra b{display:block;font:700 56px/1 var(--z);color:var(--azul);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .servicio .suave{justify-self:start}
 
-/* plan de salud */
+
 .plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,5vw,96px);align-items:center}
 .incluye{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
 .incluye li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 0;font-size:18px;font-weight:600}
@@ -128,7 +127,7 @@ html.vivo .lleva.mira li{opacity:1;transform:none}
 .precio-p span{font-size:19px}
 .nota-p{font-size:16px;color:#C9D4DB;margin-top:16px}
 
-/* cómo llegar */
+
 .llegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px clamp(40px,5vw,96px);align-items:start}
 .datos{display:grid;gap:6px;margin-top:28px}
 .datos button,.datos p{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:18px;font-weight:600}
@@ -368,8 +367,8 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // así crecen: cinco camadas de su web (lacaseta.es/camada/..., leídas el 10/12/2026), de la más nueva a la más crecida,
-  // con su madre, raza, color, fecha de nacimiento y foto suya. Los días de vida se cuentan hoy.
+  
+  
   const M = [
     ['Cloe', 'Jack Russell', 'tricolor', '2026-12-02', 'Los cachorros de Cloe, Jack Russell tricolor, recién nacidos y dormidos sobre una alfombra de paja.'],
     ['Yadira', 'Shih Tzu', 'tricolor', '2026-11-22', 'Tres cachorros de Shih Tzu de Yadira, blancos y marrones, dormidos sobre una alfombra de paja.'],
@@ -380,7 +379,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const dia = s => { const [a, m, d] = s.split('-').map(Number); return Date.UTC(a, m - 1, d); };
   let hoy = Date.UTC(2026, 11, 11);
   try { hoy = dia(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date())); } catch (x) { }
-  const TOPE = 56;                                     // la regla va de 0 a 8 semanas
+  const TOPE = 56;                                     
   const edad = M.map(c => Math.max(0, Math.round((hoy - dia(c[3])) / 864e5)));
   const pos = d => Math.min(d, TOPE) / TOPE * 100;
   const regla = document.getElementById('regla'), foto = document.getElementById('foto'), hecho = document.getElementById('hecho');
@@ -401,7 +400,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     document.getElementById('preguntar-t').textContent = `Preguntar por ${n}`;
     document.getElementById('preguntar').dataset.aviso = `En su web, esto abriría WhatsApp con el mensaje: Hola, me interesa la camada de ${n} (${r}).`;
   };
-  // al entrar: los días corren de la camada más nueva a la más crecida, a ritmo de reloj (unos 150 ms por día), y la foto cambia al llegar a cada una
+  
   let corre = 0, tocado = false;
   const crecer = () => {
     const d0 = edad[0], d1 = edad[edad.length - 1], T = Math.max(2400, (d1 - d0) * 150); let t0;
@@ -417,16 +416,16 @@ if (!quieto) document.documentElement.classList.add('vivo');
   if (quieto) { marca(edad[edad.length - 1]); pinta(edad.length - 1); }
   else {
     marca(edad[0]); pinta(0);
-    // las fotos se cargan antes de que empiecen a correr los días
+    
     Promise.all(fotos.map(f => f.decode ? f.decode().catch(() => {}) : 0)).then(() => setTimeout(crecer, 1400));
   }
 
-  // lo que se lleva a casa: entra al verse
+  
   const ll = document.getElementById('lleva');
   if (!quieto && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); ll.classList.add('mira'); } }, {threshold: .3}); io.observe(ll); }
   else ll.classList.add('mira');
 
-  // el plan de salud, con los precios de su web: perros por peso, gatos uno
+  
   const P = {perro: [85, 100, 120], gato: [110]};
   let esp = 'perro', peso = 0, n0 = 85;
   const pr = document.getElementById('plan-precio'), pesoG = document.getElementById('peso');

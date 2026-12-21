@@ -29,14 +29,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .envuelve{padding-inline:var(--lado)}
 .solo-lector{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* iconos: los de trazo (Lucide) finos y los de relleno (Simple Icons), a 20 px y en el color del texto */
+
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ico.relleno{fill:currentColor;stroke:none}
 .simb{fill:currentColor}
 
 .rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:#D9D3C6;font-size:16px;line-height:1.3}
 
-/* cabecera: el portal y el nombre */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--filete)}
 .marca{display:inline-flex;align-items:flex-end;gap:12px;text-decoration:none;min-height:44px;padding-bottom:4px}
 .marca svg{height:40px;width:auto;color:var(--tampon)}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;color:var(--tampon)}
 .tel span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 
-/* portada: amanece en Sol, al lado del trámite */
+
 .portada{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(32px,4.4vw,80px);align-items:center;min-height:calc(900px - 84px - 36px);padding-block:32px 40px}
 .lugar{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--grafito)}
 .portada h1{font-size:clamp(38px,4.3vw,62px);letter-spacing:-.015em;margin-top:14px}
@@ -79,14 +79,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .adjuntos{grid-column:1/-1;font-size:16px;color:#3E3A33;min-height:26px}
 @media (min-width:861px){.adjuntos,.respuesta{padding-right:clamp(160px,14vw,200px)}.expediente{padding-bottom:84px}}
 .respuesta{margin-top:10px;font-size:17px;color:var(--tinta)}
-/* el fechador: sin JavaScript, el sello ya puesto; con él, cae sobre el expediente cuando el año llega a hoy */
+
 .sello{position:absolute;right:clamp(16px,2.4vw,34px);bottom:16px;display:grid;justify-items:center;gap:4px;padding:10px 16px;border:2px solid var(--tampon);outline:1px solid var(--tampon);outline-offset:3px;
   color:var(--tampon);font:600 16px/1.15 var(--sans);font-stretch:78%;letter-spacing:.1em;text-align:center;transform:rotate(-7deg);opacity:.88;pointer-events:none;mix-blend-mode:multiply}
 .sello svg{height:22px;width:auto}
 .sello b{font:600 26px/1 var(--serif);letter-spacing:.02em;display:flex;gap:.3em;align-items:flex-end}
 .sombra-sello{position:absolute;right:clamp(16px,2.4vw,34px);bottom:6px;width:190px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgb(29 32 41/.28),rgb(29 32 41/0));opacity:0;pointer-events:none}
 
-/* los 12 profesionales, con su foto */
+
 .doce{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin:0;background:var(--tinta);color:#ECE6D9}
 .foto{position:relative;overflow:hidden;background:linear-gradient(160deg,#E2D3B0,#C9B48A)}
 .doce .foto{min-height:520px}
@@ -97,10 +97,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .doce .que{font:400 clamp(24px,2.4vw,32px)/1.2 var(--serif);color:#D9D3C6}
 .doce .ia{margin-top:18px;font-size:16px;color:#B9B2A4}
 
-/* las cuatro asesorías: carpetas con su pestaña */
+
 .areas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center;padding-block:104px;border-top:1px solid var(--filete)}
 .areas .foto{aspect-ratio:4/5}
-/* mientras llega tramite.jpg: la placa de latón del portal, en su muro; la foto la tapa cuando llegue */
+
 .foto.muro{display:grid;place-items:center;background:#CFC7B8 repeating-linear-gradient(to bottom,transparent 0 79px,rgb(29 32 41/.13) 79px 80px)}
 .placa{width:62%;aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:12px;padding:8%;position:relative;color:#2B2418;
   background:linear-gradient(135deg,#B8975A,#E1C98F 42%,#C6A465 70%,#A8884D);box-shadow:0 2px 0 rgb(255 255 255/.35) inset,0 26px 40px -24px rgb(0 0 0/.6)}
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .placa svg{height:clamp(52px,6vw,84px);width:auto;opacity:.88}
 .placa .nm{font:400 clamp(28px,3vw,40px)/1 var(--serif)}
 .placa .sb{font:400 14px/1 var(--sans);letter-spacing:.32em;margin-right:-.32em}
-/* junto al horario: la marca en grande, en tampón, debajo de la foto de los expedientes */
+
 .foto.sello-grande{display:grid;place-items:center;background:var(--tampon);color:var(--manila)}
 .foto.sello-grande > svg{height:34%;max-height:220px;width:auto}
 .areas h2,.conocen h2,.llegar h2{font-size:clamp(34px,4vw,54px)}
@@ -123,12 +123,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .carpeta li{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid rgb(29 32 41/.18);font:400 clamp(20px,1.8vw,24px)/1.3 var(--serif)}
 .carpeta li::before{content:"";width:9px;height:9px;flex:none;border:1px solid var(--tampon);transform:rotate(45deg)}
 
-/* ya nos conocen: un listado con filetes finos, sin cajas */
+
 .conocen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,5vw,88px);align-items:start;background:var(--tinta);color:#ECE6D9;padding-block:96px}
 .directorio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid rgb(216 196 154/.35)}
 .directorio li{padding:18px 0;border-bottom:1px solid rgb(216 196 154/.35);font:400 clamp(21px,1.9vw,26px)/1.25 var(--serif);color:#ECE6D9}
 
-/* cómo llegar: el plano de la Puerta del Sol */
+
 .llegar{padding-block:104px;border-top:1px solid var(--filete)}
 .llegar-in{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(32px,4vw,72px);margin-top:36px;align-items:start}
 .llegar-datos{display:grid;gap:4px;align-content:start}
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .llegar-datos .ico{color:var(--tampon);margin-top:2px}
 .llegar-datos b{font-weight:600}
 .llegar-datos .m{display:block;color:var(--grafito);font-size:17px}
-/* el plano lleva su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12): carpeta manila en relieve; el plano sigue siendo nuestro */
+
 .gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 20px;border-radius:2px;background:linear-gradient(var(--manila-2),var(--manila));color:var(--tinta);font:600 18px/1.1 var(--sans);text-decoration:none;
   box-shadow:0 1px 0 rgb(255 255 255/.55) inset,0 2px 0 #B5A276,0 12px 22px -14px rgb(29 32 41/.55);transition:transform 120ms var(--entra)}
 .gmaps .gm-i{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
@@ -172,13 +172,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .onda{fill:none;stroke:var(--tampon);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
 .plano .escala path,.plano .norte path{fill:none;stroke:var(--tinta);stroke-width:1.1}
 .plano .escala text,.plano .norte text{font-size:14px;font-weight:500;fill:var(--tinta)}
-/* plano más pequeño (la Dirección, 8/12): 500 px a 1440, encuadrado en la plaza y con los rótulos subidos para que pasen de 11 px */
+
 .plano .rotulos text{font-size:17.5px}.plano .rotulos .g{font-size:21px}.plano .rotulos .m{font-size:17.5px}
 .plano .edif,.plano .portal text,.plano .km0 text{font-size:17.5px}
 .plano .escala text,.plano .norte text{font-size:17.5px}
 .orientativo{position:absolute;right:10px;bottom:8px;font-size:16px;color:#4A453B;background:#E4DAC4;padding:0 6px}
 
-/* contacto y horario */
+
 .contacto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--papel);border-top:1px solid var(--filete)}
 .contacto .texto{padding:96px var(--lado);display:grid;gap:48px;align-content:center}
 .datos{display:grid;gap:4px}
@@ -188,8 +188,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .datos .ico{color:var(--tampon)}
 .contacto .foto{min-height:100%}
 
-/* el horario (cuarta vuelta, 9/12): la semana en siete columnas, de 8:00 arriba a 19:00 abajo, como un cuadrante de oficina con papel pautado;
-   las horas abiertas, franjas de carpeta manila con las horas escritas dentro; hoy, en tampón; los días cerrados, casilla anulada */
+
 .horario-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
 .horario-cab h2{font-size:clamp(28px,2.6vw,36px);display:flex;align-items:center;gap:12px}
 .horario-cab h2 .ico{width:24px;height:24px;color:var(--tampon)}
@@ -249,7 +248,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .contacto{grid-template-columns:1fr}
   .contacto .texto{padding:64px var(--lado)}
   .contacto .foto{min-height:0;aspect-ratio:3/2;order:-1}
-  /* en el móvil el plano se encuadra en la plaza, entero y sin arrastrar (8/12: antes era más grande y se arrastraba de lado) */
+  
   .plano .solo-ancho{display:none}.plano .solo-movil{display:inline}
   .plano .rotulos text{font-size:17px}.plano .rotulos .g{font-size:20px}.plano .rotulos .m{font-size:16.5px}.plano .acceso text{font-size:16px}.plano .km0 text,.plano .escala text,.plano .norte text{font-size:16.5px}.plano .plaza-nombre{font-size:26px}.plano .edif{font-size:17px}.plano .portal text{font-size:17px}
   .orientativo{position:sticky;left:0;display:inline-block;margin:6px 0 0 6px}
@@ -400,14 +399,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const di = txt => { aviso.textContent = 'Simulación. ' + txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   $$('[data-aviso]').forEach(b => b.addEventListener('click', () => di(b.dataset.aviso)));
 
-  // la hora de Madrid, para el sello, el horario y el año
+  
   const madrid = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
       .formatToParts(new Date()).map(x => [x.type, x.value]));
     const dias = { lun: 1, mar: 2, 'mié': 3, jue: 4, vie: 5, 'sáb': 6, dom: 0 };
     return { ano: +p.year, mes: +p.month, dia: +p.day, sem: dias[p.weekday.replace('.', '')] ?? new Date().getDay(), h: +p.hour + +p.minute / 60 }; };
   const M = madrid();
 
-  // ---------- tráfico o transporte, y el trámite ----------
+  
   const sello = $('.sello'), adj = $('.adjuntar'), reg = $('.registrar'), lista = $('.adjuntos');
   let vivas = [];
   const reinicia = () => { vivas.forEach(a => a.cancel()); vivas = []; sello.style.opacity = 0; reg.disabled = true; lista.textContent = ''; };
@@ -420,7 +419,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   })));
   adj.addEventListener('click', () => { di('En su web, este botón abre WhatsApp o un correo a la gestoría con el trámite ya escrito, para adjuntar los documentos.'); lista.textContent = '2 documentos, listos para entregar.'; reg.disabled = false; });
 
-  // ---------- el fechador: la fecha de hoy y una rueda con el año, de década en década desde 1936 ----------
+  
   const meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'], ano = M.ano;
   $('.fecha-dia', sello).textContent = M.dia + ' ' + meses[M.mes - 1];
   const anos = []; for (let a = 1936; a < ano; a += 10) anos.push(a); anos.push(ano);
@@ -431,7 +430,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const sombra = $('.sombra-sello');
   const A = (el, kf, op) => { const a = el.animate(kf, { fill: 'both', easing: curva, ...op }); vivas.push(a); return a; };
   const arriba = 'translateY(-30px) rotate(-7deg) scale(1.22)';
-  // cae: el sello baja del aire y deja la tinta; con gira, la rueda del año da su vuelta antes
+  
   const sella = (gira = 0, espera = 0) => {
     vivas.forEach(a => a.cancel()); vivas = []; sello.style.opacity = '';
     if (quieto) return;
@@ -446,8 +445,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     di('En su web, la documentación llegaría a la gestoría por WhatsApp o por correo, con el trámite ya dicho, y le contestarían con el plazo y el presupuesto.'); });
   lista.textContent = '2 documentos, entregados.'; reg.disabled = false;
 
-  // ---------- la entrada (cuarta vuelta, 9/12: sin la banda del timbre) ----------
-  // 0 ms el lugar y el título (el año se cuenta con contar-cifras.js); 350 ms el expediente; 1.200 ms cae el sello.
+  
+  
   const entrada = () => {
     if (quieto) return;
     const E = (el, kf, op) => el && el.animate(kf, { fill: 'both', easing: curva, ...op });
@@ -458,13 +457,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   };
   entrada();
 
-  // ---------- las cuatro asesorías ----------
+  
   const lens = $$('.lengetas [role="tab"]');
   const abre = b => { lens.forEach(o => { const si = o === b; o.setAttribute('aria-selected', String(si)); o.tabIndex = si ? 0 : -1; $('#' + o.getAttribute('aria-controls')).hidden = !si; }); };
   lens.forEach((b, i) => { b.addEventListener('click', () => abre(b));
     b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); const n = lens[(i + k + lens.length) % lens.length]; abre(n); n.focus(); }); });
 
-  // ---------- cómo llegar (9/12): sin caminos; la primera vez que se ve el plano, se tiende la cota del acceso al portal y el portal hace una onda ----------
+  
   const plano = $('.plano'), marco = $('.marco-plano');
   if ('IntersectionObserver' in window && !quieto) {
     const linea = $('.cota .linea', plano);
@@ -473,7 +472,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       linea.animate([{ clipPath: 'inset(0 100% 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 800, easing: curva, fill: 'both' });
       $('.onda', plano).animate([{ opacity: .9, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(1.7)' }], { duration: 800, delay: 800, fill: 'both', easing: curva });
     }, { threshold: .4 }); io.observe(marco); }
-  // el encuadre: la plaza entera en el ordenador y, en el móvil, de cerca, para que los nombres se lean (8/12, plano más pequeño)
+  
   const encuadra = () => {
     const v = (innerWidth <= 860 ? plano.dataset.movil : plano.dataset.ancho).split(' ').map(Number);
     plano.setAttribute('viewBox', v.join(' '));
@@ -482,8 +481,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   };
   encuadra(); addEventListener('resize', encuadra);
 
-  // ---------- el horario: la semana (cuarta vuelta, 9/12) ----------
-  // hoy, marcado en las dos semanas; la raya de ahora, solo en la de la temporada que toca; Invierno y Verano se eligen
+  
+  
   const H = { invierno: { 1: [[8.5, 13.5], [15.5, 18.5]], 2: [[8.5, 13.5], [15.5, 18.5]], 3: [[8.5, 13.5], [15.5, 18.5]], 4: [[8.5, 13.5], [15.5, 18.5]], 5: [[8, 15]] },
               verano: { 1: [[8, 15]], 2: [[8, 15]], 3: [[8, 15]], 4: [[8, 15]], 5: [[8, 15]] } };
   const enVerano = (M.mes === 7 && M.dia >= 21) || M.mes === 8 || M.mes === 9, toca = enVerano ? 'verano' : 'invierno';
@@ -499,7 +498,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     $$('.temporada button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tem)));
     semanas.forEach(s => { s.hidden = s.dataset.t !== tem; if (!s.hidden && anima) estampa(s); });
   };
-  // ahora mismo, en hora de Madrid (con la temporada de hoy, no con la elegida)
+  
   const nombres = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
   const hoy = H[toca], tramos = hoy[M.sem] || [], abierto = tramos.find(([a, b]) => M.h >= a && M.h < b);
   let txt;
@@ -510,7 +509,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   $('.ahora').classList.toggle('abierto', !!abierto); $('.ahora span').innerHTML = txt;
   $$('.temporada button').forEach(b => b.addEventListener('click', () => { tem = b.dataset.t; muestra(true); }));
   muestra(false);
-  // la primera vez que se ve la semana, las franjas se ponen día a día, como quien rellena el cuadrante
+  
   if ('IntersectionObserver' in window && !quieto) { const io2 = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io2.disconnect();
       estampa($(`.semana[data-t="${tem}"]`)); }, { threshold: .3 }); io2.observe($('.horario')); }
 })();

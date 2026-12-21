@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ic.lleno{fill:currentColor;stroke:none}
 .cuadro{display:inline-block;width:10px;height:10px;background:var(--mand);flex:none}
 
-/* rótulo y cabecera */
+
 .rotulo{margin:0;padding:8px var(--lado);background:var(--gris);color:var(--tinta);font-size:16px;line-height:1.3;text-wrap:balance}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .boton-fino:hover{opacity:.72}
 .tel .corto{display:none}
 
-/* lo de hoy */
+
 .hoy{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 48px;align-items:end;padding-block:clamp(28px,5vw,64px) clamp(24px,3vw,36px)}
 .hoy h1{font-size:clamp(50px,5.3vw,80px);line-height:.94;letter-spacing:-.025em}
 .hoy .sub{margin-top:16px;font-size:clamp(18px,1.5vw,21px);color:var(--suave)}
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ahora .dir{color:var(--suave);font-size:17px}
 .ahora .acc{display:flex;gap:8px 20px;flex-wrap:wrap}
 
-/* la agenda: la pieza principal */
+
 .agenda{background:var(--gris);border-radius:6px;padding:clamp(16px,2.2vw,32px)}
 .ag-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
 .ag-cab h2{font-size:clamp(28px,2.6vw,38px)}
@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vivo .cita.cae{animation:cae .55s var(--sale) both}
 @keyframes cae{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 
-/* 14/12: la tira de fotos de la portada, de alturas iguales y anchos distintos */
+
 .tira{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-bottom:clamp(20px,2.4vw,32px)}
 .tira li{height:clamp(170px,17vw,250px);overflow:hidden;border-radius:4px;background:var(--gris2)}
 .tira img{width:100%;height:100%;object-fit:cover}
@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pliega li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .pliega b{color:var(--tinta)}
 
-/* el método */
+
 .bloque{padding-block:clamp(64px,8vw,128px)}
 .bloque h2{font-size:clamp(38px,4.6vw,68px)}
 .fases{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);position:relative}
@@ -150,7 +150,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .datos-metodo{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px 48px;font-size:18px}
 .datos-metodo li{display:flex;gap:12px;align-items:center}
 
-/* las dietas: los nombres de su menú, en grande y sin adornos */
+
 .dietas{background:var(--gris)}
 .dietas h2{font-size:clamp(38px,4.6vw,68px)}
 .lista-dietas{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(20px,3vw,48px)}
@@ -166,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fotos.sola .comida img{aspect-ratio:12/5}
 .fotos.sola .paciente{display:none}
 
-/* cómo llegar: el plano a lo ancho y la ficha encima */
+
 .llegar{position:relative;padding-top:clamp(56px,7vw,104px)}
 .llegar .mapa{position:relative;border-radius:6px;overflow:hidden;background:#FBFAF8}
 .plano-svg{width:100%;height:auto;display:block}
@@ -431,19 +431,19 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la foto de la paciente (IA, la hace la Dirección): si ha llegado, se enseña y el rótulo lo dice; si no, su hueco no sale
-  // 14/12: la tira de arriba (su comida y su consulta, mejoradas con IA; la paciente y las otras tres, creadas con IA). Si llega la foto de
-  // la revisión (Gemini, prompts/revision.txt), sustituye al escritorio en el tercer hueco.
+  
+  
+  
   const r = new Image(); r.onload = () => { const t3 = document.getElementById('foto-t3'); t3.src = r.src; t3.width = 1200; t3.height = 1500;
     t3.alt = 'Una paciente sonríe subida a la báscula de columna de la consulta mientras el médico, de espaldas, apunta su peso.'; }; r.src = 'img/revision.jpg';
 
 
-  // horario de su web: de lunes a jueves, de 10:00 a 14:00 y de 15:30 a 20:00
+  
   const DIAS = [['Lun','lunes','L'],['Mar','martes','M'],['Mié','miércoles','X'],['Jue','jueves','J'],['Vie','viernes','V'],['Sáb','sábado','S'],['Dom','domingo','D']];
   const FR = [[10,14,'mañana','Mañana'],[15.5,20,'tarde','Tarde']], fmt = h => Math.floor(h) + ':' + (h % 1 ? '30' : '00');
   const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'})), hoy = (ahora.getDay() + 6) % 7, hh = ahora.getHours() + ahora.getMinutes() / 60;
-  // la agenda enseña los próximos siete días, de hoy en adelante: la fecha de cada columna es la de su primera cita
+  
   const cero = new Date(ahora); cero.setHours(0, 0, 0, 0);
   const DS = Array.from({length: 7}, (_, i) => { const d = new Date(cero); d.setDate(cero.getDate() + i); const w = (d.getDay() + 6) % 7; return {d, w, abre: w < 4}; });
   const fin = DS[6].d;
@@ -467,7 +467,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   });
   rej.innerHTML = html;
 
-  // lo de hoy, como en la ficha de una tienda: abierto o cerrado, y hasta cuándo
+  
   const est = document.getElementById('estado'), ab = hoy < 4 && FR.find(([a, b]) => hh >= a && hh < b);
   let txt; const nom = DIAS[hoy][1];
   if (ab) { txt = 'Hoy, ' + nom + ': abierto. Cierra a las ' + fmt(ab[1]) + '.'; est.classList.add('abierto'); }
@@ -475,7 +475,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     else { let n = 1; while ((hoy + n) % 7 > 3) n++; const j = (hoy + n) % 7; txt = 'Hoy, ' + nom + ': cerrado. Abre ' + (n === 1 ? 'mañana' : 'el ' + DIAS[j][1]) + ' a las 10:00.'; } }
   est.querySelector('span').textContent = txt;
 
-  // el momento: se toca una franja y quedan apuntadas las cuatro primeras semanas, como reserva la consulta en la primera visita
+  
   let modo = 'consulta', elegido = null;
   const citas = document.getElementById('citas');
   const pinta = (i, k2, mover, espera) => {
@@ -494,7 +494,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     document.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(elegido[0], elegido[1], false); });
   document.getElementById('pedir').addEventListener('click', () => {
     const [i, k2] = elegido; avisa('En su web, esto abriría la reserva de la primera consulta ' + (modo === 'online' ? 'por videollamada' : 'en Castellana') + ', el ' + DIAS[DS[i].w][1] + ' ' + DS[i].d.getDate() + ' por la ' + FR[k2][2] + '. La hora exacta se la confirma la consulta.'); });
-  // al llegar: la primera mañana libre ya elegida, quieta; las cuatro citas caen cuando la agenda termina de dibujarse
+  
   const libre = [...rej.querySelectorAll('.fr:not(:disabled)')].sort((x, y) => (+x.dataset.k - +y.dataset.k) * 10 + (+x.dataset.i - +y.dataset.i))[0];
   pinta(+libre.dataset.i, +libre.dataset.k, true, 700);
 })();

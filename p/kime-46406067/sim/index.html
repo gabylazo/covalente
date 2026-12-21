@@ -28,13 +28,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .j{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .envuelve{padding-inline:var(--lado)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-/* iconos oficiales, en línea y en el color del texto */
+
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.lleno{fill:currentColor;stroke:none}
 
 .rotulo{margin:0;padding:8px var(--lado);background:var(--keikogi);color:var(--sumi);font-size:16px;line-height:1.3;text-wrap:balance}
 
-/* cabecera con la marca */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--filete)}
 .marca{display:inline-flex;align-items:center;min-height:44px}
 .marca svg{height:34px;width:auto;display:block}
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .icono-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;font-size:17px;font-weight:600;color:var(--keikogi)}
 .icono-b:hover{color:var(--tatami)}
 
-/* portada: el golpe */
+
 .portada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,4vw,72px);min-height:calc(900px - 84px - 36px);padding-block:40px;align-items:center}
 .golpe{width:clamp(96px,10vw,150px);height:auto;display:block;overflow:visible}
 .golpe .palo,.golpe .angulo{fill:var(--keikogi)}
@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mosaico figcaption,.foto-act figcaption{position:absolute;left:12px;bottom:12px;font-size:16px;font-weight:600;color:var(--keikogi);background:rgb(20 20 20/.78);padding:3px 10px}
 .mosaico .hueco:not(:has(img)) figcaption{background:none;color:var(--sumi);left:16px;bottom:14px;font:800 26px/1 var(--f);font-stretch:80%}
 
-/* entrada orquestada (solo con movimiento): el ángulo llega al palo, se enciende el punto y sale la onda; después, el titular y las fotos */
+
 html.vivo .golpe .palo{animation:aparece 260ms var(--entra) 80ms both}
 html.vivo .golpe .angulo{animation:llega 460ms var(--golpe) 260ms both}
 html.vivo .golpe .punto{animation:enciende 380ms var(--entra) 700ms both}
@@ -92,7 +92,7 @@ html.vivo .mosaico figure:nth-child(3){animation-delay:1000ms}
 @keyframes sube{from{clip-path:inset(0 0 100% 0);transform:translateY(24px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
 @keyframes corte{from{clip-path:polygon(0 0,0 0,-45% 100%,-45% 100%)}to{clip-path:polygon(0 0,145% 0,100% 100%,-45% 100%)}}
 
-/* actividades: cada una con su foto, para quién es y cuántas clases tiene */
+
 .sec{padding-block:96px;border-top:1px solid var(--filete)}
 .sec h2{font-size:clamp(40px,4.4vw,64px)}
 .act{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(40px,5vw,88px);margin-top:40px;align-items:start}
@@ -126,7 +126,7 @@ html.vivo .mosaico figure:nth-child(3){animation-delay:1000ms}
 .num span{font-size:17px}
 .ficha .acciones{margin-top:0}
 
-/* el horario: la semana en columnas, con las horas de apertura como franjas y las clases encima */
+
 .hor-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .estado{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}
 .estado i{width:14px;height:14px;border:2px solid var(--gris)}
@@ -137,8 +137,7 @@ html.vivo .mosaico figure:nth-child(3){animation-delay:1000ms}
 .filtros button i{width:12px;height:12px;background:var(--c,var(--keikogi))}
 .filtros button[aria-pressed="true"]{color:var(--keikogi);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--tatami)}
 .tablon{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,3fr);gap:32px;margin-top:26px;align-items:start}
-/* el tablón del dojo (cuarta pasada, 8/12): como el nafudakake de los dojos, una tabla de madera con una placa colgada por clase,
-   en su fila de mañana o de tarde; al filtrar, las placas que no son se dan la vuelta, como se hace en el dojo para marcar quién está */
+
 .tabla{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 12px;padding:18px 20px 24px;background:#2A2622;
   background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.018) 0 2px,transparent 2px 9px),linear-gradient(#302B26,#25211D);
   border-top:8px solid #3D372F;box-shadow:inset 0 1px 0 rgb(255 255 255/.05),0 24px 40px -28px #000}
@@ -174,7 +173,7 @@ html.vivo .bl:not(.colgada){opacity:0;transform:translateY(-14px) rotate(-7deg)}
 .prueba .que{font-size:16px;color:var(--gris)}
 .prueba .cual{font:700 20px/1.25 var(--f);font-stretch:90%}
 
-/* cómo se empieza */
+
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--keikogi)}
 .pasos li{padding:26px 28px 6px 0;display:grid;gap:14px;align-content:start}
 .pasos li+li{padding-left:28px;border-left:1px solid var(--filete)}
@@ -182,7 +181,7 @@ html.vivo .bl:not(.colgada){opacity:0;transform:translateY(-14px) rotate(-7deg)}
 .pasos b{font:800 26px/1.1 var(--f);font-stretch:82%}
 .pasos .n{font:850 18px/1 var(--f);color:var(--gris);font-variant-numeric:tabular-nums}
 
-/* cómo llegar: el plano */
+
 .llegar-banda{background:var(--keikogi);color:var(--sumi)}
 .llegar{padding-block:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px clamp(40px,5vw,88px);align-items:start}
 .llegar h2{font-size:clamp(40px,4.4vw,64px)}
@@ -222,12 +221,12 @@ html.vivo .bl:not(.colgada){opacity:0;transform:translateY(-14px) rotate(-7deg)}
 .plano .norte text{font-size:26px;font-weight:700;fill:var(--sumi)}
 .plano .escala line{stroke:var(--sumi);stroke-width:3}
 .plano .escala text{font-size:24px;font-weight:600;fill:var(--sumi)}
-/* plano más pequeño (la Dirección, 8/12): 500 px de ancho a 1440, con los rótulos subidos para que sigan por encima de 11 px */
+
 .plano .rotulos text{font-size:33px}.plano .rotulos .r-c1{font-size:38px}.plano .rotulos .r-c2{font-size:35px}
 .plano .nombres text{font-size:34px}.plano .t-parada{font-size:34px}.plano .t-portal{font-size:40px}
 .plano .escala text{font-size:31px}.plano .norte text{font-size:32px}
 .plano figcaption{font-size:16px;color:#55524A;margin-top:10px}
-/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12); el plano sigue siendo nuestro */
+
 .plano-col{display:grid;gap:20px}
 .gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:2px;background:linear-gradient(#FBF9F4,#E8E3D6);color:var(--sumi);font:700 17px/1.1 var(--f);font-stretch:90%;text-decoration:none;
   box-shadow:0 1px 0 #fff inset,0 2px 0 #C2B796,0 14px 24px -14px rgb(20 20 20/.5);transition:transform 120ms var(--entra)}
@@ -447,7 +446,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     el._t = setInterval(() => { n += Math.sign(hasta - n); el.textContent = n; if (n === hasta) clearInterval(el._t); }, paso);
   };
 
-  // las actividades de su web, con su color en el horario
+  
   const ACT = [
     {id:'karate', n:'Karate shotokan', q:'Kihon, kata y kumite.', c:'#C4B48A', p:[1,1,1], foto:'karate-kihon.jpg', alt:'Cuatro alumnos adultos con keikogi y cinturones de colores hacen kihon a la vez en el tatami; dos se ríen.'},
     {id:'kungfu', n:'Kung fu', q:'Patadas, proyecciones y defensa personal.', c:'#C98F6B', p:[1,0,1], foto:'kungfu.jpg', alt:'Un alumno y una alumna adultos de kung fu sonríen mientras practican una patada alta en el tatami.'},
@@ -458,7 +457,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   ];
   const COLOR = Object.fromEntries(ACT.map(a => [a.id, a.c]));
 
-  // el horario de su web (gimnasiokime.es/horarios.html), sala Dojo (D) y sala Ring (R)
+  
   const K = (h, a, q, s, f, n) => ({h, a, q, s, f, n: !!n});
   const DIAS = [
     ['Lunes','L',[K('10:00','11:30','Karate adultos','D','karate'),K('11:00','12:30','Muay thai','R','muaythai'),K('17:30','18:30','Karate infantil','D','karate',1),K('17:30','18:30','Pilates','R','gimnasia'),K('18:30','19:30','Karate juvenil','D','karate',1),K('19:30','20:30','Karate adultos','D','karate'),K('19:30','20:30','Muay thai','R','muaythai'),K('20:30','22:00','Aikido','D','aikido')]],
@@ -469,13 +468,13 @@ if (!quieto) document.documentElement.classList.add('vivo');
     ['Sábado','S',[K('10:00','11:30','Tai jitsu','D','taijitsu')]],
     ['Domingo','D',[]]
   ];
-  // abierto: la sala de fitness y las clases (minutos desde las 0:00)
+  
   const ABRE = [[[540,840],[1020,1320]],[[540,750],[1020,1320]],[[540,840],[1020,1320]],[[540,750],[1020,1320]],[[540,720],[1020,1320]],[[600,690]],[]];
   const SALA = {D: 'Sala Dojo', R: 'Ring'};
   const min = s => { const [h, m] = s.split(':'); return h * 60 + +m; };
   const H0 = 540, H1 = 1320, pc = m => ((m - H0) / (H1 - H0) * 100).toFixed(3) + '%';
 
-  // la hora de Madrid
+  
   const madrid = () => {
     try {
       const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
@@ -486,7 +485,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const ya = madrid();
   const hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
 
-  // el tablón: una placa por clase, colgada en la fila de mañana o en la de tarde de su día
+  
   const rej = document.getElementById('rejilla');
   const placa = (c, d, i) => `<button class="bl ${c.s.toLowerCase()}" type="button" aria-pressed="false" style="--c:${COLOR[c.f]}" data-f="${c.f}" data-n="${c.n}" data-dia="${i}" data-txt="${c.q}, ${d.toLowerCase()} de ${c.h} a ${c.a}, ${SALA[c.s]}" aria-label="${c.h}, ${c.q}, ${d.toLowerCase()} hasta las ${c.a}, ${SALA[c.s]}"><span class="cara"><i></i>${c.h}</span><span class="dorso"></span></button>`;
   const manana = c => min(c.h) < 840;
@@ -498,7 +497,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   rej.innerHTML = html;
   const bloques = [...rej.querySelectorAll('.bl')];
 
-  // abierto o cerrado ahora
+  
   (() => {
     const e = document.getElementById('estado'), s = e.querySelector('span');
     const tramo = ABRE[ya.dia].find(([a, b]) => ya.m >= a && ya.m < b);
@@ -510,14 +509,14 @@ if (!quieto) document.documentElement.classList.add('vivo');
     }
   })();
 
-  // los filtros, con el color de cada actividad
+  
   const fil = document.getElementById('filtros');
   fil.innerHTML = `<button type="button" data-f="todas" aria-pressed="true">Todas</button><button type="button" data-f="ninos" aria-pressed="false">Niños</button>` +
     ACT.map(a => `<button type="button" data-f="${a.id}" aria-pressed="false" style="--c:${a.c}"><i aria-hidden="true"></i>${a.s || a.n}</button>`).join('');
   const pasa = (b, f) => f === 'todas' || (f === 'ninos' ? b.dataset.n === 'true' : b.dataset.f === f);
   const cifra = document.getElementById('cifra');
   let colgado = false;
-  // el tablón que se llena: las clases se cuelgan una a una, día a día, y la cifra sube con ellas
+  
   const cuelga = f => {
     fil.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.f === f)));
     const van = bloques.filter(b => pasa(b, f));
@@ -532,7 +531,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   };
   fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) cuelga(b.dataset.f); });
 
-  // tocar una clase: la clase de prueba, en dos toques
+  
   const cual = document.getElementById('cual'), prueba = document.getElementById('prueba'); let elegida = null;
   bloques.forEach(b => b.addEventListener('click', () => {
     bloques.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
@@ -542,14 +541,14 @@ if (!quieto) document.documentElement.classList.add('vivo');
     ? `En su web, esto pediría una clase de prueba de ${elegida.charAt(0).toLowerCase() + elegida.slice(1)}, y le llegaría al dojo por WhatsApp.`
     : 'Primero toque una clase de la semana: en su web, la petición le llegaría al dojo por WhatsApp con el día y la hora.'));
 
-  // el tablón se cuelga cuando llega a la vista
+  
   const hor = document.getElementById('horario');
   if ('IntersectionObserver' in window && !quieto) {
     const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); if (!colgado) cuelga('todas'); } }, {threshold: .25});
     io.observe(hor);
   } else cuelga('todas');
 
-  // las actividades: la foto entra con un corte en diagonal y el cinturón de edades se llena
+  
   const lista = document.querySelector('.lista-act'), foto = document.getElementById('foto-act');
   lista.innerHTML = ACT.map(a => `<li><button type="button" data-a="${a.id}" aria-pressed="false" style="--c:${a.c}"><i aria-hidden="true"></i>${a.n}</button></li>`).join('');
   const cuenta = id => bloques.filter(b => b.dataset.f === id).length;
@@ -575,7 +574,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   document.getElementById('act-ver').addEventListener('click', () => cuelga(actual));
   elige('karate', true);
 
-  // el plano: el camino se traza hasta la puerta con el punto tatami delante, y la puerta late al llegar
+  
   const plano = document.getElementById('plano'), portal = plano.querySelector('.portal .onda'), punto = document.getElementById('punto');
   plano.querySelectorAll('.ruta').forEach(p => p.setAttribute('pathLength', 1));
   const ajustaPlano = () => {

@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
-// La apertura (unos cuatro segundos antes de la web) solo sale en una visita que llega de fuera: sin ancla, sin venir de otra página nuestra, sin recargar ni volver atrás
-// y sin movimiento reducido. Quien llega de un buscador va directo al contenido, y los robots también. ?intro=1 la fuerza y ?intro=0 la quita;
-// nuestras visitas (?nc=1) no la llevan. No guarda nada.
+
+
+
 (function (h) {
   h.classList.add('js');
   try {
@@ -47,7 +47,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://covalente.eu/#web","url":"https://covalente.eu/","name":"Covalente","inLanguage":"es","publisher":{"@id":"https://covalente.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://covalente.eu/#estudio","name":"Covalente","legalName":"Pablo Yusta Pliego","description":"Estudio de diseño en Madrid: marca y web a medida para negocios pequeños, con precio cerrado.","slogan":"Tenemos química para los negocios pequeños que quieren brillar.","url":"https://covalente.eu/","logo":"https://covalente.eu/img/apple-touch-icon.png","image":"https://covalente.eu/img/og.png","telephone":"+34621357503","email":"covalente.madrid@gmail.com","priceRange":"39-69 €","currenciesAccepted":"EUR","paymentAccepted":"Transferencia bancaria","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressRegion":"Madrid","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Madrid"},{"@type":"Country","name":"España"}],"knowsLanguage":"es","sameAs":["https://www.instagram.com/covalenteestudio/","https://www.tiktok.com/@covalenteestudio","https://www.pinterest.com/covalente_estudio/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de Covalente","itemListElement":[{"@type":"Offer","name":"Kit de marca","url":"https://covalente.eu/kit-de-marca/","price":"49","priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":"49","priceCurrency":"EUR","valueAddedTaxIncluded":false},"itemOffered":{"@id":"https://covalente.eu/kit-de-marca/#servicio"}},{"@type":"Offer","name":"Página web","url":"https://covalente.eu/pagina-web/","price":"39","priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":"39","priceCurrency":"EUR","valueAddedTaxIncluded":false},"itemOffered":{"@id":"https://covalente.eu/pagina-web/#servicio"}},{"@type":"Offer","name":"Kit + web","url":"https://covalente.eu/kit-y-web/","price":"69","priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":"69","priceCurrency":"EUR","valueAddedTaxIncluded":false},"itemOffered":{"@id":"https://covalente.eu/kit-y-web/#servicio"}},{"@type":"Offer","name":"Redes para tu negocio. Plan Reels","url":"https://covalente.eu/redes/","price":"100","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"100","priceCurrency":"EUR","valueAddedTaxIncluded":false,"unitCode":"MON","unitText":"al mes"},"itemOffered":{"@id":"https://covalente.eu/redes/#servicio"}},{"@type":"Offer","name":"Extras: tarjeta, carta, plantillas, ficha en Google Maps, mantenimiento y dominio","url":"https://covalente.eu/extras/","itemOffered":{"@id":"https://covalente.eu/extras/#servicio"}}]}}]}
 </script>
 <style>
-/* Dos familias, alojadas aquí mismo (sin llamadas a terceros ni cookies): Bodoni Moda para los títulos, la letra de las etiquetas de botica, y Figtree para leer. El logo va en trazos. */
+
 @font-face{font-family:"Figtree"; src:url("fuentes/Figtree.woff2") format("woff2"); font-weight:400 700; font-display:swap}
 @font-face{font-family:"Bodoni Moda"; src:url("fuentes/BodoniModa.woff2") format("woff2"); font-weight:400 900; font-display:swap}
 
@@ -57,7 +57,7 @@
   --marfil-suave:rgba(243,236,221,.74); --linea-oscura:rgba(243,236,221,.16);
   --f:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --titulo:"Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
-  /* Grano de papel y de cristal: ruido en gris, sin peticiones */
+  
   --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --ancho:1240px; --margen:max(16px, 4vw);
 }
@@ -79,7 +79,7 @@ h2{font-size:clamp(38px, 4.6vw, 66px)}
 .salto{position:absolute; left:-999px; top:8px; z-index:5; background:var(--blanco); padding:8px 14px; border-radius:6px}
 .salto:focus{left:8px}
 
-/* Botones: uno lleno por pantalla, el resto en texto */
+
 .boton{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:12px 24px; border-radius:8px;
   background:var(--negro); color:var(--blanco); font-weight:700; font-size:16px; text-decoration:none; transition:background-color .15s}
 .boton:hover{background:var(--verde)}
@@ -88,23 +88,23 @@ h2{font-size:clamp(38px, 4.6vw, 66px)}
 .boton svg{width:20px; height:20px; flex:none}
 .enlace{font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px}
 .enlace:hover{text-decoration-thickness:2px}
-/* Cuéntanos tu negocio, el botón principal de la apertura (25/11): el oro, en relieve, con su icono fino en verde */
+
 .boton.oro.relieve{background:linear-gradient(#D8B66F,#C29A50); color:var(--negro); font-weight:700;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38), 0 1px 0 #6E5426, 0 2px 3px rgba(0,0,0,.3), 0 14px 22px -14px rgba(0,0,0,.8); transition:transform .12s cubic-bezier(.2,.7,.2,1), box-shadow .12s, background .12s}
 .boton.oro.relieve:hover{background:linear-gradient(#E0C07C,#CBA459); transform:translateY(-1px)}
 .boton.oro.relieve:active{transform:translateY(2px); background:#C29A50; box-shadow:inset 0 2px 4px rgba(60,42,10,.45)}
 .boton.oro.relieve svg{color:var(--verde)}
 svg.fino{fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
-/* Escríbenos (25/11): el icono fino de WhatsApp delante, del color del texto y a la altura de la letra */
+
 .boton.escribe{gap:8px}
 .boton.escribe svg{width:1.2em; height:1.2em}
 @media (prefers-reduced-motion:reduce){ .boton.oro.relieve{transition:none} .boton.oro.relieve:hover, .boton.oro.relieve:active{transform:none} }
-/* El catálogo, junto a los precios: la flecha de descargar, fina, y su texto */
+
 .al-catalogo{display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:10px; padding:6px 14px 6px 4px; margin-left:-4px; border-radius:4px; color:var(--verde); font-weight:600; font-size:16px; text-decoration:none}
 .al-catalogo svg{width:20px; height:20px; flex:none}
 .al-catalogo:hover{background:rgba(15,59,50,.07)}
 
-/* ——— Cabecera y portada (verde) ——— */
+
 .oscuro{position:relative; isolation:isolate; color:var(--marfil);
   background:radial-gradient(55% 65% at 76% 42%, rgba(46,118,97,.55), transparent 72%), radial-gradient(40% 50% at 92% 8%, rgba(201,163,92,.12), transparent 70%),
     radial-gradient(60% 70% at 0% 100%, rgba(4,22,18,.75), transparent 70%), var(--verde)}
@@ -124,9 +124,8 @@ footer.oscuro{background:var(--verde-2)}
 
 .portada{display:grid; gap:48px; padding-block:116px 72px; align-items:center}
 .portada h1{font-size:clamp(54px, 8vw, 118px); letter-spacing:-.02em; line-height:.92}
-/* 4/12: la h1 dice también qué somos, en pequeño y en la letra de texto, encima de «Tenemos química» (como la apertura) */
-/* El titular, en dos líneas justo donde Bodoni Moda ya lo parte (por debajo de 454 px y desde 1000): así la letra de reserva ocupa lo mismo
-   mientras llega la buena y la página no salta (medido el 4/12: «Tenemos química» mide 417,5 px a 54 px) */
+
+
 @media (max-width:453.98px), (min-width:1000px){ .portada .h1-l{display:block} }
 .portada .h1-oficio{display:block; margin-bottom:16px; font:600 clamp(16px, 1.4vw, 19px)/1.3 var(--f); letter-spacing:0; color:var(--marfil-suave)}
 .portada .lema{margin-top:18px; font-size:clamp(20px, 2vw, 26px); line-height:1.3; color:var(--marfil); max-width:20ch}
@@ -137,13 +136,13 @@ footer.oscuro{background:var(--verde-2)}
 .garantias li:last-child{border:0; margin:0; padding:0}
 .garantias b{display:block; color:var(--marfil); font-size:17px}
 @media (max-width:420px){ .garantias li{padding-right:14px; margin-right:14px} .garantias b{white-space:nowrap} }
-/* 4/12: desde 380 px las tres caben en una línea con Figtree; sin corte, la letra de reserva no las parte y la página no salta al llegar la buena */
+
 @media (min-width:380px){ .garantias li{white-space:nowrap} }
 @media (min-width:1000px){
   .portada{grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); padding-block:150px 104px; gap:56px}
 }
 
-/* Escaparate: la web de un caso en un navegador y otras dos en móviles */
+
 .escaparate{margin:0}
 .escaparate .marco{position:relative; padding-bottom:9%}
 .escaparate .movil{position:absolute; bottom:0; width:24%}
@@ -160,7 +159,7 @@ footer.oscuro{background:var(--verde-2)}
 .movil{position:relative; overflow:hidden; display:block; padding:6px; border-radius:30px; background:#121212; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); text-decoration:none}
 .movil img{width:100%; aspect-ratio:390/844; object-fit:cover; object-position:top; border-radius:24px}
 
-/* La entrada del escaparate: suben las pantallas, cruza un brillo por el cristal y cada web enseña sus momentos (menos de 5 s); con el ratón encima, se inclina y sigue */
+
 .escaparate .movil.uno .pantalla > img.ver{transition-delay:.15s}
 .escaparate .movil.dos .pantalla > img.ver{transition-delay:.3s}
 @media (prefers-reduced-motion:no-preference){
@@ -181,23 +180,23 @@ footer.oscuro{background:var(--verde-2)}
 }
 
 
-/* ——— Trabajos ——— */
+
 .seccion{padding-block:88px}
 #trabajos, .preguntas{max-width:none; padding-inline:max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen))); background:radial-gradient(70% 45% at 12% 0%, rgba(255,255,255,.9), transparent 70%), linear-gradient(180deg, transparent 60%, rgba(201,163,92,.07)), var(--papel)}
 @media (min-width:1340px){ #trabajos, .preguntas{padding-inline:calc((100% - var(--ancho)) / 2 + 48px)} }
 .cabeza{display:grid; gap:14px; max-width:640px; margin-bottom:48px}
 .cabeza p{color:var(--gris); font-size:18px}
-/* Trabajos: una ficha de color por web, con el móvil entero abajo (a la misma altura en las tres) y lo justo de texto */
+
 .muestras{display:grid; gap:20px; list-style:none; margin:0; padding:0}
 .muestra{position:relative; display:flex; flex-direction:column; height:100%; border-radius:18px; padding:32px 30px 40px;
   background:radial-gradient(90% 60% at 80% 0%, rgba(255,255,255,.16), transparent 70%), var(--fondo); color:var(--tinta); text-decoration:none;
   box-shadow:0 30px 60px -36px rgba(26,26,26,.55)}
 .muestra h3{font-size:clamp(30px, 2.6vw, 40px); font-weight:500}
 .muestra .linea{margin-top:10px; font-size:17px; line-height:1.4; max-width:26ch; opacity:.86}
-/* Ver la web (25/11): la acción con su icono fino (una ventana que se abre) y su texto, sin caja; la tarjeta entera es el enlace */
+
 .muestra .abrir{align-self:flex-start; display:inline-flex; align-items:center; gap:10px; margin:20px 0 28px; font-size:16px; font-weight:700}
 .muestra .abrir svg{width:22px; height:22px; flex:none}
-/* 12/11: la dueña de cada muestra, sonriendo en su local, y el móvil con su web por delante */
+
 .muestra .escena{position:relative; display:block; margin:auto 0 0; padding-top:8px}
 .muestra .retrato{display:block; width:74%; aspect-ratio:4 / 5; height:auto; object-fit:cover; border-radius:14px; box-shadow:0 18px 36px -24px rgba(0,0,0,.6)}
 .muestra .escena .movil{position:absolute; right:0; bottom:-14px; width:44%; margin:0}
@@ -213,30 +212,29 @@ footer.oscuro{background:var(--verde-2)}
   .muestras > li{scroll-snap-align:start}
 }
 @media (min-width:900px){ .muestras{grid-template-columns:repeat(3, 1fr)} }
-/* Paneles vivos: cada web pasa sola por sus momentos al aparecer (menos de 5 s) y, con el ratón encima, sigue y se inclina */
+
 .pantalla{display:grid; grid-template-columns:minmax(0, 1fr)}
 .pantalla > img{grid-area:1 / 1}
-/* 4/12: los momentos 2 y 3 de cada panel se piden después de abrir la página (data-src); hasta entonces no se ven, y sin JavaScript queda el primero */
-.pantalla > img:not([src]){visibility:hidden; contain:size; font-size:0} /* sin src, el navegador pinta el texto alternativo y estiraría la caja */
+
+.pantalla > img:not([src]){visibility:hidden; contain:size; font-size:0} 
 .vivo .pantalla > img{opacity:0}
 .vivo .pantalla > img.antes{opacity:1; z-index:1}
 .vivo .pantalla > img.ver{opacity:1; z-index:2; transition:opacity .7s ease}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 }
 
-/* ——— Precios ——— */
+
 .precios{background:radial-gradient(60% 50% at 90% 0%, rgba(201,163,92,.1), transparent 70%), linear-gradient(180deg, var(--blanco), #F7F5EF); border-block:1px solid var(--linea)}
 .precios .cabeza{margin-bottom:40px}
-.precios .cabeza p{text-wrap:pretty} /* balance acortaba la primera línea y, justificada, se abría (18/11) */
+.precios .cabeza p{text-wrap:pretty} 
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 
-/* Paquetes (12/11, v2; sin IVA en los precios por orden suya): el precio y, debajo, una sola barra que hace la resta. La barra entera es lo que cobran otros estudios;
-   la parte de color es lo nuestro y la rayada en rojo, la diferencia. Al verse, la barra llena se encoge hasta nuestro precio */
+
 .paquetes{display:grid; gap:16px}
 .paquete{--nuestro:#1E6B50; --dif:var(--rojo); --suave:var(--gris); --raya:rgba(200,16,46,.22);
   display:flex; flex-direction:column; border:1px solid var(--linea); border-radius:14px; padding:26px 26px 22px; background:var(--blanco); box-shadow:0 1px 0 rgba(26,26,26,.03), 0 24px 48px -32px rgba(15,59,50,.35); transition:border-color .2s, box-shadow .2s}
 .p-cab{display:flex; align-items:center; justify-content:space-between; gap:12px}
-/* 4/12: cada paquete lleva a su página, con el icono fino de abrir y su texto (como Ver la web en Trabajos) */
+
 .p-ver{display:inline-flex; align-items:center; gap:7px; min-height:44px; margin:-10px -8px -10px 0; padding:0 8px; border-radius:4px; color:var(--verde); font-size:15px; font-weight:600; text-decoration:none; white-space:nowrap}
 .p-ver svg{width:19px; height:19px; flex:none}
 .p-ver:hover{background:rgba(15,59,50,.07)}
@@ -245,7 +243,7 @@ footer.oscuro{background:var(--verde-2)}
 .destacado .p-ver:hover{background:rgba(243,236,221,.08)}
 .destacado .p-ver:focus-visible{outline-color:var(--oro)}
 .paquete h3{font-size:24px; letter-spacing:-.01em}
-/* 25/11: fuera la etiqueta roja del porcentaje (era un rojo saturado). La comparación va en su caja, debajo de la barra */
+
 .precio{display:flex; align-items:baseline; gap:8px; margin-top:18px}
 .precio b{font:600 64px/.9 var(--titulo); letter-spacing:-.02em; color:var(--nuestro); font-variant-numeric:lining-nums}
 .precio span{font-size:16px; font-weight:600; color:var(--suave)}
@@ -260,8 +258,7 @@ footer.oscuro{background:var(--verde-2)}
 .destacado .compara .dif{color:var(--oro)}
 .paquete.espera .barra i{width:100%; transition:none}
 .paquete.espera .compara s::after{scale:0 1; transition:none}
-/* 13/11 (ella: «deja lo esencial, y que lo que incluye lo despliegue cada usuario»): a la vista, una línea con lo esencial;
-   la lista de lo que incluye va plegada al pie de la tarjeta y la abre quien quiera */
+
 .esencia{margin-top:12px; font-size:15.5px; line-height:1.4; color:var(--suave)}
 .p-incluye{margin:18px -26px -22px; border-top:1px solid var(--linea); border-radius:0 0 13px 13px; overflow:hidden}
 .p-incluye summary{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:54px; padding:0 26px; list-style:none; cursor:pointer; font-size:15px; font-weight:700; color:var(--verde)}
@@ -280,7 +277,7 @@ footer.oscuro{background:var(--verde-2)}
 .paquete ul{margin:6px 26px 24px; display:grid; align-content:start; gap:13px}
 .paquete li{display:grid; grid-template-columns:18px 1fr; gap:10px; font-size:15.5px; line-height:1.4}
 .paquete li svg{width:18px; height:18px; margin-top:1px; color:var(--verde)}
-/* 12/11: cada cosa que incluye, con su nombre y para qué sirve */
+
 .paquete li b{display:block; font-weight:600}
 .paquete li small{display:block; margin-top:2px; font-size:14px; line-height:1.4; color:var(--gris)}
 .paquete.destacado li small{color:#D9D2C2}
@@ -296,8 +293,7 @@ footer.oscuro{background:var(--verde-2)}
 @media (min-width:900px){ .paquetes{grid-template-columns:repeat(3, 1fr)} .paquetes:has(.p-incluye[open]){align-items:start} .esencia{min-height:2.8em} }
 @media (max-width:380px){ .precio b{font-size:56px} }
 
-/* 16/12 (Operaciones, con la revisión de Diseño): Redes para tu negocio, lo que se paga cada mes. Sin caja (regla del 25/11), con un
-   filete arriba, y a su izquierda un móvil pequeño con un reel en marcha. Fuera del presupuesto de Elegir y sin «Otros estudios» */
+
 .mensual{--nuestro:#1E6B50; --suave:var(--gris); display:grid; grid-template-columns:96px minmax(0, 1fr); gap:18px 24px; align-items:center; margin-top:32px; padding-top:30px; border-top:1px solid var(--linea)}
 .mensual .m-movil{grid-row:span 2; position:relative; margin:0; align-self:start}
 .m-tel{display:block; padding:4px; border-radius:18px; background:#121212; box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
@@ -320,11 +316,10 @@ footer.oscuro{background:var(--verde-2)}
 @media (prefers-reduced-motion:reduce){ .mensual .boton{transition:none} .mensual .boton:hover, .mensual .boton:active{transform:none} }
 @media (min-width:900px){ .mensual{grid-template-columns:120px minmax(0, 2fr) minmax(0, 1fr); column-gap:40px} .mensual .m-movil{grid-row:auto} }
 
-/* Elegir: con JavaScript, cada paquete se elige (uno a la vez) y va al presupuesto; sin él, cada uno abre WhatsApp directamente */
+
 .elegir{display:none}
 .js .paquete .directo{display:none}
-/* 25/11: en relieve, como «Cuéntanos tu negocio» (verde en los dos claros, oro en el Kit + web), sin borde.
-   Elegido: hundido, con la marca fina, y el paquete con su anillo */
+
 .js .elegir{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:50px; padding:12px 24px; border-radius:8px; border:0; font:700 16px/1 var(--f); cursor:pointer;
   background:linear-gradient(#22604F,#174A3D); color:var(--marfil);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 0 #051914, 0 2px 3px rgba(15,59,50,.3), 0 12px 20px -14px rgba(15,59,50,.7);
@@ -343,13 +338,13 @@ footer.oscuro{background:var(--verde-2)}
 .paquete:has(.elegir[aria-pressed="true"]){border-color:var(--verde); box-shadow:0 0 0 2px var(--verde), 0 24px 48px -32px rgba(15,59,50,.45)}
 .paquete.destacado:has(.elegir[aria-pressed="true"]){box-shadow:0 0 0 2px var(--oro), 0 30px 60px -30px rgba(11,47,40,.7)}
 
-/* Súmale (12/11, v2): lista compacta, una fila por pieza con su miniatura; a su lado, en el escritorio, el presupuesto */
+
 .sumale{margin-top:56px; display:grid; gap:24px}
 .extras h3{font-size:28px}
 .extras > p{margin-top:6px; color:var(--gris); font-size:15.5px}
 .extras .al-catalogo{margin-top:14px}
 .x-lista{margin-top:18px; display:grid; gap:6px}
-/* Cada extra, una fila sin recuadro (25/11: ningún rectángulo con borde que encierre un botón). Añadir, icono fino con su texto */
+
 .x-item{margin-inline:-8px; border-radius:4px; transition:background-color .15s}
 .x-item:hover{background:rgba(15,59,50,.05)}
 .x-pieza{display:grid; grid-template-columns:88px minmax(0, 1fr) auto auto; grid-template-areas:"f t p a"; align-items:center; gap:14px; width:100%; padding:8px 8px 2px; border:0; border-radius:4px 4px 0 0; background:none; font:inherit; color:var(--negro); text-align:left; cursor:pointer}
@@ -363,7 +358,7 @@ footer.oscuro{background:var(--verde-2)}
 .x-marca svg{flex:none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
 .x-marca .x-dice{display:grid}
 .x-marca .x-dice > span{grid-area:1/1}
-.x-marca .x-si{visibility:hidden; font-weight:600} /* Añadido, siempre en su peso: así Añadir y Añadido ocupan lo mismo y la fila no salta */
+.x-marca .x-si{visibility:hidden; font-weight:600} 
 .x-marca .hecho{display:none}
 .x-pieza:hover .x-marca{color:var(--negro)}
 .x-pieza[aria-pressed="true"] .x-marca{color:var(--verde)}
@@ -380,7 +375,7 @@ footer.oscuro{background:var(--verde-2)}
 @media (max-width:480px){ .x-pieza{grid-template-columns:64px minmax(0, 1fr) auto; grid-template-areas:"f t p" "f t a"; gap:6px 10px} .x-pieza img{width:64px; height:48px} .x-texto small{font-size:12.5px} .x-precio{align-self:end; justify-self:end} .x-marca{align-self:start; justify-self:end} .x-info summary{margin-left:75px} .x-info p{margin:0 12px 12px 12px} }
 @media (prefers-reduced-motion:reduce){ .x-item{transition:none} }
 
-/* Tu presupuesto: en el móvil, una barra que se queda pegada abajo en cuanto eliges algo; en el escritorio, un panel al lado de la lista */
+
 .presupuesto{display:none}
 .js .presupuesto{position:relative; bottom:12px; z-index:3; display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:10px 20px; padding:14px 14px 14px 20px; border-radius:14px; background:var(--verde); color:var(--marfil); box-shadow:0 18px 40px -16px rgba(11,47,40,.6)}
 .js .presupuesto.activo{position:sticky}
@@ -404,11 +399,9 @@ footer.oscuro{background:var(--verde-2)}
   .p-pedir{width:100%}
 }
 .iva{margin-top:20px; font-size:14px; color:var(--gris); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
-/* Navidad en Covalente (1-24/12): una sola línea, sin cifras ni descuento; los precios son los nuestros.
-   Se oculta sola el 25/12 a las 00:00, hora de Madrid (BF en el código). Sin JavaScript, o si no se puede leer la fecha, no sale. El 25/12 se quita del HTML (servicios.md) */
+
 .bf[hidden]{display:none !important}
-/* 2/12, noche (encargo: «la franja que dice Navidad arriba, que se vea con colores navideños, fácil de identificar, con elementos navideños, brillos»):
-   rojo de Navidad con el oro de la casa, dos copos finos a los lados del nombre y destellos de oro y nieve que titilan (quietos con movimiento reducido) */
+
 .bf-banda{position:relative;overflow:hidden;isolation:isolate;margin:0;padding:12px 16px;background:linear-gradient(90deg,#6E0F17 0%,#9C1C25 50%,#6E0F17 100%);color:#FBF5EA;font-size:16px;line-height:1.45;text-align:center;border-bottom:1px solid #D9B672;box-shadow:inset 0 -2px 0 rgba(15,59,50,.9)}
 .bf-banda b{color:#F2D78F;font-weight:600}
 .bf-banda .bf-copo{display:inline-block;width:19px;height:19px;vertical-align:-4px;margin:0 .5em;color:#F2D78F}
@@ -429,8 +422,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 .bf-linea b{color:var(--verde)}
 @media (prefers-reduced-motion:reduce){ .x-marca, .paquete, .barra i, .p-incluye summary svg{transition:none} .p-incluye[open] ul{animation:none} .presupuesto.cambia .p-total b{animation:none} }
 
-/* ——— Cómo trabajamos: la molécula del logo es el camino. Cada átomo, un paso; la flecha sube hasta «brilla».
-   Al verse la sección, el polvo de oro la llena y se junta en la molécula; el puntero lo aparta. ——— */
+
 .con-polvo{overflow:hidden}
 .con-polvo .polvo{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
 .con-polvo .caja{position:relative; z-index:2}
@@ -460,7 +452,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
   .esperando:not(.en-marcha) .paso.arriba{translate:-12px calc(-100% - 14px)}
 }
 
-/* ——— Preguntas ——— */
+
 .preguntas .lista{max-width:820px; border-top:1px solid var(--linea)}
 .preguntas details{border-bottom:1px solid var(--linea)}
 .preguntas summary{display:flex; justify-content:space-between; gap:20px; align-items:center; padding:20px 2px; cursor:pointer; font-weight:700; font-size:18px; list-style:none}
@@ -469,11 +461,11 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 .preguntas details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .preguntas details p{padding:0 2px 22px; color:var(--gris); max-width:62ch}
 
-/* ——— Contacto y pie ——— */
+
 .contacto{padding-block:96px 72px; display:grid; gap:28px}
 .contacto h2{font-size:clamp(52px, 7.6vw, 110px); letter-spacing:-.02em}
 .contacto p{color:var(--marfil-suave); font-size:19px; max-width:34ch}
-/* Texto justificado (18/11): los párrafos de más de una línea. No los titulares, las cifras, las etiquetas ni los pasos */
+
 .cabeza p, .linea, .esencia, .p-incluye small, .preguntas details p, .contacto p, .pie p{text-align:justify; hyphens:auto; -webkit-hyphens:auto}
 .contacto .acciones{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center}
 .pie{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; padding-block:28px 40px; border-top:1px solid var(--linea-oscura); font-size:14px; color:var(--marfil-suave)}
@@ -487,10 +479,9 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 .pie nav a:hover{border-color:var(--oro); color:var(--oro)}
 .pie nav svg{width:20px; height:20px}
 
-/* ——— La apertura: unos cuatro segundos antes de la web. El polvo de oro forma dos átomos, «tu negocio» y «nuestro diseño», que se unen;
-   debajo sale el logo con «Estudio de diseño en Madrid» y la web se abre desde el enlace. Cuándo sale lo decide el script del <head>; se salta con el botón, con un toque o con Escape. ——— */
+
 #apertura{display:none}
-.con-apertura{overflow:hidden; scrollbar-gutter:stable; background:var(--verde)} /* el hueco de la barra de scroll, del color de la apertura */
+.con-apertura{overflow:hidden; scrollbar-gutter:stable; background:var(--verde)} 
 .con-apertura #apertura{display:block; position:fixed; inset:0; z-index:100; overflow:hidden; color:var(--marfil); cursor:pointer; touch-action:none;
   background:radial-gradient(60% 55% at 50% 38%, rgba(46,118,97,.55), transparent 72%), radial-gradient(60% 70% at 0% 100%, rgba(4,22,18,.75), transparent 70%), var(--verde)}
 #apertura::before{content:""; position:absolute; inset:0; background:var(--grano); opacity:.2; mix-blend-mode:overlay; pointer-events:none}
@@ -511,7 +502,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 #apertura.abriendo{pointer-events:none;
   -webkit-mask-image:radial-gradient(circle at var(--ap-x) var(--ap-y), transparent calc(var(--ap-r, 0px) - 48px), #000 var(--ap-r, 0px));
   mask-image:radial-gradient(circle at var(--ap-x) var(--ap-y), transparent calc(var(--ap-r, 0px) - 48px), #000 var(--ap-r, 0px))}
-/* Debajo de la apertura la portada está quieta y entera; su entrada empieza cuando la apertura se abre */
+
 .ap-espera .escaparate .marco > *, .ap-espera .escaparate .navegador::after, .ap-espera .escaparate .movil::after{animation:none}
 </style>
 <meta name="p:domain_verify" content="1d49ada69d3427aec2253d094f92c344">
@@ -545,14 +536,14 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
   </div>
 </div>
 <script>
-// La apertura. Todo se pinta en función del tiempo (el polvo, los átomos y los textos), así que saltarla es adelantar el reloj.
-// Si algo falla, o a los 9 s pase lo que pase, se quita y queda la web.
+
+
 (() => {
   const raiz = document.documentElement, ap = document.getElementById('apertura');
   if (!raiz.classList.contains('con-apertura')) { ap.remove(); return; }
   let hecho = false, abierto = false, t0 = 0;
   const resto = () => document.querySelectorAll('body > :not(#apertura):not(script)');
-  const soltar = () => { // la web de debajo empieza: su entrada y los paneles vivos
+  const soltar = () => { 
     if (abierto) return; abierto = true;
     raiz.classList.remove('ap-espera'); for (const e of resto()) e.inert = false;
     document.dispatchEvent(new Event('aperturafin'));
@@ -563,7 +554,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
     const [gl, gr, el, er, des, lente, rl, rr, mas, texto] = ['gl', 'gr', 'el', 'er', 'des', 'lente', 'rl', 'rr', 'mas', 'texto'].map(k => q('.ap-' + k));
     const rec = q('#ap-rec circle'), colas = ap.querySelectorAll('.ap-cola'), [logo, oficio] = texto.children;
     const c = x => x < 0 ? 0 : x > 1 ? 1 : x, eio = x => x * x * (3 - 2 * x), eo = x => 1 - (1 - x) ** 3;
-    // El guion, en segundos: el enlace, cuándo empieza a abrirse y cuándo acaba
+    
     const TB = 1.6, TO = 3.7, FIN = 4.3, SEP = 1.95, JUN = .72, TONOS = ['#C9A35C', '#E3C27E', '#FFF3D6'], NIV = 4;
     const cubos = Array.from({ length: 3 * NIV }, () => []);
     let W, H, R, CX, CY, RMAX, wl, wr, G = [];
@@ -576,7 +567,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
       texto.style.top = CY + R + 34 + 'px'; wl = rl.offsetWidth; wr = rr.offsetWidth;
       for (const o of [des, lente, rec]) o.setAttribute('cy', CY);
       des.setAttribute('cx', CX); lente.setAttribute('r', R); rec.setAttribute('r', R);
-      // Granos con semilla fija: cada uno sabe dónde flota y su sitio en uno de los dos átomos (el anillo o el núcleo)
+      
       let s = 20261114;
       const azar = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
       G = Array.from({ length: Math.max(700, Math.min(1800, Math.round(W * H / 800))) }, (_, i) => {
@@ -586,7 +577,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
       });
     };
     const pintar = t => {
-      // El polvo: llena la pantalla, se junta en los dos átomos, se suelta y, al abrirse la web, sale despedido desde el enlace
+      
       const amb = 1 - .5 * eio(c((t - .8) / .8)), abre = c((t - TO) / (FIN - TO)), empuje = abre * abre * RMAX;
       for (const b of cubos) b.length = 0;
       for (const g of G) cubos[g.tono * NIV + Math.min(NIV - 1, Math.floor(g.a * (.72 + .28 * Math.sin(2.4 * t + g.f2 * 3)) * NIV))].push(g);
@@ -603,7 +594,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
         }
         ctx.fill();
       });
-      const pb = (t - TB) / .9; // las chispas del enlace
+      const pb = (t - TB) / .9; 
       if (pb > 0 && pb < 1) {
         ctx.fillStyle = '#FFF3D6'; ctx.globalAlpha = (1 - pb) * (1 - pb); ctx.beginPath();
         for (let j = 0; j < 48; j++) {
@@ -612,13 +603,13 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
         }
         ctx.fill();
       }
-      if (abre > 0) { // la web se abre desde el enlace: un hueco que crece (máscara) con un aro de oro en el borde
+      if (abre > 0) { 
         const r = RMAX * abre ** 1.6;
         ap.style.setProperty('--ap-r', r + 'px'); ap.style.opacity = 1 - eio(c((abre - .6) / .4));
         ctx.globalAlpha = .8 * (1 - abre); ctx.strokeStyle = '#E3C27E'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(CX, CY, r + 6, 0, 6.283); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      // Los dos átomos: se acercan, rebotan un poco al unirse y la zona que comparten se enciende
+      
       const fuera = 1 - eio(c((t - TO) / .3)), k = R / 100;
       svg.style.opacity = eio(c((t - .5) / .3)) * fuera;
       const bote = t > TB ? .06 * Math.exp(-5 * (t - TB)) * Math.sin(15 * (t - TB)) : 0;
@@ -628,19 +619,19 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
       lente.setAttribute('opacity', eio(c((t - TB) / .4)) * (.22 + .06 * Math.sin(3 * (t - TB))));
       const pd = (t - TB) / .7;
       des.setAttribute('r', R * (.2 + 2.1 * eo(c(pd)))); des.setAttribute('opacity', pd > 0 && pd < 1 ? .75 * (1 - pd) * (1 - pd) : 0);
-      // Los electrones: cada uno gira en su átomo y, al unirse, los dos se quedan en la zona compartida
+      
       const aL = -.6 + 2.6 * t, aR = 2.4 - 2.2 * t, u = eio(c((t - (TB - .2)) / .5)), b = 2.6 * (t - TB);
       const poner = (g, px, py, qx, qy) => g.setAttribute('transform', `translate(${px + (qx - px) * u} ${py + (qy - py) * u}) scale(${k})`);
       poner(el, XL + R * Math.cos(aL), CY + R * Math.sin(aL), CX + .056 * R * Math.cos(b), CY - R * (.275 - .04 * Math.sin(b)));
       poner(er, XR + R * Math.cos(aR), CY + R * Math.sin(aR), CX - .056 * R * Math.cos(b), CY + R * (.275 - .04 * Math.sin(b)));
       colas[0].setAttribute('transform', `rotate(${(aL - .8) * 57.2958})`); colas[1].setAttribute('transform', `rotate(${aR * 57.2958})`);
       colas[0].setAttribute('opacity', .6 * (1 - u)); colas[1].setAttribute('opacity', .6 * (1 - u));
-      // Los rótulos van bajo su átomo y, al unirse, quedan a los lados del «+»
+      
       const ro = eio(c((t - .6) / .25)) * (1 - eio(c((t - 2.05) / .2))), y = CY + R + 22 + 'px';
       rl.style.left = Math.min(XL, CX - 16 - wl / 2) + 'px'; rr.style.left = Math.max(XR, CX + 16 + wr / 2) + 'px'; mas.style.left = CX + 'px';
       rl.style.top = rr.style.top = mas.style.top = y;
       rl.style.opacity = rr.style.opacity = ro; mas.style.opacity = ro * eio(c((t - TB - .05) / .25));
-      // Debajo, el logo y qué somos
+      
       const li = eio(c((t - 2.25) / .3)), oi = eio(c((t - 2.4) / .3));
       logo.style.opacity = li * fuera; logo.style.translate = `0 ${(1 - li) * 8}px`;
       oficio.style.opacity = oi * fuera; oficio.style.translate = `0 ${(1 - oi) * 8}px`;
@@ -655,7 +646,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
     };
     const saltar = () => { const ahora = performance.now(); if (!hecho && ahora - t0 < TO * 1000) t0 = ahora - TO * 1000; };
     medir();
-    const fijo = new URLSearchParams(location.search).get('it'); // ?intro=1&it=3.2 la deja quieta en ese segundo, para revisarla
+    const fijo = new URLSearchParams(location.search).get('it'); 
     if (document.fonts) document.fonts.ready.then(() => { if (hecho) return; wl = rl.offsetWidth; wr = rr.offsetWidth; if (fijo !== null) pintar(+fijo); });
     if (fijo !== null) { if (+fijo >= TO) abrir(); pintar(+fijo); return; }
     pintar(0);
@@ -663,7 +654,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
     document.addEventListener('keydown', e => { if (e.key === 'Escape') saltar(); });
     addEventListener('resize', () => { if (!hecho) medir(); });
     document.addEventListener('DOMContentLoaded', () => { if (!abierto) for (const e of resto()) e.inert = true; });
-    // El reloj arranca cuando la pestaña se ve
+    
     const empezar = () => { t0 = performance.now(); setTimeout(fin, 9000); requestAnimationFrame(bucle); };
     if (document.hidden) document.addEventListener('visibilitychange', empezar, { once: true }); else empezar();
   } catch (e) { fin(); }
@@ -840,7 +831,7 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
       </div>
     </article>
     <script>
-    /* El reel de la franja: en marcha cuando se ve, sin sonido y en bucle; con «reducir movimiento», solo el póster; el botón lo para */
+    
     (() => {
       const v = document.querySelector('.reel-m'), b = document.querySelector('.m-pausa'); if (!v || !b) return;
       let parado = matchMedia('(prefers-reduced-motion: reduce)').matches, visto = false;
@@ -957,14 +948,14 @@ body:has(.bf-banda:not([hidden])) .portada{padding-top:calc(116px + 46px)}
 </footer>
 
 <script>
-// Los botones de WhatsApp llevan el mensaje ya escrito (sin JavaScript, cada paquete abre el suyo)
+
 const WA = 'https://wa.me/34621357503?text=';
-// Navidad en Covalente, la línea de Precios: hasta el 24/12 a las 23:59:59, hora de Madrid (UTC+1). Si algo falla, no se enseña. El 25/12, fuera del HTML
+
 const BF = (() => { try { const fin = Date.parse('2026-12-25T00:00:00+01:00'), ahora = Date.now(); return Number.isFinite(fin) && Number.isFinite(ahora) && ahora < fin; } catch (e) { return false; } })();
 if (BF) document.querySelectorAll('.bf').forEach(e => { e.hidden = false; });
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = WA + encodeURIComponent(a.dataset.wa); });
 
-// De dónde llega la visita (?o=ig, tt, pin, g, cartel, tarjeta, taller o web): se añade al mensaje de WhatsApp y pasa a los casos. No se guarda nada
+
 const ORIGEN = { ig: 'Os he visto en Instagram.', tt: 'Os he visto en TikTok.', pin: 'Os he visto en Pinterest.', g: 'Os he encontrado en Google.', cartel: 'Vengo por el cartel.', tarjeta: 'Tengo vuestra tarjeta.', taller: 'Vengo por el taller.', web: 'Vengo por vuestros consejos.' };
 const origen = new URLSearchParams(location.search).get('o');
 if (ORIGEN[origen]) {
@@ -972,19 +963,19 @@ if (ORIGEN[origen]) {
     const u = new URL(a.href);
     a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(((u.searchParams.get('text') || '') + ' ' + ORIGEN[origen]).trim());
   });
-  document.querySelectorAll('a[href^="casos/"], a[href="cuestionario/"]').forEach(a => { a.href = a.getAttribute('href') + '?o=' + origen; }); // el cuestionario la apunta en el expediente
+  document.querySelectorAll('a[href^="casos/"], a[href="cuestionario/"]').forEach(a => { a.href = a.getAttribute('href') + '?o=' + origen; }); 
 }
 
-// La reacción, en «Cómo trabajamos»: al verse, el polvo de oro llena la sección y se junta en la molécula del logo, cuyos átomos son los pasos; sube hasta «brilla» y el puntero lo aparta.
-// Se mueve como mucho 5 s seguidos (WCAG 2.2.2) y vuelve a moverse con el puntero. Va por pasos fijos de 1/60 s, interpolados al pintar,
-// y pinta los granos por lotes de color y opacidad. Sin canvas o sin JavaScript queda la molécula fija en SVG.
+
+
+
 (() => {
   const ini = document.querySelector('.con-polvo'), cv = ini.querySelector('.polvo'), mol = ini.querySelector('.molecula');
   const ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
   ini.classList.add('con-canvas');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // La molécula del logo, en su caja de 300 × 200: los enlaces (con el doble enlace y la flecha) y los átomos
+  
   const TRAMOS = [[14, 176, 64, 112], [64, 112, 106, 140], [106, 140, 156, 68], [156, 68, 198, 96], [198, 96, 282, 18], [121.6, 131.6, 153.6, 85.5], [260.2, 21, 282, 18], [282, 18, 277.4, 39.5]];
   const ATOMOS = [[14, 176], [64, 112], [106, 140], [156, 68], [198, 96]];
   const TONOS = ['#C9A35C', '#E2C27F', '#F3ECDD'], NIVELES = 5, PASO = 1000 / 60, CHISPA = 1700, VIVO = 5000;
@@ -997,8 +988,8 @@ if (ORIGEN[origen]) {
   const montar = (deCero) => {
     const dpr = Math.min(devicePixelRatio || 1, 2), r = ini.getBoundingClientRect(), m = mol.getBoundingClientRect();
     W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const ex = m.width / 300, ey = m.height / 200; esc = Math.min(ex, ey); // la caja de la molécula se estira con el escaparate
-    const ox = m.left - r.left, oy = m.top - r.top, P = (x, y) => [ox + x * ex, oy + y * ey], casas = [], denso = esc < 2 ? 1.7 : 1; // en el móvil, más granos para que se lea
+    const ex = m.width / 300, ey = m.height / 200; esc = Math.min(ex, ey); 
+    const ox = m.left - r.left, oy = m.top - r.top, P = (x, y) => [ox + x * ex, oy + y * ey], casas = [], denso = esc < 2 ? 1.7 : 1; 
     for (const [x1, y1, x2, y2] of TRAMOS) {
       const [a, b] = P(x1, y1), [c, d] = P(x2, y2), L = Math.hypot(c - a, d - b), n = Math.max(2, Math.round(L / 1.7 * denso)), nx = (b - d) / L, ny = (c - a) / L;
       for (let i = 0; i <= n; i++) { const k = i / n, j = (Math.random() - .5) * 2.6 * Math.max(1, esc / 1.6); casas.push([a + (c - a) * k + nx * j, b + (d - b) * k + ny * j, 0]); }
@@ -1008,7 +999,7 @@ if (ORIGEN[origen]) {
       for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, d = R * Math.sqrt(Math.random()); casas.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1]); }
     }
     brillo = P(291, 9);
-    const suelto = deCero && !quieto; // empieza esparcido por toda la portada
+    const suelto = deCero && !quieto; 
     granos = casas.map(([hx, hy, at]) => {
       const x = suelto ? Math.random() * W : hx, y = suelto ? Math.random() * H : hy;
       return { hx, hy, at, x, y, px: x, py: y, vx: 0, vy: 0, r: at ? .8 + Math.random() * 1.1 : .7 + Math.random(),
@@ -1041,13 +1032,13 @@ if (ORIGEN[origen]) {
   };
   const pintar = (ahora, avanzar = true) => {
     if (!quieto && avanzar) { acum += Math.min(ahora - (ultimo || ahora), 1000); ultimo = ahora; let n = 0; while (acum >= PASO && n < 90) { paso(); acum -= PASO; n++; } if (n >= 90) acum = 0; }
-    const k = quieto || !avanzar ? 1 : acum / PASO; // fracción entre el paso anterior y el actual
+    const k = quieto || !avanzar ? 1 : acum / PASO; 
     ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-    // Burbujas que suben despacio, como en un matraz
+    
     ctx.fillStyle = TONOS[0]; ctx.globalAlpha = .14; ctx.beginPath();
     for (const b of burbujas) { const x = b.px + (b.x - b.px) * k, y = b.py + (b.y - b.py) * k; ctx.moveTo(x + b.r, y); ctx.arc(x, y, b.r, 0, 6.2832); }
     ctx.fill();
-    // Granos de la molécula, por lotes de tono y opacidad
+    
     for (const c of cubos) c.length = 0;
     for (const g of granos) {
       const a = quieto ? .8 : .5 + .5 * Math.sin(ahora / 1000 * g.v + g.f), alfa = g.at ? .6 + .4 * a : .4 + .55 * a;
@@ -1059,7 +1050,7 @@ if (ORIGEN[origen]) {
       for (const g of c) { const x = g.px + (g.x - g.px) * k, y = g.py + (g.y - g.py) * k; ctx.moveTo(x + g.r, y); ctx.arc(x, y, g.r, 0, 6.2832); }
       ctx.fill();
     });
-    // La chispa: aparece cuando la molécula ya está hecha y luego late despacio
+    
     const e = Math.min(1, Math.max(0, (ts - CHISPA) / 600));
     if (e > 0) {
       const R = (10 + 5 * esc) * (1 - Math.pow(1 - e, 3)) * (quieto ? 1 : .88 + .12 * Math.sin(ahora / 700));
@@ -1075,7 +1066,7 @@ if (ORIGEN[origen]) {
   const bucle = (ahora) => { pintar(ahora); raf = enVista && pestana && ts < hasta ? requestAnimationFrame(bucle) : 0; };
   const arrancar = () => { if (quieto) pintar(performance.now()); else if (empezado && !raf) { ultimo = 0; raf = requestAnimationFrame(bucle); } };
   const despertar = () => { if (!empezado) return; hasta = ts + VIVO; if (enVista && pestana) arrancar(); };
-  // La reacción empieza en cuanto se ve casi media sección
+  
   new IntersectionObserver(([e]) => {
     enVista = e.isIntersecting;
     if (!empezado && e.intersectionRatio >= .45) { empezado = true; ini.classList.add('en-marcha'); despertar(); }
@@ -1091,8 +1082,8 @@ if (ORIGEN[origen]) {
   addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; montar(!empezado); empezado ? arrancar() : pintar(performance.now(), false); } });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { montar(true); pintar(performance.now(), false); });
 })();
-// Paneles vivos (los de «Trabajos» y el escaparate de la portada): al aparecer, cada web pasa por sus momentos una vez (menos de 5 s, WCAG 2.2.2)
-// y vuelve al primero; con el ratón encima sigue pasando y el panel se inclina hacia el puntero. Con movimiento reducido, quietos.
+
+
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, PASO = 1600;
   document.querySelectorAll('[data-estados]').forEach((v, n) => {
@@ -1108,8 +1099,8 @@ if (ORIGEN[origen]) {
     };
     v.classList.add('vivo'); ver(0);
     const tic = () => { const k = (i + 1) % total; ver(k); if (k === 0 && !encima) parar(); };
-    // 4/12: los momentos 2 y 3 (data-src) se piden después de abrir la página (evento load), para no quitarle red a la primera imagen;
-    // el panel no empieza a pasar hasta tenerlos. En las fichas de Trabajos siguen siendo lazy: se piden al acercarse
+    
+    
     let listo = false, quiere = false;
     const andar = () => { quiere = true; if (listo && !reloj) reloj = setInterval(tic, PASO); };
     const parar = () => { quiere = false; clearInterval(reloj); reloj = 0; };
@@ -1122,7 +1113,7 @@ if (ORIGEN[origen]) {
     });
     const cargar = () => Promise.all(capas.flat().map(pedir)).then(() => { listo = true; if (quiere) andar(); });
     if (document.readyState === 'complete') cargar(); else addEventListener('load', cargar, { once: true });
-    const salir = () => setTimeout(andar, +v.dataset.espera || 300 + n * 150); // con la apertura delante, espera a que se abra
+    const salir = () => setTimeout(andar, +v.dataset.espera || 300 + n * 150); 
     new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) { parar(); ver(0); }
       else if (document.documentElement.classList.contains('ap-espera')) document.addEventListener('aperturafin', salir, { once: true });
@@ -1136,7 +1127,7 @@ if (ORIGEN[origen]) {
     }
   });
 })();
-  // Precios: al verse cada paquete, se dibujan sus barras, se tacha lo de fuera y la diferencia cuenta hasta su cifra
+  
   (() => {
     const paquetes = document.querySelectorAll('.paquete'); if (!paquetes.length) return;
     const eur = x => x >= 1000 ? Math.floor(x / 1000) + '.' + String(x % 1000).padStart(3, '0') : String(x);
@@ -1144,7 +1135,7 @@ if (ORIGEN[origen]) {
     const io = new IntersectionObserver(es => {
       for (const e of es) {
         if (!e.isIntersecting) continue;
-        const p = e.target.closest('.paquete'), el = p.querySelector('.total'); io.unobserve(e.target);   // desde el 25/11 no hay cifra que contar: solo la barra y el tachado
+        const p = e.target.closest('.paquete'), el = p.querySelector('.total'); io.unobserve(e.target);   
         requestAnimationFrame(() => {
           p.classList.remove('espera');
           if (el) setTimeout(() => {
@@ -1162,7 +1153,7 @@ if (ORIGEN[origen]) {
     for (const p of paquetes) { p.classList.add('espera'); io.observe(p.querySelector('.compara')); }
   })();
 
-  // Tu presupuesto: un paquete (o ninguno) y las piezas que se sumen. Suma y escribe el mensaje de WhatsApp
+  
   (() => {
     const caja = document.getElementById('presupuesto'); if (!caja) return;
     const paquetes = [...document.querySelectorAll('.paquete')], piezas = [...document.querySelectorAll('.x-pieza')];

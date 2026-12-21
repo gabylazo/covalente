@@ -18,7 +18,7 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo del negocio: la simulación (sim/index.html, que se monta con sim/montar.py) y su Kit de marca (marca/: la M del capitoné, en Gilda Display y Work Sans, OFL). -->
+<!-- Letras: Josefin Sans (Santiago Orozco), Fira Sans (Carrois Apostrophe), Gilda Display (The Gilda Display Project Authors) y Work Sans (The Work Sans Project Authors), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
 @font-face{font-family:"Josefin Sans";src:url("sim/fuentes/JosefinSans-wght.woff2") format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url("sim/fuentes/FiraSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -185,7 +185,7 @@
 </footer>
 
 <script src="../comun/comun.js"></script>
-<script>/* cuando la Dirección deje la foto del taller (sim/img/taller.jpg, creada con IA), el rótulo y el pie lo dicen solos */
+<script>
 (() => { const i = new Image(); i.onload = () => document.querySelectorAll('.ia-taller').forEach(e => e.hidden = false); i.src = 'sim/img/taller.jpg'; })();</script>
 <script src="../comun/contar-cifras.js" defer></script>
 </body>

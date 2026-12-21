@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:var(--marfil);font-size:16px;line-height:1.3;text-wrap:balance}
 html.incrustada .rotulo{display:none}
 
-/* cabecera: la marca nueva, la fi de su pared */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;border-bottom:1px solid var(--linea)}
 .marca{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .marca svg,.marca img{height:56px;width:auto;display:block}
@@ -56,14 +56,14 @@ html.vivo .marca .fi{animation:aparece 900ms var(--entra) 150ms both}
 .sec{padding-block:clamp(72px,9vw,120px);border-top:1px solid var(--linea)}
 .sec>h2,.visita h2,.sem-cab h2{font-size:clamp(40px,4.2vw,60px);text-align:center}
 
-/* portada: el momento, a toda anchura y en el centro, con su titular encima */
+
 .portada{text-align:center;padding-block:28px 64px}
 .portada h1{font-size:clamp(46px,5vw,72px)}
 .sub{margin:10px auto 0;max-width:44ch;font-size:19px;color:var(--lila-t)}
 
-/* el eje: el hilo de la fi baja por el centro como una plomada; las zonas, a un lado y a otro; la cuenta se para donde lo nota */
+
 .eje-lista{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);width:min(700px,100%);margin:14px auto 0;padding-top:46px}
-/* 15/12 (velocidad): el alto final de la lista (sus seis zonas las pone el JavaScript), reservado para que la foto de al lado no salte */
+
 .eje-lista{min-height:334px}
 .eje-lista .fi-mini{position:absolute;left:50%;margin-left:-17px;top:0;width:34px;height:34px}
 .eje-hilo{position:absolute;left:50%;margin-left:-20px;top:0;width:40px;height:100%;overflow:visible;pointer-events:none}
@@ -91,9 +91,7 @@ html.vivo .marca .fi{animation:aparece 900ms var(--entra) 150ms both}
 .z-precio b{font:500 clamp(44px,3.8vw,56px)/.95 var(--serif);font-variant-numeric:tabular-nums}
 .z-precio span{font-size:17px;color:var(--lila-t)}
 .eje-tambien{margin:18px auto 0;font-size:16px;color:var(--lila-t);max-width:60ch}
-/* 14/12: «más fotos, se ve mucho texto». La portada lleva fotos a los dos lados del eje:
-   a la izquierda, su pared (de donde sale la fi); a la derecha, la de la zona elegida, que cambia con un fundido. En pantallas
-   medianas y en el móvil, la de la zona va encima de la ficha, como su cabecera, y la de su pared no sale. */
+
 .eje-zona{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:14px}
 .eje-zona .eje-lista{margin-top:0}
 .lado{display:none}
@@ -118,8 +116,7 @@ html.vivo .eje-ficha>*{transition:opacity 260ms var(--entra),transform 260ms var
 .cita:hover{filter:brightness(1.06)}
 .cita:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(255 255 255/.18) inset,0 0 0 var(--granate-2)}
 
-/* su primera visita: cuatro pasos horizontales. Sin movimiento, en fila; con movimiento, una caja 3D que gira paso a paso y el texto
-   que cambia con una máscara (la técnica de la referencia 3011, n.º 22) */
+
 .visita{border-top:1px solid var(--linea)}
 .visita-in{padding-block:clamp(72px,9vw,112px)}
 .barra{display:none}
@@ -133,7 +130,7 @@ html.vivo .eje-ficha>*{transition:opacity 260ms var(--entra),transform 260ms var
 .pasos h3{font-size:clamp(26px,2.2vw,32px)}
 .pasos p{font-size:18px}
 .muestra{margin-top:24px;text-align:center;font-size:16px;color:var(--lila-t)}
-/* con la caja */
+
 .visita.en-3d .visita-in{height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;padding-block:clamp(24px,4.5vh,52px) clamp(16px,3vh,32px)}
 .visita.en-3d .barra{display:flex;justify-content:space-between;position:relative;width:min(760px,100%);margin-top:clamp(14px,2.4vh,24px);padding-bottom:16px}
 .barra::before,.barra .lleno{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1.5px;background:var(--linea)}
@@ -156,7 +153,7 @@ html.vivo .eje-ficha>*{transition:opacity 260ms var(--entra),transform 260ms var
 .visita.en-3d .pasos figure{display:none}
 .visita.en-3d .muestra{margin-top:4px}
 
-/* el equipo: su frase grande, que se enciende palabra a palabra, y los tres */
+
 .lema{max-width:24ch;margin:0 auto;text-align:center;font:500 clamp(30px,3.2vw,46px)/1.14 var(--serif);text-wrap:balance}
 .lema span{transition:color 600ms var(--entra)}
 html.vivo .lema span{color:#857E8E}
@@ -169,7 +166,7 @@ html.vivo .lema span.ya{color:var(--tinta)}
 .equipo .col{font-size:16px;color:var(--lila-t)}
 .equipo .esp{font-size:18px;text-wrap:balance}
 
-/* tarifas: una lista de consulta, con sus puntos guía */
+
 .tarifas{width:min(720px,100%);margin:40px auto 0;display:grid}
 .tarifas li{display:flex;align-items:baseline;gap:12px;padding:13px 0;font-size:19px}
 .tarifas li::after{content:"";order:1;flex:1;min-width:24px;height:2px;background:radial-gradient(circle,var(--lila) 1px,transparent 1.3px) 0 0/7px 2px repeat-x;transform:translateY(-6px)}
@@ -179,7 +176,7 @@ html.vivo .lema span.ya{color:var(--tinta)}
 .tarifas .grupo::after{display:none}
 .tar-nota{margin:22px auto 0;text-align:center;font-size:17px;color:var(--lila-t)}
 
-/* la semana: elegir la franja para pedir cita */
+
 .sem-cab{display:grid;justify-items:center;gap:10px;text-align:center}
 .estado{display:flex;align-items:center;gap:12px;font-size:19px}
 .estado i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lila)}
@@ -201,7 +198,7 @@ html.vivo .lema span.ya{color:var(--tinta)}
 html.vivo .semana:not(.puesta) .franja{opacity:0;transform:translateY(10px)}
 .semana .franja{transition:opacity 420ms var(--entra),transform 420ms var(--entra),background 160ms var(--entra)}
 
-/* cómo llegar: el plano en el centro y los datos debajo, en fila */
+
 .llegar{display:grid;justify-items:center;gap:24px;margin-top:40px}
 .datos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px}
 .datos p,.datos button{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:19px;text-align:left}
@@ -450,12 +447,12 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 5200); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // las fotos: las personas (IA) las genera la Dirección; mientras no llegan, su hueco lo ocupa una foto de su web
+  
   const BASE = 'Simulación de Covalente para Fisioterapia La Gavia. Fotos de su web mejoradas con IA';
   let personas = false;
   const rotula = () => { $('#rotulo').textContent = BASE + (personas ? '; fotos y personas creadas con IA.' : '; fotos creadas con IA.'); };
-  // 15/12 (velocidad): el rótulo ya trae en el HTML su texto final (las fotos con personas están); antes se reescribía al cargar, crecía
-  // una línea en el móvil y empujaba toda la página (CLS 0,33). Solo se reescribe si alguna foto con personas falla.
+  
+  
   const espera = (img, plan) => {
     const falla = () => { img.onerror = null; plan(img); };
     const bien = () => { if (/sesion|consulta|pilates/.test(img.currentSrc || img.src)) { personas = true; rotula(); } };
@@ -467,7 +464,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   espera($('#foto-sesion'), i => { i.src = 'img/pared-vertical.jpg'; i.width = 896; i.height = 1120; i.alt = 'Los tres hilos del trazo granate de la pared de su recepción.'; });
   espera($('#foto-pilates'), pared('12% 50%', 'Los arcos dobles del trazo granate de la pared de su recepción.'));
 
-  // el eje: las zonas, de arriba abajo, con lo que hace la clínica para cada una según su web y su tarifa publicada
+  
   const Z = [
     {n:'Mandíbula', q:'ATM: la articulación de la mandíbula.', w:'Con Luz y Annabel', p:50, u:'la sesión', m:'la mandíbula (ATM)'},
     {n:'Cuello y espalda', q:'Masaje terapéutico, osteopatía y punción seca.', w:'Con Luz y el equipo', p:50, u:'la sesión', m:'el cuello y la espalda'},
@@ -493,9 +490,9 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const paso = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(de + (a - de) * e)); if (k < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
   };
-  // la foto de cada zona: se carga al elegirla (las de mandíbula y respiración, con personas, cuando lleguen; mientras, las de FLUX)
+  
   const zf = [...document.querySelectorAll('#z-foto img')];
-  // si la foto de una zona aún no está (ni la suya ni su plan), se queda la que se veía
+  
   const carga = img => img._p || (img._p = new Promise(ok => {
     if (img.getAttribute('src') && img.complete) { ok(img.naturalWidth > 0); return; }
     img.addEventListener('load', () => ok(true), {once: true});
@@ -503,7 +500,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     if (!img.getAttribute('src')) img.src = img.dataset.src;
   }));
   const verFoto = k => carga(zf[k]).then(bien => { if (bien && actual === k) zf.forEach((o, i) => o.classList.toggle('ve', i === k)); });
-  // las demás se traen en cuanto se acerca el dedo, el ratón o el teclado al eje, para que el fundido no espere
+  
   const precarga = () => zf.forEach(carga);
   ['pointerenter', 'touchstart', 'focusin'].forEach(ev => lista.addEventListener(ev, precarga, {once: true, passive: true}));
   const llena = k => {
@@ -513,7 +510,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     if (quieto) { pon(); return; }
     ficha.classList.add('cambia'); setTimeout(() => { pon(); ficha.classList.remove('cambia'); }, 170);
   };
-  // la física: la cuenta corre por el hilo con un muelle; el hilo, tenso, se tuerce donde está la cuenta y vibra al pararse
+  
   let tPrev = 0;
   const anima = now => {
     const dt = Math.min(.032, (now - (tPrev || now)) / 1000 || .016); tPrev = now;
@@ -539,8 +536,8 @@ if (!quieto) document.documentElement.classList.add('vivo');
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault(); const k = Math.max(0, Math.min(Z.length - 1, actual + (e.key === 'ArrowDown' ? 1 : -1))); elige(k); bots[k].focus();
   });
-  // arrastrar la cuenta por el hilo (el asa es la franja del hilo, sin desplazar la página): al soltar, se queda en la zona más cercana
-  // y el hilo vibra; un toque en el asa, sin arrastrar, elige la zona más cercana
+  
+  
   const asa = $('#asa');
   const cercana = yy => { let k = 0; ys.forEach((v, i) => { if (Math.abs(v - yy) < Math.abs(ys[k] - yy)) k = i; }); return k; };
   let cx = 0, movido = false, y0 = 0;
@@ -556,7 +553,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   asa.addEventListener('pointerup', suelta); asa.addEventListener('pointercancel', () => { arrastra = false; elige(cercana(y), false); });
   $('#z-cita').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con el mensaje escrito: Hola, quería pedir cita para ${Z[actual].m}. La clínica le confirma el día y la hora.`));
   medir(); addEventListener('resize', () => { medir(); y = meta = ys[actual]; dx = 0; pinta(); });
-  // al entrar: el hilo baja de la fi como una plomada y la cuenta cae hasta el cuello y la espalda
+  
   if (quieto) elige(1, false);
   else {
     y = 20; meta = y; pinta(); bots.forEach((b, i) => b.style.animationDelay = (300 + i * 70) + 'ms');
@@ -565,7 +562,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     setTimeout(() => elige(1), 900);
   }
 
-  // su primera visita: la caja 3D gira un paso por cada tramo de scroll y el texto cambia con una máscara (GSAP y ScrollTrigger)
+  
   const visita = $('#visita'), caja = $('#caja'), pasos = [...document.querySelectorAll('#pasos li')], barra = [...document.querySelectorAll('#barra button')];
   if (!quieto && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -604,7 +601,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     addEventListener('load', () => ScrollTrigger.refresh());
   } else barra.forEach(b => b.hidden = true);
 
-  // el equipo: su frase se enciende palabra a palabra al bajar
+  
   const lema = $('#lema');
   if (!quieto) {
     lema.innerHTML = lema.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
@@ -613,7 +610,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     let pend = false; addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { enciende(); pend = false; }); } }, {passive: true}); enciende();
   }
 
-  // la semana: elegir el día y la franja; el mensaje de WhatsApp lleva la zona elegida arriba, el día y la franja
+  
   const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], CORTO = ['Lun','Mar','Mié','Jue','Vie'];
   const ABRE = [[540,840],[960,1260]];
   const madrid = () => { try {
@@ -644,7 +641,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   if ('IntersectionObserver' in window && !quieto) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); fr.forEach((b, k) => b.style.transitionDelay = (k * 45) + 'ms,' + (k * 45) + 'ms,0ms'); pon(); } }, {threshold: .3}); io.observe(sem); } else pon();
 
 
-  // el plano: la cota se tiende del metro a la puerta y la puerta late
+  
   const plano = $('#plano');
   if (plano) {
     const ajusta = () => { const movil = innerWidth <= 860, v = (movil ? plano.dataset.movil : plano.dataset.ancho).split(' ').map(Number);

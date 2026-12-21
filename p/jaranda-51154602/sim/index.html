@@ -43,10 +43,10 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.lleno{fill:currentColor;stroke:none}
 
-/* cabecera, sobre cacao: la portada empieza ya aquí */
+
 .rotulo{margin:0;padding:8px var(--lado);background:#1E140F;color:var(--hojaldre);font-size:16px;line-height:1.4}
 html.incrustada .rotulo{display:none}
-/* 15/12: el logo, centrado; el menú a la izquierda y los contactos a la derecha (en el móvil, WhatsApp a la izquierda y el teléfono a la derecha) */
+
 .cab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;min-height:96px;background:var(--cacao);color:var(--harina)}
 .cab nav{grid-column:1;grid-row:1;justify-self:start}
 .cab .marca{grid-column:2;grid-row:1;justify-self:center}
@@ -60,13 +60,13 @@ html.incrustada .rotulo{display:none}
 .icono-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-weight:600;font-size:17px;color:var(--harina)}
 .icono-b:hover{color:var(--car-c)}
 
-/* ── la portada: la tarta, vista desde arriba, con su placa ── */
+
 .portada{position:relative;background:var(--cacao);color:var(--harina);overflow:hidden;min-height:clamp(640px,calc(100svh - 134px),920px)}
 .portada::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 46%,#4A3328 0%,var(--cacao) 62%);pointer-events:none}
 .tarta{position:absolute;z-index:1;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-55.8%,-53.2%);--d:min(calc(100svh - 150px),900px,100vw)}
 .tarta picture{display:block;width:100%;height:100%}
 .tarta img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%);mask-image:radial-gradient(45% 45% at 55.8% 53.2%,#000 90%,transparent 100%)}
-/* la placa: donde está en la foto (se mide en ella; la de IA la trae en el centro) */
+
 .placa{position:absolute;left:var(--px,33.7%);top:var(--py,39.2%);width:var(--pw,32.6%);height:var(--ph,22.3%);overflow:visible;pointer-events:none}
 .placa text{font-family:"Damion",cursive;fill:#3B1F12}
 .placa .manga{clip-path:inset(0 0 0 0)}
@@ -96,7 +96,7 @@ html.vivo .placa .manga.escribe{animation:manga var(--dur,1100ms) cubic-bezier(.
 .encargar:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(255 255 255/.4) inset,0 0 0 #9C6B25,0 8px 16px -12px #000}
 .pedido .encargar{width:100%}
 
-/* ── del obrador: la bandeja ── */
+
 .obrador{padding-block:clamp(72px,9vw,128px) clamp(56px,7vw,96px)}
 .obrador-cab{display:grid;justify-items:center;text-align:center;gap:10px}
 .obrador-cab h2{font-size:clamp(40px,4.4vw,64px)}
@@ -129,7 +129,7 @@ html.vivo .pieza{transition:opacity 700ms var(--sale),transform 700ms var(--sale
 html.vivo .ficha>*{transition:opacity 200ms var(--sale),transform 200ms var(--sale)}
 .ficha.cambia>*{opacity:0;transform:translateY(5px)}
 
-/* ── la cafetería: una franja ── */
+
 .cafe{background:var(--car-c);color:var(--cacao);padding-block:clamp(40px,5vw,64px)}
 .cafe-in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:16px clamp(28px,5vw,72px);text-align:center}
 .cafe h2{font-size:clamp(30px,2.8vw,40px)}
@@ -139,7 +139,7 @@ html.vivo .ficha>*{transition:opacity 200ms var(--sale),transform 200ms var(--sa
 .carta span{font-size:16px;font-weight:600}
 .cafe .nota{width:100%;font-size:16px;color:#5A3A1E}
 
-/* ── las dos tiendas ── */
+
 .tiendas{padding-block:0 clamp(72px,9vw,120px)}
 .vitrina{width:100%;aspect-ratio:21/8;max-height:560px;overflow:hidden;background:var(--harina-2)}
 .vitrina img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
@@ -169,7 +169,7 @@ html.vivo .plano.ve .linea{stroke-dashoffset:0}
 .gmaps a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:18px;text-decoration:none}
 .gmaps a:hover{color:var(--caramelo)}
 
-/* pie */
+
 .pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;padding-block:32px;background:var(--cacao);color:var(--hojaldre);font-size:16px}
 .pie-sim img{height:60px;width:auto}
 .pie-sim .redes{display:flex;gap:6px}
@@ -180,7 +180,7 @@ html.vivo .plano.ve .linea{stroke-dashoffset:0}
   box-shadow:0 18px 40px -20px #000;opacity:0;pointer-events:none;transition:opacity 220ms var(--sale),transform 220ms var(--sale);z-index:20;border-radius:3px}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-/* entrada de la portada, una sola y con su orden: la tarta, el título, la placa que se escribe y el encargo */
+
 html.vivo .tarta{animation:posa 1000ms var(--sale) both}
 html.vivo .titulo{animation:sube 700ms var(--sale) 250ms both}
 html.vivo .pedido{animation:sube 700ms var(--sale) 450ms both}
@@ -366,7 +366,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 6000); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // la fecha y la hora de Madrid
+  
   const hoy = (() => { try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
     const g = k => +p.find(x => x.type === k).value; return {a: g('year'), m: g('month') - 1, d: g('day'), min: g('hour') * 60 + g('minute')}; }
     catch (x) { const d = new Date(); return {a: d.getFullYear(), m: d.getMonth(), d: d.getDate(), min: d.getHours() * 60 + d.getMinutes()}; } })();
@@ -374,14 +374,14 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const NOM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
-  // el rótulo dice lo que es de IA, solo cuando carga
+  
   const rot = $('#rotulo'), ia = {tarta: false, persona: false};
   const rotula = () => { let x = 'Simulación de Covalente para Pastelería Jaranda. Fotos de su web mejoradas con IA'; const c = [];
     if (ia.tarta) c.push('la tarta'); if (ia.persona) c.push('la pastelera'); rot.textContent = x + (c.length ? `; ${c.join(' y ')}, ${c.length > 1 ? 'creadas' : 'creada'} con IA.` : '.'); };
 
-  // ── la placa: lo que se escribe sale en chocolate, como con la manga ──
+  
   const placa = $('#placa'), manga = $('#manga'), pt = $('#placa-t'), inp = $('#placa-in');
-  // en una línea si cabe; si no, en dos (cortada por el espacio más cerca del medio), y siempre dentro del óvalo de la placa
+  
   const lineas = s => { if (s.length <= 12 || !s.includes(' ')) return [s];
     let mejor = -1; [...s].forEach((c, i) => { if (c === ' ' && (mejor < 0 || Math.abs(i - s.length / 2) < Math.abs(mejor - s.length / 2))) mejor = i; });
     return [s.slice(0, mejor), s.slice(mejor + 1)]; };
@@ -390,7 +390,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     pt.setAttribute('font-size', fs);
     pt.innerHTML = ls.map((l, i) => `<tspan x="300" y="${(256 + (i - (ls.length - 1) / 2) * alto).toFixed(1)}"></tspan>`).join('');
     [...pt.children].forEach((ts, i) => ts.textContent = ls[i]);
-    // que quepa: el óvalo es más estrecho arriba y abajo
+    
     let w = 0; try { w = Math.max(...[...pt.children].map(ts => ts.getComputedTextLength())); } catch (x) {}
     const max = ls.length > 1 ? 470 : 520; if (w > max) pt.setAttribute('font-size', Math.max(44, Math.floor(fs * max / w)));
   };
@@ -402,14 +402,14 @@ if (!quieto) document.documentElement.classList.add('vivo');
   };
   let tTec; inp.addEventListener('input', () => { escribe(inp.value, false); clearTimeout(tTec); });
   inp.addEventListener('change', () => escribe(inp.value, true));
-  // la foto de la tarta, de FLUX (la placa medida en ella el 14/12: 32,2 %, 30,6 %, 35,6 % x 30,3 %); cuando llegue la de Gemini, se mide y se cambia
+  
   const tImg = $('#tarta-img'), tf = $('#tarta-f');
   tImg.addEventListener('error', () => { tf.hidden = true; });
   const tLista = () => { ia.tarta = true; rotula(); };
   tImg.addEventListener('load', tLista); if (tImg.complete && tImg.naturalWidth) tLista();
   (document.fonts ? document.fonts.load('96px Damion') : Promise.resolve()).then(() => { escribe(inp.value, !quieto); }).catch(() => escribe(inp.value, false));
 
-  // el encargo: los días que se pueden pedir (desde mañana) y el mensaje
+  
   const DIAS = [1, 2, 3, 4, 5, 6].map(k => { const u = H + k * 864e5, d = new Date(u); return {v: `el ${NOM[d.getUTCDay()]} ${d.getUTCDate()} de ${MES[d.getUTCMonth()]}`,
     r: k === 1 ? 'Mañana' : `${NOM[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()}`}; });
   DIAS[0].v = 'mañana';
@@ -419,12 +419,12 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const placaTx = [...pt.children].map(ts => ts.textContent).join(' ');
     avisa(`En su web, esto abriría WhatsApp con el encargo escrito: Hola, quería encargar una tarta para ${val('para')} personas, para recoger ${val('dia')} en ${val('tienda')}. En la placa: “${placaTx}”.`); });
 
-  // ── del obrador: la bandeja ──
+  
   const pascua = a => { const b = a % 19, c = Math.floor(a / 100), d = a % 100, e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25), h = Math.floor((c - g + 1) / 3),
     i = (19 * b + c - e - h + 15) % 30, k = Math.floor(d / 4), l = d % 4, m = (32 + 2 * f + 2 * k - i - l) % 7, n = Math.floor((b + 11 * i + 22 * m) / 451),
     mes = Math.floor((i + m - 7 * n + 114) / 31) - 1, dia = ((i + m - 7 * n + 114) % 31) + 1; return [mes, dia]; };
   const juevesSanto = a => { const [m, d] = pascua(a); const x = new Date(Date.UTC(a, m, d - 3)); return [x.getUTCMonth(), x.getUTCDate()]; };
-  // sitio en la bandeja (ordenador): izquierda, arriba y ancho, en % de la bandeja
+  
   const P = [
     {id: 'roscon', n: 'Roscón de Reyes', q: 'Para Reyes, por encargo.', f: 'Reyes', fecha: a => [0, 6], img: 'roscon-b.jpg', w: 1200, h: 756, op: '50% 50%', alt: 'Un roscón de Reyes entero, con almendra, azúcar y fruta escarchada', s: 'g'},
     {id: 'pan', n: 'Pan', q: 'Recién hecho cada día: de semillas, sin sal, integral, de centeno y gallego.', img: 'pan-b.jpg', w: 960, h: 1200, op: '50% 60%', alt: 'Barras y hogazas de pan con la corteza tostada y harina por encima', s: 'm'},
@@ -444,10 +444,10 @@ if (!quieto) document.documentElement.classList.add('vivo');
     <button type="button" aria-pressed="false"><span class="redonda"><picture><source type="image/webp" data-srcset="img/${p.img.replace(/\.jpg$/, '.webp')}"><img data-src="img/${p.img}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></picture></span>
     <span class="nombre">${p.n}${p.f ? `<span class="fiesta">${p.f}, ${p.d} de ${MES[p.m]}</span>` : ''}</span></button></li>`).join('');
   const piezas = [...bandeja.querySelectorAll('.pieza')], ficha = $('#ficha');
-  // 15/12 (velocidad): las fotos de la bandeja se piden cuando la tarta de la portada ya está (antes competían con ella)
+  
   const suelta = () => bandeja.querySelectorAll('[data-srcset],[data-src]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; el.removeAttribute('data-srcset'); el.removeAttribute('data-src'); });
   { const ti = document.getElementById('tarta-img'); if (!ti || (ti.complete && ti.naturalWidth)) suelta(); else { ti.addEventListener('load', suelta, {once: true}); ti.addEventListener('error', suelta, {once: true}); setTimeout(suelta, 5000); } }
-  // la foto de la pastelera es de IA: si no está, su pieza no sale
+  
   const oImg = bandeja.querySelector('[data-id="obrador"] img');
   oImg.addEventListener('load', () => { ia.persona = true; rotula(); });
   oImg.addEventListener('error', () => { oImg.closest('.pieza').remove(); });
@@ -464,7 +464,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   if (!quieto && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bandeja.classList.add('puesta'); } }, {threshold: .2}); io.observe(bandeja); }
   else bandeja.classList.add('puesta');
 
-  // ── las tiendas: abierto o cerrado en Pedrosa del Príncipe (todos los días, de 9:00 a 21:00) y el camino del metro ──
+  
   const est = $('#estado');
   if (hoy.min >= 540 && hoy.min < 1260) { est.classList.add('abierto'); est.querySelector('span').textContent = 'Pedrosa del Príncipe, abierto ahora. Cierra a las 21:00'; }
   else est.querySelector('span').textContent = `Pedrosa del Príncipe, cerrado ahora. Abre ${hoy.min < 540 ? 'hoy' : 'mañana'} a las 9:00`;

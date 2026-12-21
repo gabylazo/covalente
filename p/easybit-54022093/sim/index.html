@@ -9,7 +9,7 @@
 <title>Easybit School of English, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/SchibstedGrotesk-wght.ttf" as="font" type="font/ttf" crossorigin>
-<!-- Tercera vuelta, por orden de la Dirección («Easybit, menos texto, otro diseño de marca, más fotos»): marca nueva (el ? inglés y el ¿ español con un solo punto), letra nueva (Schibsted Grotesk, SIL OFL 1.1, en fuentes/), paleta nueva (tiza #F5F2EC, tinta #1C1A33, violeta #5B3FD4, coral #FF6F4E, melocotón #FFE2D8), las fotos mandan en la portada, el plano de Aluche hasta la puerta y la pregunta que se arma en la banda de la prueba de nivel. Mapa de Irlanda: costa de Natural Earth (dominio público), 1:50 m. Plano de Aluche (8/12, cuarta pasada): dibujado a mano y a escala sobre el plano zonal de Aluche del CRTM (1:1.250) como referencia de forma, repintado sin recorte; generalizado y con estilo propio (plano/). Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
+<!-- Letra: Schibsted Grotesk (The Schibsted-Grotesk Project Authors), SIL OFL 1.1, en fuentes/. Mapa de Irlanda: costa de Natural Earth (dominio público), 1:50 m; plano de Aluche, dibujado a mano con el plano zonal del CRTM como referencia de forma. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url("fuentes/SchibstedGrotesk-wght.ttf") format("truetype");font-weight:400 900;font-display:swap}
 :root{--tiza:#F5F2EC;--blanco:#FFFFFF;--tinta:#1C1A33;--violeta:#5B3FD4;--violeta-osc:#4630AE;--coral:#FF6F4E;--melocoton:#FFE2D8;--gris:#5A5870;--filete:#DAD5CB;--tierra:#E7E2D8;
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .rotulo{margin:0;padding:8px var(--lado);background:var(--tinta);color:#E4E1EE;font-size:14px;line-height:1.3}
 
-/* cabecera: el logo nuevo */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
 .marca img{display:block;width:150px;height:auto}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;font-weight:600}
 .tel:hover{color:var(--violeta)}
 
-/* portada: las fotos mandan; al lado, el mapa de Irlanda con el viaje */
+
 .portada{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,2.4vw,40px);padding-block:4px 40px;align-items:start}
 .fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 210px;gap:10px;height:calc(900px - 36px - 76px - 44px)}
 .foto{position:relative;overflow:hidden;background:var(--melocoton);margin:0}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   box-shadow:0 1px 0 rgb(255 255 255/.22) inset,0 2px 0 var(--violeta-osc),0 12px 22px -14px rgb(28 26 51/.8);transition:transform 120ms var(--entra)}
 .pedir:active{transform:translateY(1px)}
 
-/* la escalera de Cambridge, con su foto */
+
 .cambridge{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px clamp(32px,4vw,72px);padding-block:104px;align-items:end}
 .cambridge h2,.cursos h2,.llegar h2{font-size:clamp(36px,4.2vw,60px)}
 .escalera{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:8px;margin-top:40px}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fino{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--violeta);font-weight:600}
 .cambridge .foto,.cursos .foto{aspect-ratio:4/5}
 
-/* la prueba de nivel: la pregunta se arma */
+
 .prueba{background:var(--tinta);color:#EEECF5}
 .prueba .envuelve{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px 56px;align-items:center;padding-block:64px}
 .pregunta{width:clamp(70px,7vw,100px);height:auto;overflow:visible}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .prueba h2 em{font-style:normal;color:var(--melocoton)}
 .prueba .pedir{background:var(--coral);color:var(--tinta);box-shadow:0 1px 0 rgb(255 255 255/.4) inset,0 2px 0 #C8492D,0 12px 22px -14px #000}
 
-/* cursos en Aluche */
+
 .cursos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(32px,4vw,72px);padding-block:104px;align-items:center}
 .edades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:32px;border-top:1px solid var(--tinta)}
 .edades li{padding:18px 0;border-bottom:1px solid var(--filete);display:grid;gap:2px}
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .edades span{font-size:16px;color:var(--gris)}
 
 .llegar{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:40px clamp(32px,4vw,72px);padding-block:0 104px;align-items:center}
-/* cómo llegar: el plano de Aluche, a escala, como en un cuaderno de cuadros (tercera vuelta, 8/12) */
+
 .plano{position:relative;background:#ECE8E0;margin:0;overflow:hidden;box-shadow:0 1px 0 var(--filete),0 24px 48px -32px rgb(28 26 51/.35)}
 .plano svg{display:block;width:100%;height:auto}
 .plano .suelo{fill:#ECE8E0}.plano .parque{fill:#DCE3D2}.plano .agua{fill:#CFD9EA}
@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plano .norte path{fill:var(--tinta)}.plano .norte text,.plano .escala text,.plano .orientativo{font:600 11px var(--letra);fill:var(--tinta)}
 .plano .escala path{fill:none;stroke:var(--tinta);stroke-width:1.4}
 .plano .orientativo{font-weight:500;fill:#4A4766}
-/* plano más pequeño (la Dirección, 8/12): 500 px a 1440, encuadrado y con los nombres subidos para que pasen de 11 px */
+
 .plano .nombre{font-size:12px}.plano .nombre.mayor{font-size:13px}.plano .norte text,.plano .escala text,.plano .orientativo{font-size:11.5px}
 .modos{display:grid;gap:2px;margin-top:24px;border-top:1px solid var(--tinta)}
 .modo{display:flex;gap:14px;align-items:center;min-height:56px;padding:6px 0;border-bottom:1px solid var(--filete);font-weight:600;font-size:18px;color:var(--gris);transition:color 120ms var(--entra)}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .modo[aria-pressed="true"]{color:var(--tinta)}
 .modo[aria-pressed="true"] .ico{color:var(--coral)}
 .modo .como{margin-left:auto;font-weight:400;font-size:16px;color:var(--gris);text-align:right}
-/* el plano lleva debajo su botón a Google Maps, en una pestaña nueva (la Dirección, 9/12); el plano sigue siendo nuestro */
+
 .plano-col{display:grid;gap:18px}
 .gmaps{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:3px;background:linear-gradient(#FFFFFF,#F6F3EE);color:var(--tinta);font-weight:700;font-size:17px;text-decoration:none;
   box-shadow:0 1px 0 #fff inset,0 2px 0 #CFC8BB,0 12px 22px -14px rgb(28 26 51/.55);transition:transform 120ms var(--entra),background 120ms var(--entra)}
@@ -456,10 +456,10 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     aviso.textContent = b.dataset.aviso; aviso.classList.add('ve');
     clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4200);
   });
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, robot = navigator.webdriver, // robot: las capturas automáticas ven el estado final
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, robot = navigator.webdriver, 
     NS = 'http://www.w3.org/2000/svg', FRENA = 'cubic-bezier(.16,1,.3,1)';
 
-  // 1. el viaje por Irlanda (segunda vuelta): desde Madrid hasta el destino, en puntos que aparecen uno a uno
+  
   const dests = document.querySelectorAll('.dest'), puntos = document.querySelectorAll('.mapa .punto'), fichas = document.querySelectorAll('.ficha');
   const viaje = document.querySelector('.mapa .viaje'), ORIGEN = [588, 640];
   const centro = g => { const c = g.querySelector('circle.p'); return [+c.getAttribute('cx'), +c.getAttribute('cy')]; };
@@ -500,7 +500,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elige(p.dataset.d); } });
   });
   elige('carlingford', true);
-  // entrada orquestada: la foto grande y su titular (0 ms), las dos fotos pequeñas (120 y 220 ms), el mapa (320 ms) y el viaje (600 ms)
+  
   if (!quieto) {
     const entra = (sel, ms, desde) => document.querySelectorAll(sel).forEach(el => el.animate([{opacity:0, transform:desde}, {opacity:1, transform:'none'}], {duration:700, delay:ms, easing:FRENA, fill:'backwards'}));
     entra('.foto.grande img', 0, 'scale(1.06)'); entra('.foto.grande h1', 120, 'translateY(18px)');
@@ -509,12 +509,12 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     setTimeout(() => traza('carlingford'), 600);
   } else traza('carlingford');
 
-  // 2. la escalera de Cambridge
+  
   const textos = ['Los primeros exámenes', 'Situaciones sencillas', 'Desenvolverse de viaje', 'Hablar con fluidez', 'Expresarse con soltura', 'Entenderlo casi todo'];
   const pel = document.querySelectorAll('.peldano'), ex = document.getElementById('explica-t');
   pel.forEach(b => b.addEventListener('click', () => { pel.forEach(o => o.setAttribute('aria-pressed', String(o === b))); ex.textContent = textos[+b.dataset.e]; }));
 
-  // 3. la pregunta se arma al llegar a la banda: el ? baja, el ¿ da media vuelta y el punto cae en el centro
+  
   const preg = document.querySelector('.pregunta');
   if (!quieto && !robot && 'IntersectionObserver' in window) {
     const a = preg.querySelector('.arriba'), b = preg.querySelector('.abajo'), p = preg.querySelector('.punto');
@@ -526,7 +526,7 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     }, {threshold:.6}).observe(preg);
   }
 
-  // 4. el plano de Aluche: cada forma de llegar traza su camino hasta la puerta y el punto coral lo recorre (stroke-dashoffset)
+  
   const RUTAS = {"metro": "M149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "tren": "M72 288 L114 302 L149 310 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "bus": "M163 369 L175 320 L158 278 L240 246 L300 238 L345 250 L370 170 L390 170", "coche": "M257 470 L292 402 L320 330 L345 250 L370 170 L390 170"};
   const ruta = document.getElementById('ruta'), punto = document.getElementById('ruta-punto'), modos = document.querySelectorAll('.modo'), psvg = document.getElementById('plano-svg');
   const dibuja = (r, anima) => {
@@ -537,12 +537,12 @@ if (window.self !== window.top) document.documentElement.classList.add('incrusta
     ruta.animate([{strokeDashoffset:L}, {strokeDashoffset:0}], {duration:1100, easing:'cubic-bezier(.45,0,.2,1)', fill:'both'});
     punto.animate([{strokeDashoffset:0}, {strokeDashoffset:-L}], {duration:1100, easing:'cubic-bezier(.45,0,.2,1)', fill:'both'});
   };
-  // el plano se encuadra (y, en el móvil, más cerca, entre la estación y la puerta) para que los nombres se lean con el plano pequeño
+  
   const encuadre = () => {
     const movil = innerWidth <= 860, [x, y, w, h] = movil ? [72, 92, 350, 292] : [0, 60, 500, 400];
     psvg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
     psvg.querySelector('.norte').setAttribute('transform', `translate(${x + 24} ${y + 30})`);
-    // en el móvil, la escala abajo a la derecha y el rótulo arriba, junto al norte: abajo a la izquierda están el tren y el autobús
+    
     psvg.querySelector('.escala').setAttribute('transform', movil ? `translate(${x + w - 104} ${y + h - 14})` : `translate(${x + 14} ${y + h - 18})`);
     const o = psvg.querySelector('.orientativo'); o.setAttribute('text-anchor', movil ? 'start' : 'end'); o.setAttribute('x', movil ? x + 44 : x + w - 14); o.setAttribute('y', movil ? y + 22 : y + h - 10);
   };

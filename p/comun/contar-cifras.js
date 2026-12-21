@@ -1,13 +1,13 @@
-// Cifras que se cuentan hasta llegar a su número (Covalente, Dirección, 9/12/2026).
-// la Dirección, 9/12: «que los números se animen, que se cuenten hasta llegar a la cifra, así en todas».
-//
-// Uso: <span class="cifra" data-cifra>1.936</span>, <b data-cifra>98 %</b>, <span data-cifra>+25</span>, <span data-cifra>4,9</span>.
-// - El HTML lleva SIEMPRE la cifra final: sin JavaScript, con movimiento reducido o en una captura sin desplazar, se lee el número bueno.
-// - Se cuenta desde 0 (o desde data-desde) cuando entra en pantalla, una sola vez, en 1,4 s con frenada al final.
-// - Respeta el formato del texto: separador de miles con punto, decimales con coma, y lo que haya delante o detrás (+, %, €, h, años…).
-// - Los años (data-cifra="ano", o un número de 4 cifras entre 1000 y 2100 sin punto) se cuentan desde 40 años antes, no desde 0.
-// - Para lectores de pantalla, la cifra final va en aria-label mientras cuenta y se quita al terminar.
-// - Ancho fijo de los dígitos (font-variant-numeric: tabular-nums) para que el texto no baile.
+
+
+
+
+
+
+
+
+
+
 (() => {
   const els = [...document.querySelectorAll('[data-cifra]')];
   if (!els.length) return;
@@ -49,14 +49,14 @@
     requestAnimationFrame(paso);
   };
 
-  // Las que ya están en pantalla al cargar cuentan enseguida; las de abajo se ponen a cero y esperan.
+  
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target); cuenta(e.target);
   }), { threshold: 0.4 });
   datos.forEach((d, el) => {
     el.textContent = d.pre + fmt(d.desde, d.dec, d.miles) + d.suf;
-    el.setAttribute('aria-label', d.txt);   // 12/12: mientras espera a cero, el lector de pantalla oye la cifra de verdad
+    el.setAttribute('aria-label', d.txt);   
     io.observe(el);
   });
 })();

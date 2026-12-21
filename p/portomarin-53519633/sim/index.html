@@ -14,7 +14,7 @@
 <style>
 @font-face{font-family:"Rokkitt";src:url("fuentes/Rokkitt.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Pontano Sans";src:url("fuentes/PontanoSans.woff2") format("woff2");font-weight:300 700;font-display:swap}
-/* 15/12, velocidad: respaldos con las medidas de Rokkitt y Pontano Sans, para que el texto no salte al llegar las letras (CLS) */
+
 @font-face{font-family:"Rokkitt respaldo";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600 900;size-adjust:84.19%;ascent-override:97.04%;descent-override:38.01%;line-gap-override:0%}
 @font-face{font-family:"Rokkitt respaldo";src:local("Georgia");font-weight:100 599;size-adjust:94.14%;ascent-override:86.79%;descent-override:33.99%;line-gap-override:0%}
 @font-face{font-family:"Pontano respaldo";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:92.19%;ascent-override:107.25%;descent-override:31.73%;line-gap-override:0%}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cab nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:17px}
 
-/* portada: el corte del pulpo y la ración servida */
+
 .portada{background:var(--pota);color:var(--loza);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,4vw,72px);align-items:center;min-height:784px;padding-block:44px}
 .portada h1{font-size:clamp(50px,5.6vw,88px);font-weight:700}
 .portada h1 span{display:block}
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .otra{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:17px}
 .leyenda{display:none}
 
-/* la carta */
+
 .sec{padding-block:96px}
 .sec h2{font-size:clamp(40px,4.6vw,66px);font-weight:800}
 .sec-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .platos .grande b,.platos .grande span{font-size:28px}
 .mas{margin-top:30px}
 
-/* la barra y los grupos */
+
 .dos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,5vw,88px);align-items:center}
 .dos.al-reves{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .dos figure{overflow:hidden;aspect-ratio:3/2;background:var(--loza-2)}
@@ -117,7 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .menu b{font:800 clamp(56px,5vw,76px)/.9 var(--t);color:var(--cobre);font-variant-numeric:tabular-nums}
 .banda{background:var(--loza-2)}
 
-/* reservar mesa */
+
 .reservar{background:var(--grelo);color:var(--loza)}
 .reserva{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,88px);align-items:start}
 .reserva h2{color:var(--loza)}
@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ventana{aspect-ratio:4/3;overflow:hidden}
 .ventana img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 
-/* cómo llegar */
+
 .llegar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px clamp(32px,5vw,88px);align-items:start}
 .datos{display:grid;gap:8px;margin-top:28px}
 .datos p,.datos button,.datos a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:18px;text-decoration:none}
@@ -174,7 +174,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   border-left:3px solid var(--cobre-c);box-shadow:0 18px 40px -20px #000;opacity:0;pointer-events:none;transition:opacity 220ms,transform 220ms var(--entra);z-index:20}
 .aviso.ve{opacity:1;transform:translate(-50%,0)}
 
-/* entrada (solo con movimiento) */
+
 html.vivo .portada h1 span{animation:sube 700ms var(--entra) both}
 html.vivo .portada h1 span:nth-child(2){animation-delay:90ms}
 html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entra) 300ms both}
@@ -182,8 +182,7 @@ html.vivo .lugar,html.vivo .portada .acciones{animation:aparece 600ms var(--entr
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 
 
-/* 12/12: portada a sangre, distinta de las demás propuestas.
-   En el ordenador el corte del pulpo llena la portada y el titular va encima; la ración servida se abre en su cuadro, a la derecha. */
+
 .cuadro{position:absolute;inset:0}
 .escena video{transition:filter 900ms var(--entra)}
 .servido video{filter:brightness(.5) saturate(.85)}
@@ -403,7 +402,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // el momento: el pulpo se corta a tijera (su vídeo) y la ración se sirve con sus cinco cosas
+  
   const esc = document.getElementById('escena'), v = document.getElementById('corte');
   let reloj;
   const sirve = () => { clearTimeout(reloj); esc.classList.add('servido'); };
@@ -416,13 +415,13 @@ if (!quieto) document.documentElement.classList.add('vivo');
   v.addEventListener('ended', sirve);
   document.getElementById('otra').addEventListener('click', corta);
   if ('IntersectionObserver' in window && !quieto) {
-    // 15/12, velocidad: el vídeo empieza cuando su póster ya está pintado, para no quitarle ancho de banda a la primera imagen
+    
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); corta(); } }, {threshold: .35});
     const poster = new Image(); let ya = false; const empieza = () => { if (!ya) { ya = true; io.observe(esc); } };
     poster.onload = poster.onerror = empieza; poster.src = v.poster; setTimeout(empieza, 4000);
   } else sirve();
 
-  // reservar: personas, día y comida o cena; el mensaje se escribe solo
+  
   const NOM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const dias = document.getElementById('dias'); const hoy = new Date();
   dias.innerHTML = [0,1,2,3,4,5].map(k => { const d = new Date(hoy); d.setDate(hoy.getDate() + k);
@@ -436,7 +435,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
     const b = e.target.closest('button'); if (!b) return;
     b.parentNode.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o === b))); pinta();
   }));
-  // la mesa vista desde arriba: se ponen los cubiertos de las personas elegidas; para cenar, una vela
+  
   const plano = document.getElementById('mesa-plano'), cub = [...plano.querySelectorAll('.cubierto')];
   const SITIOS = {2:[[300,60,0],[300,140,180]], 3:[[300,60,0],[300,140,180],[150,100,-90]], 4:[[240,60,0],[360,60,0],[240,140,180],[360,140,180]],
     5:[[240,60,0],[360,60,0],[240,140,180],[360,140,180],[150,100,-90]], 6:[[210,60,0],[300,60,0],[390,60,0],[210,140,180],[300,140,180],[390,140,180]],
@@ -456,7 +455,7 @@ if (!quieto) document.documentElement.classList.add('vivo');
   ['personas','turno'].forEach(id => document.getElementById(id).addEventListener('click', () => ponMesa(false)));
   document.getElementById('reservar-b').addEventListener('click', () => avisa(`En su web, esto abriría WhatsApp con el mensaje escrito: ${res.textContent.charAt(0).toLowerCase() + res.textContent.slice(1)}`));
 
-  // el plano: otra vista en el móvil; el camino del metro a la puerta se dibuja al llegar
+  
   const pl = document.getElementById('plano'), fig = document.getElementById('plano-f');
   const mm = matchMedia('(max-width: 600px)');
   const vista = () => pl.setAttribute('viewBox', mm.matches ? pl.dataset.movil : pl.dataset.ancho);

@@ -18,9 +18,9 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo de Kime: la simulación (sim/index.html) y el apunte de marca de abajo, con Saira (OFL). -->
+<!-- Letra: Saira (Omnibus-Type), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
-/* solo de esta página: el Kit de marca de Kime (tercera vuelta, 8/12/2026), con su letra y sus colores */
+
 @font-face{font-family:"Saira";src:url("sim/fuentes/Saira-wdth-wght.ttf") format("truetype");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
 .lamina.kime{background:#141414;color:#F1EEE7;display:grid;justify-items:center;gap:22px;text-align:center}
 .kime .logo{width:min(420px,78%);height:auto}
@@ -210,7 +210,7 @@ html.vivo .kime:not(.mira) .angulo,html.vivo .kime:not(.mira) .punto{opacity:0}
 <script src="../comun/comun.js"></script>
 <script src="../comun/contar-cifras.js" defer></script>
 <script>
-// la marca de Kime: el ángulo llega al palo y se enciende el punto cuando la lámina entra en pantalla
+
 (() => {
   const l = document.querySelector('.lamina.kime');
   if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

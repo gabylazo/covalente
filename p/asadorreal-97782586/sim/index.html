@@ -9,7 +9,7 @@
 <title>Asador Real, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/Mate-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<!-- Letra: Mate y Mate Italic (Eduardo Tunni), SIL OFL 1.1, en fuentes/. Plano: dibujado a mano en SVG con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0, carga del 2/12/2026) y la de la estación de Ópera de Wikipedia; sin teselas ni servicios de mapas. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
+<!-- Letra: Mate y Mate Italic (Eduardo Tunni), SIL OFL 1.1, en fuentes/. Plano: coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0) y la de la estación de Ópera, de Wikipedia. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Mate";src:url("fuentes/Mate-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Mate";src:url("fuentes/Mate-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rotulo{margin:0;padding:8px var(--lado);background:#120F0C;color:var(--cal);font-size:16px;line-height:1.3;text-wrap:balance}
 .rotulo .ia[hidden]{display:none}
 
-/* cabecera, sobre la portada oscura */
+
 .cab{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
 .marca{display:inline-flex;align-items:center;min-height:44px}
 .marca img{height:32px;width:auto}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font-size:18px;font-weight:400;font-variant-numeric:lining-nums}
 .tel:hover{color:var(--brasa-c)}
 
-/* portada: la boca del horno, como un escenario */
+
 .portada{padding-block:10px clamp(40px,5vw,64px);text-align:center}
 .portada .antes{font-size:20px}
 .portada h1{font-size:clamp(34px,5.2vw,78px);margin-top:12px}
@@ -71,11 +71,11 @@ html.vivo .boca.sube .telon-sube{transform:translateY(-101%);transition:transfor
 .reservar:hover{background:#AD4523}
 .reservar:active{transform:translateY(1px)}
 
-/* secciones */
+
 .sec{padding-block:clamp(64px,8vw,112px)}
 .sec h2{font-size:clamp(30px,3.4vw,48px);margin-top:10px}
 
-/* la mesa */
+
 .mesa-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center}
 .eleccion{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -110,7 +110,7 @@ legend{padding:0;font-size:16px;color:var(--madera);margin-bottom:6px}
 html.vivo .telon.cierra .hoja{transform:scaleX(1);transition:transform 380ms var(--sale)}
 html.vivo .telon.abre .hoja{transform:scaleX(0);transition:transform 720ms var(--entra)}
 
-/* del horno */
+
 .horno{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,64px);align-items:center}
 .horno .grande{position:relative}
 .horno .grande img{width:100%;aspect-ratio:948/560;object-fit:cover}
@@ -125,7 +125,7 @@ html.vivo .telon.abre .hoja{transform:scaleX(0);transition:transform 720ms var(-
 .cifras b{display:block;font-family:var(--t);font-size:44px;font-weight:400;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--brasa-c)}
 .cifras span{font-size:17px;color:#E6DDCF}
 
-/* bodega */
+
 .bodega{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center}
 .bodega img{width:100%;aspect-ratio:948/520;object-fit:cover}
 .bodega .num{display:flex;gap:44px;margin-top:22px}
@@ -134,7 +134,7 @@ html.vivo .telon.abre .hoja{transform:scaleX(0);transition:transform 720ms var(-
 .dos{margin-top:18px;font-size:18px;color:var(--madera)}
 .sumiller{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:19px}
 
-/* horario de cocina */
+
 .horario{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);align-items:end}
 .estado{display:flex;align-items:center;gap:10px;font-size:21px;margin-top:16px}
 .estado i{width:12px;height:12px;border-radius:50%;background:var(--piedra);flex:none}
@@ -150,14 +150,14 @@ html.vivo .dia.mira .cocina{transform:none}
 .dia .h b{color:var(--cal);font-weight:400}
 .dia .t{position:absolute;top:38px;right:12px;font-size:17px;line-height:22px;font-style:italic;color:#FFF;z-index:1}
 
-/* lo que conviene saber */
+
 .saber-cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 .saber{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);margin-top:36px}
 .saber li{border-top:1px solid var(--encina);padding-top:16px;display:grid;gap:10px;align-content:start}
 .saber .ic{color:var(--brasa-t)}
 .saber p{color:#3D332C;font-size:17px}
 
-/* cómo llegar */
+
 .llegar-sec{background:#EAE2D4}
 .llegar{display:grid;grid-template-columns:minmax(0,560px) minmax(0,480px);justify-content:space-between;gap:clamp(32px,5vw,72px);align-items:center}
 .paradas{margin-top:24px;border-top:1px solid #CFC2AD}
@@ -181,7 +181,7 @@ html.vivo #plano.mira .calle,html.vivo #plano.mira .borde{stroke-dashoffset:0;tr
 html.vivo #plano #puerta{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center}
 html.vivo #plano.mira #puerta{opacity:1;transform:none;transition:opacity 500ms 900ms,transform 700ms 900ms var(--entra)}
 
-/* pie */
+
 .pie-sim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:30px;background:var(--encina);color:#E6DDCF;font-size:16px}
 .pie-sim button{min-height:44px;color:var(--cal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .pie-sim img{height:28px;width:auto}
@@ -469,20 +469,20 @@ if (!quieto && 'IntersectionObserver' in window) document.documentElement.classL
   const avisa = txt => { aviso.textContent = txt; aviso.classList.add('ve'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ve'), 4600); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-aviso]'); if (b) avisa(b.dataset.aviso); });
 
-  // ── la portada: el telón sube sobre el horno, y la foto se queda viva (WebGL)
+  
   const boca = document.getElementById('boca');
   if (vivo) setTimeout(() => boca.classList.add('sube'), 250);
   const foto = document.getElementById('foto-horno'), cv = document.getElementById('lienzo');
-  // dónde están, en cada foto, la boca del horno [x0, x1, y0, y1], la llama [x, y, ancho, alto] y las cazuelas, en fracciones de la foto,
-  // y el punto que se guarda al recortarla. fogon.jpg (de IA, prompts/foto-portada.txt) se pidió con esa composición; si sale distinta, se ajusta aquí.
+  
+  
   const FOTOS = {
-    horno: {src: 'img/horno.jpg', foco: [.6, .5], boca: [.49, .87, .235, .61], llama: [.555, .40, .075, .17], caz: [.66, .76, .15, .10],   // la de su web: solo de respaldo
+    horno: {src: 'img/horno.jpg', foco: [.6, .5], boca: [.49, .87, .235, .61], llama: [.555, .40, .075, .17], caz: [.66, .76, .15, .10],   
       alt: 'La boca del horno de leña del Asador Real, con el fuego encendido al fondo y delante una cazuela de barro con el asado.'},
-    fogon: {src: 'img/fogon.jpg', foco: [.52, .48], boca: [.30, .75, .29, .66], llama: [.39, .44, .075, .14], caz: [.595, .64, .11, .07],   // medidas en la foto de la Dirección (2400 x 1350, 10/12)
+    fogon: {src: 'img/fogon.jpg', foco: [.52, .48], boca: [.30, .75, .29, .66], llama: [.39, .44, .075, .14], caz: [.595, .64, .11, .07],   
       alt: 'La cocina del asador: el horno de leña de obra abierto, con la boca de ladrillo refractario, el fuego de encina a un lado y la cazuela de barro con el cordero asándose; en el borde, el brazo de un cocinero.'}
   };
-  let F = FOTOS.fogon;   // la portada es fogon.jpg (de IA); si no carga, la del horno de su web
-  // el texto de IA del rótulo, según las fotos de IA que hayan llegado
+  let F = FOTOS.fogon;   
+  
   const ias = new Set();
   window.fotoIA = q => { ias.add(q); const t = ias.size > 1 ? ' Fotos de la cocina y del maestro asador creadas con IA.' : (ias.has('fogon') ? ' Foto de la cocina creada con IA.' : ' Una foto creada con IA.');
     document.querySelectorAll('.rotulo .ia').forEach(e => { e.textContent = t; e.hidden = false; }); };
@@ -529,7 +529,7 @@ void main(){
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach(k => gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.CLAMP_TO_EDGE));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto); } catch (e) { return; } // abierta desde un fichero: se queda la foto quieta
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto); } catch (e) { return; } 
     const U = n => gl.getUniformLocation(pr, n);
     const uRes = U('u_res'), uT = U('u_t'), uZ = U('u_zoom'), uF = U('u_foco');
     gl.uniform1i(U('u_img'), 0);
@@ -543,7 +543,7 @@ void main(){
     function pinta(ahora) {
       if (!ve) return;
       const s = ((ahora || performance.now()) - t0) / 1000;
-      gl.uniform1f(uT, s); gl.uniform1f(uZ, 1 + .045 * (.5 - .5 * Math.cos(s * Math.PI * 2 / 26)));   // la cámara se acerca y vuelve, en 26 s
+      gl.uniform1f(uT, s); gl.uniform1f(uZ, 1 + .045 * (.5 - .5 * Math.cos(s * Math.PI * 2 / 26)));   
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (primero) { primero = false; boca.classList.add('gl'); }
       requestAnimationFrame(pinta);
@@ -551,7 +551,7 @@ void main(){
   };
   if (vivo) { if (foto.complete && foto.naturalWidth) arranca(); else foto.addEventListener('load', arranca, {once: true}); }
 
-  // ── la mesa: dónde, cuándo y cuántos; la foto del sitio se abre como un telón
+  
   const SITIOS = {
     terraza: {src: 'img/terraza.jpg', alt: 'La terraza del Asador Real en la plaza: mesas con mantel blanco junto a la fachada de piedra, la escalinata y los árboles.', pie: 'La terraza, en la plaza', dice: 'en la terraza'},
     comedor: {src: 'img/salon-g.jpg', alt: 'Uno de sus salones: una mesa larga con mantel blanco y copas, sillas castellanas de madera, paredes de ladrillo y un mural de azulejos.', pie: 'Sus salones de piedra, madera y ladrillo', dice: 'en un salón'},
@@ -581,7 +581,7 @@ void main(){
   document.getElementById('b-escribir').addEventListener('click', () => avisa(`En su web, esto abriría un correo a reservas@asadorreal.com con la reserva escrita: ${txt.textContent}`));
   pinta();
 
-  // ── horario de cocina con la hora de Madrid
+  
   const madrid = () => { try { const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()); const g = k => +p.find(x => x.type === k).value; return g('hour') * 60 + g('minute'); } catch (x) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); } };
   const m = madrid(), abierta = m >= 780;
   document.getElementById('ahora').style.left = (m / 1440 * 100).toFixed(2) + '%';
@@ -589,7 +589,7 @@ void main(){
   est.classList.toggle('abierto', abierta);
   est.querySelector('span').textContent = abierta ? 'Cocina abierta ahora. Cierra a las 0:00.' : 'Cocina cerrada ahora. Abre a las 13:00.';
 
-  // ── el plano se dibuja al llegar
+  
   const mira = el => { if (!vivo) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); el.classList.add('mira'); } }, {threshold: .35}); io.observe(el); };
   const pl = document.getElementById('plano'); if (matchMedia('(max-width:560px)').matches) pl.setAttribute('viewBox', pl.dataset.movil);
   mira(pl); mira(document.getElementById('dia'));

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../comun/comun.css">
 
 <style>
-/* solo de esta página: el Kit de marca de Zani Monreal, con su letra y sus colores */
+
 @font-face{font-family:"Red Hat Display";src:url("sim/fuentes/RedHatDisplay-wght.ttf") format("truetype");font-weight:300 900;font-display:swap}
 .lamina.zani{background:#F4F2EE;color:#18181B;display:grid;justify-items:center;gap:18px;text-align:center}
 .zani .logo{display:flex;align-items:center;gap:22px}
@@ -215,7 +215,7 @@ html.vivo .zani.mira .logo svg > rect{animation:z-aparece 500ms ease 480ms both}
 <script src="../comun/contar-cifras.js" defer></script>
 <script>(()=>{const i=new Image();i.onload=()=>document.querySelectorAll('.ia-p').forEach(e=>e.hidden=false);i.src='sim/img/equipo.jpg';})();</script>
 <script>
-// la marca: los peldaños suben uno a uno cuando la lámina entra en pantalla
+
 (() => {
   const l = document.querySelector('.lamina.zani');
   if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

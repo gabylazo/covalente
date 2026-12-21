@@ -1,7 +1,7 @@
-// Contador de visitas de covalente.eu, sin cookies ni almacenamiento. Solo manda qué pasa (alguien llega de fuera o pulsa WhatsApp), de dónde llega
-// (la marca ?o= de cada red, o el tipo de sitio del que viene: buscador, directo u otra web) y en qué página (la portada, las muestras,
-// el cuestionario o el catálogo). El servidor suma 1 al contador del día:
-// no guarda la IP, la dirección de origen ni nada que identifique a nadie. No cuenta robots, ni las visitas con ?nc (las nuestras de prueba).
+
+
+
+
 (() => {
   const q = new URLSearchParams(location.search);
   if (navigator.webdriver || q.has('nc') || /bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent) || !navigator.sendBeacon) return;

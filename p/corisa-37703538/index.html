@@ -20,9 +20,9 @@
 <link rel="preload" href="sim/fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sim/fuentes/Literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Lo de Dentalcorisa: la simulación (sim/index.html) y el Kit de marca de abajo (marca/, hacer-marca.py), con Literata y Libre Franklin (OFL). -->
+<!-- Letras: Literata (TypeTogether) y Libre Franklin (Impallari Type), SIL OFL 1.1, en sim/fuentes/. -->
 <style>
-/* solo de esta página: el Kit de marca de Dentalcorisa, con su letra y sus colores */
+
 @font-face{font-family:"Libre Franklin";src:url("sim/fuentes/LibreFranklin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Literata";src:url("sim/fuentes/Literata.woff2") format("woff2");font-weight:200 900;font-display:swap}
 .lamina.dc{background:#F7F6F2;color:#1B2023;display:grid;justify-items:center;gap:20px;text-align:center}
@@ -207,7 +207,7 @@ html.vivo .dc:not(.mira) .logo.ele{opacity:0;transform:translateY(10px)}
 
 <script src="../comun/comun.js"></script>
 <script>
-// las personas de IA de la simulación: si ya están, el rótulo y el pie lo dicen
+
 (() => {
   const di = () => { const p = document.getElementById('pie-ia'), r = document.getElementById('rotulo-sim');
     if (!p.hidden) return; p.hidden = false; r.textContent = 'Simulación de Covalente para Dentalcorisa. Se puede tocar. Las personas están creadas con IA.'; };
@@ -216,7 +216,7 @@ html.vivo .dc:not(.mira) .logo.ele{opacity:0;transform:translateY(10px)}
 </script>
 <script src="../comun/contar-cifras.js" defer></script>
 <script>
-// la marca: el logotipo sube y aparece cuando la lámina entra en pantalla
+
 (() => {
   const l = document.querySelector('.lamina.dc');
   if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
