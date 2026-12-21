@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Dentalcorisa, propuesta de Covalente</title>
@@ -18,8 +20,7 @@
 <link rel="preload" href="sim/fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sim/fuentes/Literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Dentalcorisa (c260_dentalcorisa.es), Covalente, Diseño, 10/12/2026 (tanda 2, correo). Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md.
-     Lo de Covalente, en ../comun/. Lo de Dentalcorisa: la simulación (sim/index.html) y el Kit de marca de abajo (marca/, hacer-marca.py), con Literata y Libre Franklin (OFL). -->
+<!-- Lo de Dentalcorisa: la simulación (sim/index.html) y el Kit de marca de abajo (marca/, hacer-marca.py), con Literata y Libre Franklin (OFL). -->
 <style>
 /* solo de esta página: el Kit de marca de Dentalcorisa, con su letra y sus colores */
 @font-face{font-family:"Libre Franklin";src:url("sim/fuentes/LibreFranklin.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -197,9 +198,7 @@ html.vivo .dc:not(.mira) .logo.ele{opacity:0;transform:translateY(10px)}
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Dentalcorisa</p>
-      <!-- Las personas de la simulación (sim/img/foto-1.jpg y sim/img/recepcion.jpg) son de IA y las hace la Dirección con Gemini.
-           En cuanto está cualquiera de las dos, esta línea aparece sola y el rótulo de arriba lo dice (lo hace el código del final); la franja de la simulación, también.
-           Su web no tiene fotos que podamos usar: las de Wix responden 403 a los agentes. -->
+      
       <p id="pie-ia" hidden>En la simulación, las personas están creadas con IA.</p>
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>

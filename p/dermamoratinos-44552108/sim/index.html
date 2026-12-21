@@ -2,21 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Clínica DermaMoratinos, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/Spectral-Light.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fuentes/SourceSans3-wght.ttf" as="font" type="font/ttf" crossorigin>
-<!-- Simulación de la web nueva de la Clínica DermaMoratinos (calle de Cáceres 35-37). Covalente, Diseño, 10/12/2026; vuelta de la tarde (la Dirección:
-     «otro tipo de diseño que enganche mucho más», con fotos de productos de cosmética). La versión anterior, en
-     casos/versiones-anteriores/paginas-propuesta-antes-vuelta-derma-2026-12-10/.
-     Letras: Spectral (Production Type) y Source Sans 3 (Paul D. Hunt, Adobe), SIL OFL 1.1, en fuentes/. Marca: ../marca/ (hacer-marca.py), la M bajo la piel (idea 1 de tres; segunda vuelta del 10/12 por la tarde).
-     Colores: noche #11171A, porcelana #F6F3EF, tinta #1C2124, azul petróleo #2F4F5F, piel #E6D3C5.
-     El momento: la cámara recorre un bodegón de dermocosmética (img/bodegon.jpg, de IA, pedido en ../prompts/foto-1.txt) y se para en el producto
-     de cada preocupación. Los envases no llevan marca ni texto: no son productos suyos ni se promete nada de ellos. Hasta que llegue la foto,
-     la cámara recorre las fotos de piel de su web. Lo que se dice de cada preocupación (en la clínica y en casa) sale de su web (10/12/2026).
-     Su web no publica horario: no se pone. Los botones no llaman ni escriben a nadie: dicen lo que harían en su web. -->
+<!-- Letras: Spectral (Production Type) y Source Sans 3 (Paul D. Hunt, Adobe), SIL OFL 1.1, en fuentes/. -->
 <style>
 @font-face{font-family:"Spectral";src:url("fuentes/Spectral-Light.ttf") format("truetype");font-weight:300;font-display:swap}
 @font-face{font-family:"Spectral";src:url("fuentes/Spectral-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -311,7 +305,7 @@ html.vivo .foto .bod.llega{animation:acerca 2200ms var(--entra) both}
     </div>
     <div class="plano-col">
       <figure class="plano">
-<!-- plano: inicio -->
+
 <svg id="plano" viewBox="-170 560 820 480" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo: la clínica está en la calle de Cáceres 35-37, en la acera de los impares, hacia la esquina con la calle de Embajadores. Al otro extremo de la misma calle, en la esquina con el paseo de las Delicias, está la salida Cáceres del metro Delicias.</title>
 <rect x="-500" y="300" width="1600" height="1000" class="manzana"/>
@@ -320,7 +314,7 @@ html.vivo .foto .bod.llega{animation:acerca 2200ms var(--entra) both}
 <g class="rotulos"><text class="r r1" transform="translate(380.0 753.8) rotate(6.8)" text-anchor="middle" dy=".35em">Cáceres</text><text class="r" transform="translate(420.0 619.6) rotate(6.8)" text-anchor="middle" dy=".35em">General Palanca</text><text class="r" transform="translate(400.0 993.5) rotate(6.3)" text-anchor="middle" dy=".35em">Tomás Bretón</text><text class="r r1" transform="translate(571.6 930.0) rotate(-87.4)" text-anchor="middle" dy=".35em">Paseo de las Delicias</text><text class="r" transform="translate(193.9 985.0) rotate(-86.3)" text-anchor="middle" dy=".35em">Batalla del Salado</text><text class="r r1" transform="translate(119.5 960.0) rotate(56.3)" text-anchor="middle" dy=".35em">Embajadores</text></g>
 <path class="ruta" pathLength="1" d="M556.3,781.0 L556.3,790.0 L26.0,726.3 L-4.0,717.7"/><g class="parada"><circle cx="556.3" cy="763.0" r="21"/><g class="ico-p" transform="translate(543.7 750.4) scale(1.05)"><path d="M2 22V12a10 10 0 1 1 20 0v10"/><path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8"/><path d="M10 15h.01"/><path d="M14 15h.01"/><path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z"/><path d="m9 19-2 3"/><path d="m15 19 2 3"/></g><text class="t-parada" x="526.3" y="735.0" text-anchor="end">Delicias</text></g><g class="portal"><circle class="onda" cx="-4.0" cy="733.7" r="26"/><circle class="fondo-p" cx="-4.0" cy="733.7" r="24"/><circle class="s1" cx="-4.0" cy="733.7" r="14"/><line class="s2" x1="-23.0" y1="729.7" x2="15.0" y2="729.7"/><circle class="s3" cx="-4.0" cy="738.7" r="2.6"/><text class="t-portal" x="30.0" y="773.7" text-anchor="start">Cáceres 35-37</text></g><g class="norte" transform="translate(600 610)"><line x1="0" y1="30" x2="0" y2="-12"/><path d="M-9,4 L0,-14 L9,4"/><text x="0" y="62" text-anchor="middle">N</text></g><g class="escala" transform="translate(-150 1010)"><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="-7" x2="0" y2="7"/><line x1="100" y1="-7" x2="100" y2="7"/><text x="112" y="9">50 m</text></g>
 </svg>
-<!-- plano: fin -->
+
         <figcaption>Plano orientativo.</figcaption>
       </figure>
       <button class="ver-camino" type="button" id="ver-camino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V12a10 10 0 1 1 20 0v10"/><path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8"/><path d="M10 15h.01"/><path d="M14 15h.01"/><path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z"/><path d="m9 19-2 3"/><path d="m15 19 2 3"/></svg><span>Ver el camino desde el metro</span></button>

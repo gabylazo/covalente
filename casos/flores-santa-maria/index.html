@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#266699">
 <title>Web de muestra de floristería: Flores Santa María | Covalente</title>
@@ -20,12 +22,11 @@
 <meta name="twitter:title" content="Web de muestra de floristería: Flores Santa María | Covalente">
 <meta name="twitter:description" content="Web de muestra de Covalente para una floristería ficticia del barrio de las Letras: de la acera al ramo envuelto en kraft, y cinco ramos de su color.">
 <meta name="twitter:image" content="https://covalente.eu/casos/flores-santa-maria/img/og.jpg">
-<!-- Flores Santa María, web de muestra de Covalente. Letras: Fraunces (Undercase Type, SIL OFL 1.1, en fuentes/) e Instrument Sans (SIL OFL 1.1).
-     Motor del recorrido: scroll-world (MIT, en vendor/). Mapa: © colaboradores de OpenStreetMap (ODbL). Fotos y vídeos creados con IA. -->
+<!-- Letras: Fraunces (Undercase Type, SIL OFL 1.1, en fuentes/) e Instrument Sans (SIL OFL 1.1). Motor del recorrido: scroll-world (MIT, en vendor/). Mapa: © colaboradores de OpenStreetMap (ODbL). -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23266699'/%3E%3Cpath d='M16 26V12M16 17c-4 0-6-3-6-6 4 0 6 3 6 6Zm0-2c4 0 6-3 6-6-4 0-6 3-6 6Z' fill='none' stroke='%23FFF4E4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
-<!-- 4/12 (velocidad en el móvil): la foto del primer tramo del recorrido, pedida pronto y con prioridad alta -->
+
 <link rel="preload" href="img/tramo-1-m.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (max-width:860px), (prefers-reduced-motion:no-preference) and (hover:none) and (pointer:coarse)">
 <link rel="preload" href="img/tramo-1.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion:no-preference) and (min-width:861px) and (hover:hover), (prefers-reduced-motion:no-preference) and (min-width:861px) and (pointer:fine)">
 <script>/* con el recorrido (sin «reducir movimiento»), las fotos quietas de reserva no se piden; si el motor no carga, el guion de abajo quita la clase */

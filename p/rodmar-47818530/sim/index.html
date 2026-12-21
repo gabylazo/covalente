@@ -2,25 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Clínica Rodmar, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<!-- Simulación de la web nueva de Clínica Rodmar (fisioterapia, osteopatía y podología; Padre Claret 14, Prosperidad). Covalente, Diseño,
-     12/12/2026 (rediseño: menos texto y otra estructura). Encargo: Página web, así que su logotipo de hoy no se toca (redibujado en
-     ../marca/hacer-marca.py) y sus colores se respetan. Se monta con montar.py (planos e iconos): los cambios, aquí, en plantilla.html.
-     La versión del 10/12 está en casos/versiones-anteriores/rodmar-47818530-antes-rediseno-2026-12-12/.
-     Estructura: rejilla asimétrica de doce columnas. El titular, corto y en letra estrecha y alta, arriba a la izquierda; una foto ancha
-     de su sala que cruza la página hasta el borde; lo que cuesta, en columnas que crecen con sus precios al llegar a ellas; las tres
-     especialidades, como tres palabras grandes escalonadas; la clínica en una tira de fotos; cómo llegar, con el plano apaisado.
-     Letras: Alumni Sans (Robert Leuschke) para titulares y cifras, y Be Vietnam Pro para leer; SIL OFL 1.1, en fuentes/.
-     Colores: blanco clínico #F6F8FB, azul noche #0E1A2B, azul #1F4FD1, cian #1BC6D6 (solo fondos y marcas), gris azulado #D5DDEA.
-     Fotos: las de la clínica son de su web (clinicarodmar.es, robots.txt abierto con Crawl-delay 10, respetado; leída el 10/12/2026), sin
-     personas. Se encargaron mejoradas con IA (FLUX 3 klein en el Mac mini; originales en ../retoque-ia/originales/); el 12/12 por la noche el Mini
-     no respondía y van las de su web tal cual: cuando lleguen, se ponen en img/ y MEJORADAS pasa a true (abajo, en el script). fisio.jpg es la única foto de IA
-     con personas prevista (prompt en ../prompts/foto-1.txt): mientras no llegue, su hueco no se enseña; cuando llega, el rótulo lo dice solo.
-     Precios: su página Tarifas (sesión individual y bono de 5). Cinco sesiones sueltas, 265 €, es 5 x 53; la diferencia con el bono, 35 €,
-     es la resta: no hay ninguna cifra inventada. Horario, tratamientos y datos: de su web. Los botones no llaman ni escriben a nadie. -->
+<!-- Letras: Alumni Sans (Robert Leuschke) para titulares y cifras, y Be Vietnam Pro para leer; SIL OFL 1.1, en fuentes/. -->
 <link rel="preload" as="image" href="img/sala-fisio.webp" imagesrcset="img/sala-fisio-1170.webp 1170w, img/sala-fisio.webp 1664w" imagesizes="(max-width: 900px) 100vw, 60vw" fetchpriority="high">
 <style>
 @font-face{font-family:"Alumni Sans";src:url("fuentes/AlumniSans-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}

@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuéntanos tu negocio, Covalente</title>
 <meta name="robots" content="noindex">
@@ -594,6 +596,18 @@ h2{font:400 clamp(22px,2.2vw,28px)/1.18 var(--titulo);margin:0 0 12px}
 .contacto + .contacto:hover{background:rgba(15,59,50,.06)}
 .nohay.sola{border-top:0;padding-top:0;margin-top:8px}
 .privacidad{font-size:14px}
+/* El envío que no llega: el botón mientras envía y el aviso con WhatsApp y Correo */
+.boton[aria-disabled="true"],.boton[aria-disabled="true"]:hover,.boton[aria-disabled="true"]:active{cursor:progress;opacity:.7;transform:none;background:linear-gradient(#15493E,#0F3B32);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 0 #061C16,0 2px 3px rgba(10,24,20,.26),0 14px 22px -14px rgba(10,24,20,.62)}
+.pend p{max-width:52.5ch;margin:24px 0 0;font:400 16px/1.55 var(--texto);color:var(--negro)}
+.pend b{font-weight:600}
+.pend p span,.singuion{hyphens:manual;-webkit-hyphens:manual}
+.vias{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 0 -12px}
+.via{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px 8px 12px;border-radius:3px;color:var(--verde);font:500 16px/1.2 var(--texto);text-decoration:none;transition:background .15s}
+.via svg{width:20px;height:20px;flex:none}
+.via:hover{background:rgba(15,59,50,.06)}
+@media (prefers-reduced-motion:reduce){.via{transition:none}}
+.pend{scroll-margin-bottom:20px}
+@media (max-width:900px){.pend{scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom))}}
 @media screen{.exp-doc .exp-lema,.exp-doc .exp-linea dt,.exp-doc .exp-dato dt,.exp-doc .exp-pie{font-size:16px}}
 @media (max-width:900px){
   .lam-logo .cq{font-size:16px}
@@ -856,8 +870,9 @@ const MENOR = '<svg viewBox="0 0 15 19" aria-hidden="true"><path d="M12.5 1.5 2.
 const MAYOR = '<svg viewBox="0 0 15 19" aria-hidden="true"><path d="M2.5 1.5l10 8-10 8"/></svg>';
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
 const NO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>';
-const WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path vector-effect="non-scaling-stroke" transform="translate(7.5 6.9) scale(.39)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
-const CORREO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="5" width="18.5" height="14" rx="1.5"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/></svg>';
+// WhatsApp: simple-icons 13.21.0 (CC0). El sobre: lucide-static 0.460.0 (ISC), en trazo fino
+const WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+const CORREO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 const BAJAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12.5"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20.5h15"/></svg>';
 const arriba = paso => `<div class="arriba"><button class="signo" id="volver" aria-label="Volver">${MENOR}</button>${paso ? `<span class="paso">${paso}</span>` : ''}</div>`;
 const NOMBRE_SERV = {...Object.fromEntries(SERVICIOS.map(([k, n]) => [k, n])), extra:'Algo suelto'};   // 21/12: sale de SERVICIOS (servicios.json); antes faltaba redes y el resumen salía sin nombre
@@ -934,7 +949,7 @@ const BF = (() => { try { const fin = Date.parse('2026-12-25T00:00:00+01:00'), a
 const CLAVE = 'covalente-cuestionario', ARCHIVO = 'covalente-expedientes', PANTALLAS = ['inicio','necesitas','cliente','consulta','servicio','antes','pregunta','contacto','final'];
 const PREG = ['servicio','antes','pregunta','contacto'];
 let A = {}, pantalla = 'inicio', i = 0, pestanaColor = 'si', qAhora = '';
-let pasos = [{p:'inicio'}], pos = 0, meta = 0, hondo = 0, gen = 0, camino = [];
+let pasos = [{p:'inicio'}], pos = 0, meta = 0, hondo = 0, gen = 0, camino = [], pend = null;
 const lee = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v === null ? d : v; } catch (e) { return d; } };
 { const g = lee(CLAVE, null);
   if (g && g.A && typeof g.A === 'object') A = g.A;
@@ -944,9 +959,10 @@ const lee = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'n
   else { 
     const k = pasos.findIndex(s => PREG.includes(s.p)); let f = PREG.includes((pasos[meta] || {}).p) ? meta : pasos.length - 1;
     while (f > k && !PREG.includes(pasos[f].p)) f--;
-    if (k > 0) camino = pasos.slice(k, f + 1); } }
+    if (k > 0) camino = pasos.slice(k, f + 1); }
+  if (!ver && g && g.pend && Number.isFinite(g.pend.desde) && A.ref && !A.expediente) pend = {desde: g.pend.desde, h: g.pend.h}; }
 const guardar = () => { if (ver) return; const s = pasos[pos]; if (s && PREG.includes(s.p)) camino = pasos.slice(pasos.findIndex(x => PREG.includes(x.p)), pos + 1);
-  try { localStorage.setItem(CLAVE, JSON.stringify({A, pasos, pos, gen, camino, v:6})); } catch (e) {} };
+  try { localStorage.setItem(CLAVE, JSON.stringify({A, pasos, pos, gen, camino, v:6, ...(pend ? {pend} : {})})); } catch (e) {} };
 const archivo = () => { const l = lee(ARCHIVO, []); return Array.isArray(l) ? l : []; };
 const archivar = a => { if (ver || !a || !a.expediente) return; try { localStorage.setItem(ARCHIVO, JSON.stringify([...archivo().filter(x => x && x.expediente !== a.expediente), a])); } catch (e) {} };
 const todos = () => [...archivo().filter(x => x && x.expediente && x.expediente !== A.expediente), ...(A.expediente ? [A] : [])];
@@ -1383,12 +1399,13 @@ function contacto(){
     </div>
     <label class="campo" style="margin-top:18px"><span>${{whatsapp:'Tu número', correo:'Tu correo'}[c]}</span><input data-k="contactoDato" value="${esc(A.contactoDato || '')}" placeholder="${ph}" ${c === 'correo' ? 'type="email" autocomplete="email"' : 'inputmode="tel" autocomplete="tel"'}></label>
     <label class="oculto" aria-hidden="true">No rellenar<input tabindex="-1" autocomplete="off" id="tarro"></label>
-    <p class="privacidad j">Usamos tus respuestas solo para preparar tu presupuesto y tu propuesta, y no las compartimos con nadie. Si no seguimos adelante, las borramos a los seis meses; puedes pedir que las borremos antes escribiendo a covalente.madrid@gmail.com. Quién es el responsable y el resto, en el <a href="../legal.html#cuestionario">aviso legal</a>.</p>
+    <p class="privacidad j">Usamos tus respuestas solo para preparar tu presupuesto y tu propuesta, y no las compartimos con nadie. Si no seguimos adelante, las borramos a los seis meses; puedes pedir que las borremos antes escribiendo a <span class="singuion">covalente.madrid@<wbr>gmail.com</span>. Si al enviarlas no nos llegan, se quedan guardadas en tu navegador y se vuelven a enviar solas, con esta página abierta o la próxima vez que la abras, durante un mes. Quién es el responsable y el resto, en el <a href="../legal.html#cuestionario">aviso legal</a>.</p>
     <label class="acepto"><input type="checkbox" id="acepto" ${A.acepto ? 'checked' : ''}><span>He leído cómo usáis mis respuestas.</span></label>
     <p class="nota" id="fallo" role="alert" hidden></p>
-    <div class="acciones"><button class="boton" id="enviar">Enviar y abrir mi expediente</button></div>`;
+    <div class="acciones"><button class="boton" id="enviar">${T_ENVIAR}</button></div>
+    <div class="pend" id="pend" role="status"></div>`;
   const ok = () => { $('#enviar').disabled = !((A.persona || '').trim() && (A.contactoDato || '').trim() && A.acepto); };
-  escena.querySelectorAll('[data-k]').forEach(el => el.oninput = () => { A[el.dataset.k] = el.value; guardar(); ok(); pintarExpediente(el.dataset.k); });
+  escena.querySelectorAll('[data-k]').forEach(el => el.oninput = () => { A[el.dataset.k] = el.value; guardar(); ok(); pintarExpediente(el.dataset.k); pintaEnvio(); });
   escena.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { A.canal = b.dataset.c; guardar(); contacto(); escena.classList.remove('entra'); const o = escena.querySelector(`[data-c="${A.canal}"]`); if (o) o.focus({preventScroll:true}); });
   $('#acepto').onchange = e => { A.acepto = e.target.checked; guardar(); ok(); };
   $('#enviar').onclick = () => {
@@ -1398,23 +1415,95 @@ function contacto(){
     A.expediente = String(n).padStart(4, '0'); A.abierto = new Date().toISOString(); A.origen = origen; A.v = 5;
     abrir();
   };
-  const enviar = async () => {
-    const b = $('#enviar'), fallo = $('#fallo'); b.disabled = true; fallo.hidden = true;
-    try {
-      const r = await fetch(DESTINO, {method:'POST', body: JSON.stringify({...A, o: params.get('o') || 'web', tarro: $('#tarro').value})});
-      const d = await r.json().catch(() => ({}));
-      const cod = d.codigo;
-      if (!r.ok || !cod) throw new Error(d.error || 'No se ha podido enviar. Vuelve a intentarlo en un momento.');
-      A.expediente = String(cod).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = origen; A.v = 5;
-      abrir();
-    } catch (e) {
-      fallo.textContent = e instanceof TypeError ? 'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.' : e.message;
-      fallo.hidden = false; b.disabled = false;
-    }
-  };
   $('#volver').onclick = atras;
-  ok();
+  ok(); pintaEnvio();
 }
+/* ---------- El envío que no llega ----------
+   Cada envío espera 10 s como mucho. Si no llega (límite, red o 5xx), las respuestas siguen en este navegador, se ofrece mandarlas por WhatsApp o por correo
+   y se reintenta solo: cada 2 min con la página abierta y al volver a abrirla, durante 30 días desde el primer intento que no llegó. Pasado ese mes ya no
+   se envía solo: espera a que pulse Enviar. A.ref es la referencia del envío: la app no abre dos expedientes con la misma (el repetido contesta 200 con el
+   mismo código). Solo se reenvía solo lo mismo que se envió: si después cambia una respuesta, espera a que pulse Enviar, y eso ya es otro envío, con otra
+   referencia y su mes. Lo que la app rechaza con su texto (4xx) se enseña tal cual y no se reintenta; si es el tope del día (429), con WhatsApp y Correo debajo. */
+const ESPERA = 10000, CADA = 120000, MES = 30 * 86400000, T_ENVIAR = 'Enviar y abrir mi expediente', TOPE_WA = 6000, TOPE_CORREO = /Windows/.test(navigator.userAgent) ? 1900 : 6000;
+const AQUI = /Mobi/.test(navigator.userAgent) ? 'este móvil' : matchMedia('(pointer:coarse)').matches ? 'esta tableta' : 'este ordenador';
+// Debajo del botón: WhatsApp y Correo con las respuestas ya escritas, y encima lo que pasa (no ha llegado y se reintenta, no ha llegado y ya no se reintenta, o el texto de la app)
+const VIAS = `<div class="vias"><a class="via" target="_blank" rel="noopener">${WA}<span>WhatsApp</span></a><a class="via">${CORREO}<span>Correo</span></a></div>`;
+const AVISOS = {
+  espera: `<b>No nos ha llegado todavía.</b> Tus respuestas están guardadas en ${AQUI} y lo volvemos a intentar solos. Si lo prefieres, mándanoslas ahora:`,
+  caducado: `<b>No nos ha llegado.</b> Tus respuestas siguen guardadas en ${AQUI}. Vuelve a enviarlas o mándanoslas ahora:`};
+// tope: el texto de la app cuando contesta que hoy no recoge más (429). Se enseña tal cual; una dirección de correo no se parte con guion y, si no cabe en la línea, salta después de la arroba
+const textoApp = t => String(t).split(/([^\s@]+@[^\s@]+)/).map((x, k) => k % 2 ? '<span>' + esc(x).replace('@', '@<wbr>') + '</span>' : esc(x)).join('');
+let enviando = false, reloj = 0, ultimo = 0, tope = '';
+// El envío pendiente sigue vivo (se reintenta solo) hasta 30 días después del primer intento que no llegó
+const vivo = () => !!pend && Date.now() - pend.desde < MES;
+// La referencia: 12 letras y cifras al azar que no se confunden al leerlas (sin I, O, 0 ni 1), de cuatro en cuatro. La app admite de 12 a 40 de A-Za-z0-9_-
+const nuevaRef = () => { const l = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(12)); return [0, 4, 8].map(k => [...b.slice(k, k + 4)].map(x => l[x & 31]).join('')).join('-'); };
+// Una huella de las respuestas (sin la referencia), para saber si son las mismas que se enviaron
+const firma = () => { const s = JSON.stringify({...A, ref:0}); let n = 5381; for (let k = 0; k < s.length; k++) n = (n * 33 ^ s.charCodeAt(k)) >>> 0; return n; };
+// Lo que lleva escrito el WhatsApp o el correo: la referencia, quién es y su expediente, recortado para que quepa en el enlace
+function mensaje(tope){
+  const corto = v => { v = String(v).replace(/\s+/g, ' ').trim(); return v.length > 400 ? v.slice(0, 399) + '…' : v; };
+  const l = ['Hola, Covalente. He rellenado el cuestionario de la web y no ha llegado. Estas son mis respuestas.', 'Referencia: ' + A.ref,
+    corto(`${A.persona || ''}. Escribidme por ${A.canal === 'correo' ? 'correo' : 'WhatsApp'}: ${A.contactoDato || ''}`)];
+  Object.entries(filas(A)).forEach(([g, f]) => { l.push('', g); f.forEach(([e, v]) => l.push(`${e}${/[?:]$/.test(e) ? '' : ':'} ${corto(v)}`)); });
+  let n = l.length; while (n > 3 && encodeURIComponent(l.slice(0, n).join('\r\n')).length > tope) n--;
+  return l.slice(0, n).join('\n') + (n < l.length ? '\n…' : '');
+}
+// El botón y el aviso de la pantalla de contacto, según cómo va el envío. aviso: acaba de fallar un envío que ha pulsado (se anuncia otra vez y se pone a la vista).
+// Mientras envía, el botón no se apaga (el foco se queda en él) y conserva su ancho.
+function pintaEnvio(aviso){
+  const b = $('#enviar'), z = $('#pend'); if (pantalla !== 'contacto' || !b || !z) return;
+  const t = enviando ? 'Enviando…' : T_ENVIAR;
+  if (enviando) { if (!b.style.minWidth) b.style.minWidth = b.offsetWidth + 'px'; b.setAttribute('aria-disabled', 'true'); } else { b.removeAttribute('aria-disabled'); b.style.minWidth = ''; }
+  if (b.textContent !== t) b.textContent = t;
+  // Si después del fallo ha cambiado una respuesta, ya no se reenvía solo (no es lo que envió): el aviso se lo dice, en vez de prometer un reintento (Posicionamiento, 21/12)
+  const cual = !A.ref ? '' : tope ? 'tope' : pend ? (vivo() && firma() === pend.h ? 'espera' : 'caducado') : '';
+  if (cual) {
+    if (aviso || z.dataset.cual !== cual) { z.innerHTML = `<p class="j">${cual === 'tope' ? textoApp(tope) : AVISOS[cual]}</p>${VIAS}`; z.dataset.cual = cual; }
+    const [w, c] = z.querySelectorAll('a');
+    w.href = WA_URL + encodeURIComponent(mensaje(TOPE_WA));
+    c.href = `mailto:covalente.madrid@gmail.com?subject=${encodeURIComponent('Mi cuestionario para Covalente, referencia ' + A.ref)}&body=${encodeURIComponent(mensaje(TOPE_CORREO).replace(/\n/g, '\r\n'))}`;
+    if (aviso) z.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'nearest'});
+    return;
+  }
+  if (z.dataset.cual) { z.innerHTML = ''; z.dataset.cual = ''; }
+  if (enviando) { if (!z.firstChild) z.innerHTML = '<span class="oculto">Enviando…</span>'; }
+  else if (z.firstChild) z.innerHTML = '';
+}
+const programa = () => { clearTimeout(reloj); if (vivo()) reloj = setTimeout(() => enviar(true), CADA); };
+// solo: reintento automático
+async function enviar(solo){
+  if (enviando || !DESTINO || A.expediente) return;
+  // mismo: son las respuestas que no llegaron. sigue: desde cuándo espera ese envío, si aún no ha pasado el mes
+  const mismo = !!pend && firma() === pend.h, sigue = mismo && vivo() ? pend.desde : 0;
+  if (solo && !(sigue && A.ref)) return programa();
+  if (!A.ref || (pend && !mismo)) A.ref = nuevaRef();
+  const h = firma(), fallo = $('#fallo'); if (!solo) { tope = ''; if (fallo) fallo.hidden = true; }
+  enviando = true; clearTimeout(reloj); guardar(); pintaEnvio();
+  const corte = new AbortController(), limite = setTimeout(() => corte.abort(), ESPERA);
+  let r = null, d = {};
+  try {
+    r = await fetch(DESTINO, {method:'POST', signal: corte.signal, body: JSON.stringify({...A, o: params.get('o') || 'web', tarro: ($('#tarro') || {}).value || ''})});
+    d = await r.json() || {};
+  } catch (e) {}
+  clearTimeout(limite); enviando = false; ultimo = Date.now();
+  // 201, o 200 con repetido (ya había llegado): es el mismo expediente
+  if (r && r.ok && d.codigo) {
+    pend = null; A.expediente = String(d.codigo).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = origen; A.v = 5;
+    return abrir();
+  }
+  // La app lo rechaza con su texto: se enseña y no se reintenta. Si es el tope del día (429), debajo del botón y con WhatsApp y Correo
+  if (r && r.status >= 400 && r.status < 500) {
+    const texto = String(d.error || 'No se ha podido enviar. Vuelve a intentarlo en un momento.');
+    pend = null; tope = r.status === 429 ? texto : ''; guardar(); pintaEnvio(!!tope && !solo);
+    const f = $('#fallo'); if (f && !tope) { f.textContent = texto; f.hidden = false; }
+    return;
+  }
+  pend = {desde: sigue || Date.now(), h}; guardar(); programa(); pintaEnvio(!solo);
+}
+const vuelve = () => { if (!document.hidden && pend && Date.now() - ultimo >= CADA) enviar(true); };
+document.addEventListener('visibilitychange', vuelve);
+addEventListener('pageshow', e => { if (e.persisted) vuelve(); });
 /* ---------- El expediente ---------- */
 const corta = s => { s = s.replace(/ \((opcional|nombre o enlace)\)/g, ''); return s.startsWith('¿') ? s.replace(/\?.*$/, '?') : s.replace(/[:,.].*$/, ''); };
 const nomExtra = x => { const n = ([...EXTRAS, ...EXTRAS_REDES].find(e => e[0] === x) || [0, x])[1]; return n[0].toLowerCase() + n.slice(1); };
@@ -1510,6 +1599,7 @@ if (ver) {
 if (API) $('#pieTexto').innerHTML = '<a href="../">covalente.eu</a><a href="../legal.html#cuestionario">Aviso legal y privacidad</a>';
 else if (DESTINO) $('#pieTexto').textContent = 'Maqueta de Covalente en pruebas: al enviar, las respuestas se guardan en la app de gestión de este ordenador.';
 pintar();
+if (pend) enviar(true);
 </script>
 <script src="/contar.js" defer></script>
 </body>

@@ -2,19 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Taller Mario 15J, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<!-- Simulación de la web nueva de Taller Mario 15J (calle de los Cacereños, 52, Villaverde). Covalente, Diseño, 10/12/2026 (tanda 2).
-     Letras: Barlow y Barlow Condensed (Jeremy Tribby), SIL OFL 1.1, en fuentes/. Marca: ../marca/ (hacer-marca.mjs), la boca de la llave con el 15.
-     Colores: asfalto #1A1E22, parte #EDEFEA, cian de su rótulo #2AA5DD (texto sobre claro: #0F6E99), grasa #5E6973, acero #C9D2D6.
-     Fotos: todas de tallermario15j.es (robots.txt abierto, leído el 10/12/2026); la del taller, recortada para quitar el cartel y una tarjeta del parabrisas.
-     img/foto-1.jpg, si llega, es de IA (prompt en ../prompts/foto-1.txt).
-     Plano: ../plano/hacer-plano.py lo dibuja con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0) y lo mete
-     entre las marcas plano: inicio y plano: fin. Sin teselas ni servicios de mapas. Orientativo.
-     Financiación: lo que dice su web (sin intereses desde 1.500 euros, con Bumper, aprobación en 60 segundos). Las cuotas son de ejemplo y lo dicen.
-     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. Los botones no llaman ni escriben a nadie. -->
+<!-- Letras: Barlow y Barlow Condensed (Jeremy Tribby), SIL OFL 1.1, en fuentes/. Plano: ../plano/hacer-plano.py lo dibuja con las coordenadas de los portales del censo de locales del Ayuntamiento de Madrid (CC BY 4.0) y lo mete entre las marcas plano: inicio y plano: fin. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Barlow";src:url("fuentes/Barlow-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow";src:url("fuentes/Barlow-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
@@ -385,7 +379,7 @@ html.vivo #plano.mira .calles,html.vivo #plano.mira .bordes{clip-path:inset(0);t
     </div>
     <div class="plano-col">
       <figure class="plano">
-<!-- plano: inicio -->
+
 <svg id="plano" class="plano-svg" viewBox="-300 -330 620 790" data-movil="-200 -300 470 760" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo: el taller está en la calle de los Cacereños, 52, que va de norte a sur entre las calles de Talco y Juan Peñalver, a la altura de José del Pino Jiménez. La estación de Villaverde Alto, de metro y Cercanías, queda al sureste, a unos 460 m.</title>
 <rect x="-300" y="-330" width="620" height="790" class="fondo"/>
@@ -400,7 +394,7 @@ html.vivo #plano.mira .calles,html.vivo #plano.mira .bordes{clip-path:inset(0);t
 <g transform="translate(286 -296)" class="norte"><path d="M0 16 L0 -8 M-6 -2 L0 -10 L6 -2"/><text x="0" y="32" text-anchor="middle">N</text></g>
 <g transform="translate(-282 436)" class="escala"><path d="M0 0 H100 M0 -4 V4 M100 -4 V4"/><text x="108" y="5">100 m</text></g>
 </svg>
-<!-- plano: fin -->
+
         <figcaption>Plano orientativo.</figcaption>
       </figure>
       <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Taller%20Mario%2015J%2C%20Calle%20de%20los%20Cacere%C3%B1os%2052%2C%2028021%20Madrid" target="_blank" rel="noopener"><svg class="ic lleno" aria-hidden="true"><use href="#i-gmaps"/></svg>Abrir en Google Maps</a>

@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Fisioterapia La Gavia, simulación de Covalente</title>
@@ -9,23 +11,7 @@
 <link rel="icon" href="../marca/nueva-2026-12-13/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/AbhayaLibre-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/AverageSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Simulación de la web nueva de Fisioterapia La Gavia (avenida de la Gavia 70, Ensanche de Vallecas). Covalente, Diseño. Rediseño del 12/12/2026
-     (la versión del 10/12, en casos/versiones-anteriores/lagavia-antes-rediseno-2026-12-12/). Kit + web: marca nueva, la fi de su pared (../marca/).
-     Estructura (Dirección, 12/12): todo sobre un eje central. Portada = el momento, centrado y a toda anchura, con su titular encima; debajo,
-     su primera visita en cuatro pasos horizontales, con la técnica de la caja 3D y la transición de máscara (referencia 3011, n.º 22).
-     Letras: Abhaya Libre (Mooniak) para títulos y Average Sans (Eduardo Tunni) para textos, SIL OFL 1.1, en fuentes/ con su licencia.
-     Colores: marfil de la pared #F4F0E8, tinta #262230, granate de su vinilo #7B2233, lila del mostrador #8B8AA6 (#5E5D7A para texto).
-     Fotos: pared.jpg, pared-vertical.jpg y recepcion.jpg son de su web (la recepción, recortada sin personas) mejoradas con FLUX 3 klein
-     (../retoque-ia/); consulta.jpg, sesion.jpg y pilates.jpg son personas creadas con IA que genera la Dirección (casos/prompts/paginas/
-     lagavia-57580392/). Mientras no llegan, su cara de la caja la ocupa una foto de su web; el rótulo lo dice solo.
-     Movimiento: GSAP 3.13 y ScrollTrigger (js/, licencia estándar gratuita de GSAP). Con movimiento reducido o sin JavaScript, los pasos se
-     ven en fila, quietos, y el eje sin balanceo.
-     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/.
-     Textos y tarifas: solo lo que dice su web (portada y especialidades). Las zonas del cuerpo y el paso 2 son lo general del oficio.
-     Sin promesas de salud. El plano lo mete ../plano/hacer-plano.py entre sus marcas y el logo y la fi, ../marca/hacer-marca.py entre las
-     suyas; lo demás se cambia aquí. Los botones no llaman ni escriben a nadie. 
-     15/12/2026: la marca pasa a ser la C, la G articulada (../marca/nueva-2026-12-13/), que se eligió. El logo de la cabecera y la
-     pieza de arriba del eje (de la que cuelga el hilo) son ya la G; marca/hacer-marca.py ya no monta nada aquí.-->
+<!-- Letras: Abhaya Libre (Mooniak) para títulos y Average Sans (Eduardo Tunni) para textos, SIL OFL 1.1, en fuentes/ con su licencia. Movimiento: GSAP 3.13 y ScrollTrigger (js/, licencia estándar gratuita de GSAP). Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Abhaya Libre";src:url("fuentes/AbhayaLibre-Medium.woff2") format("woff2"),url("fuentes/AbhayaLibre-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:"Abhaya respaldo";src:local("Georgia");size-adjust:91.76%;ascent-override:91.53%;descent-override:37.04%;line-gap-override:0%}
@@ -310,9 +296,9 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
 <p class="rotulo" id="rotulo">Simulación de Covalente para Fisioterapia La Gavia. Fotos de su web mejoradas con IA; fotos y personas creadas con IA.</p>
 <div class="cab envuelve">
   <a class="marca" href="#arriba" aria-label="Fisioterapia La Gavia, al principio">
-<!-- logo: inicio -->
+
 <img src="../marca/nueva-2026-12-13/logo-horizontal.svg" alt="" width="1191" height="237">
-<!-- logo: fin -->
+
   </a>
   <nav aria-label="Secciones">
     <a href="#eje">Tratamientos</a>
@@ -413,7 +399,7 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
   <div class="llegar">
     <div class="plano-col">
       <figure class="plano">
-<!-- plano: inicio -->
+
 <svg id="plano" viewBox="0 0 520 520" data-ancho="0 0 520 520" data-movil="28 20 482 480" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo: Fisioterapia La Gavia está en la avenida de la Gavia 70, en la esquina con la avenida del Cerro Milano. El acceso de metro más cercano es el de la estación La Gavia, de la línea 1, en la avenida del Ensanche de Vallecas 16, a unos 480 metros en línea recta.</title>
 <rect class="p-calle" x="-200" y="-200" width="920" height="920"/>
@@ -428,7 +414,7 @@ html.vivo .eje-lista button{animation:aparece 500ms var(--entra) both}
 <g id="norte"><path d="M0 -12L5 4L0 1L-5 4Z"/><text y="18" text-anchor="middle">N</text></g>
 <g id="escala"><line x1="0" y1="0" x2="50" y2="0"/><line x1="0" y1="-3" x2="0" y2="3"/><line x1="50" y1="-3" x2="50" y2="3"/><text x="25" y="-6" text-anchor="middle">50 m</text></g>
 </svg>
-<!-- plano: fin -->
+
         <figcaption>Plano orientativo, dibujado sobre el Catastro.</figcaption>
       </figure>
     </div>

@@ -2,24 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Lashes Francheska, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/Arapey-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Belleza-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Simulación de la web nueva de Lashes Francheska (calle del Arenal 8, local 5). Covalente, Diseño. Quinta versión, 11/12/2026, tarde
-     (la Dirección: «el efecto es perfecto así, quiero que se vea, solo tienes que mejorar el diseño de la app»; «las letras, colores, tiene mucho texto
-     y muchos espacios en blanco»). Detalle en ../LEEME.md; copias de antes en casos/versiones-anteriores/.
-     La parte de los efectos (la escala, la foto del ojo que se abre y se funde, sus nueve fotos, el malva) se queda igual en mecánica, fotos,
-     orden y composición; solo toma las letras nuevas y asoma ya en la primera pantalla. El resto: letras y colores nuevos, menos texto y menos aire.
-     Letras: Arapey (titulares, nombres, cifras y frases, con su cursiva) y Belleza (textos), las dos de Eduardo Tunni, SIL OFL 1.1, en fuentes/
-     (Arapey lleva nombre reservado: pasada a woff2 entera, sin recortar).
-     Colores: polvo de arroz #F6EEEA, mora #2A1A23, malva #D1AEB8 (los efectos), rubor #EBD9D6 y pizarra #463F49 (texto sobre malva).
-     Tipo, curva y largo de cada efecto: ORIENTATIVOS (texto de muestra), estándar del oficio (falseeyelashes.co.uk, robots.txt abierto, leída el 10/12/2026).
-     Fotos de IA (Gemini, marcadas con marca-ia-foto.py): foto-1 (portada), las nueve de los efectos (prompts/efectos-3x3.txt) y el espejo (prompts/foto-3.txt).
-     Sus trabajos (img/trabajo-*.jpg), de su web, a su tamaño o menos. Precios, horario, retoques y reseñas, de su web.
-     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. Plano: ../plano/hacer-plano.py. Los botones no llaman ni escriben a nadie. -->
+<!-- Letras: Arapey (titulares, nombres, cifras y frases, con su cursiva) y Belleza (textos), las dos de Eduardo Tunni, SIL OFL 1.1, en fuentes/ (Arapey lleva nombre reservado: pasada a woff2 entera, sin recortar). Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Arapey";src:url("fuentes/Arapey-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Arapey";src:url("fuentes/Arapey-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -428,7 +419,7 @@ html.vivo #plano.anda .onda{animation:late 2.4s ease-out 1.2s 3}
       </div>
     </div>
     <div class="plano-col">
-<!-- plano: inicio -->
+
 <svg id="plano" viewBox="0 0 360 360" data-ancho="0 0 360 360" data-movil="12 76 346 262" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo: Lashes Francheska está en la calle del Arenal 8, en el pasaje comercial, local 5, que sale también a la calle de Tetuán 4. La Puerta del Sol, con el metro y Cercanías Sol, está a unos 70 metros en línea recta.</title>
 <rect class="p-calle" x="-100" y="-100" width="600" height="600"/>
@@ -442,7 +433,7 @@ html.vivo #plano.anda .onda{animation:late 2.4s ease-out 1.2s 3}
 <g id="norte" transform="translate(338 26)"><path d="M0 -12L5 4L0 1L-5 4Z"/><text y="18" text-anchor="middle">N</text></g>
 <g id="escala" transform="translate(16 344)"><line x1="0" y1="0" x2="50" y2="0"/><line x1="0" y1="-3" x2="0" y2="3"/><line x1="50" y1="-3" x2="50" y2="3"/><text x="25" y="-7" text-anchor="middle">50 m</text></g>
 </svg>
-<!-- plano: fin -->
+
       <p class="nota">Plano orientativo. Sol, a unos <span data-cuenta>70</span> m.</p>
       <div class="contacto">
         <button class="accion" type="button" id="ver-camino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg><span>Camino desde Sol</span></button>

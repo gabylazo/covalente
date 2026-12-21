@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Talleres Peman, propuesta de Covalente</title>
@@ -16,9 +18,7 @@
 <link rel="preload" href="../comun/fuentes/BodoniModa-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../comun/fuentes/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../comun/comun.css">
-<!-- Página privada para Talleres Peman (b_tallerespemanmadrid.com), Covalente, Diseño, 10/12/2026 (tanda 2); rediseño de la simulación y marca nueva,
-     12/12/2026. Modelo: ../kime-46406067/ y ../COMO-SE-HACE.md. Lo de Covalente, en ../comun/. Lo de Peman: la simulación (sim/, se monta con
-     sim/montar.py y plano/hacer-plano.py) y el Kit de marca (marca/hacer-marca.py, «La matrícula»; las tres propuestas, en marca/opciones.html). -->
+
 <style>
 /* solo de esta página: el Kit de marca de Peman, con sus colores */
 .ico.lleno{fill:currentColor;stroke:none}
@@ -190,11 +190,8 @@
     <div class="ancho">
       <img src="../comun/img/covalente-horizontal-oscuro.svg" alt="Covalente" width="851" height="134">
       <p>Página privada para Talleres Peman</p>
-      <!-- La línea de IA del pie, según lo que haya en sim/img/ (el rótulo de la simulación lo dice solo; ver MEJORADAS en sim/plantilla.html):
-           - cuando llegue sim/img/mecanico.jpg (persona creada con IA, prompts/foto-1.txt): <p>La foto de la persona de la simulación está creada con IA.</p>
-           - cuando se pongan las fotos de FLUX (herramientas/poner-fotos-flux.py): <p>Las fotos de su web de la simulación están mejoradas con IA.</p>
-           - con las dos: <p>Las fotos de su web de la simulación están mejoradas con IA, y la persona está creada con IA.</p> -->
-      <p>Una de las fotos de su web que se ven en la simulación está mejorada con IA, y la persona está creada con IA.</p>   <!-- 13/12: el clásico (FLUX) y el mecánico (Gemini) -->
+      
+      <p>Una de las fotos de su web que se ven en la simulación está mejorada con IA, y la persona está creada con IA.</p>   
       <p><a href="https://covalente.eu/legal.html">Aviso legal y privacidad</a></p>
     </div>
   </div>

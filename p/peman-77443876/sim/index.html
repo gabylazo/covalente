@@ -2,23 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Talleres Peman, simulación de Covalente</title>
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/PathwayExtreme-var.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Simulación de la web nueva de Talleres Peman (Luis Ruiz 18, Ciudad Lineal). Covalente, Diseño, 12/12/2026 (rediseño: el cuadro de mandos
-     como portada a toda anchura y la entrada en el taller atada al scroll; la del 10/12, en ../../../../casos/versiones-anteriores/).
-     SE MONTA: se cambia sim/plantilla.html y se pasa python3 sim/montar.py (mete el logo y los iconos) y después python3 plano/hacer-plano.py
-     (mete el plano). No se cambia sim/index.html a mano.
-     Letra: Pathway Extreme (Eduardo Tunni), SIL OFL 1.1, en fuentes/. Marca: ../marca/ (hacer-marca.py), «La persiana».
-     Colores: cuadro #131517, panel #1C1F22, grafito #2A2E32, ámbar de testigo #F2A31B, papel #ECEAE4, acero #A3A8AE.
-     Movimiento: GSAP 3.13 con ScrollTrigger (vendor/, licencia en vendor/LICENSE-gsap.md), sin nada de fuera.
-     Fotos: fachada, elevador, clásico y salpicadero, de su web (tallerespemanmadrid.com, sin robots.txt), con las matrículas emborronadas y
-     que se mejoran con FLUX 3 klein (ia-local) cuando vuelva el Mini: hoy son las originales (herramientas/poner-fotos-flux.py). mecanico.jpg (persona sonriendo) es de IA y la genera
-     la Dirección (../prompts/foto-1.txt); mientras no llega, su hueco lleva el salpicadero.
-     Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/.
-     Textos: solo lo que dice su web (leída el 10/12 y el 12/12/2026). Los botones de llamar no llaman a nadie: avisan de lo que harían. -->
+<!-- Letra: Pathway Extreme (Eduardo Tunni), SIL OFL 1.1, en fuentes/. Movimiento: GSAP 3.13 con ScrollTrigger (vendor/, licencia en vendor/LICENSE-gsap.md), sin nada de fuera. Iconos: Lucide 0.460.0 (ISC) y Simple Icons 13.21.0 (CC0), de ../../comun/iconos/. -->
 <style>
 @font-face{font-family:"Pathway";src:url("fuentes/PathwayExtreme-var.woff2") format("woff2");font-weight:100 900;font-stretch:75% 100%;font-display:swap}
 /* 15/12, velocidad: respaldo con las medidas de Pathway Extreme, para que el texto no salte al llegar la letra (CLS) */
@@ -352,7 +343,7 @@ html.vivo .portada .llamar{animation:sube 620ms var(--entra) 1100ms both}
   <h2 id="t-llegar">Cómo llegar</h2>
   <div class="plano-col">
     <figure class="plano">
-<!-- plano: inicio -->
+
 <svg id="plano" viewBox="0 0 440 360" data-ancho="0 0 440 360" data-movil="14 24 380 336" role="img" aria-labelledby="plano-t">
 <title id="plano-t">Plano orientativo: Talleres Pemán está en la calle de Luis Ruiz 18, en la acera de los pares. El acceso de metro más cercano es Ascao, de la línea 7, en la calle de Ascao 29, a unos 240 metros en línea recta.</title>
 <rect class="p-calle" x="-200" y="-200" width="840" height="760"/>
@@ -367,7 +358,7 @@ html.vivo .portada .llamar{animation:sube 620ms var(--entra) 1100ms both}
 <g id="norte"><path d="M0 -12L5 4L0 1L-5 4Z"/><text y="18" text-anchor="middle">N</text></g>
 <g id="escala"><line x1="0" y1="0" x2="50" y2="0"/><line x1="0" y1="-3" x2="0" y2="3"/><line x1="50" y1="-3" x2="50" y2="3"/><text x="25" y="-6" text-anchor="middle">50 m</text></g>
 </svg>
-<!-- plano: fin -->
+
       <figcaption>Plano orientativo, dibujado sobre el Catastro.</figcaption>
     </figure>
     <a class="gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Peman%2C%20Calle%20de%20Luis%20Ruiz%2018%2C%2028017%20Madrid" target="_blank" rel="noopener"><svg class="ic lleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-googlemaps"/></svg>Abrir en Google Maps<span class="vh"> (se abre en una pestaña nueva)</span></a>

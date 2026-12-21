@@ -2,28 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://covalente-gestion.covalente-gestion.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Tapicería Artesanal Marchal, simulación de Covalente</title>
 <meta name="description" content="Simulación de Covalente de la web de Tapicería Artesanal Marchal, en Chamberí.">
 <meta name="theme-color" content="#DACDBC">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<!-- 15/12 (velocidad): la foto de la portada, precargada y la primera; la tela del primer cambio, detrás -->
+
 <link rel="preload" as="image" href="img/sofa/hoy-alta.webp" media="(max-width:900px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/sofa/hoy-ancha.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" href="fuentes/JosefinSans-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Simulación de la web nueva de Tapicería Artesanal Marchal (Julián Romea 2, Centro Comercial Las Naciones, tienda 16, Chamberí).
-     Covalente, 12/12/2026 (antes, 10/12: casos/versiones-anteriores/marchal-antes-realista-2026-12-12/). Se monta con montar.py: los cambios, aquí.
-     Marca nueva (../marca/hacer-marca.py): dos muestras de tela cortadas con tijeras de picos y MARCHAL en Josefin Sans (Santiago Orozco, OFL).
-     Letras: Josefin Sans y Fira Sans (Carrois Apostrophe), SIL OFL 1.1, en fuentes/, pasadas a woff2 sin recortar (las dos tienen nombre reservado).
-     Colores: lino #EFE8DC, hilo #221A1E, berenjena de terciopelo #4A2D4F, yute de cincha #B8925F.
-     Fotos: las de su web (tapiceriamarchal.wixsite.com, robots.txt abierto, leída el 10/12/2026), mejoradas con FLUX 3 klein en el Mac mini
-     (../retoque-ia/, originales en ../retoque-ia/originales/). El sofá con otras telas: su foto, retapizada con FLUX 3 klein con las telas de sus
-     trabajos (img/sofa/, hecho por img/preparar.py). taller.jpg es la foto de IA prevista (../prompts/foto-1.txt); mientras no llegue, su hueco
-     enseña el escaparate. Plano: ../plano/ (Catastro, CC BY 4.0, y plano zonal del CRTM). Textos, productos, precio y horario: solo lo de su web.
-     Técnica: galería con marcos y costuras de pespunte entre secciones (referencia del 30/11, n.º 22). Los botones de llamar,
-     escribir o pedir no llaman ni escriben a nadie: dicen lo que harían. -->
+<!-- Marca nueva (../marca/hacer-marca.py): dos muestras de tela cortadas con tijeras de picos y MARCHAL en Josefin Sans (Santiago Orozco, OFL). Letras: Josefin Sans y Fira Sans (Carrois Apostrophe), SIL OFL 1.1, en fuentes/, pasadas a woff2 sin recortar (las dos tienen nombre reservado). Plano: ../plano/ (Catastro, CC BY 4.0, y plano zonal del CRTM). -->
 <style>
 @font-face{font-family:"Josefin Sans";src:url("fuentes/JosefinSans-wght.woff2") format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url("fuentes/FiraSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
