@@ -315,9 +315,9 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
       <button type="button" class="fino" id="llevar-abrir" aria-expanded="false" aria-controls="llevar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Para llevar</button>
       <form class="llevar" id="llevar" hidden>
         <div><b class="etq" id="hora-t">¿A qué hora lo recoges?</b><div class="teclas" id="horas-llevar" role="group" aria-labelledby="hora-t"></div></div>
-        <div class="campo"><label for="ll-nombre">Nombre</label><input id="ll-nombre" autocomplete="name" required></div>
-        <div class="campo"><label for="ll-tel">Teléfono</label><input id="ll-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
-        <button class="boton" type="submit">Apartar para llevar</button>
+        <div class="campo"><label for="ll-nombre">Nombre</label><input id="ll-nombre" autocomplete="name" required disabled></div>
+        <div class="campo"><label for="ll-tel">Teléfono</label><input id="ll-tel" type="tel" inputmode="tel" autocomplete="tel" required disabled></div>
+        <button class="boton" type="submit" disabled>Apartar para llevar</button>
       </form>
       <p class="hecho-llevar" id="ll-hecho" role="status" hidden></p>
     </div>
@@ -374,9 +374,9 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   <form class="apartar" id="apartar" hidden>
     <h3 id="ap-t">Mesa 3, a las 15:00</h3>
     <div><b style="display:block;font-weight:400;font-size:1rem;color:var(--cal-2);margin-bottom:.5rem" id="pers-t">¿Cuántos sois?</b><div class="teclas" id="personas" role="group" aria-labelledby="pers-t"></div></div>
-    <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
-    <div class="campo"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
-    <button class="boton" type="submit">Apartar la mesa</button>
+    <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required disabled></div>
+    <div class="campo"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required disabled></div>
+    <button class="boton" type="submit" disabled>Apartar la mesa</button>
   </form>
   <p class="hecho" id="hecho" role="status" hidden></p>
 </section>
@@ -416,6 +416,8 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
 <script>
 (() => {
   const $ = s => document.querySelector(s);
+  
+  const mostrar = (f, si) => { f.hidden = !si; f.querySelectorAll('input, [type="submit"]').forEach(x => { x.disabled = !si; }); };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   
@@ -489,7 +491,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     const pr = $('#r-precio'); pr.hidden = false; pr.textContent = t.p; pr.classList.toggle('apagado', !!t.agotado);
     const av = $('#r-aviso'); av.hidden = !t.agotado; av.textContent = t.agotado ? t.finTxt : '';
     $('#r-desc').textContent = t.d; $('#r-barra').hidden = false;
-    const la = $('#llevar-abrir'); la.hidden = !!t.agotado; la.setAttribute('aria-expanded', 'false'); $('#llevar').hidden = true; $('#ll-hecho').hidden = true;
+    const la = $('#llevar-abrir'); la.hidden = !!t.agotado; la.setAttribute('aria-expanded', 'false'); mostrar($('#llevar'), false); $('#ll-hecho').hidden = true;
     $('#r-barra').textContent = t.agotado ? 'Se pide en la barra.' : 'Se pide en la barra, o te lo preparamos para llevar.';
     rac.classList.add('abierta');
   }
@@ -502,7 +504,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   
   const abiertoEn = m => (m >= 480 && m < 990) || (m >= 1200 && m < 1440);
   $('#llevar-abrir').addEventListener('click', () => {
-    const f = $('#llevar'), abre = f.hidden; f.hidden = !abre; $('#llevar-abrir').setAttribute('aria-expanded', String(abre)); $('#ll-hecho').hidden = true;
+    const f = $('#llevar'), abre = f.hidden; mostrar(f, abre); $('#llevar-abrir').setAttribute('aria-expanded', String(abre)); $('#ll-hecho').hidden = true;
     if (!abre) return;
     const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' })); let m = Math.ceil((d.getHours() * 60 + d.getMinutes() + 20) / 30) * 30;
     const hs = []; for (let k = 0; hs.length < 4 && k < 48; k++, m += 30) if (abiertoEn(m % 1440)) hs.push(m % 1440);
@@ -512,7 +514,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
   });
   $('#llevar').addEventListener('submit', e => {
     e.preventDefault(); const b = document.querySelector('#horas-llevar [aria-pressed="true"]'); const t = BANDEJAS.find(x => x.id === actual);
-    $('#llevar').hidden = true; $('#llevar-abrir').setAttribute('aria-expanded', 'false'); const h = $('#ll-hecho'); h.hidden = false;
+    mostrar($('#llevar'), false); $('#llevar-abrir').setAttribute('aria-expanded', 'false'); const h = $('#ll-hecho'); h.hidden = false;
     h.textContent = `${t ? t.nombre : 'Tu ración'}, apartada para las ${b ? b.textContent : 'la hora que elegiste'}. Pagas al recoger. Es una web de muestra: no se envía nada.`;
   });
   movil.addEventListener('change', colocar); colocar();
@@ -574,7 +576,7 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     document.querySelectorAll('#turnos .tecla:not(:disabled)').forEach(b => b.addEventListener('click', () => elegirHora(+b.dataset.m)));
   }
   function elegirHora(m) {
-    hora = m; mesa = null; $('#apartar').hidden = true; $('#hecho').hidden = true;
+    hora = m; mesa = null; mostrar($('#apartar'), false); $('#hecho').hidden = true;
     document.querySelectorAll('#turnos .tecla').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
     const l = cuales(m);
     MESAS.forEach(t => {
@@ -589,13 +591,13 @@ dialog.panel::backdrop{background:rgb(15 10 6/.62)}
     $('#ap-t').textContent = `Mesa ${n}, a las ${hhmm(hora)}`;
     $('#personas').innerHTML = Array.from({ length: t.cap }, (_, i) => `<button type="button" class="tecla" aria-pressed="${i === 1 ? 'true' : 'false'}" data-p="${i + 1}"><span>${i + 1}</span></button>`).join('');
     document.querySelectorAll('#personas .tecla').forEach(b => b.addEventListener('click', () => document.querySelectorAll('#personas .tecla').forEach(o => o.setAttribute('aria-pressed', String(o === b)))));
-    $('#apartar').hidden = false; $('#hecho').hidden = true;
+    mostrar($('#apartar'), true); $('#hecho').hidden = true;
   }
   g.addEventListener('click', e => { const m = e.target.closest('.mesa'); if (m) elegirMesa(+m.dataset.n); });
   g.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.mesa')) { e.preventDefault(); elegirMesa(+e.target.closest('.mesa').dataset.n); } });
   $('#apartar').addEventListener('submit', e => {
     e.preventDefault(); const p = document.querySelector('#personas [aria-pressed="true"]')?.dataset.p || '2';
-    $('#apartar').hidden = true; const h = $('#hecho'); h.hidden = false;
+    mostrar($('#apartar'), false); const h = $('#hecho'); h.hidden = false;
     h.textContent = `Mesa ${mesa} apartada a las ${hhmm(hora)} para ${p}. Si no podéis venir, avisad por WhatsApp. Es una web de muestra: no se envía nada.`;
   });
   pintarTurnos();
