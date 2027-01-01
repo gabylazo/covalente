@@ -572,6 +572,8 @@ h2{font:400 clamp(22px,2.2vw,28px)/1.18 var(--titulo);margin:0 0 12px}
 .pieza .pie{gap:12px;padding:12px 4px 8px;font:400 17px/1.3 var(--texto)}
 .pieza[aria-pressed="true"] .pie{background:none;color:var(--negro);font-weight:500}
 .dosop{grid-template-columns:repeat(2,max-content);column-gap:28px;margin:0 0 22px}
+.conocido .opciones{grid-template-columns:minmax(0,15.5rem) minmax(7.5rem,1fr);column-gap:12px;margin-bottom:0}
+.conocido .op{gap:12px;padding-right:8px}
 .chip,.chip:hover,.chip.si{position:relative;border:0;background:none;color:var(--negro);overflow:visible}
 .chip .tinta{border-radius:2px;box-shadow:inset 0 0 0 1px rgba(26,26,26,.12)}
 .chip .marca{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:var(--marfil)}
@@ -609,6 +611,7 @@ h2{font:400 clamp(22px,2.2vw,28px)/1.18 var(--titulo);margin:0 0 12px}
   .lam-logo .cq{font-size:16px}
   .palabras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dosop{grid-template-columns:minmax(0,1fr)}
+  .conocido .opciones{grid-template-columns:minmax(0,14.75rem) minmax(7.5rem,1fr)}
 }
 </style>
 </head>
@@ -871,7 +874,8 @@ const CORREO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="
 const BAJAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12.5"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20.5h15"/></svg>';
 const arriba = paso => `<div class="arriba"><button class="signo" id="volver" aria-label="Volver">${MENOR}</button>${paso ? `<span class="paso">${paso}</span>` : ''}</div>`;
 const NOMBRE_SERV = {...Object.fromEntries(SERVICIOS.map(([k, n]) => [k, n])), extra:'Algo suelto'};
-const ORIGEN = {ig:'Instagram', tt:'TikTok', pin:'Pinterest', wa:'WhatsApp', correo:'correo', web:'la web'};
+const ORIGEN = {ig:'Instagram', tt:'TikTok', yt:'YouTube', pin:'Pinterest', g:'Google', wa:'WhatsApp', correo:'correo', cartel:'el cartel', tarjeta:'la tarjeta de visita', taller:'el taller', propuesta:'nuestra propuesta', alguien:'recomendación', otro:'otra vía', web:'la web'};
+const CONOCIDO = [['ig','Instagram'],['tt','TikTok'],['yt','YouTube'],['g','Google'],['alguien','Me lo ha dicho alguien'],['otro','Otro']];
 const PALETA = [['Marfil','#EFE6D2'],['Arena','#D9C3A0'],['Arcilla','#B0674C'],['Teja','#8E3B2E'],['Mostaza','#C49A3A'],['Oliva','#6B6B3A'],['Salvia','#9DAA8C'],['Verde botella','#1F4A3D'],['Azul petróleo','#1E4B5A'],['Azul tinta','#22304A'],['Malva','#8E6E7E'],['Rosa empolvado','#D8B4AA'],['Gris piedra','#8C877D'],['Negro','#1A1A1A'],['Blanco','#FAFAF7']];
 const LETRAS = [
   ['clasica','Clásica, con peso',"'Gloock', serif",400,1],
@@ -938,7 +942,9 @@ function flujo(a, sup){
 
 const params = new URLSearchParams(location.search);
 const ver = params.get('ver');
-const origen = ORIGEN[params.get('o')] || 'la web';
+const marca = Object.hasOwn(ORIGEN, params.get('o') || '') ? params.get('o') : '';
+
+const llegada = () => marca || (CONOCIDO.some(([k]) => k === A.conocido) ? A.conocido : 'web');
 const DESTINO = ver ? '' : params.get('api') === 'local' && ['localhost', '127.0.0.1'].includes(location.hostname) ? `http://127.0.0.1:${/^\d{2,5}$/.test(params.get('puerto') || '') ? params.get('puerto') : 8793}/api/expediente` : API;
 const BF = (() => { try { const ini = Date.parse('2026-12-26T00:00:00+01:00'), fin = Date.parse('2027-01-07T00:00:00+01:00'), ahora = Date.now(); return Number.isFinite(ini) && Number.isFinite(fin) && ahora >= ini && ahora < fin; } catch (e) { return false; } })();
 const CLAVE = 'covalente-cuestionario', ARCHIVO = 'covalente-expedientes', PANTALLAS = ['inicio','necesitas','cliente','consulta','servicio','antes','pregunta','contacto','final'];
@@ -1393,8 +1399,11 @@ function contacto(){
       <div class="opciones" role="radiogroup" aria-labelledby="canalT">${[['whatsapp','WhatsApp',WA],['correo','Correo',CORREO]].map(([k, t, ico]) => `<button class="op" role="radio" aria-checked="${c === k}" data-c="${k}">${ico}<span class="txt">${t}</span></button>`).join('')}</div>
     </div>
     <label class="campo" style="margin-top:18px"><span>${{whatsapp:'Tu número', correo:'Tu correo'}[c]}</span><input data-k="contactoDato" value="${esc(A.contactoDato || '')}" placeholder="${ph}" ${c === 'correo' ? 'type="email" autocomplete="email"' : 'inputmode="tel" autocomplete="tel"'}></label>
+    ${marca ? '' : `<div class="sub conocido"><p id="conocidoT">¿Cómo nos has conocido? (opcional)</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="conocidoT">${CONOCIDO.map(([k, t]) => `<button class="op" role="radio" aria-checked="${A.conocido === k}" data-o="${k}"><span class="txt">${t}</span></button>`).join('')}</div>
+    </div>`}
     <label class="oculto" aria-hidden="true">No rellenar<input tabindex="-1" autocomplete="off" id="tarro"></label>
-    <p class="privacidad j">Usamos tus respuestas solo para preparar tu presupuesto y tu propuesta, y no las compartimos con nadie. Si no seguimos adelante, las borramos a los seis meses; puedes pedir que las borremos antes escribiendo a <span class="singuion">covalente.madrid@<wbr>gmail.com</span>. Si al enviarlas no nos llegan, se quedan guardadas en tu navegador y se vuelven a enviar solas, con esta página abierta o la próxima vez que la abras, durante un mes. Quién es el responsable y el resto, en el <a href="../legal.html#cuestionario">aviso legal</a>.</p>
+    <p class="privacidad j">Usamos tus respuestas para preparar tu presupuesto y tu propuesta. Por dónde nos has conocido nos sirve solo para saber qué nos funciona. No las compartimos con nadie. Si no seguimos adelante, las borramos a los seis meses; puedes pedir que las borremos antes escribiendo a <span class="singuion">covalente.madrid@<wbr>gmail.com</span>. Si al enviarlas no nos llegan, se quedan guardadas en tu navegador y se vuelven a enviar solas, con esta página abierta o la próxima vez que la abras, durante un mes. Quién es el responsable y el resto, en el <a href="../legal.html#cuestionario">aviso legal</a>.</p>
     <label class="acepto"><input type="checkbox" id="acepto" ${A.acepto ? 'checked' : ''}><span>He leído cómo usáis mis respuestas.</span></label>
     <p class="nota" id="fallo" role="alert" hidden></p>
     <div class="acciones"><button class="boton" id="enviar">${T_ENVIAR}</button></div>
@@ -1402,12 +1411,13 @@ function contacto(){
   const ok = () => { $('#enviar').disabled = !((A.persona || '').trim() && (A.contactoDato || '').trim() && A.acepto); };
   escena.querySelectorAll('[data-k]').forEach(el => el.oninput = () => { A[el.dataset.k] = el.value; guardar(); ok(); pintarExpediente(el.dataset.k); pintaEnvio(); });
   escena.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { A.canal = b.dataset.c; guardar(); contacto(); escena.classList.remove('entra'); const o = escena.querySelector(`[data-c="${A.canal}"]`); if (o) o.focus({preventScroll:true}); });
+  escena.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { A.conocido = b.dataset.o; guardar(); escena.querySelectorAll('[data-o]').forEach(x => x.setAttribute('aria-checked', x === b)); pintaEnvio(); });
   $('#acepto').onchange = e => { A.acepto = e.target.checked; guardar(); ok(); };
   $('#enviar').onclick = () => {
     if (DESTINO) return enviar();
     if ($('#tarro').value) return;
     let n = 1; try { n = (+localStorage.getItem('covalente-exp-n') || 0) + 1; localStorage.setItem('covalente-exp-n', n); } catch (e) {}
-    A.expediente = String(n).padStart(4, '0'); A.abierto = new Date().toISOString(); A.origen = origen; A.v = 5;
+    A.expediente = String(n).padStart(4, '0'); A.abierto = new Date().toISOString(); A.origen = ORIGEN[llegada()]; A.v = 5;
     abrir();
   };
   $('#volver').onclick = atras;
@@ -1471,12 +1481,12 @@ async function enviar(solo){
   const corte = new AbortController(), limite = setTimeout(() => corte.abort(), ESPERA);
   let r = null, d = {};
   try {
-    r = await fetch(DESTINO, {method:'POST', signal: corte.signal, body: JSON.stringify({...A, o: params.get('o') || 'web', tarro: ($('#tarro') || {}).value || ''})});
+    r = await fetch(DESTINO, {method:'POST', signal: corte.signal, body: JSON.stringify({...A, o: llegada(), tarro: ($('#tarro') || {}).value || ''})});
     d = await r.json() || {};
   } catch (e) {}
   clearTimeout(limite); enviando = false; ultimo = Date.now();
   if (r && r.ok && d.codigo) {
-    pend = null; A.expediente = String(d.codigo).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = origen; A.v = 5;
+    pend = null; A.expediente = String(d.codigo).padStart(4, '0'); A.abierto = d.alta || new Date().toISOString(); A.origen = ORIGEN[llegada()]; A.v = 5;
     return abrir();
   }
   if (r && r.status >= 400 && r.status < 500) {
@@ -1573,7 +1583,7 @@ if (ver) {
   if (params.get('x') !== null) A.extras = params.get('x').split(',').filter(x => EXTRAS.some(e => e[0] === x));
   if (EXTRAS.some(e => e[0] === params.get('ex'))) exN = params.get('ex');
   const f = flujo(A), k = ver === 'nombre-no' ? 'estiloNombre' : ver;
-  if (['inicio','necesitas','cliente','consulta','servicio','antes','contacto','final'].includes(k)) { pantalla = k; if (k === 'final') { A.expediente = '0007'; A.abierto = new Date().toISOString(); A.origen = origen; } }
+  if (['inicio','necesitas','cliente','consulta','servicio','antes','contacto','final'].includes(k)) { pantalla = k; if (k === 'final') { A.expediente = '0007'; A.abierto = new Date().toISOString(); A.origen = ORIGEN[llegada()]; } }
   else if (f.includes(k)) { pantalla = 'pregunta'; i = f.indexOf(k); }
   if (params.get('tab') === 'no') pestanaColor = 'no';
   if (/^[0-9]$/.test(params.get('ej') || '')) ejN = +params.get('ej');

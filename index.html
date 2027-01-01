@@ -956,7 +956,7 @@ if (BF) document.querySelectorAll('.bf').forEach(e => { e.hidden = false; });
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = WA + encodeURIComponent(a.dataset.wa); });
 
 
-const ORIGEN = { ig: 'Os he visto en Instagram.', tt: 'Os he visto en TikTok.', pin: 'Os he visto en Pinterest.', g: 'Os he encontrado en Google.', cartel: 'Vengo por el cartel.', tarjeta: 'Tengo vuestra tarjeta.', taller: 'Vengo por el taller.', web: 'Vengo por vuestros consejos.' };
+const ORIGEN = { ig: 'Os he visto en Instagram.', tt: 'Os he visto en TikTok.', pin: 'Os he visto en Pinterest.', yt: 'Os he visto en YouTube.', propuesta: 'Vengo por vuestra propuesta.', g: 'Os he encontrado en Google.', cartel: 'Vengo por el cartel.', tarjeta: 'Tengo vuestra tarjeta.', taller: 'Vengo por el taller.', web: 'Vengo por vuestros consejos.' };
 const origen = new URLSearchParams(location.search).get('o');
 if (ORIGEN[origen]) {
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
