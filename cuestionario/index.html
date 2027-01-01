@@ -940,7 +940,7 @@ const params = new URLSearchParams(location.search);
 const ver = params.get('ver');
 const origen = ORIGEN[params.get('o')] || 'la web';
 const DESTINO = ver ? '' : params.get('api') === 'local' && ['localhost', '127.0.0.1'].includes(location.hostname) ? `http://127.0.0.1:${/^\d{2,5}$/.test(params.get('puerto') || '') ? params.get('puerto') : 8793}/api/expediente` : API;
-const BF = (() => { try { const fin = Date.parse('2026-12-25T00:00:00+01:00'), ahora = Date.now(); return Number.isFinite(fin) && Number.isFinite(ahora) && ahora < fin; } catch (e) { return false; } })();
+const BF = (() => { try { const ini = Date.parse('2026-12-26T00:00:00+01:00'), fin = Date.parse('2027-01-07T00:00:00+01:00'), ahora = Date.now(); return Number.isFinite(ini) && Number.isFinite(fin) && ahora >= ini && ahora < fin; } catch (e) { return false; } })();
 const CLAVE = 'covalente-cuestionario', ARCHIVO = 'covalente-expedientes', PANTALLAS = ['inicio','necesitas','cliente','consulta','servicio','antes','pregunta','contacto','final'];
 const PREG = ['servicio','antes','pregunta','contacto'];
 let A = {}, pantalla = 'inicio', i = 0, pestanaColor = 'si', qAhora = '';
@@ -1166,7 +1166,7 @@ function servicio(){
     ${arriba()}
     <h1>¿Qué quieres que hagamos?</h1>
     <p class="ayuda">Precios cerrados, sin IVA.</p>
-    ${BF ? '<p class="ayuda bf"><b>Navidad en Covalente:</b> marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>' : ''}
+    ${BF ? '<p class="ayuda bf"><b>Reyes en Covalente:</b> marca y web a medida, por mucho menos de lo que cobran otros estudios.</p>' : ''}
     <div class="paquetes" role="radiogroup" aria-label="Servicio">
       ${SERVICIOS.filter(x => x[0] !== 'extra').map(([k, t, d, p]) => `<div class="paquete" role="radio" aria-checked="${s === k}" tabindex="${s === k || (!s && k === 'kit') ? 0 : -1}" data-s="${k}" aria-labelledby="pn-${k} pp-${k}" aria-describedby="pq-${k}">
         <span class="radio" aria-hidden="true"></span>
