@@ -12,7 +12,7 @@
   const pagina = /^\/(index\.html)?$/.test(location.pathname) ? 'portada' : ['nerea-nails', 'taberna-la-jarra', 'flores-santa-maria'].includes(caso) ? caso : seccion || null;
   if (!pagina) return;
   let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (e) {}
-  const interna = /(^|\.)covalente\.eu$|^gabylazo\.github\.io$/.test(ref) || (local && /^(localhost|127\.0\.0\.1)$/.test(ref));
+  const interna = /(^|\.)covalente\.eu$/.test(ref) || (local && /^(localhost|127\.0\.0\.1)$/.test(ref));
   const o = q.get('o');
   const origen = ['ig', 'tt', 'yt', 'pin', 'wa', 'g', 'cartel', 'tarjeta', 'taller', 'propuesta', 'web'].includes(o) ? o : interna ? 'sin-saber' : !ref ? 'directo'
     : /(^|\.)instagram\.com$/.test(ref) ? 'ig' : /(^|\.)tiktok\.com$/.test(ref) ? 'tt' : /(^|\.)youtube\.com$/.test(ref) ? 'yt' : /(^|\.)pinterest\./.test(ref) ? 'pin'
